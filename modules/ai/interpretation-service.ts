@@ -24,6 +24,7 @@ import { isProviderError, type AIProvider } from "./provider";
 import { AiNotConfiguredError } from "./provider-factory";
 import { INTERPRETATION_PROMPT_VERSION } from "./prompts/interpretation.prompt";
 import type { Interpretation } from "./prompts/output.schema";
+import { quotaUnitsFor } from "./quota-units";
 import { readingBudget } from "./reading-budget";
 import { classifyReadingInput } from "./safety";
 import { SUPPORT_RESOURCES } from "./support-resources";
@@ -266,6 +267,7 @@ async function interpretClaimed(
       idempotencyKey: idempotencyKey ?? null,
       promptVersion: context.promptVersion,
       model,
+      quotaUnits: quotaUnitsFor(cards.length),
     },
     { limits: aiLimits(ai), now: claim.startedAt },
     () =>

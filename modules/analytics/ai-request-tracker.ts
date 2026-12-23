@@ -1,7 +1,8 @@
 // Implements: FR-ANA-001, FR-READ-016
 // Một dòng `ai_requests` cho MỖI attempt gọi LLM: actor, loại lời gọi, idempotency key, prompt_version, model
 // đã yêu cầu, token, latency, trạng thái, mã lỗi. Không bao giờ lưu prompt hay câu trả lời (R5). Bảng này vừa
-// là audit trail chi phí (R12) vừa là nguồn đếm quota ngày (FR-READ-016).
+// là audit trail chi phí (R12) vừa là nguồn đếm quota ngày (FR-READ-016): quota tính tổng `quota_units` — attempt
+// luận giải spread 7–10 lá chiếm 2 lượt, còn lại 1.
 // Vòng đời: dòng được ghi TRƯỚC lời gọi với status STARTED (giữ chỗ quota, cost-guard), rồi cập nhật THEO ID
 // thành SUCCEEDED/FAILED khi attempt kết thúc. Reading/user bị xoá giữa chừng chỉ gỡ liên kết (FK SET NULL) nên
 // lời gọi đã tốn token luôn còn dòng; cập nhật theo id không phụ thuộc reading/user còn tồn tại.
@@ -23,6 +24,8 @@ export type AiAttemptStart = {
   promptVersion: string;
   /** Model đã yêu cầu theo loại lời gọi (`provider.modelFor(kind)`, FR-READ-018). */
   model: string;
+  /** Lượt quota attempt này chiếm (`quotaUnitsFor`, FR-READ-016); mặc định 1 (spread 1–6 lá, follow-up). */
+  quotaUnits?: number;
 };
 
 /** Kết quả của attempt — ghi đè lên đúng dòng STARTED theo id. */
@@ -47,6 +50,7 @@ export async function startAiAttempt(db: PrismaClient, rec: AiAttemptStart): Pro
       attempt: rec.attempt,
       promptVersion: rec.promptVersion,
       model: rec.model,
+      quotaUnits: rec.quotaUnits ?? 1,
       status: "STARTED",
     },
     select: { id: true },

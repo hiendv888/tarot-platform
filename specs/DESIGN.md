@@ -81,7 +81,7 @@ erDiagram
   readings { uuid id PK; uuid user_id FK; text question; text topic; text spread_type; int spread_version; text content_version; text status; bool is_daily; date daily_date; jsonb interpretation; text prompt_version; text model; int failure_count; timestamptz interpret_started_at }
   reading_cards { uuid id PK; uuid reading_id FK; text card_id FK; text position; text orientation; int display_order; jsonb snapshot }
   conversation_messages { uuid id PK; uuid user_id FK; uuid reading_id FK; text role; text content; text idempotency_key; timestamptz created_at }
-  ai_requests { uuid id PK; uuid reading_id FK; uuid user_id FK; text request_type; text idempotency_key; int attempt; text prompt_version; text model; int input_tokens; int output_tokens; int cached_tokens; int latency_ms; text status; text error_code }
+  ai_requests { uuid id PK; uuid reading_id FK; uuid user_id FK; text request_type; text idempotency_key; int attempt; text prompt_version; text model; int input_tokens; int output_tokens; int cached_tokens; int latency_ms; text status; text error_code; smallint quota_units }
   rate_limit_hits { text key PK; timestamptz window_start PK; int count }
 ```
 
@@ -98,7 +98,8 @@ Quyết định:
   mỗi reading có đúng một interpretation hoàn chỉnh; mọi lần gọi (kể cả thất bại) là dòng riêng trong
   `ai_requests`. Phương án loại: bảng `interpretations` riêng — thêm join mà không có requirement nhiều
   phiên bản interpretation/reading.
-- **Không có ledger tiền.** Quota = `COUNT(ai_requests)` theo `user_id` trong ngày giờ Việt Nam; index
+- **Không có ledger tiền.** Quota = `SUM(ai_requests.quota_units)` theo `user_id` trong ngày giờ Việt Nam
+  (mỗi attempt một dòng, `quota_units` mặc định 1, `CHECK quota_units BETWEEN 1 AND 4` — xem §5 Trần chi phí); index
   `(user_id, created_at)`.
 - **Session token:** DB chỉ lưu `token_hash = HMAC-SHA256(token, ANONYMOUS_SESSION_SECRET)` hex; cookie
   chứa token thô. Lộ DB không cho phép dựng lại cookie.
@@ -246,7 +247,7 @@ flowchart LR
   input (dùng cho e2e/dev không có key); trong test nhận kịch bản (danh sách response/lỗi) để đếm lời gọi.
   Chọn provider bằng `AI_PROVIDER=openai|fake` (mặc định `openai` ở production, `fake` khi `NODE_ENV=test`).
 - **Cache:** interpretation lưu DB là cache duy nhất; không gọi lại khi xem (BR12).
-- **Trần chi phí:** quota user/ngày (`AI_MAX_REQUESTS_PER_USER`, mặc định 30 attempt), trần toàn hệ thống/ngày (`AI_MAX_REQUESTS_PER_DAY`, mặc định 2000 → 503 `AI_DAILY_CAP_REACHED`); mỗi attempt ghi `ai_requests` `STARTED` trước khi gọi provider rồi mới đếm (giữ chỗ nguyên tử, bản ghi không mất khi reading/user bị xoá giữa chừng — FK SET NULL); rate limit
+- **Trần chi phí:** quota user/ngày (`AI_MAX_REQUESTS_PER_USER`, mặc định 30 lượt), trần toàn hệ thống/ngày (`AI_MAX_REQUESTS_PER_DAY`, mặc định 2000 lượt → 503 `AI_DAILY_CAP_REACHED`); mỗi attempt ghi `ai_requests` `STARTED` trước khi gọi provider rồi mới đếm (giữ chỗ nguyên tử, bản ghi không mất khi reading/user bị xoá giữa chừng — FK SET NULL). **Trọng số (review fix T-046, FR-READ-016, A16):** đơn vị là lượt quota = `SUM(quota_units)`, không phải số dòng; `quotaUnitsFor(cardCount)` cho attempt luận giải lần đầu: 1–6 lá ⇒ 1, 7–10 lá ⇒ 2 (trần token mỗi attempt bậc 7–10 lá khoảng gấp đôi spread nhanh, nên chi phí trần mỗi lượt ≈ spread nhanh và phong bì chi phí ngày đã duyệt giữ nguyên); follow-up luôn 1. Bước chỉ đọc (`guardAiCost`) chặn khi đã dùng ≥ trần; bước giữ chỗ (`reserveAiAttempt`) ghi dòng mang `quota_units` rồi cộng mọi dòng đã commit hôm nay (gồm dòng của mình), tổng > trần ⇒ xoá dòng vừa ghi, 429/503 trước lời gọi provider. Request cộng sau cùng trong số các request được đi tiếp thấy dòng (đủ trọng số) của tất cả số còn lại ⇒ tổng lượt không vượt trần dù chạy đồng thời; sát trần có thể từ chối thừa (fail closed). Log `ai.daily_cap_reached` chỉ mang số lượt; rate limit
   20/10 phút/user + 60/10 phút/IP, ≤ 5 follow-up/reading, ≤ 3 interpret thất bại/reading, output ≤
   `OPENAI_MAX_OUTPUT_TOKENS`. Chạm trần ⇒ 429/409, reading giữ trạng thái để thử lại sau.
 - **Route handler** interpret/follow-up đặt `maxDuration = 120`. Follow-up: 3 × 30 s + backoff. Luận giải: số attempt
