@@ -5,12 +5,11 @@ yêu cầu chủ dự án · Nhánh `pipeline/mvp-2026-12-23` · Verdict: **PASS
 
 ## 1. Task
 
-32 DONE · 1 BLOCKED · 1 PENDING (T-033 — deploy production, đang chạy ở bước cuối).
+33 DONE · 1 BLOCKED · 0 PENDING. Production: https://tarot-platform-blush.vercel.app (deploy 36c3f05, smoke PASS 16/16, 1 reading OpenAI thật PASS).
 
 | ID | Trạng thái | Lý do | Cần gì để mở khoá | Ai gỡ |
 |---|---|---|---|---|
 | T-034 | BLOCKED (P2) | Ý nghĩa theo chủ đề (tình yêu/công việc/tổng quan) cho 78 lá không có nguồn license; LLM tự viết vi phạm R2 | File nội dung đã duyệt hoặc nguồn có license | Chủ dự án |
-| T-033 | PENDING | Deploy production sau khi phiên hạ tầng đồng ý merge `main` | Merge `main` + smoke production | Controller + phiên hạ tầng |
 
 ## 2. Verify (7 check) — trên commit a77d88b
 

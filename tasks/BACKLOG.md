@@ -82,5 +82,5 @@ Thứ tự build theo topological của cột `Depends` (task), không theo số
 | T-030 | DONE | E7 | P1 | Admin dashboard: Basic auth (proxy), metric AI, chi phí ước tính | T-019 | FR-ADM-001, FR-ADM-002, FR-ADM-003, FR-ADM-004, FR-ANA-002 |
 | T-031 | DONE | E8 | P0 | Header bảo mật, quét bundle secret, /api/health | T-021, T-008 | FR-SEC-004, FR-SEC-008, FR-OPS-005 |
 | T-032 | DONE | E8 | P0 | E2E Playwright: TC01, TC05, refresh identity, history, keyboard, reduced motion, axe | T-027, T-028, T-029, T-031 | FR-OPS-001, FR-UI-009, FR-HIST-002 |
-| T-033 | PENDING | E8 | P0 | Deploy: vercel-build (migrate + seed), smoke, backup script, tài liệu deploy, production | T-032 | FR-OPS-003, FR-OPS-006 |
+| T-033 | DONE | E8 | P0 | Deploy: vercel-build (migrate + seed), smoke, backup script, tài liệu deploy, production | T-032 | FR-OPS-003, FR-OPS-006 |
 | T-034 | BLOCKED | E2 | P2 | Nội dung ý nghĩa theo chủ đề (tình yêu, công việc, tổng quan) cho 78 lá | T-008 | FR-DECK-009 |
