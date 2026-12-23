@@ -24,6 +24,7 @@ export const resultText = {
   card: {
     keywords: "Từ khoá",
     deckMeaning: "Ý nghĩa theo bộ bài",
+    deckMeaningToggle: "Xem ý nghĩa lá theo bộ bài",
     aiMeaning: "Luận giải cho câu hỏi của bạn",
   },
   emptyList: "Không có nội dung cho phần này.",

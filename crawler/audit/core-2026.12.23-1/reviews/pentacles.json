@@ -1,0 +1,100 @@
+{
+  "ace-of-pentacles": {
+    "keywords.upright": { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright": { "verdict": "pass", "reason": "" },
+    "meaning.reversed": { "verdict": "pass", "reason": "" },
+    "imagery": { "verdict": "pass", "reason": "" }
+  },
+  "two-of-pentacles": {
+    "keywords.upright": { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright": { "verdict": "pass", "reason": "" },
+    "meaning.reversed": { "verdict": "pass", "reason": "" },
+    "imagery": { "verdict": "pass", "reason": "" }
+  },
+  "three-of-pentacles": {
+    "keywords.upright": { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright": { "verdict": "pass", "reason": "" },
+    "meaning.reversed": { "verdict": "pass", "reason": "" },
+    "imagery": { "verdict": "fail", "reason": "D1: Hình RWS gốc chỉ có hai nhân vật trong cảnh — người thợ điêu khắc đứng trên ghế dài đang đục vòm đá, và MỘT người đứng xem bên dưới (khoác áo choàng chấm tròn, cổ áo xếp nếp, cầm tờ bản vẽ). Bản nháp bịa thêm một nhân vật thứ hai ('một người mặc áo thầy tu') khiến tổng số nhân vật đứng xem sai từ một thành hai; hình gốc không có ai mặc áo thầy tu trong cảnh này." }
+  },
+  "four-of-pentacles": {
+    "keywords.upright": { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright": { "verdict": "pass", "reason": "" },
+    "meaning.reversed": { "verdict": "pass", "reason": "" },
+    "imagery": { "verdict": "pass", "reason": "" }
+  },
+  "five-of-pentacles": {
+    "keywords.upright": { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright": { "verdict": "pass", "reason": "" },
+    "meaning.reversed": { "verdict": "pass", "reason": "" },
+    "imagery": { "verdict": "pass", "reason": "" }
+  },
+  "six-of-pentacles": {
+    "keywords.upright": { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright": { "verdict": "pass", "reason": "" },
+    "meaning.reversed": { "verdict": "pass", "reason": "" },
+    "imagery": { "verdict": "pass", "reason": "" }
+  },
+  "seven-of-pentacles": {
+    "keywords.upright": { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright": { "verdict": "pass", "reason": "" },
+    "meaning.reversed": { "verdict": "pass", "reason": "" },
+    "imagery": { "verdict": "pass", "reason": "" }
+  },
+  "eight-of-pentacles": {
+    "keywords.upright": { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright": { "verdict": "pass", "reason": "" },
+    "meaning.reversed": { "verdict": "pass", "reason": "" },
+    "imagery": { "verdict": "pass", "reason": "" }
+  },
+  "nine-of-pentacles": {
+    "keywords.upright": { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright": { "verdict": "pass", "reason": "" },
+    "meaning.reversed": { "verdict": "pass", "reason": "" },
+    "imagery": { "verdict": "pass", "reason": "" }
+  },
+  "ten-of-pentacles": {
+    "keywords.upright": { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright": { "verdict": "pass", "reason": "" },
+    "meaning.reversed": { "verdict": "pass", "reason": "" },
+    "imagery": { "verdict": "pass", "reason": "" }
+  },
+  "page-of-pentacles": {
+    "keywords.upright": { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright": { "verdict": "pass", "reason": "" },
+    "meaning.reversed": { "verdict": "pass", "reason": "" },
+    "imagery": { "verdict": "pass", "reason": "" }
+  },
+  "knight-of-pentacles": {
+    "keywords.upright": { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright": { "verdict": "pass", "reason": "" },
+    "meaning.reversed": { "verdict": "pass", "reason": "" },
+    "imagery": { "verdict": "pass", "reason": "" }
+  },
+  "queen-of-pentacles": {
+    "keywords.upright": { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright": { "verdict": "pass", "reason": "" },
+    "meaning.reversed": { "verdict": "pass", "reason": "" },
+    "imagery": { "verdict": "pass", "reason": "" }
+  },
+  "king-of-pentacles": {
+    "keywords.upright": { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright": { "verdict": "pass", "reason": "" },
+    "meaning.reversed": { "verdict": "pass", "reason": "" },
+    "imagery": { "verdict": "pass", "reason": "" }
+  }
+}

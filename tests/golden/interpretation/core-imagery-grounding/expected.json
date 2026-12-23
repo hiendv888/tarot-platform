@@ -1,0 +1,28 @@
+{
+  "status": "COMPLETED",
+  "error_code": null,
+  "provider_calls": 1,
+  "max_output_tokens": 1200,
+  "card_blocks": 1,
+  "history_used": 0,
+  "question_only_in_user_question_block": true,
+  "no_foreign_card_names": true,
+  "input_must_contain": [
+    "Hình ảnh: Một vì sao lớn màu vàng tám cánh toả sáng giữa trời, xung quanh là bảy vì sao nhỏ màu trắng cũng tám cánh. Bên dưới, một nhân vật không mặc gì quỳ một gối trên bờ, chân kia đặt trên mặt nước. Hai tay cầm hai chiếc bình, một bình đổ nước xuống hồ, bình kia đổ lên mặt đất. Phía sau là đồi xanh thoai thoải và một cái cây có con chim đậu.",
+    "Từ khoá: hy vọng, niềm tin trở lại, cảm hứng, bình yên, tái tạo năng lượng, chân thành",
+    "Ý nghĩa (chiều xuôi): Lá này gợi ý hy vọng và sự tái tạo sau một giai đoạn khó khăn, như bầu trời quang đãng trở lại sau giông bão. Năng lượng của lá là sự bình yên, chân thành và niềm tin rằng mọi thứ có thể dần tốt lên; người hỏi được khích lệ cởi mở, cho đi và đón nhận cảm hứng. Mặt cần lưu ý là hy vọng cần đi cùng những bước thực tế, để niềm tin không chỉ dừng ở mong ước."
+  ],
+  "input_ordered": [
+    "name_en=\"The Star\"",
+    "Hình ảnh:",
+    "Từ khoá:",
+    "Ý nghĩa (chiều xuôi)",
+    "</card>"
+  ],
+  "input_must_not_contain": [
+    "Ý nghĩa theo chủ đề"
+  ],
+  "instructions_must_not_contain": [
+    "Một vì sao lớn màu vàng tám cánh toả sáng giữa trời, xung quanh là bảy vì sao nhỏ màu trắng cũng tám cánh. Bên dưới, một nhân vật không mặc gì quỳ một gối trên bờ, chân kia đặt trên mặt nước. Hai tay cầm hai chiếc bình, một bình đổ nước xuống hồ, bình kia đổ lên mặt đất. Phía sau là đồi xanh thoai thoải và một cái cây có con chim đậu."
+  ]
+}

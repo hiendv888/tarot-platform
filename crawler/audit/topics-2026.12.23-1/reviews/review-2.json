@@ -1,0 +1,1002 @@
+{
+  "judgement": {
+    "love": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "tha thứ cho bản thân",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "chần chừ trước một quyết định quan trọng",
+        "reasons": []
+      }
+    },
+    "career": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "thôi thúc bước sang một giai đoạn khác",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "tự phê phán quá mức",
+        "reasons": []
+      }
+    },
+    "finance": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "tự nhìn lại",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "chần chừ trước một quyết định quan trọng",
+        "reasons": []
+      }
+    },
+    "family": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "tự đánh giá trung thực",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "nỗi sợ thay đổi",
+        "reasons": []
+      }
+    }
+  },
+  "the-world": {
+    "love": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "mở rộng tầm nhìn",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "thiếu cảm giác trọn vẹn",
+        "reasons": []
+      }
+    },
+    "career": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "mở rộng tầm nhìn sang chu kỳ tiếp theo",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "hoàn tất từng mảnh một cách kiên nhẫn",
+        "reasons": []
+      }
+    },
+    "finance": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "cảm giác trọn vẹn",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "xem lại phần còn sót",
+        "reasons": []
+      }
+    },
+    "family": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "thành tựu",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "dang dở",
+        "reasons": []
+      }
+    }
+  },
+  "ace-of-wands": {
+    "love": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "cảm hứng ban đầu dễ nguội nếu không sớm được nuôi bằng",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "không biết bắt đầu từ đâu",
+        "reasons": []
+      }
+    },
+    "career": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "hạt mầm đang chờ được gieo",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "chẳng hướng nào đủ lửa",
+        "reasons": []
+      }
+    },
+    "finance": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "ra khỏi sự trì trệ",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "không biết bắt đầu từ đâu",
+        "reasons": []
+      }
+    },
+    "family": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "tia cảm hứng vừa bùng lên",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "không biết bắt đầu từ đâu",
+        "reasons": []
+      }
+    }
+  },
+  "two-of-wands": {
+    "love": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "chủ động định hướng",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "bám vào vùng an toàn dù trong lòng muốn nhiều hơn thế",
+        "reasons": []
+      }
+    },
+    "career": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "chủ động định hướng",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "thử một bước vừa sức để kiểm chứng",
+        "reasons": []
+      }
+    },
+    "finance": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "lập kế hoạch",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "do dự kéo dài giữa hai hướng",
+        "reasons": []
+      }
+    },
+    "family": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "chủ động định hướng",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "điều mình thật sự mong muốn",
+        "reasons": []
+      }
+    }
+  },
+  "three-of-wands": {
+    "love": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "đã bắt đầu có hình hài",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "gặp chậm trễ hoặc vướng mắc ngoài dự tính",
+        "reasons": []
+      }
+    },
+    "career": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "đang ở vị trí có thể nhìn xa hơn",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "tự giới hạn tầm nhìn",
+        "reasons": []
+      }
+    },
+    "finance": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "nền tảng vững",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "tầm nhìn hạn hẹp",
+        "reasons": []
+      }
+    },
+    "family": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "bắt đầu có hình hài",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "bỏ lỡ những khả năng đang mở",
+        "reasons": []
+      }
+    }
+  },
+  "four-of-wands": {
+    "love": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "một khoảnh khắc đáng ăn mừng",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "trong một giai đoạn chuyển tiếp",
+        "reasons": []
+      }
+    },
+    "career": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "cảm giác thuộc về",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "căng thẳng nội bộ",
+        "reasons": []
+      }
+    },
+    "finance": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "tận hưởng thành quả cùng những người xung quanh",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "giai đoạn chuyển tiếp",
+        "reasons": []
+      }
+    },
+    "family": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "mái ấm",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "thiếu hoà hợp",
+        "reasons": []
+      }
+    }
+  },
+  "five-of-wands": {
+    "love": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "cùng tranh nhau chỗ đứng",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "nói ra điều cần nói một cách bình tĩnh",
+        "reasons": []
+      }
+    },
+    "career": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "mài sắc ý tưởng",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "mâu thuẫn ngầm",
+        "reasons": []
+      }
+    },
+    "finance": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "nhìn vấn đề từ nhiều phía",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "giằng co nội tâm giữa nhiều mong muốn",
+        "reasons": []
+      }
+    },
+    "family": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "ồn ào và rối",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "né tránh xung đột",
+        "reasons": []
+      }
+    }
+  },
+  "six-of-wands": {
+    "love": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "niềm tin vào bản thân được củng cố",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "hoài nghi giá trị của chính mình",
+        "reasons": []
+      }
+    },
+    "career": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "một thành quả được nhìn thấy",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "tự ghi nhận những bước tiến của mình một cách công bằng",
+        "reasons": []
+      }
+    },
+    "finance": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "tiến bộ rõ rệt",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "quá bận tâm đến hình ảnh trước người khác",
+        "reasons": []
+      }
+    },
+    "family": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "nhớ đến những người đã cùng đồng hành",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "chưa được ghi nhận như mong đợi",
+        "reasons": []
+      }
+    }
+  },
+  "seven-of-wands": {
+    "love": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "chỉ làm hao sức",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "để phần còn lại nhẹ đi",
+        "reasons": []
+      }
+    },
+    "career": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "hiểu rõ chỗ mình đứng",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "bắt đầu nghĩ đến chuyện buông xuôi",
+        "reasons": []
+      }
+    },
+    "finance": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "bảo vệ thành quả",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "thế phòng thủ quá mức",
+        "reasons": []
+      }
+    },
+    "family": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "sự kiên định, can đảm và lợi thế",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "tự đẩy mình vào thế cô lập",
+        "reasons": []
+      }
+    }
+  },
+  "eight-of-wands": {
+    "love": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "từng đứng yên bắt đầu có tiến triển",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "tin chờ mãi chưa tới",
+        "reasons": []
+      }
+    },
+    "career": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "tin tức hay cơ hội có thể đến dồn dập",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "sắp xếp thứ tự ưu tiên rồi mới tăng tốc",
+        "reasons": []
+      }
+    },
+    "finance": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "đến dồn dập",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "khi chưa sẵn sàng",
+        "reasons": []
+      }
+    },
+    "family": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "chuyển động nhanh",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "bị dồn ép",
+        "reasons": []
+      }
+    }
+  },
+  "nine-of-wands": {
+    "love": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "dấu vết của những lần va vấp",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "thế phòng thủ cứng nhắc",
+        "reasons": []
+      }
+    },
+    "career": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "đang ở gần chặng cuối",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "sự bền bỉ có thể đã chạm tới giới hạn",
+        "reasons": []
+      }
+    },
+    "finance": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "ý thức giữ ranh giới cho những gì mình đã gây dựng",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "cạn năng lượng",
+        "reasons": []
+      }
+    },
+    "family": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "khó mở lòng đón sự giúp đỡ",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "phải gồng quá lâu",
+        "reasons": []
+      }
+    }
+  },
+  "ten-of-wands": {
+    "love": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "chồng chất thành gánh nặng",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "khiến người hỏi thấy ngộp",
+        "reasons": []
+      }
+    },
+    "career": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "mục tiêu đã gần nhưng chặng cuối lại nặng nề nhất",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "mất dần niềm vui với chính việc mình làm",
+        "reasons": []
+      }
+    },
+    "finance": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "chặng cuối lại nặng nề nhất",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "đã vượt quá sức chịu, khiến người hỏi thấy ngộp",
+        "reasons": []
+      }
+    },
+    "family": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "tự gánh mọi thứ một mình",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "mất dần niềm vui",
+        "reasons": []
+      }
+    }
+  },
+  "page-of-wands": {
+    "love": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "nhiệt tình, cởi mở và thích thử điều mới",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "nuôi nó bằng những bước nhỏ đều đặn",
+        "reasons": []
+      }
+    },
+    "career": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "nhiệt huyết ban đầu dễ tắt nếu thiếu sự kiên trì",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "nhiều ý tưởng cùng lúc nhưng chưa ý nào đi đến cùng",
+        "reasons": []
+      }
+    },
+    "finance": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "sau những bước đầu tiên",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "khi chưa tìm hiểu kỹ",
+        "reasons": []
+      }
+    },
+    "family": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "cởi mở và thích thử điều mới",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "háo hức nhanh rồi cũng chán nhanh",
+        "reasons": []
+      }
+    }
+  },
+  "knight-of-wands": {
+    "love": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "sôi nổi, quyết đoán và thích phiêu lưu",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "hành động vội vàng, thiếu kiên nhẫn",
+        "reasons": []
+      }
+    },
+    "career": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "dám nghĩ dám làm",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "dừng lại một nhịp để xác định đích đến",
+        "reasons": []
+      }
+    },
+    "finance": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "điều mình đam mê",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "bỏ dở giữa chừng",
+        "reasons": []
+      }
+    },
+    "family": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "quyết đoán và thích phiêu lưu",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "không theo ý mình",
+        "reasons": []
+      }
+    }
+  },
+  "queen-of-wands": {
+    "love": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "sưởi ấm chứ không thiêu đốt",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "quay về những điều nuôi dưỡng mình",
+        "reasons": []
+      }
+    },
+    "career": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "truyền cảm hứng cho người xung quanh",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "nghi ngờ bản thân, thu mình",
+        "reasons": []
+      }
+    },
+    "finance": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "biết rõ giá trị của mình",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "khi cảm thấy bất an",
+        "reasons": []
+      }
+    },
+    "family": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "nhất là khi người khác cũng cần được lắng nghe",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "những điều nuôi dưỡng mình",
+        "reasons": []
+      }
+    }
+  },
+  "king-of-wands": {
+    "love": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "nhìn thấy bức tranh lớn",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "năng lượng dẫn dắt có thể trở nên thái quá",
+        "reasons": []
+      }
+    },
+    "career": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "năng lượng lãnh đạo dựa trên tầm nhìn",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "đặt kỳ vọng quá cao cho bản thân và",
+        "reasons": []
+      }
+    },
+    "finance": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "dám ra quyết định",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "lắng nghe nhiều hơn",
+        "reasons": []
+      }
+    },
+    "family": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "tinh thần tiên phong",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "thiếu kế hoạch hoặc thiếu sự đồng thuận",
+        "reasons": []
+      }
+    }
+  },
+  "ace-of-cups": {
+    "love": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "để lòng mình đủ mềm mà vẫn giữ được sự vững vàng",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "khó gọi tên và khó sắp xếp",
+        "reasons": []
+      }
+    },
+    "career": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "cảm hứng sáng tạo",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "khó gọi tên và khó sắp xếp",
+        "reasons": []
+      }
+    },
+    "finance": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "được nuôi dưỡng từ bên trong",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "quay về chăm sóc chính mình",
+        "reasons": []
+      }
+    },
+    "family": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "tình yêu thương",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "cảm xúc lại tràn quá mức",
+        "reasons": []
+      }
+    }
+  },
+  "two-of-cups": {
+    "love": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "sẵn lòng cùng bước",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "những hiểu lầm nhỏ dần tạo khoảng cách",
+        "reasons": []
+      }
+    },
+    "career": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "tôn trọng lẫn nhau",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "trò chuyện thẳng thắn",
+        "reasons": []
+      }
+    },
+    "finance": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "cho nhận cân bằng",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "điều mỗi bên thực sự cần",
+        "reasons": []
+      }
+    },
+    "family": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "nhìn thấy nhau, tôn trọng nhau",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "tìm sự trọn vẹn ở người khác mà quên kết nối",
+        "reasons": []
+      }
+    }
+  },
+  "three-of-cups": {
+    "love": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "niềm vui được sẻ chia",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "làm xáo trộn sự gắn kết",
+        "reasons": []
+      }
+    },
+    "career": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "nâng đỡ lẫn nhau",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "bị gạt ra ngoài",
+        "reasons": []
+      }
+    },
+    "finance": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "được thuộc về",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "vui chơi quá đà",
+        "reasons": []
+      }
+    },
+    "family": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "cảm giác được thuộc về",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "những lời bàn tán",
+        "reasons": []
+      }
+    }
+  },
+  "four-of-cups": {
+    "love": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "nhìn vào bên trong",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "động lực trở lại",
+        "reasons": []
+      }
+    },
+    "career": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "lùi lại để nhìn vào bên trong",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "khép mình lâu hơn mức cần thiết",
+        "reasons": []
+      }
+    },
+    "finance": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "chán nản hoặc chưa hài lòng",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "lâu hơn mức cần thiết",
+        "reasons": []
+      }
+    },
+    "family": {
+      "upright": {
+        "verdict": "pass",
+        "evidence": "một giai đoạn trầm ngâm",
+        "reasons": []
+      },
+      "reversed": {
+        "verdict": "pass",
+        "evidence": "sẵn lòng nhìn lên và đón nhận",
+        "reasons": []
+      }
+    }
+  }
+}

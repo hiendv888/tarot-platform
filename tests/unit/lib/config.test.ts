@@ -40,7 +40,7 @@ describe("config", () => {
     const cfg = loadConfig({ ...base, NODE_ENV: "production" });
     expect(cfg.openaiMaxOutputTokens).toBe(1200);
     expect(cfg.openaiTimeoutMs).toBe(30000);
-    expect(cfg.aiMaxInputTokens).toBe(3000);
+    expect(cfg.aiMaxInputTokens).toBe(4500);
     expect(cfg.aiMaxRequestsPerUser).toBe(30);
     expect(cfg.aiMaxRequestsPerDay).toBe(2000);
     expect(cfg.aiProvider).toBe("openai");

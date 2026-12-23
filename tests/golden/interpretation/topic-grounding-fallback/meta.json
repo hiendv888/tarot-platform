@@ -1,0 +1,9 @@
+{
+  "prompt_version": "interpretation-v2",
+  "model": "fake-tarot-model",
+  "fr": [
+    "FR-DECK-009",
+    "FR-READ-005"
+  ],
+  "description": "Chủ đề love nhưng đoạn theo chủ đề là null (trượt duyệt): prompt chỉ có nghĩa chung, luận giải vẫn hoàn tất."
+}

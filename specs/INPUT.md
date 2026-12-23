@@ -18,6 +18,43 @@ docs/Lên kế hoạch website tarot.pdf
 
 áp dụng đề xuất "dùng Sol cho lần luận giải đầu (lúc người dùng cảm nhận chất lượng rõ nhất) và Luna cho các câu follow-up. Việc này cần sửa code, nên để specs quyết định. Kết quả trên mới là 1 lần chạy cho mỗi tình huống, chỉ mang tính định hướng;" => đưa cho phiên bên cạnh thực hiện
 
+## 2026-12-23 — web phải dùng tốt trên mobile; sửa spec sau khi pipeline MVP xong
+
+> Ngữ cảnh: rà soát cho thấy FR-UI-002 đã có nhưng thiếu tiêu chí và test cho mobile. Phương án (b) =
+> đợi pipeline `/autopilot` đang chạy xong rồi mới `/specify --revise` phần responsive.
+
+kiểm tra sản phẩm đã có yêu cầu reponsive chưa, cần cho cả người dùng xem web trên mobile
+
+chọn (b) và báo cáo tiến độ
+
+## 2026-12-23 — duyệt bản dịch tiếng Việt 78 lá; ý nghĩa theo chủ đề do LLM soạn + LLM duyệt, dùng cho MVP
+
+> Ngữ cảnh: trả lời hai điểm chờ quyết định. (1) Bản dịch nháp `data/tarot/i18n/vi.json` (T-007: thuật
+> ngữ tên lá, 5 quy ước dịch, cách ghi nguồn theo ấn bản de Laurence 1918). (2) T-034 ý nghĩa theo chủ
+> đề, 4 phương án: A giữ A6 · B chủ dự án tự viết · C AI soạn nháp offline bám văn bản Waite rồi duyệt
+> từng đoạn · D mua license.
+
+1. duyệt
+2. chọn C, và cho phép LLM review duyệt luôn
+
+ok làm ngay, và sử dụng cho cả MVP lẫn các bản về sau, sau này sẽ review và update lại sau
+
+## 2026-12-23 — nghĩa chung hiện đại + mô tả hình (imagery) thay grounding Waite, gộp vào T-034
+
+> Chuyển tiếp nguyên văn qua phiên `tarot-platform-b9` (cùng chủ dự án). Ngữ cảnh: Claude đánh giá việc
+> gửi ảnh lá bài cho LLM. Đề xuất: không gửi ảnh mà gửi mô tả hình dạng text (`imagery_vi`), soạn offline,
+> có version, chụp vào snapshot lúc rút, chỉ dùng cho lượt luận giải đầu. Đồng thời chỉ ra `meaning` hiện
+> tại (Waite 1910) quá cổ, ví dụ The Fool xuôi = "folly, mania, extravagance, delirium". Phối hợp: chủ dự
+> án chọn "Gộp vào T-034".
+
+đánh giá việc bốc bài xong, khi trải bài nên đưa hình ảnh và câu hỏi cho llm luôn, hay đưa mô tả ảnh + kèm câu hỏi cho llm để tối ưu token
+
+đồng ý đề xuất và cả giải pháp Ví dụ The Fool xuôi đang là "dại dột, cuồng loạn, mê sảng, để lộ bí mật", trong khi cách đọc phổ biến hiện nay là khởi đầu mới, tự do, dám bước đi. Grounding như thế thì thêm ảnh hay mô tả cũng không cứu được chất lượng luận giải. Nên sửa phần này trước => để llm sửa cho tôi luôn
+
+> Xác nhận trong phiên làm T-034 (câu hỏi chọn hướng; topic soạn lại từ core, bỏ bản topic soạn từ Waite):
+
+Gộp: core trước (Khuyến nghị)
+
 ## 2026-12-23 — bỏ thông báo dữ liệu dưới form đặt câu hỏi
 
 bỏ đoạn này "Câu hỏi và kết quả được lưu trên máy chủ, gắn với trình duyệt này, và được gửi tới OpenAI để luận giải. Bạn có thể xoá bất cứ lúc nào. Chính sách quyền riêng tư"
@@ -29,3 +66,25 @@ màn chuẩn bị năng lượng, luôn để chuyển động và thêm hiệu 
 ## 2026-12-23 — đồng ý uptime check /api/health hằng ngày (chống Supabase Free tự pause)
 
 Supabase gói Free tự tạm dừng sau khoảng 7 ngày không có truy cập, nên cần một uptime check gọi /api/health mỗi ngày -> đồng ý
+
+## 2026-12-23 — cách hiển thị lớp core: trang kết quả gọn, prompt diễn đạt lại, bản hiển thị cho /cards
+
+> Chuyển tiếp nguyên văn qua phiên `tarot-platform-b9` (cùng chủ dự án). Ngữ cảnh: Claude (phiên b9) kiểm
+> tra production và đánh giá lớp core. Production (main 014567f) chưa có core; trang /cards công khai vẫn
+> hiện nghĩa Waite ("dại dột, cuồng loạn, mê sảng"). Lớp core dễ hiểu và đúng cho vai trò grounding, nhưng
+> chưa hợp để hiển thị thẳng: 156/156 đoạn mở đầu "Lá này gợi ý"/"Ở chiều ngược", 128/156 đoạn gọi "người
+> hỏi" (ngôi thứ ba), "năng lượng" 70 lần, trung bình 27 tiếng/câu, khoảng 357 ký tự/đoạn. Ba đề xuất:
+> (1) trang kết quả chỉ hiện keywords hoặc thu gọn đoạn nghĩa (bấm mới mở), luận giải AI mới là phần nói
+> chuyện với người dùng; (2) prompt interpretation-v2 thêm quy tắc "diễn đạt lại theo câu hỏi, không chép
+> nguyên câu grounding; xưng 'bạn'"; (3) trang /cards thay nghĩa Waite bằng lớp mới, kèm một bản hiển thị
+> riêng (xưng "bạn", mở đầu đa dạng, ngắn hơn), soạn và duyệt theo cùng quy trình.
+
+chốt cả 3 đề xuất
+
+> Xác nhận trong phiên làm T-034 (ba câu hỏi chọn phương án):
+
+Đúng; (1)(2) vào T-034, (3) task riêng
+
+Nâng lên 4500
+
+Merge main, deploy luôn

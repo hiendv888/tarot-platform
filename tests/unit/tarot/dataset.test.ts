@@ -1,4 +1,4 @@
-// Implements: FR-DECK-008, FR-DECK-012
+// Implements: FR-DECK-008, FR-DECK-012, FR-DECK-009, FR-DECK-014
 import { describe, expect, it } from "vitest";
 import { getCatalog } from "@/modules/tarot";
 import { GET as listCards } from "@/app/api/v1/tarot/cards/route";
@@ -35,5 +35,18 @@ describe("GET /api/v1/tarot/cards", () => {
     const missing = await getCard(new Request("http://x/api/v1/tarot/cards/nope"), { params: Promise.resolve({ slug: "nope" }) });
     expect(missing.status).toBe(404);
     expect((await missing.json()).error.code).toBe("NOT_FOUND");
+  });
+});
+
+describe("bundled LLM-authored layers (FR-DECK-009, FR-DECK-014)", () => {
+  it("loads the real core and topics layers instead of silently skipping them", () => {
+    const catalog = getCatalog();
+    expect(catalog.problems.filter((p) => p.startsWith("core layer") || p.startsWith("topics layer"))).toEqual([]);
+    expect(catalog.coreContentVersion).toBe("2026.12.23-1");
+    expect(catalog.topicContentVersion).toBe("2026.12.23-1");
+    const fool = catalog.bySlug.get("the-fool")!;
+    expect(fool.core?.keywords.upright).toContain("khởi đầu mới");
+    expect(fool.core?.imagery).toBeTruthy();
+    expect(fool.topicMeanings?.love.upright).toBeTruthy();
   });
 });

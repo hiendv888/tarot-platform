@@ -18,6 +18,7 @@ import { GET as messagesRoute } from "@/app/api/v1/readings/[id]/messages/route"
 import { GET as listRoute, POST as createRoute } from "@/app/api/v1/readings/route";
 import { POST as postSession } from "@/app/api/v1/session/route";
 import { resetConfigCache } from "@/lib/config";
+import type { Topic } from "@/modules/reading/schemas";
 import { buildSnapshot } from "@/modules/reading/snapshot";
 import { SPREAD_CONFIG, type SpreadType } from "@/modules/reading/spread-config";
 import { getCatalog } from "@/modules/tarot";
@@ -60,7 +61,7 @@ async function seedReading(
   const cards = SPREAD_CONFIG[spread].positions.map((p, i) => {
     const card = catalog.cards[offset + i];
     const drawn = { cardId: card.id, position: p.key, orientation: (i % 2 === 0 ? "upright" : "reversed") as "upright" | "reversed", displayOrder: i };
-    return { ...drawn, snapshot: buildSnapshot(card, drawn, spread) };
+    return { ...drawn, snapshot: buildSnapshot(card, drawn, spread, (opts.topic ?? "general") as Topic) };
   });
   return db.reading.create({
     data: {

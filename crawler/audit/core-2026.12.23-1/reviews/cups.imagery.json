@@ -1,0 +1,85 @@
+{
+  "ace-of-cups": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "two-of-cups": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "three-of-cups": {
+    "verdict": "fail",
+    "wrong": [
+      "bản nháp ghi cả ba nhân vật đều đội vòng hoa trên đầu, ảnh chỉ thấy lá xanh trên tóc nhân vật bên phải; nhân vật bên trái và nhân vật ở giữa để tóc xoăn, không thấy vòng hoa",
+      "bản nháp ghi những quả bí lớn (số nhiều), ảnh chỉ có một quả bí ở góc dưới bên phải, cạnh chùm nho"
+    ],
+    "fixed": "Ba nhân vật trong trang phục dài nhiều màu đứng quây thành vòng tròn, cùng nâng cao ba chiếc cốc vàng như đang chúc mừng nhau. Nhân vật ở giữa khoác áo choàng đỏ, quay lưng về phía người xem; nhân vật bên trái mặc áo trắng, nhân vật bên phải mặc áo cam nâu với váy trắng. Dáng người uyển chuyển như đang nhảy múa. Hai bên là bụi cây trĩu quả chín, dưới đất có chùm nho và một quả bí lớn, phía trên là bầu trời xanh nhạt."
+  },
+  "four-of-cups": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "five-of-cups": {
+    "verdict": "fail",
+    "wrong": [
+      "bản nháp ghi cây cầu dẫn tới toà nhà; ảnh: toà tháp đá ở bên trái hình bên kia sông, cây cầu đá vòm ở bên phải hình, hai thứ không nối nhau (orchestrator đối chiếu ảnh)"
+    ],
+    "fixed": "Một nhân vật trùm áo choàng đen dài, đầu cúi xuống, nhìn ba chiếc cốc đổ nghiêng trên mặt đất với chất lỏng tràn ra. Phía sau lưng nhân vật vẫn còn hai chiếc cốc đứng thẳng. Phía sau là một dòng sông xanh; bên trái hình, bên kia sông là một toà tháp đá nhỏ giữa hàng cây, bên phải hình là cây cầu đá có vòm bắc qua sông. Bầu trời một màu xám nhạt."
+  },
+  "six-of-cups": {
+    "verdict": "fail",
+    "wrong": [
+      "bản nháp ghi bầu trời màu vàng ấm, ảnh là bầu trời xanh nhạt",
+      "bản nháp ghi chiếc cốc được trao cắm đầy hoa trắng, ảnh là cốc cắm lá xanh với một bông hoa trắng"
+    ],
+    "fixed": "Trong một khoảng sân cũ có toà tháp đá và những ngôi nhà mái xám, một đứa trẻ trùm khăn đỏ cúi xuống trao cho đứa trẻ nhỏ hơn một chiếc cốc cắm lá xanh và một bông hoa trắng. Quanh hai đứa trẻ là năm chiếc cốc khác cũng cắm hoa trắng: bốn chiếc xếp hàng ở tiền cảnh, một chiếc đặt trên bệ đá. Phía sau bên trái, một bóng người cầm giáo đang bước đi xa dần. Bầu trời phía trên màu xanh nhạt."
+  },
+  "seven-of-cups": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "eight-of-cups": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "nine-of-cups": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "ten-of-cups": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "page-of-cups": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "knight-of-cups": {
+    "verdict": "fail",
+    "wrong": [
+      "bản nháp ghi con ngựa trắng, ảnh là ngựa màu xám nhạt (cùng tông xám với nền các lá khác, khác hẳn màu trắng của giấy và giáp)",
+      "bản nháp ghi mũ gắn đôi cánh nhỏ, ảnh nhìn nghiêng chỉ thấy một cánh lớn trên đỉnh mũ giáp, không xác minh được là đôi cánh nhỏ"
+    ],
+    "fixed": "Một nhân vật mặc giáp, đội mũ giáp có gắn cánh trên đỉnh, cưỡi con ngựa màu xám nhạt đang bước chậm rãi. Nhân vật đưa thẳng một chiếc cốc vàng ra phía trước như đang trao tặng. Áo khoác ngoài in hình những con cá đỏ, gót chân cũng gắn cánh. Phía trước là một dòng suối nhỏ uốn quanh, bên phải là sườn đồi đá màu nâu cam, xa xa bên trái là đồi thấp và vài hàng cây. Bầu trời xanh nhạt."
+  },
+  "queen-of-cups": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "king-of-cups": {
+    "verdict": "fail",
+    "wrong": [
+      "bản nháp ghi tay phải cầm cốc, tay trái cầm quyền trượng; theo góc nhìn người xem, chiếc cốc nằm ở phía bên trái hình và cây quyền trượng ngắn ở phía bên phải"
+    ],
+    "fixed": "Một nhân vật đội vương miện ngồi trên chiếc ngai đá đặt giữa mặt biển gợn sóng. Bàn tay ở phía bên trái hình cầm một chiếc cốc vàng lớn, bàn tay ở phía bên phải cầm cây quyền trượng ngắn màu vàng. Nhân vật khoác áo choàng xanh ô liu cổ đỏ ngoài áo dài xanh nhạt, trên ngực đeo một mặt dây hình con cá. Phía bên phải xa xa là con thuyền buồm đỏ, phía bên trái là một con cá heo nhảy lên khỏi mặt nước."
+  }
+}

@@ -55,7 +55,7 @@ describe("history api dto", () => {
   const cards = fixtureCards();
   const catalog = createCatalog(cards, fixtureVi(cards));
   const snap = (cardId: string, position: "past" | "present" | "future", orientation: "upright" | "reversed") =>
-    buildSnapshot(catalog.byId.get(cardId)!, { cardId, position, orientation, displayOrder: 0 }, "three_cards");
+    buildSnapshot(catalog.byId.get(cardId)!, { cardId, position, orientation, displayOrder: 0 }, "three_cards", "general");
 
   const record: ReadingListRecord = {
     id: ID,

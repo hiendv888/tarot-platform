@@ -80,7 +80,7 @@ export async function createReading(db: PrismaClient, args: CreateReadingInput):
       position: d.position,
       orientation: d.orientation,
       displayOrder: d.displayOrder,
-      snapshot: buildSnapshot(card, d, spreadType),
+      snapshot: buildSnapshot(card, d, spreadType, topic),
     };
   });
 

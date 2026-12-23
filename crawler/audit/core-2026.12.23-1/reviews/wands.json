@@ -1,0 +1,100 @@
+{
+  "ace-of-wands": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "two-of-wands": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "three-of-wands": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "four-of-wands": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "five-of-wands": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "six-of-wands": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "seven-of-wands": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "eight-of-wands": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "nine-of-wands": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "ten-of-wands": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "page-of-wands": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "knight-of-wands": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "queen-of-wands": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "king-of-wands": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  }
+}

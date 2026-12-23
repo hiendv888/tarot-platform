@@ -1,0 +1,10 @@
+{
+  "prompt_version": "interpretation-v2",
+  "model": "fake-tarot-model",
+  "fr": [
+    "FR-DECK-009",
+    "FR-READ-005",
+    "FR-READ-007"
+  ],
+  "description": "Chủ đề love, snapshot có đoạn theo chủ đề: khối <card> chứa đoạn đó sau dòng nghĩa chung, trước câu hỏi; đoạn không lọt vào instructions."
+}

@@ -1,4 +1,4 @@
-// Implements: FR-DRAW-003, FR-DRAW-004, FR-DRAW-005, FR-DRAW-006, FR-DRAW-007, FR-DRAW-009, FR-DECK-008
+// Implements: FR-DRAW-003, FR-DRAW-004, FR-DRAW-005, FR-DRAW-006, FR-DRAW-007, FR-DRAW-009, FR-DECK-008, FR-DECK-009, FR-DECK-014
 // POST /api/v1/readings trên PostgreSQL thật: server rút + persist trước khi trả lá (R1), crisis dừng
 // trước khi rút (R4), deck thiếu thì fail closed (R7), rate limit 20/giờ/user và 60/giờ/IP.
 import { afterAll, afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
@@ -45,6 +45,7 @@ type CardDto = {
   thumb: string;
   display_order: number;
   meaning: string;
+  meaning_vi: string | null;
 };
 type ReadingBody = {
   reading: { id: string; status: string; topic: string; spread_type: string; question: string; is_daily: boolean; cards: CardDto[] };
@@ -128,6 +129,27 @@ describe("create reading", () => {
     // R5: câu hỏi không xuất hiện trong log.
     expect(logs.some((l) => l.includes("reading.created"))).toBe(true);
     expect(logs.some((l) => l.includes("Tình yêu"))).toBe(false);
+  });
+
+  it("snapshots the modern core pair, imagery and the topic passage of the reading's topic (FR-DECK-009, FR-DECK-014)", async () => {
+    const r = await create({ question: QUESTION, topic: "finance", spread_type: "three_cards" });
+    expect(r.status).toBe(201);
+    const { reading } = ({ reading: await r.json() }) as ReadingBody;
+    const row = await db.reading.findUniqueOrThrow({ where: { id: reading.id }, include: { cards: true } });
+    for (const c of row.cards) {
+      const snap = c.snapshot as Record<string, unknown>;
+      const card = getCatalog().byId.get(c.cardId)!;
+      const o = c.orientation as "upright" | "reversed";
+      expect(snap.coreMeaning).toBe(card.core!.meaning[o]);
+      expect(snap.coreKeywords).toEqual(card.core!.keywords[o]);
+      expect(snap.imagery).toBe(card.core!.imagery);
+      expect(snap.topicMeaning).toBe(card.topicMeanings!.finance[o]);
+      expect(snap).toMatchObject({ coreContentVersion: "2026.12.23-1", topicContentVersion: "2026.12.23-1" });
+      // Trang kết quả hiển thị nghĩa core; nguyên văn Waite vẫn là `meaning` (nguồn).
+      const dto = reading.cards.find((x) => x.card_id === c.cardId)!;
+      expect(dto.meaning_vi).toBe(card.core!.meaning[o]);
+      expect(dto.meaning).toBe(card.meaning[o]);
+    }
   });
 
   it("reuses the existing session for one_card and stores a single 'message' card", async () => {

@@ -1,11 +1,11 @@
-// Implements: FR-DRAW-003, FR-DRAW-004, FR-DRAW-005, FR-HIST-003
+// Implements: FR-DRAW-003, FR-DRAW-004, FR-DRAW-005, FR-HIST-003, FR-DECK-009, FR-DECK-014
 // Phần thuần của "create reading": schema request, snapshot lá đã rút, DTO trả ra API.
 import { describe, expect, it } from "vitest";
 import { toReadingDto, type ReadingRecord } from "@/modules/reading/dto";
 import { createReadingSchema } from "@/modules/reading/schemas";
 import { buildSnapshot, parseSnapshot } from "@/modules/reading/snapshot";
 import { createCatalog } from "@/modules/tarot/catalog";
-import { fixtureCards, fixtureVi } from "@/tests/helpers/deck-fixture";
+import { fixtureCards, fixtureCore, fixtureTopics, fixtureVi } from "@/tests/helpers/deck-fixture";
 
 const cards = fixtureCards();
 const catalog = createCatalog(cards, fixtureVi(cards));
@@ -58,7 +58,7 @@ describe("create reading schema", () => {
 
 describe("create reading snapshot", () => {
   it("captures names, image and the meaning of the drawn orientation only", () => {
-    const up = buildSnapshot(fool, { cardId: "major_00", position: "past", orientation: "upright", displayOrder: 0 }, "three_cards");
+    const up = buildSnapshot(fool, { cardId: "major_00", position: "past", orientation: "upright", displayOrder: 0 }, "three_cards", "general");
     expect(up).toEqual({
       slug: "the-fool",
       nameEn: "The Fool",
@@ -73,8 +73,14 @@ describe("create reading snapshot", () => {
       keywordsVi: ["xuôi"],
       meaningVi: "Nghĩa xuôi.",
       contentVersion: "2026.12.23-1",
+      coreKeywords: null,
+      coreMeaning: null,
+      imagery: null,
+      coreContentVersion: null,
+      topicMeaning: null,
+      topicContentVersion: null,
     });
-    const down = buildSnapshot(fool, { cardId: "major_00", position: "message", orientation: "reversed", displayOrder: 0 }, "one_card");
+    const down = buildSnapshot(fool, { cardId: "major_00", position: "message", orientation: "reversed", displayOrder: 0 }, "one_card", "general");
     expect(down.keywords).toEqual(["the-fool down"]);
     expect(down.meaning).toBe("The Fool reversed meaning.");
     expect(down.keywordsVi).toEqual(["ngược"]);
@@ -84,14 +90,59 @@ describe("create reading snapshot", () => {
 
   it("keeps Vietnamese fields null when the card has no vi layer", () => {
     const bare = createCatalog(cards, undefined).byId.get("major_00")!;
-    const s = buildSnapshot(bare, { cardId: "major_00", position: "message", orientation: "upright", displayOrder: 0 }, "one_card");
+    const s = buildSnapshot(bare, { cardId: "major_00", position: "message", orientation: "upright", displayOrder: 0 }, "one_card", "general");
     expect(s.keywordsVi).toBeNull();
     expect(s.meaningVi).toBeNull();
     expect(s.nameVi).toBe("The Fool");
   });
 
+  it("copies the topic passage of the drawn orientation for the reading topic (FR-DECK-009)", () => {
+    const foolT = createCatalog(cards, fixtureVi(cards), { topics: fixtureTopics(cards) }).byId.get("major_00")!;
+    const up = buildSnapshot(foolT, { cardId: "major_00", position: "message", orientation: "upright", displayOrder: 0 }, "one_card", "love");
+    expect(up.topicMeaning).toBe("The Fool love xuôi.");
+    expect(up.topicContentVersion).toBe("2026.12.23-1");
+    const down = buildSnapshot(foolT, { cardId: "major_00", position: "message", orientation: "reversed", displayOrder: 0 }, "one_card", "career");
+    expect(down.topicMeaning).toBe("The Fool career ngược.");
+  });
+
+  it("stores no topic passage for the general topic or a passage that failed review", () => {
+    const foolT = createCatalog(cards, undefined, { topics: fixtureTopics(cards) }).byId.get("major_00")!;
+    const general = buildSnapshot(foolT, { cardId: "major_00", position: "message", orientation: "upright", displayOrder: 0 }, "one_card", "general");
+    expect(general.topicMeaning).toBeNull();
+    expect(general.topicContentVersion).toBeNull();
+    const failed = buildSnapshot(foolT, { cardId: "major_00", position: "message", orientation: "reversed", displayOrder: 0 }, "one_card", "love");
+    expect(failed.topicMeaning).toBeNull();
+  });
+
+  it("copies the modern core pair and imagery of the drawn orientation (FR-DECK-014)", () => {
+    const withCore = createCatalog(cards, fixtureVi(cards), { core: fixtureCore(cards) });
+    const star = buildSnapshot(withCore.byId.get("major_17")!, { cardId: "major_17", position: "message", orientation: "reversed", displayOrder: 0 }, "one_card", "general");
+    expect(star).toMatchObject({
+      coreKeywords: ["The Star hiện đại ngược"],
+      coreMeaning: "The Star nghĩa hiện đại ngược.",
+      imagery: "The Star hình ảnh.",
+      coreContentVersion: "2026.12.23-1",
+      meaning: "The Star reversed meaning.",
+    });
+  });
+
+  it("keeps the core pair null when that orientation failed review, but still keeps the imagery", () => {
+    const foolC = createCatalog(cards, undefined, { core: fixtureCore(cards) }).byId.get("major_00")!;
+    const s = buildSnapshot(foolC, { cardId: "major_00", position: "message", orientation: "reversed", displayOrder: 0 }, "one_card", "general");
+    expect(s.coreKeywords).toBeNull();
+    expect(s.coreMeaning).toBeNull();
+    expect(s.imagery).toBe("The Fool hình ảnh.");
+  });
+
+  it("still parses snapshots stored before the layer fields existed", () => {
+    const s = buildSnapshot(fool, { cardId: "major_00", position: "past", orientation: "upright", displayOrder: 0 }, "three_cards", "general");
+    const legacy: Record<string, unknown> = { ...s };
+    for (const k of ["coreKeywords", "coreMeaning", "imagery", "coreContentVersion", "topicMeaning", "topicContentVersion"]) delete legacy[k];
+    expect(parseSnapshot(JSON.parse(JSON.stringify(legacy)))?.meaning).toBe(s.meaning);
+  });
+
   it("parses a stored snapshot back and rejects malformed JSON", () => {
-    const s = buildSnapshot(fool, { cardId: "major_00", position: "past", orientation: "upright", displayOrder: 0 }, "three_cards");
+    const s = buildSnapshot(fool, { cardId: "major_00", position: "past", orientation: "upright", displayOrder: 0 }, "three_cards", "general");
     expect(parseSnapshot(JSON.parse(JSON.stringify(s)))).toEqual(s);
     expect(parseSnapshot({})).toBeNull();
     expect(parseSnapshot(null)).toBeNull();
@@ -101,7 +152,7 @@ describe("create reading snapshot", () => {
 
 describe("create reading dto", () => {
   const snapshot = (cardId: string, position: "past" | "present" | "future", orientation: "upright" | "reversed") =>
-    buildSnapshot(catalog.byId.get(cardId)!, { cardId, position, orientation, displayOrder: 0 }, "three_cards");
+    buildSnapshot(catalog.byId.get(cardId)!, { cardId, position, orientation, displayOrder: 0 }, "three_cards", "general");
 
   const record: ReadingRecord = {
     id: "6f1d1a3e-8a51-4c43-9a9e-1f3c2f6a7b10",
@@ -174,5 +225,28 @@ describe("create reading dto", () => {
 
   it("refuses to render a card whose snapshot is missing instead of inventing content", () => {
     expect(() => toReadingDto({ ...record, cards: [{ ...record.cards[0], snapshot: {} }] })).toThrow();
+  });
+});
+
+describe("reading dto with the core layer (FR-DECK-014)", () => {
+  it("shows the modern core meaning on the result page and keeps Waite's text as the English source", () => {
+    const withCore = createCatalog(cards, fixtureVi(cards), { core: fixtureCore(cards) });
+    const drawn = { cardId: "major_17", position: "message", orientation: "upright" as const, displayOrder: 0 };
+    const dto = toReadingDto({
+      id: "6f1d1a3e-8a51-4c43-9a9e-1f3c2f6a7b11",
+      status: "PENDING",
+      topic: "general",
+      spreadType: "one_card",
+      question: "Hôm nay thế nào?",
+      isDaily: false,
+      createdAt: new Date("2026-12-23T03:04:05.678Z"),
+      interpretation: null,
+      failureCount: 0,
+      cards: [{ ...drawn, snapshot: buildSnapshot(withCore.byId.get("major_17")!, drawn, "one_card", "general") }],
+    });
+    expect(dto.cards[0].meaning_vi).toBe("The Star nghĩa hiện đại xuôi.");
+    expect(dto.cards[0].keywords_vi).toEqual(["The Star hiện đại xuôi"]);
+    expect(dto.cards[0].meaning).toBe("The Star upright meaning.");
+    expect(JSON.stringify(dto)).not.toContain("hình ảnh");
   });
 });

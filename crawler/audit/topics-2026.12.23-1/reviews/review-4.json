@@ -1,0 +1,326 @@
+{
+  "page-of-swords": {
+    "love": {
+      "upright": { "verdict": "pass", "evidence": "nói trước nghĩ sau", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "nói nhiều mà làm ít", "reasons": [] }
+    },
+    "career": {
+      "upright": { "verdict": "pass", "evidence": "được kiểm chứng và đi kèm hành động cụ thể", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "nói nhiều làm ít", "reasons": [] }
+    },
+    "finance": {
+      "upright": { "verdict": "pass", "evidence": "ham học hỏi", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "thiếu tập trung", "reasons": [] }
+    },
+    "family": {
+      "upright": { "verdict": "pass", "evidence": "nói trước nghĩ sau", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "phản ứng vội", "reasons": [] }
+    }
+  },
+  "knight-of-swords": {
+    "love": {
+      "upright": { "verdict": "pass", "evidence": "dám nghĩ dám làm", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "hụt hơi giữa chừng", "reasons": [] }
+    },
+    "career": {
+      "upright": { "verdict": "pass", "evidence": "nhìn quanh trước khi xông lên", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "dồn sức một cách có chủ đích", "reasons": [] }
+    },
+    "finance": {
+      "upright": { "verdict": "pass", "evidence": "theo đuổi mục tiêu", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "thiếu định hướng", "reasons": [] }
+    },
+    "family": {
+      "upright": { "verdict": "pass", "evidence": "sẵn sàng bảo vệ điều mình cho là đúng", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "lời nói gay gắt", "reasons": [] }
+    }
+  },
+  "queen-of-swords": {
+    "love": {
+      "upright": { "verdict": "pass", "evidence": "không dễ bị đánh lừa", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "phán xét gay gắt", "reasons": [] }
+    },
+    "career": {
+      "upright": { "verdict": "pass", "evidence": "nói thẳng điều cần nói", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "dùng lời lẽ làm tổn thương", "reasons": [] }
+    },
+    "finance": {
+      "upright": { "verdict": "pass", "evidence": "không dễ bị đánh lừa", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "cảm xúc che lý trí", "reasons": [] }
+    },
+    "family": {
+      "upright": { "verdict": "pass", "evidence": "giữ ranh giới rõ ràng", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "những tổn thương cũ khiến người hỏi khép lòng", "reasons": [] }
+    }
+  },
+  "king-of-swords": {
+    "love": {
+      "upright": { "verdict": "pass", "evidence": "nói ít nhưng có sức nặng", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "gạt bỏ trực giác và tình người", "reasons": [] }
+    },
+    "career": {
+      "upright": { "verdict": "pass", "evidence": "có uy tín về hiểu biết", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "lạm dụng quyền lực", "reasons": [] }
+    },
+    "finance": {
+      "upright": { "verdict": "pass", "evidence": "hơn là cảm xúc nhất thời", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "gạt bỏ trực giác và tình người", "reasons": [] }
+    },
+    "family": {
+      "upright": { "verdict": "pass", "evidence": "nói ít nhưng có sức nặng", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "quá dựa vào phân tích", "reasons": [] }
+    }
+  },
+  "ace-of-pentacles": {
+    "love": {
+      "upright": { "verdict": "pass", "evidence": "hạt giống được trao tận tay", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "chưa đủ tin để nắm lấy", "reasons": [] }
+    },
+    "career": {
+      "upright": { "verdict": "pass", "evidence": "hiện thực hoá ý tưởng", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "khởi đầu chậm trễ", "reasons": [] }
+    },
+    "finance": {
+      "upright": { "verdict": "pass", "evidence": "hạt giống thịnh vượng", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "quá chú trọng vật chất mà quên điều mình thực sự cần", "reasons": [] }
+    },
+    "family": {
+      "upright": { "verdict": "pass", "evidence": "công sức đều đặn để thật sự bén rễ", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "một bước nhỏ nhưng vững để bắt đầu lại", "reasons": [] }
+    }
+  },
+  "two-of-pentacles": {
+    "love": {
+      "upright": { "verdict": "pass", "evidence": "sự cân bằng này khá mong manh", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "vẻ ung dung bên ngoài", "reasons": [] }
+    },
+    "career": {
+      "upright": { "verdict": "pass", "evidence": "xoay xở nhiều việc", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "kế hoạch chồng chéo", "reasons": [] }
+    },
+    "finance": {
+      "upright": { "verdict": "pass", "evidence": "sự cân bằng này khá mong manh", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "mất cân bằng", "reasons": [] }
+    },
+    "family": {
+      "upright": { "verdict": "pass", "evidence": "nhịp sống bận rộn", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "một nhịp độ vừa sức hơn", "reasons": [] }
+    }
+  },
+  "three-of-pentacles": {
+    "love": {
+      "upright": { "verdict": "pass", "evidence": "học hỏi lẫn nhau", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "muốn tự gánh hết", "reasons": [] }
+    },
+    "career": {
+      "upright": { "verdict": "pass", "evidence": "mỗi người góp tay nghề và góc nhìn riêng", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "công sức của ai đó bị xem nhẹ", "reasons": [] }
+    },
+    "finance": {
+      "upright": { "verdict": "pass", "evidence": "học hỏi lẫn nhau", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "thiếu phối hợp", "reasons": [] }
+    },
+    "family": {
+      "upright": { "verdict": "pass", "evidence": "vai trò rõ ràng và mọi người sẵn lòng lắng nghe", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "kỳ vọng không được nói rõ", "reasons": [] }
+    }
+  },
+  "four-of-pentacles": {
+    "love": {
+      "upright": { "verdict": "pass", "evidence": "nỗi sợ mất mát", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "điều thật sự cần bảo vệ với điều chỉ đang níu kéo", "reasons": [] }
+    },
+    "career": {
+      "upright": { "verdict": "pass", "evidence": "sự tiết chế, kiểm soát và biết quý trọng nguồn lực", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "tìm điểm cân bằng giữa giữ gìn và cởi mở", "reasons": [] }
+    },
+    "finance": {
+      "upright": { "verdict": "pass", "evidence": "biết quý trọng nguồn lực", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "không dám chi dùng ngay cả cho điều cần thiết", "reasons": [] }
+    },
+    "family": {
+      "upright": { "verdict": "pass", "evidence": "khép lại trước người khác", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "điều thật sự cần bảo vệ với điều chỉ đang níu kéo", "reasons": [] }
+    }
+  },
+  "five-of-pentacles": {
+    "love": {
+      "upright": { "verdict": "pass", "evidence": "chỉ cần ngẩng lên và lên tiếng", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "nỗi cô đơn kéo dài", "reasons": [] }
+    },
+    "career": {
+      "upright": { "verdict": "pass", "evidence": "nỗi lo về những gì mình đang thiếu", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "nhìn quanh những cánh cửa đang mở", "reasons": [] }
+    },
+    "finance": {
+      "upright": { "verdict": "pass", "evidence": "đứng ngoài sự ấm áp của những người xung quanh", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "đón nhận sự nâng đỡ", "reasons": [] }
+    },
+    "family": {
+      "upright": { "verdict": "pass", "evidence": "chỉ cần ngẩng lên và lên tiếng", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "nỗi cô đơn kéo dài", "reasons": [] }
+    }
+  },
+  "six-of-pentacles": {
+    "love": {
+      "upright": { "verdict": "pass", "evidence": "được nâng đỡ đúng lúc", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "một bên luôn cho còn bên kia luôn nhận", "reasons": [] }
+    },
+    "career": {
+      "upright": { "verdict": "pass", "evidence": "hỗ trợ lẫn nhau", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "nhìn lại sự trao đổi giữa các bên", "reasons": [] }
+    },
+    "finance": {
+      "upright": { "verdict": "pass", "evidence": "chiếc cân hai đĩa giữ thăng bằng", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "đặt ranh giới rõ hơn", "reasons": [] }
+    },
+    "family": {
+      "upright": { "verdict": "pass", "evidence": "đều giữ được phẩm giá và sự tôn trọng", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "quên chăm lo bản thân", "reasons": [] }
+    }
+  },
+  "seven-of-pentacles": {
+    "love": {
+      "upright": { "verdict": "pass", "evidence": "thành do dự", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "vội vàng thay đổi mọi thứ", "reasons": [] }
+    },
+    "career": {
+      "upright": { "verdict": "pass", "evidence": "cân nhắc bước tiếp", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "muốn bỏ cuộc sớm", "reasons": [] }
+    },
+    "finance": {
+      "upright": { "verdict": "pass", "evidence": "tầm nhìn dài hạn", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "cần thêm bao nhiêu kiên nhẫn", "reasons": [] }
+    },
+    "family": {
+      "upright": { "verdict": "pass", "evidence": "khoảng dừng để nhìn lại", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "muốn bỏ cuộc sớm", "reasons": [] }
+    }
+  },
+  "eight-of-pentacles": {
+    "love": {
+      "upright": { "verdict": "pass", "evidence": "sự tập trung quá hẹp", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "chiều thái quá", "reasons": [] }
+    },
+    "career": {
+      "upright": { "verdict": "pass", "evidence": "bỏ công sức đều đặn để nâng dần", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "cầu toàn quá mức", "reasons": [] }
+    },
+    "finance": {
+      "upright": { "verdict": "pass", "evidence": "qua từng lần lặp lại", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "trân trọng tiến bộ dù còn chậm", "reasons": [] }
+    },
+    "family": {
+      "upright": { "verdict": "pass", "evidence": "sự tập trung quá hẹp", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "kiệt sức vì công việc", "reasons": [] }
+    }
+  },
+  "nine-of-pentacles": {
+    "love": {
+      "upright": { "verdict": "pass", "evidence": "quen tự lo mọi thứ", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "nuôi dưỡng sự tự chủ từ bên trong", "reasons": [] }
+    },
+    "career": {
+      "upright": { "verdict": "pass", "evidence": "tận hưởng thành quả từ sự kỷ luật", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "làm quá sức mà không cho mình nghỉ ngơi", "reasons": [] }
+    },
+    "finance": {
+      "upright": { "verdict": "pass", "evidence": "kỷ luật bản thân", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "chạy theo vẻ hào nhoáng", "reasons": [] }
+    },
+    "family": {
+      "upright": { "verdict": "pass", "evidence": "quen tự lo mọi thứ", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "nhìn nhận công sức của bản thân", "reasons": [] }
+    }
+  },
+  "ten-of-pentacles": {
+    "love": {
+      "upright": { "verdict": "pass", "evidence": "truyền thống vừa nâng đỡ vừa có thể ràng buộc", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "bỏ qua điều cần vun đắp lâu dài", "reasons": [] }
+    },
+    "career": {
+      "upright": { "verdict": "pass", "evidence": "cảm giác thuộc về", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "áp lực kỳ vọng", "reasons": [] }
+    },
+    "finance": {
+      "upright": { "verdict": "pass", "evidence": "thịnh vượng bền vững", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "chỉ nhìn ngắn hạn", "reasons": [] }
+    },
+    "family": {
+      "upright": { "verdict": "pass", "evidence": "trân trọng những giá trị được truyền lại", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "trở thành áp lực nặng nề", "reasons": [] }
+    }
+  },
+  "page-of-pentacles": {
+    "love": {
+      "upright": { "verdict": "pass", "evidence": "ham học hỏi và sẵn sàng bắt đầu", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "thiếu kế hoạch đi kèm", "reasons": [] }
+    },
+    "career": {
+      "upright": { "verdict": "pass", "evidence": "sự cẩn trọng ban đầu đôi khi làm tiến độ chậm lại", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "mục tiêu xa vời mà thiếu kế hoạch", "reasons": [] }
+    },
+    "finance": {
+      "upright": { "verdict": "pass", "evidence": "sự cẩn trọng ban đầu đôi khi làm tiến độ chậm lại", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "thiếu kiên trì", "reasons": [] }
+    },
+    "family": {
+      "upright": { "verdict": "pass", "evidence": "chịu khó, ham hiểu biết", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "mục tiêu xa vời mà thiếu kế hoạch đi kèm", "reasons": [] }
+    }
+  },
+  "knight-of-pentacles": {
+    "love": {
+      "upright": { "verdict": "pass", "evidence": "tiến từng bước vững vàng", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "lặp lại thói quen cũ đến mức nhàm chán", "reasons": [] }
+    },
+    "career": {
+      "upright": { "verdict": "pass", "evidence": "làm việc có phương pháp và giữ trọn trách nhiệm đã nhận", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "làm việc quá sức", "reasons": [] }
+    },
+    "finance": {
+      "upright": { "verdict": "pass", "evidence": "hơn là tìm lối tắt", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "ngại thay đổi", "reasons": [] }
+    },
+    "family": {
+      "upright": { "verdict": "pass", "evidence": "giữ trọn trách nhiệm", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "làm việc quá sức", "reasons": [] }
+    }
+  },
+  "queen-of-pentacles": {
+    "love": {
+      "upright": { "verdict": "pass", "evidence": "năng lượng nuôi dưỡng thiết thực", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "bao bọc quá mức đến thành kiểm soát", "reasons": [] }
+    },
+    "career": {
+      "upright": { "verdict": "pass", "evidence": "gánh quá nhiều mà quên nhu cầu của mình", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "dồn hết sức cho người khác hay cho công việc", "reasons": [] }
+    },
+    "finance": {
+      "upright": { "verdict": "pass", "evidence": "những nguồn lực sẵn có", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "bất an về sự ổn định", "reasons": [] }
+    },
+    "family": {
+      "upright": { "verdict": "pass", "evidence": "gánh quá nhiều mà quên nhu cầu của mình", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "bao bọc quá mức đến thành kiểm soát", "reasons": [] }
+    }
+  },
+  "king-of-pentacles": {
+    "love": {
+      "upright": { "verdict": "pass", "evidence": "bảo thủ, ngại thay đổi", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "đo giá trị bằng địa vị và những gì sở hữu", "reasons": [] }
+    },
+    "career": {
+      "upright": { "verdict": "pass", "evidence": "lãnh đạo thực tế", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "quản lý nguồn lực thiếu cân nhắc", "reasons": [] }
+    },
+    "finance": {
+      "upright": { "verdict": "pass", "evidence": "cách quản lý nguồn lực khôn ngoan", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "chạy theo vật chất", "reasons": [] }
+    },
+    "family": {
+      "upright": { "verdict": "pass", "evidence": "bảo thủ, ngại thay đổi", "reasons": [] },
+      "reversed": { "verdict": "pass", "evidence": "theo đuổi thành công đến mức bỏ quên các mối quan hệ", "reasons": [] }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "ace-of-swords": {"verdict": "pass", "wrong": [], "fixed": ""},
+  "two-of-swords": {"verdict": "pass", "wrong": [], "fixed": ""},
+  "three-of-swords": {"verdict": "pass", "wrong": [], "fixed": ""},
+  "four-of-swords": {"verdict": "pass", "wrong": [], "fixed": ""},
+  "five-of-swords": {
+    "verdict": "fail",
+    "wrong": [
+      "đảo trái/phải: bản nháp ghi hai thanh kiếm gác trên vai trái, tay phải cầm thanh thứ ba; theo góc nhìn người xem, hai thanh kiếm tựa vào vai ở phía bên phải hình, thanh chĩa mũi xuống đất nằm ở bàn tay phía bên trái hình",
+      "không xác minh được: bản nháp ghi một người đưa tay ôm mặt; ảnh chỉ thấy hai nhân vật quay lưng, không thấy tay đưa lên mặt (bỏ khi viết lại)"
+    ],
+    "fixed": "Ở tiền cảnh, một nhân vật tóc đỏ mặc áo xanh lá tay áo đỏ đứng ngoảnh nhìn theo hai người đang bỏ đi, nét mặt tự mãn. Hai thanh kiếm dựng tựa vào vai ở phía bên phải hình, bàn tay phía bên trái hình cầm thanh thứ ba chĩa mũi xuống đất. Hai thanh kiếm khác nằm trên mặt đất. Phía xa, hai nhân vật quay lưng bước về phía mặt nước. Bầu trời xanh phủ những dải mây xám rách nham nhở như bị gió xé."
+  },
+  "six-of-swords": {"verdict": "pass", "wrong": [], "fixed": ""},
+  "seven-of-swords": {"verdict": "pass", "wrong": [], "fixed": ""},
+  "eight-of-swords": {"verdict": "pass", "wrong": [], "fixed": ""},
+  "nine-of-swords": {"verdict": "pass", "wrong": [], "fixed": ""},
+  "ten-of-swords": {
+    "verdict": "fail",
+    "wrong": [
+      "màu sai: bản nháp ghi xa xa là dãy đồi thấp màu sẫm; ảnh là dải đồi thấp màu xanh nhạt nằm giữa mặt nước và dải trời vàng"
+    ],
+    "fixed": "Một nhân vật nằm úp trên bờ đất ven mặt nước, tấm vải đỏ phủ phần thân dưới và trải rộng ra nền đất, mười thanh kiếm cắm dựng thành hàng trên lưng. Phần lớn bầu trời đen thẫm, sát đường chân trời là một dải vàng sáng. Mặt nước xanh phía sau phẳng lặng, bên kia mặt nước là dãy đồi thấp màu xanh nhạt."
+  },
+  "page-of-swords": {"verdict": "pass", "wrong": [], "fixed": ""},
+  "knight-of-swords": {"verdict": "pass", "wrong": [], "fixed": ""},
+  "queen-of-swords": {
+    "verdict": "fail",
+    "wrong": [
+      "đảo trái/phải: bản nháp ghi tay phải dựng thẳng thanh kiếm, tay trái giơ ra phía trước; nhân vật ngồi nghiêng mặt hướng sang phải, theo góc nhìn người xem bàn tay cầm kiếm nằm phía trái (gần giữa hình), bàn tay giơ ra nằm phía phải",
+      "không xác minh được: trăng lưỡi liềm và hình bướm trên thành ngai không nhận rõ trong ảnh, chỉ thấy rõ đầu thiên thần nhỏ có cánh (bỏ khi viết lại)"
+    ],
+    "fixed": "Một nhân vật đội vương miện vàng kết hình bướm ngồi nghiêng trên ngai cao, mặt hướng sang phải. Bàn tay ở gần giữa hình cầm chuôi thanh kiếm dựng thẳng, bàn tay còn lại giơ ra phía trước, lòng bàn tay mở như đang ra hiệu. Thành ngai chạm đầu một thiên thần nhỏ có cánh. Mây dày dâng ngang tầm ngai, góc dưới bên trái có hàng cây sẫm màu, một con chim bay cao trên bầu trời xanh."
+  },
+  "king-of-swords": {
+    "verdict": "fail",
+    "wrong": [
+      "đảo trái/phải: bản nháp ghi tay phải cầm thanh kiếm; theo góc nhìn người xem, thanh kiếm nằm ở bàn tay phía bên trái hình, bàn tay phía bên phải hình đặt trên đùi không cầm gì"
+    ],
+    "fixed": "Một nhân vật đội vương miện vàng, khăn trùm đầu đỏ, ngồi thẳng trên chiếc ngai cao, mặt nhìn thẳng ra phía trước. Bàn tay phía bên trái hình cầm thanh kiếm tuốt trần dựng đứng, hơi nghiêng ra ngoài; tay kia đặt trên đùi. Nhân vật mặc áo dài xanh nhạt, khoác áo choàng tím. Lưng ngai chạm hình bướm và trăng lưỡi liềm. Phía sau là hàng cây thấp và những đám mây trắng, hai con chim nhỏ bay trên bầu trời xanh."
+  }
+}

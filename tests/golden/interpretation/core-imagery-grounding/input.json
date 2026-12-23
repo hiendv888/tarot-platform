@@ -1,0 +1,26 @@
+{
+  "question": "Công việc của tôi trong tháng tới sẽ thế nào?",
+  "topic": "career",
+  "spread_type": "one_card",
+  "locale": "vi",
+  "cards": [
+    {
+      "name_en": "The Star",
+      "name_vi": "Ngôi Sao",
+      "position": "message",
+      "position_label": "Thông điệp",
+      "orientation": "upright",
+      "keywords": [
+        "hy vọng",
+        "niềm tin trở lại",
+        "cảm hứng",
+        "bình yên",
+        "tái tạo năng lượng",
+        "chân thành"
+      ],
+      "meaning": "Lá này gợi ý hy vọng và sự tái tạo sau một giai đoạn khó khăn, như bầu trời quang đãng trở lại sau giông bão. Năng lượng của lá là sự bình yên, chân thành và niềm tin rằng mọi thứ có thể dần tốt lên; người hỏi được khích lệ cởi mở, cho đi và đón nhận cảm hứng. Mặt cần lưu ý là hy vọng cần đi cùng những bước thực tế, để niềm tin không chỉ dừng ở mong ước.",
+      "imagery": "Một vì sao lớn màu vàng tám cánh toả sáng giữa trời, xung quanh là bảy vì sao nhỏ màu trắng cũng tám cánh. Bên dưới, một nhân vật không mặc gì quỳ một gối trên bờ, chân kia đặt trên mặt nước. Hai tay cầm hai chiếc bình, một bình đổ nước xuống hồ, bình kia đổ lên mặt đất. Phía sau là đồi xanh thoai thoải và một cái cây có con chim đậu."
+    }
+  ],
+  "history": []
+}

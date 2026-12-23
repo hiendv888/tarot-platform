@@ -1,0 +1,26 @@
+{
+  "question": "Mối quan hệ của tôi với người ấy sẽ thế nào?",
+  "topic": "love",
+  "spread_type": "one_card",
+  "locale": "vi",
+  "cards": [
+    {
+      "name_en": "Two of Cups",
+      "name_vi": "Hai Cốc",
+      "position": "message",
+      "position_label": "Thông điệp",
+      "orientation": "upright",
+      "keywords": [
+        "kết nối hai chiều",
+        "đồng điệu",
+        "hoà hợp",
+        "tôn trọng lẫn nhau",
+        "hợp tác",
+        "gắn bó"
+      ],
+      "meaning": "Lá này gợi ý một sự kết nối hai chiều, khi hai bên nhìn thấy nhau, tôn trọng nhau và sẵn lòng cùng bước. Mối gắn kết ấy có thể là tình cảm, tình bạn hay một sự hợp tác, miễn là có sự đồng điệu và cho nhận cân bằng. Năng lượng của lá nhấn mạnh việc lắng nghe và trao đi chân thành, để điều chung được xây trên sự tin cậy thay vì kỳ vọng một phía.",
+      "topic_meaning": "Trong chuyện tình cảm, lá này gợi ý sự gắn bó, đồng cảm và hoà hợp giữa hai người. Đây có thể là lúc sự thấu hiểu làm nền cho một mối quan hệ gần gũi hơn."
+    }
+  ],
+  "history": []
+}

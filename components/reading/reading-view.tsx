@@ -199,10 +199,16 @@ function CardMeaningsSection({ cards, analysis }: { cards: readonly ReadingCard[
                 </p>
               ) : null}
               {meaning ? (
-                <div className="grid gap-1">
-                  <p className="text-sm font-medium text-crystal">{t.card.deckMeaning}</p>
-                  <Paragraph>{meaning}</Paragraph>
-                </div>
+                // Nghĩa theo bộ bài là grounding, thu gọn mặc định; luận giải AI bên dưới mới là phần nói với người
+                // dùng (INPUT 2026-12-23). <details> gốc: dùng được bằng bàn phím, không cần JS.
+                <details className="rounded-xl border border-line/60 px-4">
+                  <summary className="flex min-h-11 cursor-pointer items-center text-sm font-medium text-crystal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+                    {t.card.deckMeaningToggle}
+                  </summary>
+                  <div className="pb-3">
+                    <Paragraph>{meaning}</Paragraph>
+                  </div>
+                </details>
               ) : null}
               {analysis.kind === "loading" ? <SkeletonLines lines={2} /> : null}
               {ai ? (

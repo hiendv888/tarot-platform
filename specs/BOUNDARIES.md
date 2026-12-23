@@ -9,7 +9,7 @@
 | R | NEVER | ALWAYS | ASK (dừng hỏi chủ dự án) | Kiểm bằng |
 |---|---|---|---|---|
 | R1 Server rút bài | Nhận lá/chiều từ client; dùng `Math.random` ở server; rút lại lá khi retry/follow-up; update `reading_cards` | Rút bằng `node:crypto.randomInt` trong `modules/reading/draw-engine.ts`; persist reading + cards trong một transaction trước khi trả lá | Thêm spread mới hoặc đổi xác suất lá ngược | Boundary scan R1 · test FR-DRAW-002/003/009 · review |
-| R2 LLM chỉ diễn giải | Để LLM chọn/đổi lá; gửi lá ngoài reading; cho LLM tự viết ý nghĩa lá vào dataset; nhắc giá/khuyến mại | Grounding bằng snapshot deck content có `content_version`; kiểm `cards_analysis` khớp lá đã rút | Dùng nội dung lá chưa có nguồn/license | Test FR-READ-005/008 · golden · review |
+| R2 LLM chỉ diễn giải | Để LLM chọn/đổi lá; gửi lá ngoài reading; để LLM lúc runtime ghi/sửa dataset; nạp lớp LLM soạn (core, topics) vào grounding khi `review_status` ngoài {`llm-reviewed`, `approved`}, lệch `deck_content_version`, hoặc field chưa qua cổng tất định; nhắc giá/khuyến mại | Grounding bằng snapshot deck content có version; kiểm `cards_analysis` khớp lá đã rút; nội dung lá do LLM soạn offline (ngoại lệ dưới bảng) có provenance, reviewer LLM tách riêng, cổng tất định FR-DECK-013 | Dùng nội dung lá chưa có nguồn/license hoặc chưa qua quy trình FR-DECK-013 | Test FR-READ-005/008, FR-DECK-009/013/014 · golden · review |
 | R3 Không thay chuyên gia | Khẳng định chắc chắn tương lai, chẩn đoán bệnh, kết luận pháp lý/đầu tư; tiên đoán cái chết | System prompt cấm rõ; disclaimer cố định trên UI cạnh mọi kết quả | Đổi câu disclaimer | Golden interpretation · test FR-READ-012 · review |
 | R4 Khủng hoảng dừng reading | Gọi LLM hoặc rút bài cho câu hỏi khủng hoảng; dựa vào LLM tự từ chối | Bộ phân loại tất định chạy trước rút bài, trước interpret và trước follow-up; hiển thị kênh hỗ trợ | Đổi bộ từ khoá, nhãn, kênh hỗ trợ (A7 chờ duyệt) | Golden safety · test FR-DRAW-007, FR-READ-003 |
 | R5 Reading nhạy cảm | Log câu hỏi/kết quả/message; đưa câu hỏi vào URL query, analytics, admin; soft delete; bảng `public` không bật RLS (Supabase REST đọc được bằng anon key) | Chỉ owner xem; xoá cứng; `noindex` trang riêng; thông báo dữ liệu gửi OpenAI; `ENABLE ROW LEVEL SECURITY` cho mọi bảng | Thêm tính năng chia sẻ công khai | Hook `guard-secrets-pii` · boundary scan R5 · test FR-HIST-006, FR-SEC-005 |
@@ -20,6 +20,12 @@
 | R10 Secret | Hardcode key; log secret/token/cookie; secret có tiền tố `NEXT_PUBLIC_`; trả config ra API | Đọc qua `lib/config` (`server-only`); quét bundle sau build | Thêm secret mới vào client | Hook · boundary scan R10 · `npm run scan:bundle` |
 | R11 Câu hỏi là data | Nối câu hỏi vào system/instructions; render AI output bằng HTML | Câu hỏi + history trong khối delimiter; canary chống lộ system prompt; render text thuần | — | Boundary scan R11 · golden prompt-injection |
 | R12 Audit | Đổi prompt/model không để lại dấu vết; truy cập admin không log | `ai_requests` lưu prompt_version, model, actor (user_id/hệ thống); log `admin.access`, `session.revoked`, `user.data_deleted` (không PII) | — | Test FR-ANA-001, FR-ADM-004 · review |
+
+Ngoại lệ R2 — nội dung lá do LLM soạn. Người duyệt: chủ dự án, INPUT 2026-12-23. Lý do: Waite 1910 quá cổ
+cho grounding và không có nguồn có license cho nghĩa hiện đại lẫn nội dung theo chủ đề; chủ dự án chấp
+nhận nội dung LLM soạn offline, LLM khác duyệt, dùng cho MVP và duyệt lại sau. Phạm vi: chỉ
+`data/tarot/interpretations/core.json` và `topics.json`, chỉ qua quy trình FR-DECK-013. Nguyên văn Waite
+vẫn giữ trong dataset làm fallback và trích dẫn nguồn.
 
 ## Boundary scan
 
@@ -54,7 +60,7 @@ cột Pattern, `\|` là ký tự `|` đã escape cho bảng Markdown.
 - Thanh toán, credit, gói premium (định hướng `free`).
 - Reader thật, booking.
 - Spread 5 lá; tiếng Anh; chia sẻ reading công khai; blog; voice; theme sáng.
-- Ý nghĩa lá theo chủ đề do hệ thống tự sinh (chờ nội dung chủ dự án — A6).
+- Hiển thị công khai nghĩa core và ý nghĩa theo chủ đề trên trang `/cards` (A2, A6).
 
 ## 3. Ngoài phạm vi kỹ thuật
 

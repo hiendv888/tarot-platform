@@ -1,0 +1,46 @@
+{
+  "the-magician": {
+    "verdict": "pass",
+    "reason": ""
+  },
+  "the-emperor": {
+    "verdict": "pass",
+    "reason": ""
+  },
+  "the-hierophant": {
+    "verdict": "pass",
+    "reason": ""
+  },
+  "the-lovers": {
+    "verdict": "pass",
+    "reason": ""
+  },
+  "the-chariot": {
+    "verdict": "pass",
+    "reason": ""
+  },
+  "strength": {
+    "verdict": "pass",
+    "reason": ""
+  },
+  "the-hermit": {
+    "verdict": "pass",
+    "reason": ""
+  },
+  "wheel-of-fortune": {
+    "verdict": "pass",
+    "reason": ""
+  },
+  "justice": {
+    "verdict": "pass",
+    "reason": ""
+  },
+  "death": {
+    "verdict": "pass",
+    "reason": ""
+  },
+  "the-devil": {
+    "verdict": "pass",
+    "reason": ""
+  }
+}

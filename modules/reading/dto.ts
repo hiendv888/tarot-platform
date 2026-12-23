@@ -1,4 +1,4 @@
-// Implements: FR-DRAW-004, FR-HIST-001, FR-HIST-003, FR-HIST-005
+// Implements: FR-DRAW-004, FR-HIST-001, FR-HIST-003, FR-HIST-005, FR-DECK-014
 // Hình dạng reading trả ra API (snake_case), dùng chung cho POST /readings, /readings/daily,
 // GET /readings/{id} và trang kết quả. Vị trí/chiều/thứ tự lấy từ cột `reading_cards` (nguồn sự thật);
 // tên, ảnh, ý nghĩa lấy từ snapshot lúc rút — không tra lại dataset hiện tại.
@@ -74,8 +74,9 @@ function toCardDto(row: ReadingCardRecord): ReadingCardDto {
     display_order: row.displayOrder,
     keywords: s.keywords,
     meaning: s.meaning,
-    keywords_vi: s.keywordsVi,
-    meaning_vi: s.meaningVi,
+    // Trang kết quả hiển thị nghĩa core (tiếng Việt, cùng nguồn với grounding) khi snapshot có — FR-DECK-014.
+    keywords_vi: s.coreKeywords && s.coreMeaning ? s.coreKeywords : s.keywordsVi,
+    meaning_vi: s.coreKeywords && s.coreMeaning ? s.coreMeaning : s.meaningVi,
   };
 }
 

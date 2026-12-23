@@ -1,8 +1,9 @@
-"""Kiểm dataset deck: schema, đủ 78 lá, id/slug duy nhất, meaning không rỗng, file, manifest, ảnh, vi.json.
+"""Kiểm dataset deck: schema, đủ 78 lá, id/slug duy nhất, meaning không rỗng, file, manifest, ảnh, vi.json,
+và hai lớp LLM soạn `interpretations/core.json`, `interpretations/topics.json` khi có.
 
 Mỗi lỗi là một dòng, mở đầu bằng `id (slug)` của lá khi lỗi thuộc về một lá.
 
-Implements: FR-DECK-003, FR-DECK-004, FR-DECK-005, FR-DECK-006
+Implements: FR-DECK-003, FR-DECK-004, FR-DECK-005, FR-DECK-006, FR-DECK-013
 """
 
 from __future__ import annotations
@@ -19,7 +20,9 @@ from cards import GROUPS, catalogue
 from images import validate_images
 from schema import CARD_SCHEMA
 from settings import CONTENT_VERSION_PATTERN, EXPECTED_CARD_COUNT, Paths
+from core_layer import validate_core
 from sources.registry import is_public_domain
+from topics import core_file, topics_file, validate_topics
 
 _VALIDATOR = Draft202012Validator(CARD_SCHEMA)
 VI_REVIEW_STATUSES = frozenset({"draft", "reviewed", "approved"})
@@ -168,6 +171,11 @@ def validate_dataset(paths: Paths) -> list[str]:
     vi = _load_json(paths.vi_file, errors)
     if vi is not None:
         errors += validate_vi(vi, cards)
+    for layer_file, check in ((core_file(paths), validate_core), (topics_file(paths), validate_topics)):
+        if layer_file.is_file():
+            layer = _load_json(layer_file, errors)
+            if layer is not None:
+                errors += check(layer, cards)
     return errors
 
 

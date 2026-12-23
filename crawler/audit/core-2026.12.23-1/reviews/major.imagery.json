@@ -1,0 +1,137 @@
+{
+  "the-fool": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "the-magician": {
+    "verdict": "fail",
+    "wrong": [
+      "vòm hoa phía trên: bản nháp ghi hoa hồng đỏ và hoa huệ trắng cùng kết thành vòm phía trên, ảnh là vòm phía trên chỉ có dây hoa hồng đỏ lá xanh, hoa huệ trắng chỉ mọc ở tiền cảnh",
+      "chuẩn hoá: thêm \"của nhân vật\" cho tay phải/trái"
+    ],
+    "fixed": "Một nhân vật trẻ đứng sau chiếc bàn, mặc áo trong trắng và áo choàng đỏ, thắt lưng hình con rắn. Tay phải của nhân vật giơ cao một cây gậy trắng, tay trái chỉ xuống đất, trên đầu là biểu tượng số tám nằm ngang. Trên bàn đặt một chiếc cốc, một thanh kiếm, một đồng tiền và một cây gậy. Phía trước mọc hoa hồng đỏ và hoa huệ trắng, phía trên là dây hồng đỏ lá xanh rủ xuống thành vòm, nền trời màu vàng."
+  },
+  "the-high-priestess": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "the-empress": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "the-emperor": {
+    "verdict": "fail",
+    "wrong": [
+      "màu núi: bản nháp ghi dãy núi màu cam đỏ dưới bầu trời cam, ảnh là núi màu vàng (bên trái) và cam (bên phải), bầu trời mới là màu đỏ cam",
+      "chuẩn hoá: thêm \"của nhân vật\" cho tay phải/trái"
+    ],
+    "fixed": "Một nhân vật đội vương miện vàng ngồi trên ngai đá xám vuông vức, tay vịn và hai góc trên của ngai chạm đầu cừu sừng xoắn. Nhân vật khoác áo choàng đỏ, bên dưới lộ ra bộ giáp. Tay phải của nhân vật cầm quyền trượng hình chữ thập có vòng tròn ở đầu, tay trái cầm quả cầu vàng. Phía sau là dãy núi đá trơ trụi màu vàng cam dưới bầu trời đỏ cam, dưới chân núi có một dòng nước nhỏ."
+  },
+  "the-hierophant": {
+    "verdict": "fail",
+    "wrong": [
+      "quy ước trái/phải chưa ghi rõ: thêm \"của nhân vật\" (orchestrator chuẩn hoá, nội dung giữ nguyên)"
+    ],
+    "fixed": "Một nhân vật đội vương miện ba tầng, mặc áo choàng đỏ, ngồi giữa hai cột trụ xám. Tay phải của nhân vật giơ lên ban phước với hai ngón tay, tay trái cầm cây trượng có ba thanh ngang. Dưới chân là hai chiếc chìa khoá đặt bắt chéo. Phía trước, hai nhân vật mặc áo tu sĩ quỳ quay lưng về phía người xem, áo một người thêu hoa hồng, áo người kia thêu hoa huệ."
+  },
+  "the-lovers": {
+    "verdict": "fail",
+    "wrong": [
+      "đảo trái/phải hai cái cây: bản nháp ghi cây lá lửa sau nhân vật bên trái và cây trĩu quả có rắn sau nhân vật bên phải, ảnh là cây trĩu quả có rắn quấn ở bên trái, cây lá lửa ở bên phải"
+    ],
+    "fixed": "Trên cao là vầng mặt trời lớn rực sáng, bên dưới một thiên thần có đôi cánh đỏ dang rộng hai tay giữa đám mây. Hai nhân vật không mặc gì đứng trên nền đất xanh, mỗi người một bên. Sau lưng nhân vật bên trái là cây trĩu quả với một con rắn quấn quanh thân, sau lưng nhân vật bên phải là cái cây có lá như những ngọn lửa. Xa phía sau, giữa hai người, là một ngọn núi cao."
+  },
+  "the-chariot": {
+    "verdict": "fail",
+    "wrong": [
+      "quy ước trái/phải chưa ghi rõ: thêm \"của nhân vật\" (orchestrator chuẩn hoá, nội dung giữ nguyên)"
+    ],
+    "fixed": "Một nhân vật mặc giáp, đội vương miện gắn ngôi sao, đứng trong chiếc xe đá hình khối vuông dưới mái che màu xanh điểm sao. Tay phải của nhân vật cầm một cây trượng, hai bên vai giáp có hình trăng lưỡi liềm. Phía trước xe là hai con nhân sư nằm, một con màu đen và một con màu trắng. Phía sau là dòng sông cùng tường thành và mái nhà của một thành phố dưới bầu trời vàng."
+  },
+  "strength": {
+    "verdict": "fail",
+    "wrong": [
+      "màu sư tử: bản nháp ghi vàng cam, ảnh là đỏ cam",
+      "tư thế sư tử: bản nháp ghi cúi xuống hiền lành, ảnh là sư tử ngẩng đầu về phía nhân vật, miệng hé thè lưỡi, nhân vật mới là người cúi đầu"
+    ],
+    "fixed": "Một nhân vật mặc áo dài trắng, đầu đội vòng hoa lá, eo quấn dải hoa, hơi cúi đầu và đặt hai tay lên hàm một con sư tử như nhẹ nhàng khép miệng nó. Trên đầu nhân vật là biểu tượng số tám nằm ngang. Con sư tử màu đỏ cam, bờm xoăn, ngẩng đầu về phía nhân vật. Nền trời màu vàng, phía xa bên trái là ngọn núi xanh lam trên đồng cỏ."
+  },
+  "the-hermit": {
+    "verdict": "fail",
+    "wrong": [
+      "quy ước trái/phải chưa ghi rõ: thêm \"của nhân vật\" (orchestrator chuẩn hoá, nội dung giữ nguyên)"
+    ],
+    "fixed": "Một nhân vật trùm áo choàng dài màu xám, đầu hơi cúi, đứng một mình trên đỉnh núi phủ tuyết. Tay phải của nhân vật giơ cao chiếc đèn lồng, bên trong là một ngôi sao sáu cánh toả sáng. Tay trái chống một cây gậy dài. Nền phía sau tối và gần như trống trải, chỉ có sắc xám xanh của bầu trời và màu tuyết trắng dưới chân."
+  },
+  "wheel-of-fortune": {
+    "verdict": "fail",
+    "wrong": [
+      "bốn sinh vật ở góc: bản nháp ghi mỗi sinh vật đọc một cuốn sách, ảnh là con đại bàng đứng trên cuốn sách và quay đầu đi, không đọc"
+    ],
+    "fixed": "Một bánh xe lớn màu cam lơ lửng giữa bầu trời xanh có mây, trên vành khắc các chữ cái và ký hiệu. Trên đỉnh bánh xe là một con nhân sư màu xanh cầm thanh kiếm. Một con rắn vàng trườn xuống ở bên trái, một hình người đầu chó rừng màu đỏ nhô lên ở bên phải. Bốn góc là bốn sinh vật có cánh màu vàng trên mây, gồm thiên thần, đại bàng, bò và sư tử, mỗi sinh vật có một cuốn sách mở bên cạnh."
+  },
+  "justice": {
+    "verdict": "fail",
+    "wrong": [
+      "quy ước trái/phải chưa ghi rõ: thêm \"của nhân vật\" (orchestrator chuẩn hoá, nội dung giữ nguyên)"
+    ],
+    "fixed": "Một nhân vật đội vương miện, mặc áo dài đỏ, vai khoác áo choàng xanh lục, ngồi giữa hai cột trụ xám, phía sau là tấm màn tím. Tay phải của nhân vật giơ thẳng một thanh kiếm hướng lên trời, tay trái cầm chiếc cân hai đĩa. Ánh nhìn hướng thẳng về phía trước. Dưới vạt áo lộ ra một mũi giày trắng, khoảng trời phía trên tấm màn màu vàng."
+  },
+  "the-hanged-man": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "death": {
+    "verdict": "fail",
+    "wrong": [
+      "nhân vật nằm dưới vó ngựa: bản nháp ghi đội vương miện, ảnh là nhân vật mặc áo choàng trắng đốm đen nằm trên đất, vương miện đã rơi ra nằm cạnh vó ngựa"
+    ],
+    "fixed": "Một bộ xương mặc giáp đen cưỡi con ngựa trắng, cầm lá cờ đen in bông hồng trắng năm cánh. Dưới vó ngựa, một nhân vật mặc áo choàng trắng đốm đen nằm trên đất, chiếc vương miện vàng rơi bên cạnh. Một nhân vật đội mũ giáo sĩ, mặc áo vàng, đứng chắp tay, bên cạnh là một người trẻ quỳ ngoảnh mặt đi và một đứa trẻ quỳ ngước nhìn lên. Xa phía sau là dòng sông có con thuyền, mặt trời ló lên giữa hai ngọn tháp."
+  },
+  "temperance": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "the-devil": {
+    "verdict": "fail",
+    "wrong": [
+      "quy ước trái/phải chưa ghi rõ: thêm \"của nhân vật\" (orchestrator chuẩn hoá, nội dung giữ nguyên)"
+    ],
+    "fixed": "Một sinh vật đầu dê có sừng, đôi cánh dơi, đậu trên một bệ đá đen hình khối. Tay phải của sinh vật giơ lên, tay trái cầm ngọn đuốc chúc xuống đất, trên trán có ngôi sao năm cánh lộn ngược. Hai nhân vật không mặc gì đứng hai bên bệ, đầu mọc sừng nhỏ, phía sau có đuôi, cổ đeo vòng xích lỏng nối vào chiếc vòng gắn trên bệ. Nền phía sau màu đen."
+  },
+  "the-tower": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "the-star": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "the-moon": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "the-sun": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "judgement": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "the-world": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  }
+}

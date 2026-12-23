@@ -158,6 +158,20 @@ describe("interpretation render", () => {
     expect(html).toMatch(/<img[^>]*class="[^"]*rotate-180[^"]*"[^>]*death\.webp|death\.webp[^>]*class="[^"]*rotate-180/);
   });
 
+  it("shows keywords up front and keeps the deck meaning collapsed behind a toggle (INPUT 2026-12-23)", () => {
+    const html = renderToStaticMarkup(<ReadingView reading={pending} analysis={{ kind: "loading" }} />);
+    const details = html.match(/<details[^>]*>[\s\S]*?<\/details>/g) ?? [];
+    expect(details).toHaveLength(3);
+    for (const block of details) {
+      expect(block).not.toMatch(/<details[^>]*\sopen/);
+      expect(block).toContain(`<summary`);
+      expect(block).toContain(resultText.card.deckMeaningToggle);
+    }
+    expect(details[1]).toContain("Ý nghĩa bộ bài 1.");
+    const firstCard = html.slice(html.indexOf("result-card-meanings"));
+    expect(firstCard.indexOf(resultText.card.keywords)).toBeLessThan(firstCard.indexOf("<details"));
+  });
+
   it("prefers the Vietnamese deck meaning and falls back to the English one", () => {
     const html = renderToStaticMarkup(
       <ReadingView

@@ -40,3 +40,53 @@ export function fixtureVi(cards: RawCard[]) {
   ]);
   return { content_version: "2026.12.23-1", review_status: "draft", translator: "machine-assisted", cards: Object.fromEntries(entries) };
 }
+
+const layerHeader = (opts: { reviewStatus?: string; deckContentVersion?: string }) => ({
+  content_version: "2026.12.23-1",
+  deck_content_version: opts.deckContentVersion ?? "2026.12.23-1",
+  language: "vi",
+  review_status: opts.reviewStatus ?? "llm-reviewed",
+  provenance: {
+    generator_model: "test-generator",
+    reviewer_model: "test-reviewer",
+    authoring_prompt: "test-authoring",
+    review_prompt: "test-review",
+    grounding_source: "test",
+    generated_at: "2026-12-23",
+  },
+});
+
+/** Lớp ý nghĩa theo chủ đề (FR-DECK-009): `the-fool` love.reversed để `null` (đoạn trượt duyệt → fail closed). */
+export function fixtureTopics(cards: RawCard[], opts: { reviewStatus?: string; deckContentVersion?: string } = {}) {
+  const topics = ["love", "career", "finance", "family"] as const;
+  const entries = cards.map((c) => [
+    c.slug as string,
+    Object.fromEntries(
+      topics.map((t) => [
+        t,
+        {
+          upright: `${c.name_en as string} ${t} xuôi.`,
+          reversed: c.slug === "the-fool" && t === "love" ? null : `${c.name_en as string} ${t} ngược.`,
+        },
+      ]),
+    ),
+  ]);
+  return { ...layerHeader(opts), topics: [...topics], cards: Object.fromEntries(entries) };
+}
+
+/** Lớp nghĩa chung hiện đại (FR-DECK-014): `the-fool` chiều ngược và imagery của `death` để `null`. */
+export function fixtureCore(cards: RawCard[], opts: { reviewStatus?: string; deckContentVersion?: string } = {}) {
+  const entries = cards.map((c) => {
+    const name = c.name_en as string;
+    const foolReversed = c.slug === "the-fool";
+    return [
+      c.slug as string,
+      {
+        keywords: { upright: [`${name} hiện đại xuôi`], reversed: foolReversed ? null : [`${name} hiện đại ngược`] },
+        meaning: { upright: `${name} nghĩa hiện đại xuôi.`, reversed: foolReversed ? null : `${name} nghĩa hiện đại ngược.` },
+        imagery: c.slug === "death" ? null : `${name} hình ảnh.`,
+      },
+    ];
+  });
+  return { ...layerHeader(opts), fields: ["keywords", "meaning", "imagery"], cards: Object.fromEntries(entries) };
+}

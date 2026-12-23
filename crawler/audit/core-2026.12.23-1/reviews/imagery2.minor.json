@@ -1,0 +1,54 @@
+{
+  "two-of-wands": {
+    "verdict": "pass",
+    "reason": ""
+  },
+  "seven-of-wands": {
+    "verdict": "pass",
+    "reason": ""
+  },
+  "ten-of-wands": {
+    "verdict": "pass",
+    "reason": ""
+  },
+  "queen-of-wands": {
+    "verdict": "pass",
+    "reason": ""
+  },
+  "three-of-cups": {
+    "verdict": "pass",
+    "reason": ""
+  },
+  "five-of-cups": {
+    "verdict": "pass",
+    "reason": ""
+  },
+  "six-of-cups": {
+    "verdict": "pass",
+    "reason": ""
+  },
+  "knight-of-cups": {
+    "verdict": "pass",
+    "reason": ""
+  },
+  "king-of-cups": {
+    "verdict": "pass",
+    "reason": ""
+  },
+  "five-of-swords": {
+    "verdict": "pass",
+    "reason": ""
+  },
+  "ten-of-swords": {
+    "verdict": "pass",
+    "reason": ""
+  },
+  "queen-of-swords": {
+    "verdict": "pass",
+    "reason": ""
+  },
+  "king-of-swords": {
+    "verdict": "pass",
+    "reason": "ghi chú không chặn: mây trong ảnh là mảng sáng tông xám hồng nhạt có nét gạch trắng, gọi là mây trắng vẫn chấp nhận được (mây xốp, trời quang)"
+  }
+}

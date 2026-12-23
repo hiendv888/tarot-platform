@@ -1,0 +1,1889 @@
+{
+  "content_version": "2026.12.23-1",
+  "deck_content_version": "2026.12.23-1",
+  "language": "vi",
+  "review_status": "llm-reviewed",
+  "fields": [
+    "keywords",
+    "meaning",
+    "imagery"
+  ],
+  "provenance": {
+    "generator_model": "claude-opus-5-5",
+    "reviewer_model": "claude-sonnet-5",
+    "authoring_prompt": "core-authoring-v1",
+    "review_prompt": "core-review-v1",
+    "grounding_source": "gutenberg-43548",
+    "imagery_verification": "imagery-verify-v1: đối chiếu từng lá với public/tarot/cards/<slug>.webp (claude-opus-5-5), bản sửa được soi lại bằng ảnh ở context riêng",
+    "generated_at": "2026-12-23T06:15:07Z",
+    "note": "Nghĩa theo cách đọc Rider–Waite–Smith hiện đại do LLM soạn, nguyên văn Waite chỉ để tham khảo; imagery tả hình RWS 1909; LLM khác duyệt; chủ dự án sẽ duyệt lại sau."
+  },
+  "cards": {
+    "the-fool": {
+      "keywords": {
+        "upright": [
+          "khởi đầu mới",
+          "tự do",
+          "tin vào hành trình",
+          "tinh thần phiêu lưu",
+          "hồn nhiên",
+          "bốc đồng"
+        ],
+        "reversed": [
+          "liều lĩnh",
+          "thiếu chuẩn bị",
+          "chần chừ trước bước mới",
+          "sợ rủi ro",
+          "ngây thơ thiếu cẩn trọng"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một khởi đầu mới, khi người hỏi đứng trước một chặng đường chưa có bản đồ nhưng mở ra nhiều khả năng. Năng lượng của lá là sự hồn nhiên, tò mò và dám tin vào hành trình hơn là đòi mọi thứ phải rõ ràng từ trước. Mặt cần lưu ý là sự bốc đồng: tinh thần tự do phát huy tốt nhất khi đi kèm một chút tỉnh táo về những gì đang ở ngay dưới chân.",
+        "reversed": "Ở chiều ngược, sự tự do của lá có thể lệch thành liều lĩnh, bước vào điều mới mà bỏ qua những dấu hiệu cần cân nhắc. Lá cũng có thể chỉ trạng thái ngược lại: người hỏi muốn bắt đầu nhưng chần chừ vì sợ sai, để nỗi lo giữ chân mình ở chỗ cũ. Đây là lúc cân bằng giữa can đảm và chuẩn bị, chọn một bước nhỏ nhưng có ý thức."
+      },
+      "imagery": "Một nhân vật trẻ mặc áo hoa văn sặc sỡ đứng ở mép vực trên núi cao, mặt ngước về phía bầu trời vàng rực, mặt trời trắng chiếu sau lưng. Một tay cầm bông hồng trắng, tay kia cầm cây gậy vắt túi hành lý qua vai. Một chú chó trắng nhảy cẫng bên chân, xa xa là dãy núi phủ tuyết."
+    },
+    "the-magician": {
+      "keywords": {
+        "upright": [
+          "ý chí",
+          "biến ý tưởng thành hành động",
+          "tập trung",
+          "tự tin",
+          "khéo léo",
+          "dùng đúng nguồn lực"
+        ],
+        "reversed": [
+          "phân tán năng lượng",
+          "thao túng",
+          "thiếu tự tin",
+          "tài năng chưa dùng đến",
+          "nói nhiều làm ít"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý người hỏi đang có trong tay những gì cần thiết để bắt đầu biến một ý tưởng thành hiện thực. Năng lượng của lá là ý chí tập trung, sự tự tin và khả năng kết nối kỹ năng, hiểu biết, cảm xúc thành một hướng hành động rõ ràng. Mặt cần lưu ý là dễ tin vào khả năng của mình đến mức bỏ qua bước kiểm chứng; điểm mạnh của lá nằm ở việc dùng đúng công cụ cho đúng việc.",
+        "reversed": "Ở chiều ngược, năng lượng của lá có thể bị phân tán: có ý tưởng, có khả năng nhưng chưa biết dồn sức vào đâu, hoặc chần chừ vì thiếu tự tin. Lá cũng có thể cảnh báo việc dùng sự khéo léo để che giấu hay dẫn dắt người khác theo ý mình, hoặc để lời nói đi trước thực chất. Đây là lúc quay về mục tiêu cốt lõi, chọn một việc cụ thể và làm nó một cách minh bạch."
+      },
+      "imagery": "Một nhân vật trẻ đứng sau chiếc bàn, mặc áo trong trắng và áo choàng đỏ, thắt lưng hình con rắn. Tay phải của nhân vật giơ cao một cây gậy trắng, tay trái chỉ xuống đất, trên đầu là biểu tượng số tám nằm ngang. Trên bàn đặt một chiếc cốc, một thanh kiếm, một đồng tiền và một cây gậy. Phía trước mọc hoa hồng đỏ và hoa huệ trắng, phía trên là dây hồng đỏ lá xanh rủ xuống thành vòm, nền trời màu vàng."
+    },
+    "the-high-priestess": {
+      "keywords": {
+        "upright": [
+          "trực giác",
+          "tiềm thức",
+          "tĩnh lặng",
+          "điều chưa được nói ra",
+          "hiểu biết bên trong",
+          "kiên nhẫn chờ đợi"
+        ],
+        "reversed": [
+          "phớt lờ trực giác",
+          "bí mật bị che giấu",
+          "mất kết nối với bản thân",
+          "nhiễu loạn bên trong",
+          "thu mình quá mức"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý người hỏi nên lắng nghe tiếng nói bên trong nhiều hơn những gì đang diễn ra trên bề mặt. Năng lượng của lá là sự tĩnh lặng, trực giác và hiểu biết đến từ quan sát kiên nhẫn; có những điều chưa được nói ra hoặc chưa đến lúc lộ diện. Mặt cần lưu ý là sự thụ động: chờ đợi để hiểu rõ khác với né tránh việc phải đưa ra lựa chọn.",
+        "reversed": "Ở chiều ngược, lá có thể chỉ việc người hỏi đang gạt trực giác sang một bên, để tiếng ồn bên ngoài hoặc ý kiến của người khác lấn át cảm nhận của mình. Cũng có thể có thông tin bị che giấu, hoặc chính người hỏi đang giữ kín điều gì đó đến mức tự cô lập. Đây là lúc dành khoảng lặng để nghe lại bản thân, đồng thời phân biệt giữa cảm nhận thật và nỗi lo bị phóng đại."
+      },
+      "imagery": "Một nhân vật ngồi giữa hai cột trụ, cột bên trái màu đen mang chữ B, cột bên phải màu trắng mang chữ J, phía sau là tấm màn thêu hình quả lựu. Nhân vật mặc áo choàng xanh lam rủ dài, đội vương miện có hai sừng ôm một quả cầu tròn, trước ngực là cây thánh giá trắng. Trên đùi là cuộn giấy có chữ TORA bị vạt áo che một phần, dưới chân là vầng trăng lưỡi liềm."
+    },
+    "the-empress": {
+      "keywords": {
+        "upright": [
+          "nuôi dưỡng",
+          "dồi dào",
+          "sáng tạo",
+          "kết nối với thiên nhiên",
+          "chăm sóc bản thân",
+          "phát triển tự nhiên"
+        ],
+        "reversed": [
+          "bế tắc sáng tạo",
+          "bỏ bê bản thân",
+          "chăm lo quá mức",
+          "phụ thuộc",
+          "thiếu sự nuôi dưỡng"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một giai đoạn nuôi dưỡng và phát triển, khi những gì người hỏi đã gieo có điều kiện lớn lên một cách tự nhiên. Năng lượng của lá là sự ấm áp, sáng tạo, gắn với cảm giác, cái đẹp và nhịp sống chậm rãi; nó khuyến khích chăm sóc bản thân cũng như những người và dự định xung quanh. Mặt cần lưu ý là xu hướng tận hưởng đến mức trì trệ, hoặc dành hết sự chăm sóc cho người khác mà quên mình.",
+        "reversed": "Ở chiều ngược, dòng nuôi dưỡng của lá có thể bị tắc: người hỏi cảm thấy cạn ý tưởng, mệt mỏi hoặc xa rời những điều từng làm mình thấy sống động. Lá cũng có thể chỉ sự chăm lo thái quá, ôm đồm thay phần người khác đến mức tạo ra phụ thuộc ở cả hai phía. Đây là lúc quay lại chăm sóc chính mình bằng những việc nhỏ, để sự sáng tạo và cân bằng có chỗ hồi phục."
+      },
+      "imagery": "Một nhân vật đội vương miện mười hai ngôi sao ngồi tựa trên những tấm đệm đỏ giữa thiên nhiên, mặc áo dài trắng in hoa văn quả lựu. Một tay cầm quyền trượng có quả cầu ở đầu, bên cạnh là chiếc khiên hình trái tim mang biểu tượng sao Kim. Phía trước là cánh đồng lúa mì chín vàng, phía sau là rừng cây xanh và một dòng thác đổ xuống."
+    },
+    "the-emperor": {
+      "keywords": {
+        "upright": [
+          "cấu trúc",
+          "kỷ luật",
+          "ổn định",
+          "lãnh đạo",
+          "trách nhiệm",
+          "quyết đoán"
+        ],
+        "reversed": [
+          "cứng nhắc",
+          "kiểm soát quá mức",
+          "lạm dụng quyền hạn",
+          "thiếu kỷ luật",
+          "chống đối khuôn khổ"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý nhu cầu tạo dựng trật tự: đặt ra kế hoạch, ranh giới và nguyên tắc để mọi việc đứng vững. Năng lượng của lá là sự quyết đoán, trách nhiệm và khả năng dẫn dắt dựa trên lý trí; người hỏi có thể cần chủ động nắm vai trò này, hoặc nhận được hỗ trợ từ một người mang phẩm chất vững vàng như vậy. Mặt cần lưu ý là sự cứng nhắc, khi trật tự trở thành mục đích thay vì phương tiện.",
+        "reversed": "Ở chiều ngược, cấu trúc của lá có thể lệch về hai phía: kiểm soát quá chặt, áp đặt ý mình lên người khác, hoặc thiếu kỷ luật, khó giữ cam kết và để mọi thứ trôi tuột. Lá cũng có thể chỉ sự căng thẳng với một khuôn khổ hay quyền hạn mà người hỏi thấy ngột ngạt. Đây là lúc xem lại quy tắc nào thực sự phục vụ mình, giữ lại phần vững chắc và nới lỏng phần không còn cần thiết."
+      },
+      "imagery": "Một nhân vật đội vương miện vàng ngồi trên ngai đá xám vuông vức, tay vịn và hai góc trên của ngai chạm đầu cừu sừng xoắn. Nhân vật khoác áo choàng đỏ, bên dưới lộ ra bộ giáp. Tay phải của nhân vật cầm quyền trượng hình chữ thập có vòng tròn ở đầu, tay trái cầm quả cầu vàng. Phía sau là dãy núi đá trơ trụi màu vàng cam dưới bầu trời đỏ cam, dưới chân núi có một dòng nước nhỏ."
+    },
+    "the-hierophant": {
+      "keywords": {
+        "upright": [
+          "truyền thống",
+          "giá trị chung",
+          "học từ người đi trước",
+          "niềm tin",
+          "khuôn khổ",
+          "cộng đồng"
+        ],
+        "reversed": [
+          "phá vỡ khuôn mẫu",
+          "tự tìm đường riêng",
+          "giáo điều",
+          "nghi ngờ quy ước",
+          "áp lực phải tuân theo"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý giá trị của truyền thống, những khuôn khổ đã được thử thách qua thời gian và việc học hỏi từ người có kinh nghiệm. Người hỏi có thể tìm thấy điểm tựa trong một cộng đồng, một hệ thống niềm tin hoặc một người hướng dẫn đáng tin cậy. Mặt cần lưu ý là sự rập khuôn: con đường quen thuộc mang lại an toàn, nhưng cũng có thể khiến người hỏi ngại đặt câu hỏi cho chính những điều mình được dạy.",
+        "reversed": "Ở chiều ngược, lá có thể chỉ cảm giác chật chội trước quy ước, áp lực phải sống theo kỳ vọng chung hoặc một hệ thống quá giáo điều. Đây cũng có thể là giai đoạn người hỏi muốn thử nghiệm, tự đặt câu hỏi và tìm con đường riêng thay vì làm theo khuôn mẫu sẵn có. Hướng đi xây dựng là phân biệt điều thực sự phù hợp với mình, giữ lại những giá trị còn ý nghĩa và mạnh dạn thay đổi phần còn lại."
+      },
+      "imagery": "Một nhân vật đội vương miện ba tầng, mặc áo choàng đỏ, ngồi giữa hai cột trụ xám. Tay phải của nhân vật giơ lên ban phước với hai ngón tay, tay trái cầm cây trượng có ba thanh ngang. Dưới chân là hai chiếc chìa khoá đặt bắt chéo. Phía trước, hai nhân vật mặc áo tu sĩ quỳ quay lưng về phía người xem, áo một người thêu hoa hồng, áo người kia thêu hoa huệ."
+    },
+    "the-lovers": {
+      "keywords": {
+        "upright": [
+          "kết nối",
+          "hoà hợp",
+          "lựa chọn từ trái tim",
+          "giá trị cá nhân",
+          "đồng điệu",
+          "gắn bó"
+        ],
+        "reversed": [
+          "mất cân bằng",
+          "lựa chọn lệch giá trị",
+          "bất hoà",
+          "giằng co",
+          "thiếu đồng điệu"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một mối kết nối dựa trên sự đồng điệu và tôn trọng, có thể là với một người, một nhóm hay một con đường mà người hỏi thấy hợp với mình. Ở tầng sâu hơn, lá nói về lựa chọn: quyết định xuất phát từ giá trị cá nhân và sự chân thành, chứ không chỉ từ cảm xúc nhất thời. Mặt cần lưu ý là mỗi lựa chọn đều đi kèm cam kết, nên cần hiểu rõ điều mình thật sự muốn trước khi gắn bó.",
+        "reversed": "Ở chiều ngược, sự hoà hợp của lá có thể bị lệch: hai phía không còn cùng nhịp, hoặc người hỏi đưa ra lựa chọn trái với giá trị của mình để làm vừa lòng người khác. Lá cũng có thể chỉ sự giằng co trước một quyết định, khi lý trí và cảm xúc kéo về hai hướng. Đây là lúc thành thật với bản thân, gọi tên điều mình coi trọng và để nó dẫn đường cho lựa chọn tiếp theo."
+      },
+      "imagery": "Trên cao là vầng mặt trời lớn rực sáng, bên dưới một thiên thần có đôi cánh đỏ dang rộng hai tay giữa đám mây. Hai nhân vật không mặc gì đứng trên nền đất xanh, mỗi người một bên. Sau lưng nhân vật bên trái là cây trĩu quả với một con rắn quấn quanh thân, sau lưng nhân vật bên phải là cái cây có lá như những ngọn lửa. Xa phía sau, giữa hai người, là một ngọn núi cao."
+    },
+    "the-chariot": {
+      "keywords": {
+        "upright": [
+          "quyết tâm",
+          "làm chủ bản thân",
+          "tiến về phía trước",
+          "vượt qua trở ngại",
+          "tập trung vào mục tiêu",
+          "ý chí chiến thắng"
+        ],
+        "reversed": [
+          "mất phương hướng",
+          "thiếu kiểm soát",
+          "bị cản trở",
+          "hiếu thắng",
+          "giằng co nội tâm"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một giai đoạn tiến lên nhờ quyết tâm và khả năng làm chủ bản thân. Người hỏi có thể phải điều khiển những mong muốn trái chiều bên trong để cùng hướng về một mục tiêu, và thành quả đến từ sự tập trung bền bỉ hơn là may mắn. Mặt cần lưu ý là ý muốn thắng bằng mọi giá, khi sự quyết liệt lấn át khả năng lắng nghe và điều chỉnh.",
+        "reversed": "Ở chiều ngược, ý chí của lá có thể mất phương hướng: người hỏi thấy bị kéo về nhiều phía, nỗ lực nhiều mà không tiến, hoặc để sự nóng vội và hiếu thắng dẫn dắt. Lá cũng có thể chỉ cảm giác bị ngăn cản từ bên ngoài khiến động lực suy giảm. Đây là lúc dừng lại xác định lại đích đến, gom những mong muốn trái chiều về một hướng rồi mới bước tiếp."
+      },
+      "imagery": "Một nhân vật mặc giáp, đội vương miện gắn ngôi sao, đứng trong chiếc xe đá hình khối vuông dưới mái che màu xanh điểm sao. Tay phải của nhân vật cầm một cây trượng, hai bên vai giáp có hình trăng lưỡi liềm. Phía trước xe là hai con nhân sư nằm, một con màu đen và một con màu trắng. Phía sau là dòng sông cùng tường thành và mái nhà của một thành phố dưới bầu trời vàng."
+    },
+    "strength": {
+      "keywords": {
+        "upright": [
+          "can đảm",
+          "nội lực",
+          "kiên nhẫn",
+          "lòng trắc ẩn",
+          "tự chủ",
+          "dịu dàng mà vững vàng"
+        ],
+        "reversed": [
+          "nghi ngờ bản thân",
+          "mất kiên nhẫn",
+          "cảm xúc lấn át",
+          "thiếu tự tin",
+          "cứng rắn quá mức"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý thứ nội lực đến từ sự bình tĩnh, kiên nhẫn và lòng trắc ẩn hơn là sức ép hay áp đặt. Người hỏi có khả năng đối diện với cảm xúc mạnh, của mình hay của người khác, bằng sự dịu dàng nhưng vững vàng. Mặt cần lưu ý là việc gồng mình chịu đựng quá lâu: can đảm thật cũng bao gồm biết nói ra nhu cầu và giới hạn của bản thân.",
+        "reversed": "Ở chiều ngược, nội lực của lá có thể bị che khuất bởi sự nghi ngờ bản thân, khiến người hỏi thấy mình yếu hơn thực tế. Cũng có thể giận dữ, sợ hãi hay nóng vội đang lấn át, hoặc người hỏi cố tỏ ra cứng rắn để che đi chỗ dễ tổn thương. Đây là lúc đối xử với chính mình nhẹ nhàng hơn, nhận diện cảm xúc thay vì đè nén, và tin rằng sự vững vàng có thể được xây lại từng chút."
+      },
+      "imagery": "Một nhân vật mặc áo dài trắng, đầu đội vòng hoa lá, eo quấn dải hoa, hơi cúi đầu và đặt hai tay lên hàm một con sư tử như nhẹ nhàng khép miệng nó. Trên đầu nhân vật là biểu tượng số tám nằm ngang. Con sư tử màu đỏ cam, bờm xoăn, ngẩng đầu về phía nhân vật. Nền trời màu vàng, phía xa bên trái là ngọn núi xanh lam trên đồng cỏ."
+    },
+    "the-hermit": {
+      "keywords": {
+        "upright": [
+          "chiêm nghiệm",
+          "tìm kiếm nội tâm",
+          "khoảng lặng",
+          "trí tuệ",
+          "tự soi đường",
+          "rút lui có chủ đích"
+        ],
+        "reversed": [
+          "cô lập",
+          "khép mình quá mức",
+          "cô đơn",
+          "né tránh nội tâm",
+          "lạc lối"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý thời điểm lùi lại khỏi ồn ào để nhìn vào bên trong, tìm câu trả lời qua chiêm nghiệm hơn là qua ý kiến bên ngoài. Năng lượng của lá là sự tĩnh tại, độc lập và trí tuệ tích luỹ từ trải nghiệm; người hỏi có thể tự soi đường cho mình, hoặc được dẫn dắt bởi một người mang phẩm chất thông thái, điềm đạm. Mặt cần lưu ý là khoảng lặng có ích khi có thời hạn, không nên kéo dài thành xa cách.",
+        "reversed": "Ở chiều ngược, sự rút lui của lá có thể đi quá xa, trở thành cô lập hoặc cảm giác cô đơn mà người hỏi không chủ động chọn. Lá cũng có thể chỉ điều ngược lại: người hỏi né tránh việc ở một mình với suy nghĩ của mình, lấp đầy thời gian để khỏi phải nhìn vào bên trong. Đây là lúc tìm sự cân bằng giữa khoảng lặng riêng và kết nối với người khác, để chiêm nghiệm không biến thành bức tường ngăn cách."
+      },
+      "imagery": "Một nhân vật trùm áo choàng dài màu xám, đầu hơi cúi, đứng một mình trên đỉnh núi phủ tuyết. Tay phải của nhân vật giơ cao chiếc đèn lồng, bên trong là một ngôi sao sáu cánh toả sáng. Tay trái chống một cây gậy dài. Nền phía sau tối và gần như trống trải, chỉ có sắc xám xanh của bầu trời và màu tuyết trắng dưới chân."
+    },
+    "wheel-of-fortune": {
+      "keywords": {
+        "upright": [
+          "chu kỳ",
+          "bước ngoặt",
+          "vận may",
+          "thay đổi",
+          "cơ hội bất ngờ",
+          "thích nghi"
+        ],
+        "reversed": [
+          "kháng cự thay đổi",
+          "giai đoạn trắc trở",
+          "lặp lại khuôn mẫu cũ",
+          "cảm giác mất kiểm soát",
+          "chờ thời"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một bước ngoặt trong chu kỳ: hoàn cảnh đang chuyển động và có thể mở ra cơ hội mà người hỏi chưa lường trước. Năng lượng của lá nhắc rằng mọi giai đoạn, thuận hay nghịch, đều không đứng yên mãi. Mặt cần lưu ý là không nên đặt hết vào vận may; điều người hỏi tác động được là cách mình đón nhận và tận dụng thay đổi.",
+        "reversed": "Ở chiều ngược, vòng chuyển của lá có thể đang đi qua đoạn chậm hoặc trắc trở, khiến người hỏi thấy mọi việc nằm ngoài tầm tay. Lá cũng có thể chỉ việc cố níu giữ điều cũ, kháng cự thay đổi, hoặc lặp lại một khuôn mẫu quen thuộc dù nó không còn hiệu quả. Đây là lúc tập trung vào những gì mình tác động được, rút ra bài học từ chu kỳ vừa qua và chuẩn bị cho vòng xoay tiếp theo."
+      },
+      "imagery": "Một bánh xe lớn màu cam lơ lửng giữa bầu trời xanh có mây, trên vành khắc các chữ cái và ký hiệu. Trên đỉnh bánh xe là một con nhân sư màu xanh cầm thanh kiếm. Một con rắn vàng trườn xuống ở bên trái, một hình người đầu chó rừng màu đỏ nhô lên ở bên phải. Bốn góc là bốn sinh vật có cánh màu vàng trên mây, gồm thiên thần, đại bàng, bò và sư tử, mỗi sinh vật có một cuốn sách mở bên cạnh."
+    },
+    "justice": {
+      "keywords": {
+        "upright": [
+          "công bằng",
+          "sự thật",
+          "trách nhiệm",
+          "nhân quả",
+          "cân nhắc khách quan",
+          "quyết định rõ ràng"
+        ],
+        "reversed": [
+          "thiếu công bằng",
+          "né tránh trách nhiệm",
+          "thiên vị",
+          "thiếu trung thực",
+          "tự trách quá mức"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một giai đoạn cần nhìn sự việc khách quan, cân nhắc các phía và chịu trách nhiệm về lựa chọn của mình. Năng lượng của lá là sự trung thực, rõ ràng và nguyên tắc nhân quả: những gì đã làm thường để lại hệ quả tương xứng. Mặt cần lưu ý là sự khắt khe, khi mải tìm lẽ phải mà quên đi sự cảm thông dành cho hoàn cảnh của người khác lẫn chính mình.",
+        "reversed": "Ở chiều ngược, cán cân của lá có thể lệch: người hỏi thấy mình bị đối xử thiếu công bằng, hoặc nhận ra bản thân đang thiên vị, né tránh trách nhiệm hay chưa trung thực hoàn toàn. Lá cũng có thể chỉ sự tự trách quá mức, gánh cả phần không thuộc về mình. Đây là lúc nhìn lại sự việc một cách thẳng thắn, nhận phần trách nhiệm của mình và nhẹ nhàng buông phần không phải của mình."
+      },
+      "imagery": "Một nhân vật đội vương miện, mặc áo dài đỏ, vai khoác áo choàng xanh lục, ngồi giữa hai cột trụ xám, phía sau là tấm màn tím. Tay phải của nhân vật giơ thẳng một thanh kiếm hướng lên trời, tay trái cầm chiếc cân hai đĩa. Ánh nhìn hướng thẳng về phía trước. Dưới vạt áo lộ ra một mũi giày trắng, khoảng trời phía trên tấm màn màu vàng."
+    },
+    "the-hanged-man": {
+      "keywords": {
+        "upright": [
+          "tạm dừng",
+          "buông bỏ kiểm soát",
+          "góc nhìn mới",
+          "chấp nhận",
+          "chờ đợi có ý thức",
+          "hy sinh có chủ đích"
+        ],
+        "reversed": [
+          "trì hoãn",
+          "bế tắc",
+          "kháng cự",
+          "hy sinh không được đáp lại",
+          "mắc kẹt"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một khoảng tạm dừng, khi hành động thêm chưa chắc giúp ích mà nhìn sự việc từ một góc khác mới mở ra lối đi. Năng lượng của lá là sự buông bỏ kiểm soát, chấp nhận chờ đợi và sẵn lòng gác lại một điều nhỏ để hiểu ra điều lớn hơn. Mặt cần lưu ý là sự chờ đợi chỉ có giá trị khi người hỏi dùng nó để quan sát, chứ không phải để trì hoãn vô thời hạn.",
+        "reversed": "Ở chiều ngược, khoảng dừng của lá có thể kéo dài thành bế tắc: người hỏi thấy mắc kẹt, trì hoãn quyết định hoặc tiếp tục hy sinh cho điều không còn đáp lại. Lá cũng có thể chỉ sự kháng cự, cố bám vào cách nhìn cũ dù hoàn cảnh đã thay đổi. Đây là lúc tự hỏi mình đang chờ điều gì, và liệu một thay đổi nhỏ trong góc nhìn có giúp mọi thứ chuyển động trở lại hay không."
+      },
+      "imagery": "Một nhân vật bị treo đầu chúc xuống, một chân buộc vào thanh gỗ hình chữ T, thân gỗ vẫn còn sống và mọc lá xanh. Chân còn lại gập ra sau, bắt chéo ngang qua chân kia, hai tay vòng ra sau lưng. Nhân vật mặc áo xanh lam và quần đỏ, quanh đầu toả một vầng hào quang vàng, gương mặt bình thản. Nền phía sau màu xám nhạt."
+    },
+    "death": {
+      "keywords": {
+        "upright": [
+          "kết thúc một giai đoạn",
+          "chuyển hoá",
+          "buông bỏ",
+          "khép lại để mở ra",
+          "thay đổi sâu sắc",
+          "làm mới"
+        ],
+        "reversed": [
+          "sợ thay đổi",
+          "níu giữ điều cũ",
+          "trì trệ",
+          "chuyển hoá dang dở",
+          "kháng cự sự khép lại"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý sự khép lại của một giai đoạn, một thói quen hay một cách nhìn đã hoàn thành vai trò của nó, mở chỗ cho điều mới hình thành. Đây là lá của chuyển hoá theo nghĩa biểu tượng: thay đổi có thể sâu sắc và đôi khi khó chịu, nhưng thường cần thiết cho sự trưởng thành. Mặt cần lưu ý là cảm giác mất mát đi kèm; cho phép mình tiếc nuối cũng là một phần của việc buông bỏ.",
+        "reversed": "Ở chiều ngược, quá trình chuyển hoá của lá có thể bị chặn lại: người hỏi biết một chương nên khép lại nhưng vẫn níu giữ vì sợ khoảng trống phía sau. Sự kháng cự này có thể tạo cảm giác trì trệ, như đứng mãi ở ngưỡng cửa giữa cũ và mới. Đây là lúc nhẹ nhàng thừa nhận điều đã qua, buông từng phần nhỏ một, để thay đổi diễn ra theo nhịp mà người hỏi có thể đón nhận."
+      },
+      "imagery": "Một bộ xương mặc giáp đen cưỡi con ngựa trắng, cầm lá cờ đen in bông hồng trắng năm cánh. Dưới vó ngựa, một nhân vật mặc áo choàng trắng đốm đen nằm trên đất, chiếc vương miện vàng rơi bên cạnh. Một nhân vật đội mũ giáo sĩ, mặc áo vàng, đứng chắp tay, bên cạnh là một người trẻ quỳ ngoảnh mặt đi và một đứa trẻ quỳ ngước nhìn lên. Xa phía sau là dòng sông có con thuyền, mặt trời ló lên giữa hai ngọn tháp."
+    },
+    "temperance": {
+      "keywords": {
+        "upright": [
+          "cân bằng",
+          "điều độ",
+          "kiên nhẫn",
+          "hoà hợp",
+          "dung hoà",
+          "tìm điểm giữa"
+        ],
+        "reversed": [
+          "mất cân bằng",
+          "thái quá",
+          "nóng vội",
+          "mâu thuẫn chưa dung hoà",
+          "thiếu hài hoà"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý nghệ thuật dung hoà: kết hợp những yếu tố khác nhau một cách kiên nhẫn để tạo ra điều cân bằng hơn. Năng lượng của lá là sự điều độ, bình tâm và khả năng tìm điểm giữa thay vì đi đến cực đoan. Mặt cần lưu ý là sự cân bằng cần thời gian; muốn mọi thứ hài hoà ngay lập tức có thể khiến người hỏi bỏ cuộc trước khi kết quả kịp hình thành.",
+        "reversed": "Ở chiều ngược, sự cân bằng của lá có thể bị xáo trộn: người hỏi dồn quá nhiều vào một phía, thái quá ở việc này mà bỏ quên việc khác, hoặc nóng vội muốn có kết quả ngay. Lá cũng có thể chỉ những mâu thuẫn chưa được dung hoà, bên trong bản thân lẫn với người xung quanh. Đây là lúc chậm lại, xem phần nào đang bị đẩy quá đà và điều chỉnh từng chút để tìm lại nhịp vừa phải."
+      },
+      "imagery": "Một thiên thần có đôi cánh đỏ, mặc áo dài trắng, trên trán có hình tròn mặt trời, trước ngực là hình tam giác nằm trong hình vuông. Thiên thần rót nước qua lại giữa hai chiếc cốc, một chân đặt trong hồ nước, một chân trên bờ. Bên hồ mọc những bông hoa diên vĩ vàng. Một con đường từ hồ dẫn về phía dãy núi xa, nơi ánh sáng toả ra cùng hình một vương miện."
+    },
+    "the-devil": {
+      "keywords": {
+        "upright": [
+          "ràng buộc",
+          "cám dỗ",
+          "thói quen khó bỏ",
+          "phụ thuộc",
+          "ham muốn",
+          "mặt tối bên trong"
+        ],
+        "reversed": [
+          "thoát khỏi ràng buộc",
+          "nhận ra điều trói buộc",
+          "lấy lại quyền tự chủ",
+          "đối diện mặt tối",
+          "dễ quay lại thói cũ"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một ràng buộc người hỏi có thể đang mắc vào: một thói quen, một mong muốn, một mối quan hệ hay một nỗi sợ chi phối lựa chọn nhiều hơn mức mình nhận ra. Năng lượng của lá nói về cám dỗ, sự phụ thuộc và những phần tối mà ai cũng có. Điều đáng lưu ý là sợi xích thường lỏng hơn mình nghĩ; nhận diện được điều đang trói buộc đã là bước đầu để lấy lại quyền lựa chọn.",
+        "reversed": "Ở chiều ngược, lá thường gợi ý quá trình gỡ bỏ ràng buộc: người hỏi bắt đầu nhìn rõ điều đang giữ chân mình và muốn lấy lại quyền tự chủ. Tuy vậy, chiều ngược cũng có thể chỉ việc né tránh nhìn vào mặt tối, hoặc thoát ra được một phần nhưng vẫn dễ quay lại thói quen cũ. Đây là lúc kiên nhẫn với từng bước nhỏ, tìm sự hỗ trợ khi cần và ghi nhận mọi tiến triển dù chậm."
+      },
+      "imagery": "Một sinh vật đầu dê có sừng, đôi cánh dơi, đậu trên một bệ đá đen hình khối. Tay phải của sinh vật giơ lên, tay trái cầm ngọn đuốc chúc xuống đất, trên trán có ngôi sao năm cánh lộn ngược. Hai nhân vật không mặc gì đứng hai bên bệ, đầu mọc sừng nhỏ, phía sau có đuôi, cổ đeo vòng xích lỏng nối vào chiếc vòng gắn trên bệ. Nền phía sau màu đen."
+    },
+    "the-tower": {
+      "keywords": {
+        "upright": [
+          "biến động bất ngờ",
+          "đổ vỡ cấu trúc cũ",
+          "thức tỉnh",
+          "sự thật lộ diện",
+          "giải phóng",
+          "thay đổi đột ngột"
+        ],
+        "reversed": [
+          "né tránh thay đổi",
+          "trì hoãn điều khó tránh",
+          "căng thẳng âm ỉ",
+          "chuyển biến từ bên trong",
+          "sợ đổ vỡ"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một biến động bất ngờ làm lung lay những gì từng được xem là vững chắc, như một niềm tin, một kế hoạch hay một cấu trúc đã quen thuộc. Theo nghĩa biểu tượng, đây là sự sụp đổ của điều không còn đứng trên nền móng thật, và thường đi kèm khoảnh khắc nhìn ra sự thật. Mặt cần lưu ý là cảm giác chao đảo ban đầu; sau đổ vỡ, người hỏi có cơ hội xây lại trên nền vững hơn.",
+        "reversed": "Ở chiều ngược, biến động của lá có thể diễn ra âm thầm bên trong, hoặc người hỏi đang cố trì hoãn một thay đổi mà mình biết khó tránh. Việc né tránh có thể giữ được vẻ ổn định nhất thời nhưng khiến căng thẳng tích tụ lâu hơn. Đây là lúc chủ động nhìn vào những chỗ đã rạn nứt, điều chỉnh từng phần trước khi mọi thứ buộc phải thay đổi, và tin rằng mình có thể xây lại."
+      },
+      "imagery": "Một ngọn tháp cao màu xám dựng trên đỉnh núi đá nhọn, bị tia sét đánh trúng làm phần mái hình vương miện bật tung. Lửa phun ra từ các ô cửa sổ. Hai nhân vật rơi đầu xuống từ trên tháp, một người đội vương miện. Quanh tháp là những đốm lửa vàng nhỏ lơ lửng giữa bầu trời đen tối."
+    },
+    "the-star": {
+      "keywords": {
+        "upright": [
+          "hy vọng",
+          "niềm tin trở lại",
+          "cảm hứng",
+          "bình yên",
+          "tái tạo năng lượng",
+          "chân thành"
+        ],
+        "reversed": [
+          "mất hy vọng",
+          "nản lòng",
+          "thiếu niềm tin",
+          "xa rời cảm hứng",
+          "cạn năng lượng"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý hy vọng và sự tái tạo sau một giai đoạn khó khăn, như bầu trời quang đãng trở lại sau giông bão. Năng lượng của lá là sự bình yên, chân thành và niềm tin rằng mọi thứ có thể dần tốt lên; người hỏi được khích lệ cởi mở, cho đi và đón nhận cảm hứng. Mặt cần lưu ý là hy vọng cần đi cùng những bước thực tế, để niềm tin không chỉ dừng ở mong ước.",
+        "reversed": "Ở chiều ngược, ánh sáng của lá có thể bị che mờ: người hỏi thấy nản lòng, mất niềm tin vào bản thân hoặc vào phía trước, hay cạn năng lượng sau nhiều cố gắng. Lá cũng có thể chỉ việc đặt kỳ vọng quá cao rồi thất vọng khi thực tế chưa theo kịp. Đây là lúc tìm lại những nguồn cảm hứng nhỏ, nghỉ ngơi đủ và nhắc mình rằng hy vọng có thể được thắp lại từng chút."
+      },
+      "imagery": "Một vì sao lớn màu vàng tám cánh toả sáng giữa trời, xung quanh là bảy vì sao nhỏ màu trắng cũng tám cánh. Bên dưới, một nhân vật không mặc gì quỳ một gối trên bờ, chân kia đặt trên mặt nước. Hai tay cầm hai chiếc bình, một bình đổ nước xuống hồ, bình kia đổ lên mặt đất. Phía sau là đồi xanh thoai thoải và một cái cây có con chim đậu."
+    },
+    "the-moon": {
+      "keywords": {
+        "upright": [
+          "mơ hồ",
+          "trực giác",
+          "nỗi sợ vô hình",
+          "ảo tưởng",
+          "tiềm thức",
+          "điều chưa rõ ràng"
+        ],
+        "reversed": [
+          "sương mù tan dần",
+          "sự thật lộ ra",
+          "vượt qua nỗi sợ",
+          "bối rối kéo dài",
+          "tự lừa dối"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một giai đoạn mọi thứ chưa rõ ràng, khi người hỏi phải đi qua vùng mờ mà không có đủ thông tin. Năng lượng của lá gắn với trực giác, giấc mơ và tiềm thức, nhưng cũng với những nỗi sợ hay ảo tưởng có thể làm méo đi cách nhìn. Mặt cần lưu ý là dễ tin vào điều mình tưởng tượng; nên kiểm chứng trước khi kết luận, đồng thời vẫn lắng nghe cảm nhận bên trong.",
+        "reversed": "Ở chiều ngược, lớp sương mù của lá có thể bắt đầu tan: những hiểu lầm hay nỗi sợ được gọi tên, và người hỏi dần nhìn rõ điều trước đây còn mơ hồ. Tuy vậy, chiều ngược cũng có thể chỉ sự bối rối kéo dài, hoặc tự lừa dối để khỏi phải đối diện một điều khó chịu. Đây là lúc thành thật với những gì mình cảm thấy, tách điều có thật khỏi điều do lo âu dựng nên."
+      },
+      "imagery": "Một vầng trăng lớn có gương mặt nhắm mắt, hình trăng lưỡi liềm lồng trong vầng tròn, toả nhiều tia sáng, những giọt sáng nhỏ rơi xuống. Bên dưới, một con chó và một con sói ngửa mặt tru lên. Từ hồ nước phía trước, một con tôm bò lên bờ. Con đường mòn uốn lượn đi giữa hai ngọn tháp, dẫn xa về phía dãy núi."
+    },
+    "the-sun": {
+      "keywords": {
+        "upright": [
+          "niềm vui",
+          "lạc quan",
+          "thành quả",
+          "rõ ràng",
+          "sức sống",
+          "tự tin là chính mình"
+        ],
+        "reversed": [
+          "niềm vui bị che khuất",
+          "lạc quan quá mức",
+          "thiếu nhiệt huyết",
+          "chậm thấy kết quả",
+          "kỳ vọng quá cao"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý niềm vui, sự rõ ràng và sức sống, như một giai đoạn mọi thứ sáng sủa hơn và người hỏi thấy tự tin là chính mình. Năng lượng của lá là sự lạc quan, ấm áp và những thành quả có thể nhìn thấy, cùng khả năng tận hưởng điều giản dị. Mặt cần lưu ý là sự lạc quan quá mức có thể khiến người hỏi bỏ qua những chi tiết cần chú ý, nhất là khi mọi việc đang thuận lợi.",
+        "reversed": "Ở chiều ngược, ánh sáng của lá vẫn còn nhưng bị che bớt: niềm vui có mặt mà người hỏi chưa cảm nhận trọn vẹn, hoặc kết quả đến chậm hơn mong đợi. Lá cũng có thể chỉ sự lạc quan đặt sai chỗ, kỳ vọng quá cao rồi thấy hụt hẫng, hay mệt mỏi làm giảm nhiệt huyết. Đây là lúc quay về những niềm vui đơn giản, ghi nhận điều tốt đang có và để sự lạc quan đi cùng góc nhìn thực tế."
+      },
+      "imagery": "Một vầng dương lớn có gương mặt, toả những tia sáng thẳng xen tia lượn sóng trên nền trời xanh. Bên dưới, một em bé không mặc gì, đội vòng hoa cài lông vũ đỏ, ngồi trên lưng con ngựa trắng, dang tay và cầm lá cờ đỏ lớn. Phía sau là bức tường đá xám, trên tường có những bông hoa hướng dương vươn lên."
+    },
+    "judgement": {
+      "keywords": {
+        "upright": [
+          "thức tỉnh",
+          "tự nhìn lại",
+          "lời gọi bên trong",
+          "đổi mới",
+          "tha thứ cho bản thân",
+          "quyết định quan trọng"
+        ],
+        "reversed": [
+          "tự phê phán quá mức",
+          "phớt lờ tiếng gọi bên trong",
+          "nghi ngờ bản thân",
+          "chần chừ trước quyết định",
+          "mắc kẹt trong quá khứ"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một khoảnh khắc thức tỉnh, khi người hỏi nhìn lại chặng đường đã qua với sự rõ ràng mới và thấy được thôi thúc bước sang một giai đoạn khác. Năng lượng của lá là tự đánh giá trung thực, tha thứ cho bản thân và đáp lại tiếng gọi từ bên trong. Mặt cần lưu ý là sự thức tỉnh đòi hỏi hành động; nhận ra điều cần đổi mới chỉ có ý nghĩa khi người hỏi sẵn lòng đi theo nó.",
+        "reversed": "Ở chiều ngược, tiếng gọi của lá có thể bị át đi bởi sự nghi ngờ bản thân hoặc nỗi sợ thay đổi, khiến người hỏi chần chừ trước một quyết định quan trọng. Lá cũng có thể chỉ việc tự phê phán quá khắt khe, mãi nhìn lại lỗi cũ mà không cho mình cơ hội bắt đầu lại. Đây là lúc nhìn quá khứ như một bài học thay vì gánh nặng, và lắng nghe điều mình thật sự muốn hướng tới."
+      },
+      "imagery": "Một thiên thần lớn có cánh hiện ra giữa những đám mây, thổi chiếc kèn dài treo lá cờ trắng có chữ thập đỏ. Bên dưới, những nhân vật không mặc gì, da màu xám, đứng dậy từ những chiếc hòm nổi trên mặt nước, dang tay và ngước nhìn lên. Ở giữa phía trước có một đứa trẻ quay lưng về phía người xem. Xa phía sau là những ngọn núi phủ tuyết trắng."
+    },
+    "the-world": {
+      "keywords": {
+        "upright": [
+          "hoàn thành",
+          "trọn vẹn",
+          "thành tựu",
+          "hoà nhập",
+          "khép lại một chu kỳ",
+          "mở rộng tầm nhìn"
+        ],
+        "reversed": [
+          "dang dở",
+          "chưa khép lại",
+          "tìm lối tắt",
+          "trì hoãn bước cuối",
+          "thiếu cảm giác trọn vẹn"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý sự hoàn thành và cảm giác trọn vẹn khi một chặng đường đi đến điểm kết, với những bài học đã được thấm vào bản thân. Năng lượng của lá là thành tựu, sự hoà hợp với chính mình và môi trường xung quanh, cùng khả năng mở rộng tầm nhìn sang chu kỳ tiếp theo. Mặt cần lưu ý là khoảnh khắc trọn vẹn nào cũng là điểm khởi đầu mới; dừng lại ghi nhận là cần, nhưng không nên bám mãi vào nó.",
+        "reversed": "Ở chiều ngược, chu kỳ của lá có thể chưa khép lại: còn những việc dang dở, những chi tiết cuối cùng chưa xong, hoặc người hỏi muốn đi tắt đến kết quả. Lá cũng có thể chỉ cảm giác đã đạt được nhiều mà vẫn thấy thiếu điều gì đó. Đây là lúc xem lại phần còn sót, hoàn tất từng mảnh một cách kiên nhẫn để có thể bước sang giai đoạn mới với cảm giác nhẹ nhõm."
+      },
+      "imagery": "Một nhân vật đang múa, quấn hờ một dải khăn tím, mỗi tay cầm một cây gậy nhỏ, ở giữa vòng nguyệt quế lớn hình bầu dục. Vòng lá được buộc bằng hai dải ruy băng đỏ ở phía trên và phía dưới. Bốn góc là bốn sinh vật hiện ra trên mây: thiên thần, đại bàng, sư tử và bò. Nền trời xanh lam bao quanh."
+    },
+    "ace-of-wands": {
+      "keywords": {
+        "upright": [
+          "cảm hứng mới",
+          "tia lửa sáng tạo",
+          "khởi xướng",
+          "nhiệt huyết",
+          "tiềm năng phát triển",
+          "động lực hành động"
+        ],
+        "reversed": [
+          "trì hoãn",
+          "thiếu động lực",
+          "bế tắc sáng tạo",
+          "khởi đầu hụt hơi",
+          "năng lượng phân tán"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một tia cảm hứng vừa bùng lên: một ý tưởng, một dự định hay một mong muốn đủ sức kéo người hỏi ra khỏi sự trì trệ. Năng lượng của lá là nhiệt huyết, sự hăng hái và tiềm năng chưa thành hình, giống một hạt mầm đang chờ được gieo. Mặt cần lưu ý là cảm hứng ban đầu dễ nguội nếu không sớm được nuôi bằng một hành động cụ thể.",
+        "reversed": "Ở chiều ngược, ngọn lửa khởi đầu có thể bị chặn lại: ý tưởng có đó nhưng người hỏi thấy thiếu động lực, bị trì hoãn hoặc không biết bắt đầu từ đâu. Lá cũng có thể chỉ năng lượng tản mát vào quá nhiều hướng cùng lúc nên chẳng hướng nào đủ lửa. Đây là lúc quay lại hỏi điều gì thực sự khiến mình hứng khởi và chọn một việc nhỏ để thắp lại nó."
+      },
+      "imagery": "Một bàn tay vươn ra từ đám mây, nắm chặt một cây gậy chắc khoẻ đang đâm chồi, vài chiếc lá non rời khỏi thân gậy lơ lửng rơi xuống. Phía dưới là vùng đồi xanh với cây cối, một dòng sông uốn khúc và một toà lâu đài trên đỉnh đồi xa. Bầu trời phía sau sáng và trống trải."
+    },
+    "two-of-wands": {
+      "keywords": {
+        "upright": [
+          "lập kế hoạch",
+          "tầm nhìn xa",
+          "cân nhắc lựa chọn",
+          "chủ động định hướng",
+          "bước khỏi vùng quen thuộc"
+        ],
+        "reversed": [
+          "sợ điều chưa biết",
+          "chần chừ",
+          "kế hoạch thiếu chuẩn bị",
+          "bám vùng an toàn",
+          "do dự giữa hai hướng"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý giai đoạn nhìn xa và lên kế hoạch, khi người hỏi đã có trong tay một nền tảng nhất định và bắt đầu tự hỏi bước tiếp theo nên rộng tới đâu. Năng lượng của lá là sự chủ động định hướng, cân nhắc giữa chỗ quen thuộc và những khả năng còn ở phía xa. Mặt cần lưu ý là dễ đứng mãi ở chỗ ngắm nhìn và tính toán mà chưa thật sự bước ra.",
+        "reversed": "Ở chiều ngược, tầm nhìn có thể bị nỗi sợ điều chưa biết thu hẹp lại, khiến người hỏi bám vào vùng an toàn dù trong lòng muốn nhiều hơn thế. Lá cũng có thể chỉ một kế hoạch được vạch vội, thiếu bước chuẩn bị, hoặc sự do dự kéo dài giữa hai hướng đi. Nên cân nhắc làm rõ điều mình thật sự mong muốn, rồi thử một bước vừa sức để kiểm chứng."
+      },
+      "imagery": "Một nhân vật đội mũ đỏ đứng trên mái thành có lỗ châu mai, tay phải của nhân vật cầm một quả địa cầu nhỏ, tay trái giữ một cây gậy tựa vào tường thành. Cây gậy thứ hai được cố định bằng một vòng sắt ở phía bên kia. Trên mặt tường đá có biểu tượng hoa hồng, chữ thập và hoa huệ. Trước mặt nhân vật là vùng đất và mặt nước trải dài phía xa."
+    },
+    "three-of-wands": {
+      "keywords": {
+        "upright": [
+          "mở rộng tầm nhìn",
+          "tiến triển",
+          "chờ kết quả",
+          "cơ hội ở xa",
+          "chủ động đón đầu",
+          "nền tảng vững"
+        ],
+        "reversed": [
+          "chậm trễ",
+          "kế hoạch vướng mắc",
+          "sốt ruột vì chờ",
+          "tầm nhìn hạn hẹp",
+          "ngại vươn xa"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý những nỗ lực ban đầu đã bắt đầu có hình hài và người hỏi đang ở vị trí có thể nhìn xa hơn, chờ đón kết quả từ những gì mình đã khởi động. Năng lượng của lá là sự mở rộng: tầm nhìn rộng ra, cơ hội có thể đến từ nơi xa hoặc từ những mối liên kết mới. Mặt cần lưu ý là sự chờ đợi cần đi kèm theo dõi sát sao, vì không phải mọi việc đều tiến triển đúng lịch đã định.",
+        "reversed": "Ở chiều ngược, những dự định đã khởi động có thể gặp chậm trễ hoặc vướng mắc ngoài dự tính, khiến người hỏi sốt ruột và nghi ngờ hướng đi của mình. Lá cũng có thể chỉ việc tự giới hạn tầm nhìn, ngại vươn ra xa hơn nên bỏ lỡ những khả năng đang mở. Đây là lúc rà lại kế hoạch, điều chỉnh kỳ vọng về thời gian và giữ sự kiên nhẫn với chặng đường dài."
+      },
+      "imagery": "Một nhân vật đứng quay lưng trên mỏm đá cao, khẽ tựa tay vào một trong ba cây gậy cắm thẳng xuống đất. Nhân vật nhìn xuống vùng biển rộng phía dưới, nơi vài con thuyền buồm đang lướt qua. Xa xa bên kia mặt nước là dãy núi, mặt biển và bầu trời cùng phủ một sắc vàng ấm."
+    },
+    "four-of-wands": {
+      "keywords": {
+        "upright": [
+          "ăn mừng",
+          "hân hoan",
+          "hoà hợp",
+          "cột mốc đáng nhớ",
+          "cảm giác thuộc về",
+          "mái ấm"
+        ],
+        "reversed": [
+          "thiếu hoà hợp",
+          "niềm vui bị hoãn",
+          "cảm giác lạc lõng",
+          "giai đoạn chuyển tiếp",
+          "căng thẳng nội bộ"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một khoảnh khắc đáng ăn mừng, khi một chặng nỗ lực đi tới cột mốc và người hỏi có thể dừng lại tận hưởng thành quả cùng những người xung quanh. Năng lượng của lá là sự hoà hợp, ấm áp và cảm giác thuộc về, như được trở về một nơi chốn thân quen. Mặt cần lưu ý là niềm vui này bền hơn khi được nuôi bằng sự gắn kết thật, không chỉ bằng vẻ ngoài rộn ràng.",
+        "reversed": "Ở chiều ngược, niềm vui và sự gắn kết có thể bị chặn lại: một dịp đáng mừng bị hoãn, hoặc không khí trong nhóm, trong gia đình hay nơi làm việc thiếu đi sự hoà hợp. Lá cũng có thể chỉ cảm giác lạc lõng, chưa tìm được chỗ mình thật sự thuộc về trong một giai đoạn chuyển tiếp. Nên cân nhắc tìm những nguồn vui nhỏ và vun lại các mối gắn kết từ những điều giản dị."
+      },
+      "imagery": "Bốn cây gậy đâm chồi cắm ở tiền cảnh, phía trên treo một vòng hoa lớn kết bằng hoa lá. Phía sau, hai nhân vật giơ cao những bó hoa như chào đón, xa hơn là vài người khác đang tụ tập. Bên cạnh có cây cầu bắc qua hào nước dẫn tới một toà lâu đài cổ. Bầu trời phủ một sắc vàng rực."
+    },
+    "five-of-wands": {
+      "keywords": {
+        "upright": [
+          "cạnh tranh",
+          "bất đồng",
+          "va chạm ý kiến",
+          "căng thẳng",
+          "tranh luận",
+          "thử sức"
+        ],
+        "reversed": [
+          "né tránh xung đột",
+          "mâu thuẫn ngầm",
+          "giằng co nội tâm",
+          "căng thẳng dịu dần",
+          "tìm điểm chung"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một giai đoạn có nhiều va chạm: các ý kiến, mong muốn hay cái tôi cùng tranh nhau chỗ đứng, khiến mọi việc trở nên ồn ào và rối. Sự cạnh tranh này không hẳn tiêu cực, nó có thể là dịp để thử sức, mài sắc ý tưởng và nhìn vấn đề từ nhiều phía. Mặt cần lưu ý là khi ai cũng chỉ muốn thắng, năng lượng dễ bị tiêu hao vào tranh cãi mà chưa đi tới đâu.",
+        "reversed": "Ở chiều ngược, xung đột có thể bị đẩy vào trong: người hỏi né tranh luận để giữ yên ổn bề ngoài, trong khi bất đồng vẫn âm ỉ bên dưới. Lá cũng có thể chỉ sự giằng co nội tâm giữa nhiều mong muốn, hoặc dấu hiệu một cuộc căng thẳng đang dần lắng xuống. Đây là lúc nói ra điều cần nói một cách bình tĩnh và tìm điểm chung thay vì tìm người thắng."
+      },
+      "imagery": "Năm người trẻ mặc trang phục nhiều màu khác nhau đứng chen nhau, mỗi người giơ cao một cây gậy dài. Những cây gậy bắt chéo và va vào nhau theo nhiều hướng, tư thế của các nhân vật vừa như đấu tập vừa như giằng co. Họ đứng trên một khoảng đất gồ ghề, phía sau là bầu trời sáng."
+    },
+    "six-of-wands": {
+      "keywords": {
+        "upright": [
+          "chiến thắng",
+          "được công nhận",
+          "tự tin",
+          "thành tựu",
+          "tiến bộ rõ rệt",
+          "niềm tự hào"
+        ],
+        "reversed": [
+          "nghi ngờ bản thân",
+          "thiếu ghi nhận",
+          "tự cao",
+          "phụ thuộc lời khen",
+          "thành công lặng lẽ"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một thành quả được nhìn thấy: nỗ lực của người hỏi được ghi nhận, sự tiến bộ trở nên rõ ràng và niềm tin vào bản thân được củng cố. Năng lượng của lá là sự tự tin, tinh thần dẫn dắt và niềm vui khi vừa đi qua một thử thách. Mặt cần lưu ý là đừng để giá trị của mình phụ thuộc quá nhiều vào lời khen, và nhớ đến những người đã cùng đồng hành.",
+        "reversed": "Ở chiều ngược, thành quả có thể chưa được ghi nhận như mong đợi, khiến người hỏi hoài nghi giá trị của chính mình. Lá cũng có thể chỉ mặt thái quá của thành công: tự cao, quá bận tâm đến hình ảnh trước người khác, hoặc phải chờ tán thưởng mới thấy đủ. Nên cân nhắc tự ghi nhận những bước tiến của mình một cách công bằng, kể cả khi chúng diễn ra lặng lẽ."
+      },
+      "imagery": "Một nhân vật đội vòng nguyệt quế cưỡi con ngựa trắng phủ tấm vải xanh lá, tay giữ cây gậy có buộc một vòng nguyệt quế ở đầu. Xung quanh là những người đi bộ cùng tiến bước, năm cây gậy khác giơ cao giữa đám đông. Nhân vật trên lưng ngựa nổi bật phía trên mọi người, nền phía sau là bầu trời xanh."
+    },
+    "seven-of-wands": {
+      "keywords": {
+        "upright": [
+          "giữ vững lập trường",
+          "kiên định",
+          "bảo vệ thành quả",
+          "đối diện thách thức",
+          "can đảm"
+        ],
+        "reversed": [
+          "bị áp đảo",
+          "muốn buông xuôi",
+          "phòng thủ quá mức",
+          "dao động",
+          "mệt vì chống đỡ"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một tình thế phải đứng ra bảo vệ điều mình tin hoặc vị trí mình đã gây dựng, khi có nhiều áp lực hay ý kiến trái chiều cùng hướng tới. Năng lượng của lá là sự kiên định, can đảm và lợi thế của người hiểu rõ chỗ mình đứng. Mặt cần lưu ý là phân biệt điều thật sự đáng giữ với những cuộc chống đỡ chỉ làm hao sức.",
+        "reversed": "Ở chiều ngược, áp lực có thể khiến người hỏi thấy bị áp đảo, mệt vì phải chống đỡ liên tục và bắt đầu nghĩ đến chuyện buông xuôi. Lá cũng có thể chỉ thế phòng thủ quá mức, coi mọi góp ý là sự tấn công nên tự đẩy mình vào thế cô lập. Đây là lúc chọn lại những gì thực sự quan trọng để giữ, và để phần còn lại nhẹ đi."
+      },
+      "imagery": "Một người trẻ mặc áo xanh lá đứng trên đỉnh một gò đất phủ cỏ xanh, hai tay nắm một cây gậy dài cầm chéo trước người, đầu trên chếch lên phía trên bên trái hình, trong tư thế chống đỡ. Từ phía dưới mép hình, sáu cây gậy khác chĩa lên về phía nhân vật, không thấy người cầm. Hai chân nhân vật mang hai chiếc giày khác kiểu nhau, một bên giày thấp, một bên ủng cao cổ. Phía sau chỉ có bầu trời xanh trơn."
+    },
+    "eight-of-wands": {
+      "keywords": {
+        "upright": [
+          "tốc độ",
+          "chuyển động nhanh",
+          "tin tức đến",
+          "tiến triển dồn dập",
+          "đà thuận lợi",
+          "hành động kịp thời"
+        ],
+        "reversed": [
+          "chậm trễ",
+          "vội vàng",
+          "lệch nhịp",
+          "bị dồn ép",
+          "năng lượng chững lại"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý mọi thứ đang chuyển động nhanh: những việc từng đứng yên bắt đầu có tiến triển, tin tức hay cơ hội có thể đến dồn dập và thời điểm thuận cho hành động. Năng lượng của lá là đà tiến, sự thông suốt và cảm giác các mảnh ghép đang cùng hướng về một đích. Mặt cần lưu ý là nhịp nhanh dễ cuốn người hỏi đi, nên vẫn cần giữ sự tỉnh táo khi quyết định.",
+        "reversed": "Ở chiều ngược, dòng chảy có thể bị chững lại: kế hoạch chậm hơn dự kiến, tin chờ mãi chưa tới, khiến người hỏi sốt ruột. Lá cũng có thể chỉ điều ngược lại là quá vội, lao đi khi chưa sẵn sàng hoặc ôm nhiều việc cùng lúc nên mọi thứ lệch nhịp. Nên cân nhắc chậm lại một nhịp, sắp xếp thứ tự ưu tiên rồi mới tăng tốc."
+      },
+      "imagery": "Tám cây gậy dài đâm chồi lá xanh bay song song theo đường chéo qua khoảng trời xanh trong, đầu gậy chúc dần xuống như sắp chạm đất. Phía dưới là vùng đồi xanh rộng mở, một dòng sông chảy ngang qua. Trên hình không có nhân vật nào, chỉ có những cây gậy đang lao đi."
+    },
+    "nine-of-wands": {
+      "keywords": {
+        "upright": [
+          "kiên cường",
+          "bền bỉ",
+          "chặng cuối",
+          "giữ ranh giới",
+          "cảnh giác",
+          "không bỏ cuộc"
+        ],
+        "reversed": [
+          "cạn năng lượng",
+          "phòng thủ cứng nhắc",
+          "cố chấp",
+          "muốn buông",
+          "khó tin người khác"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý người hỏi đã đi qua nhiều thử thách và đang ở gần chặng cuối, vẫn đứng vững dù mang theo dấu vết của những lần va vấp. Năng lượng của lá là sự kiên cường, bền bỉ và ý thức giữ ranh giới cho những gì mình đã gây dựng. Mặt cần lưu ý là sự cảnh giác có thể biến thành nghi ngại mọi thứ, khiến người hỏi khó mở lòng đón sự giúp đỡ.",
+        "reversed": "Ở chiều ngược, sự bền bỉ có thể đã chạm tới giới hạn: người hỏi cạn năng lượng, thấy mình phải gồng quá lâu và bắt đầu muốn buông. Lá cũng có thể chỉ thế phòng thủ cứng nhắc, cố chấp giữ một trận địa không còn cần giữ, hoặc nghi ngờ cả những người đang muốn hỗ trợ. Đây là lúc nghỉ ngơi đúng nghĩa và cho phép mình nhận một bàn tay chìa ra."
+      },
+      "imagery": "Một nhân vật đầu quấn băng đứng tựa người vào một cây gậy, ánh mắt liếc sang một bên như đang chờ đợi điều gì. Phía sau là tám cây gậy khác cắm thẳng đứng, xếp ngay hàng như một hàng rào. Nhân vật đứng trên nền đất, xa xa là đồi xanh dưới bầu trời sáng."
+    },
+    "ten-of-wands": {
+      "keywords": {
+        "upright": [
+          "gánh nặng",
+          "quá tải",
+          "trách nhiệm chồng chất",
+          "cố gắng một mình",
+          "gần đích"
+        ],
+        "reversed": [
+          "buông bớt gánh nặng",
+          "chia sẻ trách nhiệm",
+          "học cách từ chối",
+          "gồng gánh quá lâu",
+          "nhìn lại ưu tiên"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý người hỏi đang mang nhiều trách nhiệm hơn sức mình, có thể vì đã nhận thêm từng việc nhỏ cho tới khi chúng chồng chất thành gánh nặng. Năng lượng của lá là sự tận tâm và nỗ lực, thường xuất hiện khi mục tiêu đã gần nhưng chặng cuối lại nặng nề nhất. Mặt cần lưu ý là thói quen tự gánh mọi thứ một mình có thể che mất tầm nhìn về điều thật sự quan trọng.",
+        "reversed": "Ở chiều ngược, gánh nặng có thể đã vượt quá sức chịu, khiến người hỏi thấy ngộp và mất dần niềm vui với chính việc mình làm. Lá cũng thường gợi ý thời điểm đặt bớt xuống: chia sẻ trách nhiệm, nhờ giúp đỡ, hoặc dám từ chối những việc không thuộc về mình. Nên cân nhắc nhìn lại danh sách ưu tiên để giữ lại điều cần giữ và buông bớt phần còn lại."
+      },
+      "imagery": "Một nhân vật cúi gập người, nhìn từ phía sau lưng, hai tay ôm một bó mười cây gậy đâm chồi xoè lên phía trước, đầu vùi vào giữa bó gậy nên không thấy khuôn mặt. Nhân vật đang bước sang bên phải hình, về phía một ngôi nhà mái đỏ nằm giữa hàng cây ở phía xa. Dưới chân là một nền đất vàng phẳng, phía trên là bầu trời xanh."
+    },
+    "page-of-wands": {
+      "keywords": {
+        "upright": [
+          "háo hức khám phá",
+          "ý tưởng mới",
+          "tò mò",
+          "tinh thần tự do",
+          "tin vui",
+          "nhiệt tình"
+        ],
+        "reversed": [
+          "thiếu định hướng",
+          "cả thèm chóng chán",
+          "trì hoãn",
+          "nóng vội",
+          "ý tưởng dang dở"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý tinh thần háo hức khám phá, khi một ý tưởng, một sở thích hay một hướng đi mới khơi dậy sự tò mò của người hỏi. Lá cũng có thể chỉ một tin vui, một lời mời, hoặc một người mang phẩm chất nhiệt tình, cởi mở và thích thử điều mới. Mặt cần lưu ý là nhiệt huyết ban đầu dễ tắt nếu thiếu sự kiên trì đi tiếp sau những bước đầu tiên.",
+        "reversed": "Ở chiều ngược, sự hăng hái có thể bị phân tán: nhiều ý tưởng cùng lúc nhưng chưa ý nào đi đến cùng, hoặc háo hức nhanh rồi cũng chán nhanh. Lá cũng có thể chỉ sự trì hoãn vì chưa rõ mình muốn gì, hay nóng vội lao vào việc khi chưa tìm hiểu kỹ. Đây là lúc chọn một hướng đáng theo nhất và nuôi nó bằng những bước nhỏ đều đặn."
+      },
+      "imagery": "Một người trẻ đứng giữa vùng đất khô cằn, hai tay cầm một cây gậy cao đâm chồi và chăm chú ngước nhìn lên đầu gậy. Nhân vật mặc áo khoác in hoa văn kỳ nhông, đội mũ cắm một chiếc lông chim đỏ. Phía sau là mấy gò đất hình kim tự tháp dưới bầu trời xanh."
+    },
+    "knight-of-wands": {
+      "keywords": {
+        "upright": [
+          "hành động táo bạo",
+          "đam mê",
+          "tinh thần phiêu lưu",
+          "tự tin",
+          "bốc đồng",
+          "dịch chuyển"
+        ],
+        "reversed": [
+          "nóng vội",
+          "thiếu kiên nhẫn",
+          "năng lượng phân tán",
+          "bỏ dở giữa chừng",
+          "nóng nảy"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một luồng năng lượng mạnh, thôi thúc người hỏi hành động, lên đường hoặc theo đuổi điều mình đam mê với tinh thần dám nghĩ dám làm. Lá cũng có thể chỉ sự thay đổi, dịch chuyển, hoặc một người mang phẩm chất sôi nổi, quyết đoán và thích phiêu lưu. Mặt cần lưu ý là sự bốc đồng: tốc độ và lửa nhiệt huyết dễ khiến người hỏi bỏ qua những bước cần cân nhắc.",
+        "reversed": "Ở chiều ngược, ngọn lửa có thể cháy lệch hướng: người hỏi hành động vội vàng, thiếu kiên nhẫn, hoặc bắt đầu nhiều việc rồi bỏ dở. Năng lượng bị chặn cũng có thể biểu hiện thành sự bực bội, nóng nảy khi mọi thứ không theo ý mình. Nên cân nhắc dừng lại một nhịp để xác định đích đến, rồi mới dồn sức cho chặng đường."
+      },
+      "imagery": "Một nhân vật mặc giáp, khoác áo vàng in hoa văn kỳ nhông, đội mũ giáp có chùm lông đỏ như ngọn lửa, cưỡi con ngựa đang chồm cao hai vó trước. Một tay nhân vật cầm cây gậy ngắn đâm chồi. Phía sau là vùng đất khô cằn với mấy gò hình kim tự tháp dưới bầu trời xanh."
+    },
+    "queen-of-wands": {
+      "keywords": {
+        "upright": [
+          "tự tin",
+          "ấm áp",
+          "can đảm",
+          "sức hút",
+          "quyết đoán",
+          "độc lập"
+        ],
+        "reversed": [
+          "nghi ngờ bản thân",
+          "ghen tị",
+          "muốn kiểm soát",
+          "thu mình",
+          "dễ nổi nóng"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý năng lượng tự tin, ấm áp và quyết đoán, khi người hỏi biết rõ giá trị của mình và có thể truyền cảm hứng cho người xung quanh. Lá cũng có thể chỉ một người mang phẩm chất rạng rỡ, độc lập, can đảm, vừa nhiệt thành vừa có sức hút tự nhiên. Mặt cần lưu ý là ngọn lửa mạnh cần sưởi ấm chứ không thiêu đốt, nhất là khi người khác cũng cần được lắng nghe.",
+        "reversed": "Ở chiều ngược, ngọn lửa tự tin có thể bị che khuất: người hỏi nghi ngờ bản thân, thu mình hoặc thấy năng lượng của mình không được đáp lại. Lá cũng có thể chỉ mặt thái quá như muốn kiểm soát, ghen tị hay dễ nổi nóng khi cảm thấy bất an. Đây là lúc quay về những điều nuôi dưỡng mình và nhắc lại cho bản thân những gì mình đã làm được."
+      },
+      "imagery": "Một nhân vật đội vương miện, mặc bộ áo vàng phủ dài, vai khoác tấm choàng xám nhạt, ngồi trên ngai có chạm hình sư tử và hoa hướng dương. Ở bên trái hình, một tay nhân vật cầm cây gậy cao đâm chồi; ở bên phải hình, tay kia cầm một bông hướng dương. Trước chân ngai là một con mèo đen ngồi nhìn thẳng ra phía trước. Phía sau ngai là bầu trời xanh trải rộng."
+    },
+    "king-of-wands": {
+      "keywords": {
+        "upright": [
+          "lãnh đạo",
+          "tầm nhìn",
+          "truyền cảm hứng",
+          "dám quyết",
+          "chính trực",
+          "tinh thần tiên phong"
+        ],
+        "reversed": [
+          "độc đoán",
+          "nóng vội",
+          "kỳ vọng quá cao",
+          "tự cao",
+          "thiếu kiên nhẫn"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý năng lượng lãnh đạo dựa trên tầm nhìn: người hỏi có thể nhìn thấy bức tranh lớn, dám ra quyết định và kéo người khác cùng đi theo một mục tiêu. Lá cũng có thể chỉ một người mang phẩm chất chính trực, nhiệt thành, có tinh thần tiên phong và biết biến ý tưởng thành việc làm. Mặt cần lưu ý là sự quyết liệt cần đi cùng kiên nhẫn để không lấn át tiếng nói của người khác.",
+        "reversed": "Ở chiều ngược, năng lượng dẫn dắt có thể trở nên thái quá: độc đoán, nóng vội, đặt kỳ vọng quá cao cho bản thân và người xung quanh. Lá cũng có thể chỉ tầm nhìn bị lu mờ, khi người hỏi muốn làm lớn nhưng thiếu kế hoạch hoặc thiếu sự đồng thuận. Nên cân nhắc lắng nghe nhiều hơn, chia sẻ quyền chủ động và dẫn dắt bằng sự tin tưởng thay vì áp đặt."
+      },
+      "imagery": "Một nhân vật đội vương miện ngồi trên ngai, tay cầm cây gậy cao đang đâm chồi lá xanh. Lưng ngai trang trí hình sư tử và hình kỳ nhông, áo choàng của nhân vật cũng in hoa văn kỳ nhông. Dưới chân ngai, một chú kỳ nhông nhỏ bò trên nền đất. Phía sau là bầu trời xanh trải rộng."
+    },
+    "ace-of-cups": {
+      "keywords": {
+        "upright": [
+          "khởi đầu cảm xúc mới",
+          "tình yêu thương",
+          "lòng trắc ẩn",
+          "trực giác mở ra",
+          "cảm hứng sáng tạo",
+          "tràn đầy"
+        ],
+        "reversed": [
+          "cảm xúc bị dồn nén",
+          "cạn kiệt cảm xúc",
+          "khép lòng",
+          "thiếu yêu thương bản thân",
+          "cảm xúc tràn bờ"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một nguồn cảm xúc mới đang mở ra: tình thương, sự cảm thông hoặc một cảm hứng sáng tạo bắt đầu chảy trong người hỏi. Đây có thể là khởi đầu của một mối gắn kết, một niềm vui trong trẻo hay đơn giản là cảm giác được nuôi dưỡng từ bên trong. Năng lượng của lá mời người hỏi đón nhận và cho đi một cách cởi mở, để lòng mình đủ mềm mà vẫn giữ được sự vững vàng.",
+        "reversed": "Ở chiều ngược, dòng cảm xúc của lá có thể bị chặn lại: người hỏi giữ kín điều mình cảm thấy, hoặc thấy trống rỗng dù xung quanh không thiếu điều tốt đẹp. Đôi khi cảm xúc lại tràn quá mức, khó gọi tên và khó sắp xếp. Đây là lúc quay về chăm sóc chính mình, cho phép bản thân cảm nhận thật lòng trước khi mong đợi sự đầy đặn từ người khác."
+      },
+      "imagery": "Một bàn tay vươn ra từ đám mây, nâng trong lòng bàn tay một chiếc cốc vàng lớn. Nước tràn khỏi miệng cốc thành nhiều dòng, đổ xuống mặt hồ bên dưới, nơi những bông hoa súng nổi trên mặt nước. Một con bồ câu trắng sà xuống từ trên cao, mỏ ngậm tấm bánh thánh mang dấu thánh giá, như sắp thả vào lòng cốc. Những giọt nước nhỏ rơi lấm tấm quanh chiếc cốc."
+    },
+    "two-of-cups": {
+      "keywords": {
+        "upright": [
+          "kết nối hai chiều",
+          "đồng điệu",
+          "hoà hợp",
+          "tôn trọng lẫn nhau",
+          "hợp tác",
+          "gắn bó"
+        ],
+        "reversed": [
+          "lệch nhịp",
+          "mất cân bằng cho nhận",
+          "hiểu lầm",
+          "xa cách",
+          "cần yêu thương bản thân"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một sự kết nối hai chiều, khi hai bên nhìn thấy nhau, tôn trọng nhau và sẵn lòng cùng bước. Mối gắn kết ấy có thể là tình cảm, tình bạn hay một sự hợp tác, miễn là có sự đồng điệu và cho nhận cân bằng. Năng lượng của lá nhấn mạnh việc lắng nghe và trao đi chân thành, để điều chung được xây trên sự tin cậy thay vì kỳ vọng một phía.",
+        "reversed": "Ở chiều ngược, sự hoà hợp của lá có thể đang lệch nhịp: một bên cho nhiều hơn nhận, hoặc những hiểu lầm nhỏ dần tạo khoảng cách. Lá cũng có thể phản ánh việc người hỏi tìm sự trọn vẹn ở người khác mà quên kết nối với chính mình. Đây là lúc trò chuyện thẳng thắn, nhìn lại điều mỗi bên thực sự cần và bắt đầu từ sự tôn trọng chính bản thân."
+      },
+      "imagery": "Hai nhân vật đứng đối diện nhau, đầu đội vòng hoa, mỗi người cầm một chiếc cốc, như đang nâng cốc hẹn ước với nhau. Phía trên hai chiếc cốc là cây trượng có hai con rắn quấn quanh, trên đỉnh là đầu sư tử mang đôi cánh lớn dang rộng. Phía sau là vùng đồi xanh thoai thoải với một ngôi nhà nhỏ nằm trên sườn đồi."
+    },
+    "three-of-cups": {
+      "keywords": {
+        "upright": [
+          "ăn mừng",
+          "tình bạn",
+          "niềm vui chung",
+          "cộng đồng",
+          "đoàn tụ",
+          "sẻ chia"
+        ],
+        "reversed": [
+          "vui chơi quá đà",
+          "thị phi",
+          "lạc lõng giữa nhóm",
+          "xa cách bạn bè",
+          "gắn kết bị xáo trộn"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý niềm vui được sẻ chia: một dịp ăn mừng, cuộc hội ngộ hay cảm giác được thuộc về một nhóm người thân thiết. Năng lượng của lá là tình bạn, sự nâng đỡ lẫn nhau và những thành quả đáng để cùng nhau ghi nhận. Mặt cần lưu ý là niềm vui dễ cuốn theo sự quá đà, nên giữ chút chừng mực để cuộc vui vẫn nhẹ nhàng và trọn vẹn.",
+        "reversed": "Ở chiều ngược, cuộc vui của lá có thể đi quá giới hạn, hoặc người hỏi cảm thấy lạc lõng, bị gạt ra ngoài một vòng tròn từng thân quen. Lá cũng có thể chỉ những lời bàn tán, sự thiếu chân thành hay một yếu tố bên ngoài làm xáo trộn sự gắn kết. Đây là lúc nhìn lại những mối quan hệ thực sự nuôi dưỡng mình và dành năng lượng cho chúng một cách có chọn lọc."
+      },
+      "imagery": "Ba nhân vật trong trang phục dài nhiều màu đứng quây thành vòng tròn, cùng nâng cao ba chiếc cốc vàng như đang chúc mừng nhau. Nhân vật ở giữa khoác áo choàng đỏ, quay lưng về phía người xem; nhân vật bên trái mặc áo trắng, nhân vật bên phải mặc áo cam nâu với váy trắng. Dáng người uyển chuyển như đang nhảy múa. Hai bên là bụi cây trĩu quả chín, dưới đất có chùm nho và một quả bí lớn, phía trên là bầu trời xanh nhạt."
+    },
+    "four-of-cups": {
+      "keywords": {
+        "upright": [
+          "thờ ơ",
+          "trầm ngâm",
+          "chán nản",
+          "thu mình",
+          "bỏ lỡ cơ hội",
+          "nhìn vào bên trong"
+        ],
+        "reversed": [
+          "tỉnh ra",
+          "đón nhận cơ hội mới",
+          "thoát khỏi trì trệ",
+          "động lực trở lại",
+          "rút lui sâu hơn"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một giai đoạn trầm ngâm, khi người hỏi cảm thấy chán nản hoặc chưa hài lòng với những gì đang có. Việc lùi lại để nhìn vào bên trong có thể cần thiết, giúp nhận ra điều mình thật sự muốn. Mặt cần lưu ý là sự thờ ơ: khi chỉ chăm chăm vào điều thiếu sót, người hỏi dễ bỏ qua một lời mời hay một cơ hội đang được đưa đến ngay bên cạnh.",
+        "reversed": "Ở chiều ngược, lá có thể cho thấy người hỏi đang dần thoát khỏi trạng thái trì trệ, sẵn lòng nhìn lên và đón nhận điều mới. Cũng có khi năng lượng hướng vào trong mạnh hơn, khiến người hỏi khép mình lâu hơn mức cần thiết. Dù theo hướng nào, đây là lúc tự hỏi điều gì đang thực sự khiến mình không hài lòng và mở lòng với một khả năng khác."
+      },
+      "imagery": "Một người trẻ ngồi dưới gốc cây trên bãi cỏ, hai tay khoanh trước ngực, mắt nhìn xuống ba chiếc cốc đặt thành hàng trước mặt. Từ một đám mây bên cạnh, một bàn tay vươn ra đưa tới chiếc cốc thứ tư. Nét mặt nhân vật trầm tư, có phần không vui. Phía sau là ngọn đồi xanh trải dài."
+    },
+    "five-of-cups": {
+      "keywords": {
+        "upright": [
+          "mất mát",
+          "tiếc nuối",
+          "thất vọng",
+          "đau buồn",
+          "chú tâm vào điều đã mất",
+          "vẫn còn điều ở lại"
+        ],
+        "reversed": [
+          "chấp nhận",
+          "buông bỏ",
+          "chữa lành",
+          "bước tiếp",
+          "mắc kẹt trong tiếc nuối"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý cảm giác mất mát hoặc thất vọng, khi một điều người hỏi kỳ vọng không diễn ra như mong muốn. Nỗi buồn ấy là thật và cần được thừa nhận, không cần vội gạt đi. Mặt cần lưu ý là việc chỉ nhìn vào những gì đã đổ vỡ có thể che khuất những điều vẫn còn nguyên vẹn phía sau, những nguồn lực và mối gắn bó vẫn có thể nâng đỡ người hỏi.",
+        "reversed": "Ở chiều ngược, lá có thể cho thấy người hỏi đang dần chấp nhận điều đã qua, bắt đầu tha thứ cho mình và cho hoàn cảnh để bước tiếp. Cũng có khi nỗi tiếc nuối bị giữ kín quá lâu, khiến người hỏi mắc kẹt mà không nói ra. Đây là lúc cho phép bản thân buồn một cách trọn vẹn, rồi nhẹ nhàng quay lại nhìn những gì vẫn còn ở bên mình."
+      },
+      "imagery": "Một nhân vật trùm áo choàng đen dài, đầu cúi xuống, nhìn ba chiếc cốc đổ nghiêng trên mặt đất với chất lỏng tràn ra. Phía sau lưng nhân vật vẫn còn hai chiếc cốc đứng thẳng. Phía sau là một dòng sông xanh; bên trái hình, bên kia sông là một toà tháp đá nhỏ giữa hàng cây, bên phải hình là cây cầu đá có vòm bắc qua sông. Bầu trời một màu xám nhạt."
+    },
+    "six-of-cups": {
+      "keywords": {
+        "upright": [
+          "hoài niệm",
+          "kỷ niệm tuổi thơ",
+          "sự hồn nhiên",
+          "lòng tốt",
+          "niềm vui giản dị",
+          "kết nối lại với quá khứ"
+        ],
+        "reversed": [
+          "sống mãi trong quá khứ",
+          "lý tưởng hoá điều đã qua",
+          "ngại trưởng thành",
+          "hướng về phía trước",
+          "rời vùng quen thuộc"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý những ký ức êm đềm, sự hồn nhiên và niềm vui giản dị có gốc rễ từ quá khứ. Đó có thể là một người cũ quay lại, một nơi chốn thân quen hay đơn giản là cảm giác được trao và nhận lòng tốt không toan tính. Mặt cần lưu ý là hoài niệm dễ khiến người hỏi tô đẹp điều đã qua, nên hãy để ký ức nuôi dưỡng hiện tại thay vì thay thế nó.",
+        "reversed": "Ở chiều ngược, lá có thể cho thấy người hỏi đang bám vào quá khứ, lấy những gì đã qua làm thước đo cho mọi thứ hiện tại. Cũng có khi lá gợi ý điều ngược lại: thời điểm rời khỏi vùng quen thuộc, khép lại một chương cũ để trưởng thành hơn. Đây là lúc giữ lại bài học và sự ấm áp từ ký ức, đồng thời mạnh dạn hướng ánh nhìn về phía trước."
+      },
+      "imagery": "Trong một khoảng sân cũ có toà tháp đá và những ngôi nhà mái xám, một đứa trẻ trùm khăn đỏ cúi xuống trao cho đứa trẻ nhỏ hơn một chiếc cốc cắm lá xanh và một bông hoa trắng. Quanh hai đứa trẻ là năm chiếc cốc khác cũng cắm hoa trắng: bốn chiếc xếp hàng ở tiền cảnh, một chiếc đặt trên bệ đá. Phía sau bên trái, một bóng người cầm giáo đang bước đi xa dần. Bầu trời phía trên màu xanh nhạt."
+    },
+    "seven-of-cups": {
+      "keywords": {
+        "upright": [
+          "nhiều lựa chọn",
+          "ảo tưởng",
+          "mơ mộng",
+          "trí tưởng tượng",
+          "thiếu tập trung",
+          "mơ hồ"
+        ],
+        "reversed": [
+          "sáng tỏ",
+          "ra quyết định",
+          "trở về thực tế",
+          "vỡ mộng",
+          "choáng ngợp vì lựa chọn"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý người hỏi đang đứng trước nhiều khả năng cùng lúc, mỗi khả năng đều có sức hấp dẫn riêng. Trí tưởng tượng lúc này rất phong phú, có thể mở ra ý tưởng mới nếu được dẫn dắt đúng hướng. Mặt cần lưu ý là ranh giới giữa mong ước và thực tế dễ bị nhoè đi, nên cần phân biệt điều thật sự khả thi với những gì chỉ đẹp trong suy nghĩ.",
+        "reversed": "Ở chiều ngược, lá có thể cho thấy màn sương đang tan dần: người hỏi nhìn rõ hơn điều mình muốn và sẵn sàng chọn một hướng đi cụ thể. Cũng có khi số lựa chọn quá nhiều khiến người hỏi choáng ngợp, hoặc một hình ảnh từng ấp ủ hoá ra không như tưởng tượng. Đây là lúc quay về với giá trị cốt lõi của mình và chọn một bước thực tế để bắt đầu."
+      },
+      "imagery": "Một nhân vật in bóng tối, quay lưng về phía người xem, đứng trước bảy chiếc cốc lơ lửng giữa những đám mây. Mỗi chiếc cốc chứa một hình ảnh khác nhau: một gương mặt, một hình người phủ khăn toả sáng, một con rắn, một toà lâu đài, một đống châu báu, một vòng nguyệt quế và một con rồng."
+    },
+    "eight-of-cups": {
+      "keywords": {
+        "upright": [
+          "rời đi",
+          "buông bỏ",
+          "tìm ý nghĩa sâu hơn",
+          "vỡ mộng",
+          "hành trình nội tâm",
+          "can đảm bước tiếp"
+        ],
+        "reversed": [
+          "sợ thay đổi",
+          "níu giữ",
+          "dậm chân tại chỗ",
+          "lang thang không định hướng",
+          "né tránh"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý thời điểm người hỏi rời xa một điều từng gắn bó vì nó không còn mang lại sự thoả mãn thực sự. Quyết định ấy thường không dễ dàng, bởi những gì để lại phía sau vẫn có giá trị nhất định. Năng lượng của lá là can đảm đi tìm ý nghĩa sâu hơn, chấp nhận một khoảng trống tạm thời để lắng nghe điều trái tim mình thật sự cần.",
+        "reversed": "Ở chiều ngược, lá có thể cho thấy người hỏi biết mình cần thay đổi nhưng vẫn níu giữ vì sợ mất đi sự quen thuộc. Cũng có khi việc rời đi diễn ra quá vội, giống như chạy trốn hơn là tìm kiếm, khiến người hỏi lang thang mà chưa rõ mình hướng về đâu. Đây là lúc thành thật với cảm nhận của mình và chọn rời đi hay ở lại dựa trên điều thật sự quan trọng."
+      },
+      "imagery": "Một nhân vật mặc áo choàng đỏ, tay chống gậy, quay lưng bước về phía những ngọn núi đá. Ở tiền cảnh, tám chiếc cốc xếp chồng thành hai tầng, năm chiếc bên dưới và ba chiếc bên trên, chừa lại một khoảng trống. Trên bầu trời tối, vầng trăng mang gương mặt trầm tư nhìn xuống, bên dưới là một dải nước."
+    },
+    "nine-of-cups": {
+      "keywords": {
+        "upright": [
+          "điều ước thành hiện thực",
+          "mãn nguyện",
+          "hài lòng",
+          "biết ơn",
+          "đủ đầy",
+          "tự mãn"
+        ],
+        "reversed": [
+          "chưa thoả mãn",
+          "kỳ vọng không thành",
+          "chạy theo vật chất",
+          "hạnh phúc bên trong",
+          "mong cầu quá mức"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý cảm giác mãn nguyện, khi một mong muốn của người hỏi dần thành hình và cuộc sống có nhiều điều đáng để hài lòng. Đây là năng lượng của sự đủ đầy, tận hưởng thành quả và biết ơn những gì mình đang có. Mặt cần lưu ý là sự tự mãn hoặc hưởng thụ quá đà, nên giữ sự khiêm nhường để niềm vui vẫn bền và có chiều sâu.",
+        "reversed": "Ở chiều ngược, lá có thể cho thấy một mong muốn chưa thành như kỳ vọng, hoặc người hỏi có được điều mình muốn nhưng vẫn thấy thiếu. Đôi khi sự thoả mãn bị gắn quá chặt với vật chất hay sự công nhận từ bên ngoài. Đây là lúc tự hỏi điều gì thật sự khiến mình thấy đủ, và nuôi dưỡng niềm vui từ bên trong thay vì đợi mọi thứ hoàn hảo."
+      },
+      "imagery": "Một nhân vật ngồi trên chiếc ghế dài bằng gỗ, hai tay khoanh trước ngực, đầu đội mũ đỏ, gương mặt tươi tắn và mãn nguyện. Phía sau là một chiếc bàn dài uốn cong, phủ khăn màu xanh, trên đó chín chiếc cốc vàng xếp thành hình vòng cung. Nền phía sau là một màu vàng trải đều."
+    },
+    "ten-of-cups": {
+      "keywords": {
+        "upright": [
+          "hạnh phúc trọn vẹn",
+          "hoà thuận",
+          "mái ấm",
+          "gắn kết bền chặt",
+          "cảm giác thuộc về",
+          "bình yên"
+        ],
+        "reversed": [
+          "bất hoà",
+          "kỳ vọng quá hoàn hảo",
+          "xa cách trong gắn bó",
+          "giá trị lệch nhau",
+          "thiếu kết nối"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một trạng thái hạnh phúc trọn vẹn về mặt cảm xúc, khi người hỏi cảm thấy bình yên và được thuộc về giữa những người thân thuộc. Năng lượng của lá là sự hoà thuận, gắn kết lâu dài và những giá trị được cùng nhau vun đắp. Mặt cần lưu ý là hình ảnh lý tưởng ấy cần được nuôi dưỡng từng ngày, không phải là một đích đến hoàn hảo và cố định.",
+        "reversed": "Ở chiều ngược, lá có thể cho thấy sự hoà hợp đang bị xáo trộn, những giá trị hoặc mong muốn của mọi người không còn cùng hướng. Cũng có khi người hỏi đặt kỳ vọng quá cao vào một hình mẫu hạnh phúc hoàn hảo, rồi thất vọng vì thực tế không giống thế. Đây là lúc trò chuyện cởi mở, chấp nhận sự không hoàn hảo và cùng nhau xây lại kết nối từ những điều nhỏ."
+      },
+      "imagery": "Hai nhân vật trưởng thành đứng ôm vai nhau, mỗi người giơ một cánh tay về phía bầu trời, nơi mười chiếc cốc vàng xếp thành vòng cung trên một dải cầu vồng. Bên cạnh, hai đứa trẻ nắm tay nhau nhảy múa. Phía xa là một ngôi nhà nhỏ giữa hàng cây xanh trên đồi, một dòng sông uốn quanh, bầu trời xanh trong."
+    },
+    "page-of-cups": {
+      "keywords": {
+        "upright": [
+          "tò mò",
+          "nhạy cảm",
+          "trực giác",
+          "ý tưởng sáng tạo",
+          "tin vui nhỏ",
+          "cởi mở cảm xúc"
+        ],
+        "reversed": [
+          "non nớt cảm xúc",
+          "tắc nghẽn sáng tạo",
+          "mơ mộng thoát ly",
+          "dễ tổn thương",
+          "nghi ngờ trực giác"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một làn gió cảm xúc mới: một ý tưởng sáng tạo bất ngờ, một tin vui nhỏ hay một trực giác muốn được lắng nghe. Năng lượng của lá là sự tò mò, nhạy cảm và sẵn lòng nhìn thế giới bằng ánh mắt trong trẻo. Lá cũng có thể chỉ một người mang phẩm chất mơ mộng, chân thành. Mặt cần lưu ý là sự non nớt, khi cảm xúc chưa được đặt trên một nền tảng vững vàng.",
+        "reversed": "Ở chiều ngược, năng lượng của lá có thể bị chặn lại: ý tưởng có đó nhưng chưa thành hình, hoặc người hỏi ngại bộc lộ cảm xúc vì sợ bị đánh giá. Cũng có khi sự nhạy cảm trở nên thái quá, dẫn đến mơ mộng để né tránh thực tế hay dễ tổn thương vì chuyện nhỏ. Đây là lúc tin lại vào trực giác và nuôi dưỡng phần sáng tạo của mình bằng những bước nhỏ, đều đặn."
+      },
+      "imagery": "Một người trẻ mặc áo chẽn xanh in hoa, đầu đội mũ có dải khăn mềm rủ xuống, đứng trên bờ biển. Một tay cầm chiếc cốc vàng, từ trong cốc một chú cá nhỏ ngoi đầu lên, và nhân vật nhìn nó chăm chú. Tay còn lại đặt ở hông. Phía sau là mặt biển với những con sóng nhấp nhô."
+    },
+    "knight-of-cups": {
+      "keywords": {
+        "upright": [
+          "lãng mạn",
+          "theo tiếng gọi trái tim",
+          "lời mời",
+          "trí tưởng tượng",
+          "chân thành",
+          "lý tưởng hoá"
+        ],
+        "reversed": [
+          "thất thường",
+          "hứa suông",
+          "thiếu thực tế",
+          "thao túng cảm xúc",
+          "trốn tránh trách nhiệm"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý năng lượng của việc đi theo tiếng gọi trái tim, mang đến một lời mời, một đề nghị hay một ý tưởng giàu cảm xúc. Đó là sự lãng mạn, tinh tế và trí tưởng tượng phong phú, được thể hiện một cách nhẹ nhàng. Lá cũng có thể chỉ một người mang phẩm chất ân cần, giàu lý tưởng. Mặt cần lưu ý là xu hướng lý tưởng hoá, nên cần cân nhắc cả tính thực tế.",
+        "reversed": "Ở chiều ngược, sự lãng mạn của lá có thể trở nên thất thường hoặc thiếu thực tế, với những lời hứa đẹp nhưng khó đi đến cùng. Cũng có khi cảm xúc được dùng để thuyết phục hay tác động người khác thay vì để kết nối chân thành. Đây là lúc nhìn vào hành động hơn lời nói, và đặt ước mơ của mình trên một nền tảng vững vàng hơn."
+      },
+      "imagery": "Một nhân vật mặc giáp, đội mũ giáp có gắn cánh trên đỉnh, cưỡi con ngựa màu xám nhạt đang bước chậm rãi. Nhân vật đưa thẳng một chiếc cốc vàng ra phía trước như đang trao tặng. Áo khoác ngoài in hình những con cá đỏ, gót chân cũng gắn cánh. Phía trước là một dòng suối nhỏ uốn quanh, bên phải là sườn đồi đá màu nâu cam, xa xa bên trái là đồi thấp và vài hàng cây. Bầu trời xanh nhạt."
+    },
+    "queen-of-cups": {
+      "keywords": {
+        "upright": [
+          "thấu cảm",
+          "trực giác sâu sắc",
+          "nuôi dưỡng",
+          "dịu dàng",
+          "an toàn cảm xúc",
+          "bao dung"
+        ],
+        "reversed": [
+          "quá tải cảm xúc",
+          "thiếu ranh giới",
+          "bỏ quên bản thân",
+          "dễ dao động",
+          "phụ thuộc cảm xúc"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý năng lượng của sự thấu cảm và trực giác sâu sắc, khả năng lắng nghe cảm xúc của mình và của người khác một cách dịu dàng. Lá cũng có thể chỉ một người mang phẩm chất bao dung, biết tạo cảm giác an toàn cho những ai ở bên. Đây là lúc tin vào tiếng nói bên trong và chăm sóc bằng sự điềm tĩnh. Mặt cần lưu ý là dễ hấp thụ cảm xúc của người khác nếu thiếu ranh giới.",
+        "reversed": "Ở chiều ngược, sự nhạy cảm của lá có thể trở nên quá tải: người hỏi ôm lấy cảm xúc của người khác đến mức kiệt sức, hoặc quên mất nhu cầu của chính mình. Cũng có khi cảm xúc dao động mạnh, khó giữ được sự vững vàng thường ngày. Đây là lúc dựng lại ranh giới lành mạnh, dành sự dịu dàng cho bản thân trước rồi mới tiếp tục chăm sóc người khác."
+      },
+      "imagery": "Một nhân vật đội vương miện ngồi trên ngai đá sát mép biển, hai tay nâng một chiếc cốc vàng chạm trổ cầu kỳ, có nắp đậy và hai quai hình thiên thần có cánh, ánh mắt chăm chú hướng vào nó. Ngai được trang trí hình những đứa trẻ người cá và vỏ sò. Dưới chân là bãi sỏi nhiều màu, nước biển dập dềnh."
+    },
+    "king-of-cups": {
+      "keywords": {
+        "upright": [
+          "cân bằng cảm xúc",
+          "điềm tĩnh",
+          "bao dung",
+          "trưởng thành",
+          "khôn ngoan",
+          "dẫn dắt bằng sự thấu hiểu"
+        ],
+        "reversed": [
+          "kìm nén cảm xúc",
+          "thất thường",
+          "thao túng",
+          "lạnh lùng",
+          "mất kiểm soát"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý sự cân bằng giữa cảm xúc và lý trí, khả năng giữ bình tĩnh ngay cả khi xung quanh đang xao động. Lá cũng có thể chỉ một người mang phẩm chất điềm đạm, bao dung, biết lắng nghe và dẫn dắt bằng sự thấu hiểu. Năng lượng của lá nhấn mạnh sự trưởng thành về cảm xúc. Mặt cần lưu ý là sự điềm tĩnh không nên trở thành việc giấu kín cảm xúc của chính mình.",
+        "reversed": "Ở chiều ngược, sự cân bằng của lá có thể bị lung lay: cảm xúc bị kìm nén quá lâu rồi bộc phát, hoặc người hỏi trở nên lạnh lùng, xa cách để tự bảo vệ. Cũng có khi sự thấu hiểu bị dùng để tác động, chi phối người khác. Đây là lúc thừa nhận cảm xúc của mình một cách trung thực và tìm lại sự điềm tĩnh từ bên trong."
+      },
+      "imagery": "Một nhân vật đội vương miện ngồi trên chiếc ngai đá đặt giữa mặt biển gợn sóng. Bàn tay ở phía bên trái hình cầm một chiếc cốc vàng lớn, bàn tay ở phía bên phải cầm cây quyền trượng ngắn màu vàng. Nhân vật khoác áo choàng xanh ô liu cổ đỏ ngoài áo dài xanh nhạt, trên ngực đeo một mặt dây hình con cá. Phía bên phải xa xa là con thuyền buồm đỏ, phía bên trái là một con cá heo nhảy lên khỏi mặt nước."
+    },
+    "ace-of-swords": {
+      "keywords": {
+        "upright": [
+          "sáng suốt",
+          "đột phá trong suy nghĩ",
+          "sự thật rõ ràng",
+          "ý tưởng mới",
+          "quyết đoán",
+          "lời nói thẳng"
+        ],
+        "reversed": [
+          "rối trí",
+          "thông tin lệch lạc",
+          "ý tưởng chưa chín",
+          "lời nói gây tổn thương",
+          "khó đưa ra quyết định"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một khoảnh khắc đầu óc trở nên sáng rõ, khi người hỏi nhìn thấu điều trước đó còn mờ mịt và có thể gọi đúng tên vấn đề. Năng lượng của lá là sự thật, ý tưởng mới và sức mạnh của lời nói rõ ràng, giúp gạt đi những gì rối rắm để đi thẳng vào điều cốt lõi. Mặt cần lưu ý là sự sắc bén nào cũng có hai lưỡi: sự thẳng thắn phát huy tốt nhất khi đi cùng công bằng và cân nhắc cảm nhận của người nghe.",
+        "reversed": "Ở chiều ngược, sự sáng suốt của lá có thể bị che phủ bởi thông tin lẫn lộn, định kiến hoặc một ý tưởng chưa đủ chín đã vội đem ra áp dụng. Lá cũng có thể chỉ lời nói sắc quá mức cần thiết, đúng về lý nhưng làm tổn thương người khác. Đây là lúc lùi lại kiểm chứng điều mình đang tin, sắp xếp lại suy nghĩ rồi mới lên tiếng hay quyết định."
+      },
+      "imagery": "Một bàn tay vươn ra từ đám mây, nắm chặt chuôi một thanh kiếm hai lưỡi dựng thẳng, mũi kiếm lồng trong một chiếc vương miện vàng. Từ vương miện rủ xuống một cành ô liu và một tàu lá cọ. Quanh thanh kiếm lơ lửng những giọt sáng vàng nhỏ như đốm lửa. Bên dưới là những đỉnh núi đá nhọn, cằn cỗi trải dưới nền trời xám nhạt."
+    },
+    "two-of-swords": {
+      "keywords": {
+        "upright": [
+          "do dự",
+          "bế tắc",
+          "né tránh lựa chọn",
+          "giữ thế cân bằng",
+          "khép lòng",
+          "tạm hoãn xung đột"
+        ],
+        "reversed": [
+          "quá tải thông tin",
+          "bị buộc phải chọn",
+          "rối bời",
+          "sự thật lộ ra",
+          "buông thế phòng thủ"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý người hỏi đang đứng giữa hai hướng và chọn tạm thời không nhìn, không quyết, để giữ một thế cân bằng mong manh. Có thể đó là sự bình tĩnh cần thiết trước khi lựa chọn, nhưng cũng có thể là cách né tránh cảm xúc hoặc một sự thật chưa muốn đối diện. Mặt cần lưu ý là thế đứng yên này khó kéo dài; lắng nghe cả lý trí lẫn cảm nhận bên trong giúp tìm ra bước đi phù hợp.",
+        "reversed": "Ở chiều ngược, thế cân bằng gượng ép có thể không còn giữ được: thông tin dồn đến quá nhiều, áp lực từ bên ngoài buộc người hỏi phải lựa chọn khi chưa sẵn sàng. Lá cũng có thể chỉ việc dần gỡ bỏ lớp phòng thủ, nhìn thẳng vào điều trước đây cố lảng tránh. Đây là lúc chấp nhận rằng không có lựa chọn nào hoàn hảo, rồi chọn điều gần với giá trị của mình nhất."
+      },
+      "imagery": "Một nhân vật mặc áo dài trắng, mắt bịt khăn, ngồi trên chiếc ghế đá, sau lưng là mặt nước. Hai tay bắt chéo trước ngực, mỗi tay cầm một thanh kiếm dài chĩa mũi lên trời, dang rộng quá hai vai. Phía sau, mặt nước lặng có vài mỏm đá nhô lên, trên nền trời nhạt có một vầng trăng lưỡi liềm ở góc cao."
+    },
+    "three-of-swords": {
+      "keywords": {
+        "upright": [
+          "đau lòng",
+          "nỗi buồn",
+          "sự thật khó chấp nhận",
+          "thất vọng",
+          "tổn thương cảm xúc",
+          "để nước mắt rơi"
+        ],
+        "reversed": [
+          "dần nguôi ngoai",
+          "buông bỏ nỗi đau",
+          "tha thứ",
+          "nỗi buồn dai dẳng",
+          "kìm nén cảm xúc"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một nỗi đau trong lòng: thất vọng, mất mát về cảm xúc hoặc một sự thật khó nghe khiến người hỏi chạnh lòng. Lá không né tránh nỗi buồn mà gọi đúng tên nó, như một cơn mưa cần được để rơi thay vì cố ngăn lại. Mặt cần lưu ý là sự tổn thương dễ khiến suy nghĩ trở nên bi quan hơn thực tế; thừa nhận cảm xúc và cho mình thời gian là bước đầu để nhẹ lòng hơn.",
+        "reversed": "Ở chiều ngược, lá có thể chỉ giai đoạn nỗi đau bắt đầu dịu lại, người hỏi dần chấp nhận điều đã xảy ra và mở lòng với sự tha thứ. Lá cũng có thể nói về nỗi buồn bị kìm nén, cố tỏ ra ổn trong khi vết thương lòng vẫn còn âm ỉ. Đây là lúc cho phép mình cảm nhận trọn vẹn, chia sẻ với người tin cậy, để quá trình chữa lành trong lòng diễn ra tự nhiên."
+      },
+      "imagery": "Một trái tim đỏ lớn lơ lửng giữa khung hình, ba thanh kiếm xuyên qua theo ba hướng: một thanh thẳng đứng ở giữa và hai thanh chéo hai bên. Phía sau là bầu trời xám phủ mây dày, những vệt mưa xiên rơi đều khắp nền. Hình không có nhân vật hay cảnh vật nào khác, chỉ có trái tim, ba thanh kiếm, mây và mưa."
+    },
+    "four-of-swords": {
+      "keywords": {
+        "upright": [
+          "nghỉ ngơi",
+          "tạm lui một bước",
+          "tĩnh lặng",
+          "chiêm nghiệm",
+          "nạp lại năng lượng"
+        ],
+        "reversed": [
+          "bồn chồn",
+          "khó dừng lại",
+          "cạn năng lượng",
+          "trì trệ kéo dài",
+          "quay lại nhịp sống"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một khoảng lặng cần thiết, khi người hỏi nên tạm lui khỏi guồng quay để nghỉ ngơi và sắp xếp lại suy nghĩ. Sau một giai đoạn căng thẳng, sự tĩnh lặng giúp tâm trí lắng xuống, nhìn rõ hơn điều gì thật sự quan trọng. Mặt cần lưu ý là nghỉ ngơi khác với trốn tránh: khoảng dừng có ích nhất khi người hỏi dùng nó để chuẩn bị cho bước tiếp theo.",
+        "reversed": "Ở chiều ngược, lá có thể chỉ trạng thái không cho phép mình dừng lại, cứ tiếp tục gồng lên dù năng lượng đã cạn và đầu óc bồn chồn. Lá cũng có thể nói điều ngược lại: khoảng nghỉ đã kéo dài quá lâu, trở thành trì trệ, khiến việc quay lại nhịp sống thấy nặng nề. Đây là lúc lắng nghe nhịp của chính mình, nghỉ khi cần và bắt đầu lại từng bước nhỏ khi đã sẵn sàng."
+      },
+      "imagery": "Trong một không gian giống nhà nguyện, một nhân vật mặc giáp nằm duỗi thẳng trên bệ đá chạm khắc, hai tay chắp trước ngực như đang cầu nguyện. Ba thanh kiếm treo trên tường phía trên, mũi chĩa xuống; thanh thứ tư nằm ngang dọc theo thân bệ đá. Góc trên bên trái là ô cửa kính màu vẽ hình người, toàn cảnh tĩnh lặng."
+    },
+    "five-of-swords": {
+      "keywords": {
+        "upright": [
+          "xung đột",
+          "thắng mà mất",
+          "cái tôi lấn át",
+          "căng thẳng",
+          "tranh hơn thua",
+          "rạn nứt quan hệ"
+        ],
+        "reversed": [
+          "hoà giải",
+          "buông bỏ tranh chấp",
+          "nhìn lại cách hành xử",
+          "khúc mắc còn sót",
+          "bước tiếp sau mâu thuẫn"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một tình huống xung đột mà phần thắng, nếu có, đi kèm cái giá về lòng tin hoặc các mối quan hệ. Người hỏi có thể đang ở thế muốn hơn thua, hoặc chứng kiến người khác tranh phần bằng mọi cách. Mặt cần lưu ý là không phải cuộc tranh luận nào cũng đáng theo đến cùng; đôi khi biết dừng lại và tự hỏi điều mình thật sự cần mới là lựa chọn khôn ngoan.",
+        "reversed": "Ở chiều ngược, căng thẳng của lá có thể bắt đầu lắng xuống, mở ra khả năng hoà giải hoặc ít nhất là buông bỏ một cuộc tranh chấp không còn ý nghĩa. Lá cũng có thể chỉ những khúc mắc vẫn còn âm ỉ, sự hối tiếc về cách mình đã cư xử hoặc cảm giác chưa nguôi về phần thiệt. Đây là lúc nhìn lại bài học từ mâu thuẫn, chọn sự bình yên thay vì phải đúng bằng mọi giá."
+      },
+      "imagery": "Ở tiền cảnh, một nhân vật tóc đỏ mặc áo xanh lá tay áo đỏ đứng ngoảnh nhìn theo hai người đang bỏ đi, nét mặt tự mãn. Hai thanh kiếm dựng tựa vào vai ở phía bên phải hình, bàn tay phía bên trái hình cầm thanh thứ ba chĩa mũi xuống đất. Hai thanh kiếm khác nằm trên mặt đất. Phía xa, hai nhân vật quay lưng bước về phía mặt nước. Bầu trời xanh phủ những dải mây xám rách nham nhở như bị gió xé."
+    },
+    "six-of-swords": {
+      "keywords": {
+        "upright": [
+          "chuyển tiếp",
+          "rời xa khó khăn",
+          "hướng về bình yên",
+          "thay đổi từ từ",
+          "bước sang giai đoạn mới"
+        ],
+        "reversed": [
+          "níu kéo điều cũ",
+          "ngại thay đổi",
+          "hành trang nặng nề",
+          "việc chưa khép lại",
+          "chần chừ chưa bước"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một giai đoạn chuyển tiếp, khi người hỏi đang dần rời xa những khó khăn để hướng tới một nơi bình lặng hơn. Sự thay đổi có thể không ồn ào hay nhanh chóng, nhưng mỗi bước đều đưa mọi thứ về phía nhẹ nhõm hơn, đôi khi đi cùng một chuyến đi hay sự đổi khác về nơi chốn. Mặt cần lưu ý là nỗi buồn cũ có thể vẫn theo cùng một đoạn đường; chấp nhận điều đó giúp hành trình bớt nặng nề.",
+        "reversed": "Ở chiều ngược, lá có thể chỉ việc người hỏi muốn bước sang trang mới nhưng còn níu kéo điều cũ, hoặc mang theo quá nhiều hành trang cảm xúc chưa được gỡ bỏ. Quá trình chuyển tiếp vì thế chậm lại, như con thuyền gặp dòng nước ngược. Đây là lúc nhận diện điều gì cần khép lại trước khi đi tiếp, rồi nhẹ nhàng đặt xuống những gì không còn cần mang theo."
+      },
+      "imagery": "Một người lái đò đứng ở đuôi chiếc thuyền nhỏ, dùng sào đẩy thuyền rẽ nước sang bờ bên kia. Trong thuyền có một nhân vật trùm áo choàng ngồi cúi đầu và một đứa trẻ ngồi sát bên. Sáu thanh kiếm cắm thẳng đứng ở mũi thuyền. Mặt nước một bên gợn sóng, một bên phẳng lặng; bờ xa thấp thoáng hàng cây và đồi thấp dưới nền trời nhạt."
+    },
+    "seven-of-swords": {
+      "keywords": {
+        "upright": [
+          "mưu tính",
+          "hành động một mình",
+          "lén lút",
+          "chiến lược",
+          "thiếu minh bạch",
+          "đi đường tắt"
+        ],
+        "reversed": [
+          "thú nhận",
+          "lương tâm lên tiếng",
+          "kế hoạch bị lộ",
+          "tự lừa mình",
+          "đổi cách làm"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một tình huống cần đến sự khéo léo và chiến lược, khi người hỏi có thể chọn đi đường riêng thay vì đối đầu trực diện. Lá cũng thường nhắc đến những điều chưa minh bạch: một kế hoạch giấu kín, một lối đi tắt lén lút, hoặc cảm giác có ai đó không hoàn toàn thẳng thắn. Mặt cần lưu ý là khôn khéo khác với gian dối; cách làm nào cũng nên được cân nhắc dưới ánh sáng của sự trung thực.",
+        "reversed": "Ở chiều ngược, những điều được giấu kín có thể dần lộ ra, hoặc lương tâm thôi thúc người hỏi nói thật và sửa lại một cách làm chưa đàng hoàng. Lá cũng có thể chỉ sự tự lừa mình, khi người hỏi biện minh cho một lựa chọn mà trong lòng biết là chưa ổn. Đây là lúc nhìn thẳng vào động cơ của mình và chọn con đường minh bạch hơn, dù có vẻ chậm hơn."
+      },
+      "imagery": "Một nhân vật nhón chân rời khỏi khu trại, ôm năm thanh kiếm trong tay và ngoái đầu nhìn lại phía sau với vẻ mặt đắc ý. Hai thanh kiếm khác vẫn cắm trên mặt đất sau lưng. Ở phía xa là mấy chiếc lều cắm cờ đuôi nheo, gần đó có vài bóng người nhỏ. Toàn cảnh đặt trên nền trời màu vàng."
+    },
+    "eight-of-swords": {
+      "keywords": {
+        "upright": [
+          "cảm giác mắc kẹt",
+          "tự giới hạn",
+          "nỗi sợ trói buộc",
+          "bất lực",
+          "thiếu góc nhìn",
+          "suy nghĩ tiêu cực"
+        ],
+        "reversed": [
+          "thoát khỏi bế tắc",
+          "buông niềm tin giới hạn",
+          "nhìn thấy lối ra",
+          "tự giải phóng",
+          "nỗi sợ siết chặt hơn"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý cảm giác bị mắc kẹt, như thể mọi lối đi đều bị chặn và người hỏi không còn quyền lựa chọn. Thế nhưng phần lớn sự trói buộc ấy đến từ cách nhìn: nỗi sợ, suy nghĩ tiêu cực hoặc những niềm tin cũ về giới hạn của bản thân. Mặt cần lưu ý là cảm giác bất lực dễ khiến người hỏi đứng yên chờ đợi; chỉ cần đổi góc nhìn một chút, lối ra có thể gần hơn mình tưởng.",
+        "reversed": "Ở chiều ngược, lá có thể chỉ thời điểm người hỏi bắt đầu tháo gỡ những giới hạn tự đặt ra, nhìn thấy các lựa chọn trước đây bị nỗi sợ che khuất. Đôi khi chiều ngược lại cho thấy nỗi sợ đang siết chặt hơn, khiến suy nghĩ cứ xoay vòng quanh ý nghĩ không có lối thoát. Đây là lúc tách điều có thật khỏi điều chỉ là nỗi lo, rồi chọn một hành động nhỏ để lấy lại cảm giác chủ động."
+      },
+      "imagery": "Một nhân vật mặc áo đỏ đứng giữa vùng đất trũng đọng nước, mắt bịt khăn, thân và hai cánh tay bị quấn bằng những dải vải. Tám thanh kiếm cắm xuống đất quanh nhân vật như một hàng rào thưa, để lại khoảng trống phía trước. Xa phía sau, trên một mỏm đá cao là toà lâu đài, bầu trời xám nhạt."
+    },
+    "nine-of-swords": {
+      "keywords": {
+        "upright": [
+          "lo âu",
+          "trằn trọc trong đêm",
+          "nghĩ quá nhiều",
+          "nỗi sợ phóng đại",
+          "căng thẳng tinh thần",
+          "tự trách"
+        ],
+        "reversed": [
+          "dần nhẹ lòng",
+          "đối diện nỗi sợ",
+          "tìm sự sẻ chia",
+          "lo âu giấu kín",
+          "thoát vòng suy nghĩ"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý những lo âu chiếm lấy tâm trí, khi người hỏi trằn trọc với các suy nghĩ xoay vòng, tự trách hoặc hình dung điều tồi tệ nhất. Nỗi sợ trong lá thường lớn hơn thực tế, vì nó được nuôi bằng sự im lặng và những đêm dài một mình. Mặt cần lưu ý là gánh nặng tinh thần thường nhẹ đi khi được nói ra; tìm đến người tin cậy để chia sẻ là bước đầu để nhìn mọi việc rõ hơn.",
+        "reversed": "Ở chiều ngược, lá có thể chỉ thời điểm cơn lo âu bắt đầu dịu xuống, người hỏi dám đối diện điều mình sợ và nhận ra nhiều điều không tệ như đã nghĩ. Lá cũng có thể nói về nỗi bất an bị giấu kín, cố tỏ ra bình thường trong khi bên trong vẫn nặng nề. Đây là lúc đặt những lo lắng thành lời, tìm sự sẻ chia và hỗ trợ phù hợp thay vì gánh một mình."
+      },
+      "imagery": "Một nhân vật mặc áo ngủ trắng ngồi bật dậy trên giường, hai tay ôm lấy mặt. Chín thanh kiếm nằm ngang song song, xếp chồng từ trên xuống trên nền tường đen phía sau. Tấm chăn phủ ngang chân có hoa văn ô vuông xen kẽ những bông hồng và các ký hiệu chiêm tinh. Mặt bên của chiếc giường gỗ có hình chạm khắc."
+    },
+    "ten-of-swords": {
+      "keywords": {
+        "upright": [
+          "kết thúc một giai đoạn",
+          "chạm đáy",
+          "mệt mỏi tinh thần",
+          "buông bỏ",
+          "điều tệ nhất đã qua",
+          "cảm giác bị phụ lòng"
+        ],
+        "reversed": [
+          "dần đứng dậy",
+          "hồi lại sau đổ vỡ",
+          "chống lại sự kết thúc",
+          "níu giữ điều đã hết",
+          "bài học từ đổ vỡ"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý điểm kết thúc của một giai đoạn khó khăn, khi người hỏi cảm thấy mọi thứ đã chạm đáy và không còn gì để níu giữ. Đó có thể là cảm giác mệt mỏi, bị phụ lòng hoặc buộc phải chấp nhận một điều đã khép lại. Dù nặng nề, lá cũng mang ý rằng phần tệ nhất có lẽ đã qua; khi không còn gì để mất, một khởi đầu mới có thể dần ló dạng.",
+        "reversed": "Ở chiều ngược, lá có thể chỉ quá trình người hỏi từ từ đứng dậy sau một cú sốc tinh thần, nhặt nhạnh bài học và lấy lại sức. Lá cũng có thể nói về sự cố níu giữ một điều đã thật sự kết thúc, khiến nỗi đau kéo dài hơn cần thiết. Đây là lúc chấp nhận điểm khép lại, cho mình thời gian hồi lại và mở lòng với khả năng phía sau đó vẫn còn khoảng trời mới."
+      },
+      "imagery": "Một nhân vật nằm úp trên bờ đất ven mặt nước, tấm vải đỏ phủ phần thân dưới và trải rộng ra nền đất, mười thanh kiếm cắm dựng thành hàng trên lưng. Phần lớn bầu trời đen thẫm, sát đường chân trời là một dải vàng sáng. Mặt nước xanh phía sau phẳng lặng, bên kia mặt nước là dãy đồi thấp màu xanh nhạt."
+    },
+    "page-of-swords": {
+      "keywords": {
+        "upright": [
+          "tò mò",
+          "ham học hỏi",
+          "ý tưởng mới",
+          "nhanh nhạy",
+          "cảnh giác",
+          "lời nói vội"
+        ],
+        "reversed": [
+          "nói nhiều làm ít",
+          "thiếu tập trung",
+          "buôn chuyện",
+          "phản ứng vội",
+          "phòng thủ quá mức"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý năng lượng của sự tò mò và tư duy nhanh nhạy, khi người hỏi háo hức tìm hiểu, đặt câu hỏi và thử nghiệm những ý tưởng mới. Lá cũng có thể chỉ một người mang phẩm chất lanh lợi, thẳng thắn, luôn quan sát mọi việc xung quanh. Mặt cần lưu ý là sự nhanh nhảu dễ thành nói trước nghĩ sau; ý tưởng phát huy tốt nhất khi được kiểm chứng và đi kèm hành động cụ thể.",
+        "reversed": "Ở chiều ngược, sự nhanh nhạy của lá có thể tản mát thành thiếu tập trung, nói nhiều mà làm ít hoặc vội phản ứng khi chưa nắm đủ thông tin. Lá cũng có thể chỉ thói quen phòng thủ, nghi ngại hoặc những lời bàn tán khiến không khí xung quanh căng thẳng. Đây là lúc chậm lại để lắng nghe, chọn lọc lời nói và dồn sự tò mò vào một hướng rõ ràng."
+      },
+      "imagery": "Một nhân vật trẻ đứng trên vùng đất gồ ghề, hai tay nâng thanh kiếm dựng thẳng, ánh mắt nhìn sang một bên như đang dò xét. Gió thổi mạnh làm tóc bay, mây cuộn thành từng đám trên bầu trời và hàng cây ở xa nghiêng ngả. Một đàn chim nhỏ bay cao trên nền trời."
+    },
+    "knight-of-swords": {
+      "keywords": {
+        "upright": [
+          "quyết liệt",
+          "hành động nhanh",
+          "tham vọng",
+          "thẳng thắn",
+          "theo đuổi mục tiêu",
+          "nóng vội"
+        ],
+        "reversed": [
+          "liều lĩnh",
+          "thiếu định hướng",
+          "lời nói gay gắt",
+          "hấp tấp",
+          "hụt hơi giữa chừng"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một luồng năng lượng mạnh mẽ, quyết liệt, khi người hỏi lao về phía mục tiêu với tốc độ và niềm tin vào lý lẽ của mình. Lá cũng có thể chỉ một người mang phẩm chất thẳng thắn, dám nghĩ dám làm, sẵn sàng bảo vệ điều mình cho là đúng. Mặt cần lưu ý là tốc độ dễ đi kèm nóng vội; nhìn quanh trước khi xông lên giúp tránh làm tổn thương người khác hoặc bỏ sót điều quan trọng.",
+        "reversed": "Ở chiều ngược, sự quyết liệt của lá có thể biến thành hấp tấp, hành động trước khi có kế hoạch hoặc dùng lời lẽ gay gắt để áp đảo người khác. Lá cũng có thể chỉ năng lượng bị phân tán, khởi đầu nhiều việc rồi hụt hơi giữa chừng. Đây là lúc giữ nhịp chậm lại, xác định rõ mình đang hướng tới đâu rồi dồn sức một cách có chủ đích."
+      },
+      "imagery": "Một nhân vật mặc giáp cưỡi con ngựa trắng phi nước đại, tay giơ cao thanh kiếm như đang lao về phía trước. Gió thổi mạnh làm áo choàng và bờm ngựa tung bay, những đám mây bị xé thành từng mảng trên trời. Hàng cây phía xa nghiêng hẳn theo chiều gió, vài con chim bay tán loạn trên cao."
+    },
+    "queen-of-swords": {
+      "keywords": {
+        "upright": [
+          "sáng suốt",
+          "độc lập",
+          "thẳng thắn",
+          "ranh giới rõ ràng",
+          "khách quan",
+          "từng trải"
+        ],
+        "reversed": [
+          "lạnh lùng",
+          "phán xét gay gắt",
+          "cay đắng",
+          "cảm xúc che lý trí",
+          "khép lòng"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý sự sáng suốt và độc lập trong suy nghĩ, khi người hỏi nhìn vấn đề một cách khách quan, nói thẳng điều cần nói và giữ ranh giới rõ ràng. Lá cũng có thể chỉ một người mang phẩm chất tinh tường, từng trải qua khó khăn nên thấu hiểu và không dễ bị đánh lừa. Mặt cần lưu ý là sự rạch ròi dễ bị cảm nhận như lạnh lùng; thêm một chút mềm mỏng giúp sự thật được đón nhận dễ hơn.",
+        "reversed": "Ở chiều ngược, sự sắc sảo của lá có thể trở thành gay gắt, phán xét hoặc dùng lời lẽ làm tổn thương thay vì làm sáng tỏ. Lá cũng có thể chỉ những tổn thương cũ khiến người hỏi khép lòng, cay đắng, hoặc để cảm xúc che mờ sự công tâm vốn có. Đây là lúc giữ sự rõ ràng nhưng mở thêm chỗ cho lòng trắc ẩn, với người khác và với chính mình."
+      },
+      "imagery": "Một nhân vật đội vương miện vàng kết hình bướm ngồi nghiêng trên ngai cao, mặt hướng sang phải. Bàn tay ở gần giữa hình cầm chuôi thanh kiếm dựng thẳng, bàn tay còn lại giơ ra phía trước, lòng bàn tay mở như đang ra hiệu. Thành ngai chạm đầu một thiên thần nhỏ có cánh. Mây dày dâng ngang tầm ngai, góc dưới bên trái có hàng cây sẫm màu, một con chim bay cao trên bầu trời xanh."
+    },
+    "king-of-swords": {
+      "keywords": {
+        "upright": [
+          "tư duy rõ ràng",
+          "công tâm",
+          "uy tín trí tuệ",
+          "nguyên tắc",
+          "lý trí dẫn dắt",
+          "chuẩn mực đạo đức"
+        ],
+        "reversed": [
+          "lạm dụng quyền lực",
+          "cứng nhắc",
+          "thao túng",
+          "lý lẽ thiếu tình người",
+          "độc đoán"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý năng lượng của lý trí, sự công tâm và tư duy rõ ràng, khi người hỏi cần đưa ra quyết định dựa trên nguyên tắc và sự thật hơn là cảm xúc nhất thời. Lá cũng có thể chỉ một người mang phẩm chất chín chắn, có uy tín về hiểu biết, nói ít nhưng có sức nặng. Mặt cần lưu ý là sự khách quan có thể trở nên xa cách; một quyết định công bằng vẫn cần đặt mình vào vị trí của người chịu ảnh hưởng.",
+        "reversed": "Ở chiều ngược, sức mạnh trí tuệ của lá có thể bị dùng sai: cứng nhắc, độc đoán hoặc dùng lý lẽ để thao túng, áp đặt người khác. Lá cũng có thể chỉ việc người hỏi quá dựa vào phân tích đến mức gạt bỏ trực giác và tình người. Đây là lúc tự hỏi xem hiểu biết và tiếng nói của mình đang phục vụ sự thật và lẽ phải, hay chỉ để giữ thế thắng."
+      },
+      "imagery": "Một nhân vật đội vương miện vàng, khăn trùm đầu đỏ, ngồi thẳng trên chiếc ngai cao, mặt nhìn thẳng ra phía trước. Bàn tay phía bên trái hình cầm thanh kiếm tuốt trần dựng đứng, hơi nghiêng ra ngoài; tay kia đặt trên đùi. Nhân vật mặc áo dài xanh nhạt, khoác áo choàng tím. Lưng ngai chạm hình bướm và trăng lưỡi liềm. Phía sau là hàng cây thấp và những đám mây trắng, hai con chim nhỏ bay trên bầu trời xanh."
+    },
+    "ace-of-pentacles": {
+      "keywords": {
+        "upright": [
+          "cơ hội mới",
+          "nền tảng vững",
+          "hạt giống thịnh vượng",
+          "khởi đầu thực tế",
+          "hiện thực hoá ý tưởng"
+        ],
+        "reversed": [
+          "bỏ lỡ cơ hội",
+          "thiếu kế hoạch",
+          "khởi đầu chậm trễ",
+          "bất an về nền tảng",
+          "quá chú trọng vật chất"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một cơ hội mới trong những việc thực tế, như một hạt giống được trao tận tay và có thể lớn thành điều vững vàng nếu được chăm sóc. Năng lượng của lá là sự ổn định, cảm giác an tâm và khả năng biến một ý tưởng thành điều cụ thể, chạm được. Mặt cần lưu ý là cơ hội lúc này mới ở dạng tiềm năng: nó cần kế hoạch, sự kiên nhẫn và công sức đều đặn để thật sự bén rễ.",
+        "reversed": "Ở chiều ngược, cơ hội của lá có thể bị trì hoãn hoặc trôi qua vì thiếu chuẩn bị, hay vì người hỏi chưa đủ tin để nắm lấy. Lá cũng có thể chỉ sự bất an về nền tảng, hoặc xu hướng quá chú trọng vật chất mà quên điều mình thực sự cần. Đây là lúc xem lại kế hoạch, củng cố những gì cơ bản trước, rồi chọn một bước nhỏ nhưng vững để bắt đầu lại."
+      },
+      "imagery": "Một bàn tay vươn ra từ đám mây, lòng bàn tay ngửa lên nâng một đồng tiền vàng lớn khắc ngôi sao năm cánh. Bên dưới là khu vườn xanh với những bông loa kèn trắng, một lối đi nhỏ dẫn tới cổng vòm kết bằng cây xanh. Qua khung cổng vòm, xa xa hiện lên dãy núi."
+    },
+    "two-of-pentacles": {
+      "keywords": {
+        "upright": [
+          "cân bằng",
+          "linh hoạt",
+          "xoay xở nhiều việc",
+          "thích nghi",
+          "sắp xếp ưu tiên",
+          "nhịp sống bận rộn"
+        ],
+        "reversed": [
+          "quá tải",
+          "mất cân bằng",
+          "ôm đồm",
+          "thiếu tổ chức",
+          "rối nhịp"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một giai đoạn phải cân bằng nhiều việc cùng lúc, khi người hỏi xoay xở giữa các ưu tiên, nguồn lực và thời gian. Năng lượng của lá là sự linh hoạt, nhẹ nhàng và khả năng thích nghi trước những thay đổi lên xuống như sóng. Mặt cần lưu ý là sự cân bằng này khá mong manh: nó giữ được khi người hỏi biết điều gì quan trọng nhất và không nhận thêm quá sức mình.",
+        "reversed": "Ở chiều ngược, việc giữ thăng bằng có thể trở nên quá sức, khi người hỏi ôm đồm nhiều thứ đến mức chỗ nào cũng thiếu chăm chút. Lá cũng có thể chỉ cảm giác rối nhịp, kế hoạch chồng chéo, hoặc vẻ ung dung bên ngoài che đi sự căng thẳng bên trong. Đây là lúc dừng lại sắp xếp ưu tiên, buông bớt điều không cần thiết và cho mình một nhịp độ vừa sức hơn."
+      },
+      "imagery": "Một người trẻ đội chiếc mũ cao đang nhún nhảy, mỗi tay cầm một đồng tiền vàng khắc ngôi sao năm cánh. Hai đồng tiền được nối với nhau bằng một dải băng xanh uốn thành vòng như số tám nằm ngang. Phía sau là mặt biển với những con sóng lớn nhấp nhô, hai con thuyền đang vượt sóng."
+    },
+    "three-of-pentacles": {
+      "keywords": {
+        "upright": [
+          "làm việc nhóm",
+          "hợp tác",
+          "tay nghề",
+          "được ghi nhận",
+          "học hỏi lẫn nhau",
+          "cùng nhau xây dựng"
+        ],
+        "reversed": [
+          "thiếu phối hợp",
+          "lệch kỳ vọng",
+          "làm qua loa",
+          "không được ghi nhận",
+          "muốn tự gánh hết"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý sức mạnh của sự hợp tác, khi mỗi người góp tay nghề và góc nhìn riêng để cùng xây nên một điều có giá trị. Năng lượng của lá là sự chuyên tâm, tôn trọng chuyên môn của nhau và niềm vui khi công sức được nhìn nhận. Mặt cần lưu ý là cộng tác chỉ trơn tru khi vai trò rõ ràng và mọi người sẵn lòng lắng nghe, kể cả khi ý kiến khác mình.",
+        "reversed": "Ở chiều ngược, sự phối hợp có thể lệch nhịp: mỗi người kéo về một hướng, kỳ vọng không được nói rõ, hoặc công sức của ai đó bị xem nhẹ. Lá cũng có thể chỉ xu hướng làm qua loa, hay muốn tự mình gánh hết thay vì tin vào người cùng làm. Đây là lúc làm rõ mục tiêu chung, phân lại vai trò và quay về chất lượng của từng phần việc nhỏ."
+      },
+      "imagery": "Bên trong một công trình bằng đá có vòm nhọn, một người thợ đứng trên chiếc ghế dài, tay cầm dụng cụ đục đẽo phần vòm. Hai nhân vật đứng bên dưới nhìn lên, một người mặc áo thầy tu, một người khoác áo choàng nhiều hoa văn, một trong hai cầm tờ bản vẽ. Trên vòm đá có ba đồng tiền khắc ngôi sao năm cánh xếp thành hình tam giác."
+    },
+    "four-of-pentacles": {
+      "keywords": {
+        "upright": [
+          "giữ gìn",
+          "an toàn",
+          "kiểm soát",
+          "tiết chế",
+          "bám chặt",
+          "sợ mất mát"
+        ],
+        "reversed": [
+          "buông bớt",
+          "cởi mở hơn",
+          "keo kiệt",
+          "chiếm hữu",
+          "nền tảng lỏng lẻo"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý nhu cầu giữ gìn những gì đã có, khi người hỏi muốn bảo vệ sự ổn định, ranh giới và cảm giác an toàn của mình. Năng lượng của lá là sự tiết chế, kiểm soát và biết quý trọng nguồn lực. Mặt cần lưu ý là giữ quá chặt có thể thành cứng nhắc: nỗi sợ mất mát dễ khiến người hỏi khép lại trước người khác và trước những cơ hội mới.",
+        "reversed": "Ở chiều ngược, việc nắm giữ có thể đã đi quá đà, trở thành keo kiệt, chiếm hữu hoặc không dám chi dùng ngay cả cho điều cần thiết. Lá cũng có thể chỉ hướng ngược lại: người hỏi bắt đầu nới tay, buông bớt kiểm soát, hoặc thấy nền tảng của mình lỏng lẻo hơn trước. Đây là lúc tìm điểm cân bằng giữa giữ gìn và cởi mở, phân biệt điều thật sự cần bảo vệ với điều chỉ đang níu kéo."
+      },
+      "imagery": "Một nhân vật đội vương miện ngồi trên khối đá xám, hai tay và cánh tay ôm chặt một đồng tiền vàng trước ngực. Một đồng tiền khác đặt trên đỉnh vương miện, hai đồng nữa nằm dưới bàn chân. Nhân vật mặc áo đỏ, khoác áo choàng sẫm màu. Phía sau lưng trải ra những mái nhà và ngọn tháp của một thành phố."
+    },
+    "five-of-pentacles": {
+      "keywords": {
+        "upright": [
+          "khó khăn",
+          "thiếu thốn",
+          "cảm giác bị bỏ rơi",
+          "cô lập",
+          "bất an",
+          "chưa thấy sự giúp đỡ"
+        ],
+        "reversed": [
+          "dần hồi phục",
+          "tìm được chỗ dựa",
+          "đón nhận giúp đỡ",
+          "vượt qua khó khăn",
+          "nỗi cô đơn kéo dài"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một giai đoạn khó khăn, khi người hỏi cảm thấy thiếu thốn, chông chênh hoặc như đứng ngoài sự ấm áp của những người xung quanh. Năng lượng của lá là cảm giác bị bỏ rơi và nỗi lo về những gì mình đang thiếu. Mặt cần lưu ý là trong lúc khó, người ta dễ chỉ thấy cái lạnh trước mắt mà bỏ qua những nguồn hỗ trợ đang ở rất gần, chỉ cần ngẩng lên và lên tiếng.",
+        "reversed": "Ở chiều ngược, giai đoạn khó khăn có thể đang dịu dần, khi người hỏi tìm lại được chỗ dựa hoặc bắt đầu chấp nhận sự giúp đỡ. Lá cũng có thể chỉ nỗi cô đơn còn kéo dài vì người hỏi ngại mở lời hay tin rằng mình phải tự gánh mọi thứ. Đây là lúc nhìn quanh những cánh cửa đang mở, đón nhận sự nâng đỡ và từng bước dựng lại cảm giác an toàn."
+      },
+      "imagery": "Hai nhân vật quần áo rách mỏng lê bước giữa trời tuyết rơi dày, một người chống nạng, người kia trùm khăn kín đầu và vai. Họ đi ngang qua một bức tường đá có khung cửa kính màu sáng ánh đèn, trên ô kính là năm đồng tiền khắc ngôi sao năm cánh. Mặt đất dưới chân phủ trắng tuyết."
+    },
+    "six-of-pentacles": {
+      "keywords": {
+        "upright": [
+          "cho và nhận",
+          "rộng lượng",
+          "chia sẻ",
+          "công bằng",
+          "hỗ trợ lẫn nhau",
+          "lòng biết ơn"
+        ],
+        "reversed": [
+          "cho đi có điều kiện",
+          "cho nhận lệch cán cân",
+          "phụ thuộc",
+          "lòng tham",
+          "quên chăm lo bản thân"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý dòng chảy của cho và nhận, khi nguồn lực, thời gian hay sự quan tâm được chia sẻ một cách rộng lượng và có cân nhắc. Năng lượng của lá là lòng tốt, sự công bằng và cảm giác được nâng đỡ đúng lúc. Mặt cần lưu ý là quan hệ cho nhận có thể ngầm tạo ra thế trên dưới, nên sự hào phóng bền lâu nhất khi cả hai bên đều giữ được phẩm giá và sự tôn trọng.",
+        "reversed": "Ở chiều ngược, việc cho đi có thể đi kèm điều kiện, hoặc một bên luôn cho còn bên kia luôn nhận, khiến quan hệ mất cân bằng. Lá cũng có thể chỉ việc người hỏi lo cho người khác mà quên phần mình, hay cảm giác phụ thuộc, khó mở lời khi cần. Đây là lúc nhìn lại sự trao đổi giữa các bên, đặt ranh giới rõ hơn và tìm lại một nhịp cho nhận công bằng, tự nguyện."
+      },
+      "imagery": "Một nhân vật ăn mặc như thương nhân đứng ở giữa, một tay cầm chiếc cân hai đĩa giữ thăng bằng, tay kia thả những đồng xu vào bàn tay của một người đang quỳ. Hai người quỳ dưới chân mặc áo cũ rách, đưa tay ra đón. Sáu đồng tiền vàng khắc ngôi sao năm cánh lơ lửng ở nửa trên của hình."
+    },
+    "seven-of-pentacles": {
+      "keywords": {
+        "upright": [
+          "kiên nhẫn",
+          "tầm nhìn dài hạn",
+          "đánh giá thành quả",
+          "chờ kết quả",
+          "bền bỉ",
+          "cân nhắc bước tiếp"
+        ],
+        "reversed": [
+          "sốt ruột",
+          "công sức sai hướng",
+          "thất vọng vì chậm",
+          "muốn bỏ cuộc sớm",
+          "thiếu kiên trì"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý một khoảng dừng để nhìn lại công sức đã bỏ ra, khi người hỏi đã gieo trồng và giờ cần kiên nhẫn chờ thành quả lớn dần. Năng lượng của lá là sự bền bỉ, tầm nhìn dài hạn và khả năng tự đánh giá một cách tỉnh táo. Mặt cần lưu ý là sự cân nhắc có thể kéo dài thành do dự, trong khi nhìn lại là để quyết định nên tiếp tục, điều chỉnh hay chuyển hướng.",
+        "reversed": "Ở chiều ngược, lá có thể chỉ sự sốt ruột khi kết quả đến chậm hơn mong đợi, dẫn tới muốn bỏ cuộc hoặc vội vàng thay đổi mọi thứ. Lá cũng có thể chỉ công sức đang dồn vào một hướng không còn phù hợp mà người hỏi chưa muốn thừa nhận. Đây là lúc nhìn lại thật trung thực: điều gì đáng để tiếp tục chăm sóc, điều gì nên buông, và mình cần thêm bao nhiêu kiên nhẫn."
+      },
+      "imagery": "Một người trẻ đứng tựa vào cán cuốc, hai tay đặt trên đầu cán, đầu hơi cúi, chăm chú nhìn vào một bụi cây xanh um bên cạnh. Trên bụi cây treo sáu đồng tiền vàng khắc ngôi sao năm cánh, đồng thứ bảy nằm trên mặt đất gần chân nhân vật."
+    },
+    "eight-of-pentacles": {
+      "keywords": {
+        "upright": [
+          "chăm chỉ",
+          "rèn luyện tay nghề",
+          "tập trung",
+          "tỉ mỉ",
+          "kiên trì học hỏi",
+          "làm chủ kỹ năng"
+        ],
+        "reversed": [
+          "cầu toàn quá mức",
+          "làm cho xong",
+          "thiếu tập trung",
+          "đơn điệu",
+          "kiệt sức vì công việc"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý giai đoạn chuyên tâm rèn luyện, khi người hỏi bỏ công sức đều đặn để nâng dần tay nghề và chất lượng việc mình làm. Năng lượng của lá là sự chăm chỉ, tỉ mỉ và niềm vui khi thấy mình tiến bộ qua từng lần lặp lại. Mặt cần lưu ý là sự tập trung quá hẹp có thể khiến người hỏi quên nghỉ ngơi hoặc không nhìn ra bức tranh rộng hơn của điều mình đang theo đuổi.",
+        "reversed": "Ở chiều ngược, sự chuyên tâm có thể chững lại: công việc trở nên đơn điệu, người hỏi làm cho xong hoặc mất động lực vì không thấy ý nghĩa. Lá cũng có thể chỉ chiều thái quá, khi đòi hỏi hoàn hảo khiến người hỏi kiệt sức và mắc kẹt ở từng chi tiết nhỏ. Đây là lúc tìm lại lý do mình bắt đầu, điều chỉnh nhịp làm việc và trân trọng tiến bộ dù còn chậm."
+      },
+      "imagery": "Một người thợ đeo tạp dề ngồi trên chiếc ghế dài, tay cầm búa và đục, chăm chú chạm ngôi sao năm cánh lên một đồng tiền vàng. Trước mặt là một cột gỗ treo sáu đồng tiền đã hoàn thành xếp theo hàng dọc, thêm một đồng đặt dưới đất cạnh ghế. Xa xa phía sau là một thị trấn nhỏ với con đường dẫn tới."
+    },
+    "nine-of-pentacles": {
+      "keywords": {
+        "upright": [
+          "tự chủ",
+          "tận hưởng thành quả",
+          "đủ đầy",
+          "tinh tế",
+          "kỷ luật bản thân",
+          "độc lập"
+        ],
+        "reversed": [
+          "dựa vào công nhận bên ngoài",
+          "chạy theo vẻ hào nhoáng",
+          "làm việc quá sức",
+          "nghi ngờ giá trị bản thân",
+          "khép mình"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý cảm giác đủ đầy và tự chủ, khi người hỏi được tận hưởng thành quả từ sự kỷ luật và công sức của chính mình. Năng lượng của lá là sự độc lập, tinh tế và an yên trong không gian mình đã vun đắp. Mặt cần lưu ý là sự tự lập có thể khiến người hỏi quen tự lo mọi thứ đến mức ngại chia sẻ, hay quên rằng niềm vui thường lớn hơn khi có người cùng hưởng.",
+        "reversed": "Ở chiều ngược, cảm giác đủ đầy có thể chưa vững, khi người hỏi dựa nhiều vào sự công nhận bên ngoài hoặc chú trọng vẻ hào nhoáng hơn giá trị thật. Lá cũng có thể chỉ việc làm quá sức mà không cho mình nghỉ ngơi, hoặc nghi ngờ rằng mình xứng đáng với những gì đã có. Đây là lúc nhìn nhận công sức của bản thân một cách công bằng và nuôi dưỡng sự tự chủ từ bên trong."
+      },
+      "imagery": "Một nhân vật mặc áo choàng dài thêu hoa đứng giữa khu vườn có những giàn nho trĩu quả. Trên bàn tay đeo găng là một con chim ưng đội mũ trùm đầu. Chín đồng tiền vàng khắc ngôi sao năm cánh xếp thành hai nhóm hai bên, lẫn giữa các giàn nho. Phía xa sau lưng là một ngôi nhà lớn của điền trang."
+    },
+    "ten-of-pentacles": {
+      "keywords": {
+        "upright": [
+          "di sản",
+          "ổn định lâu dài",
+          "cội nguồn",
+          "truyền thống",
+          "thịnh vượng bền vững",
+          "cảm giác thuộc về"
+        ],
+        "reversed": [
+          "nền tảng lung lay",
+          "áp lực kỳ vọng",
+          "khác biệt thế hệ",
+          "chỉ nhìn ngắn hạn",
+          "gò bó bởi truyền thống"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý sự ổn định lâu dài, khi những gì người hỏi gây dựng có thể trở thành nền móng bền vững cho cả một cộng đồng hay nhiều thế hệ. Năng lượng của lá là cảm giác thuộc về, gắn bó với cội nguồn và trân trọng những giá trị được truyền lại. Mặt cần lưu ý là truyền thống vừa nâng đỡ vừa có thể ràng buộc, nên người hỏi cần giữ chỗ cho tiếng nói và lựa chọn của riêng mình.",
+        "reversed": "Ở chiều ngược, nền tảng tưởng như vững chắc có thể đang lung lay, hoặc những kỳ vọng từ gia đình, truyền thống trở thành áp lực nặng nề. Lá cũng có thể chỉ việc chạy theo cái lợi trước mắt mà bỏ qua điều cần vun đắp lâu dài, hay những khác biệt giữa các thế hệ chưa được nói ra. Đây là lúc xác định giá trị nào mình muốn giữ, điều gì cần đổi mới và cách xây nền móng theo nhịp của chính mình."
+      },
+      "imagery": "Một nhân vật cao tuổi tóc bạc ngồi ở tiền cảnh, khoác áo choàng thêu hoa văn, bên cạnh là hai con chó lông xám trắng. Dưới cổng vòm dẫn vào một khu nhà, hai người trưởng thành đứng trò chuyện, một đứa trẻ bên cạnh đặt tay lên một con chó. Mười đồng tiền vàng khắc ngôi sao năm cánh xếp theo hình cây sự sống, phủ lên toàn cảnh."
+    },
+    "page-of-pentacles": {
+      "keywords": {
+        "upright": [
+          "ham học hỏi",
+          "chăm chỉ",
+          "kỹ năng mới",
+          "mục tiêu thực tế",
+          "kế hoạch cụ thể",
+          "tập trung"
+        ],
+        "reversed": [
+          "trì hoãn",
+          "thiếu tập trung",
+          "mục tiêu xa vời",
+          "chậm tiến triển",
+          "thiếu kiên trì"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý tinh thần ham học hỏi và sẵn sàng bắt đầu từ những bước cơ bản, khi người hỏi nuôi một mục tiêu thực tế và muốn biến nó thành hiện thực. Năng lượng của lá là sự chăm chỉ, tò mò và tập trung vào một kỹ năng hay dự định cụ thể. Lá có thể chỉ một người mang phẩm chất chịu khó, ham hiểu biết. Mặt cần lưu ý là sự cẩn trọng ban đầu đôi khi làm tiến độ chậm lại.",
+        "reversed": "Ở chiều ngược, tinh thần học hỏi có thể bị phân tán: người hỏi có nhiều ý tưởng nhưng trì hoãn bước đầu tiên, hoặc đặt mục tiêu xa vời mà thiếu kế hoạch đi kèm. Lá cũng có thể chỉ cảm giác tiến bộ chậm khiến động lực giảm dần. Đây là lúc chia mục tiêu thành những việc nhỏ, đều đặn làm từng chút và cho phép mình học qua cả những lần chưa thành."
+      },
+      "imagery": "Một người trẻ đứng giữa bãi cỏ xanh lấm tấm hoa, hai tay nâng một đồng tiền vàng khắc ngôi sao năm cánh lên trước mặt, mắt chăm chú nhìn vào nó. Phía sau là những hàng cây, một cánh đồng đã cày xới thành luống và một ngọn núi ở xa. Nhân vật đứng một mình giữa khung cảnh rộng."
+    },
+    "knight-of-pentacles": {
+      "keywords": {
+        "upright": [
+          "bền bỉ",
+          "đáng tin cậy",
+          "trách nhiệm",
+          "làm việc có phương pháp",
+          "kiên nhẫn",
+          "đều đặn"
+        ],
+        "reversed": [
+          "trì trệ",
+          "cứng nhắc",
+          "nhàm chán",
+          "ngại thay đổi",
+          "làm việc quá sức"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý sự bền bỉ và đáng tin cậy, khi người hỏi tiến từng bước vững vàng, làm việc có phương pháp và giữ trọn trách nhiệm đã nhận. Năng lượng của lá là sự kiên nhẫn, kỷ luật và tôn trọng quy trình hơn là tìm lối tắt. Lá có thể chỉ một người mang phẩm chất chu đáo, đáng tin. Mặt cần lưu ý là nhịp chậm và thận trọng có thể trở thành cứng nhắc nếu người hỏi bỏ qua những thay đổi cần thiết.",
+        "reversed": "Ở chiều ngược, sự bền bỉ có thể lệch thành trì trệ, khi người hỏi lặp lại thói quen cũ đến mức nhàm chán hoặc ngại bước ra khỏi vùng quen thuộc. Lá cũng có thể chỉ chiều thái quá: làm việc không ngơi nghỉ, cầu toàn và quên đi niềm vui của chính hành trình. Đây là lúc giữ lại sự kiên trì nhưng thêm chút linh hoạt, làm mới cách làm và cho mình những khoảng nghỉ cần thiết."
+      },
+      "imagery": "Một nhân vật mặc giáp ngồi trên lưng con ngựa đen to khỏe đang đứng yên, một tay nâng một đồng tiền vàng khắc ngôi sao năm cánh trước mặt. Mũ giáp cài một nhánh lá xanh. Phía sau là cánh đồng đã cày xới thành từng luống, trải dài dưới bầu trời vàng."
+    },
+    "queen-of-pentacles": {
+      "keywords": {
+        "upright": [
+          "chăm sóc thực tế",
+          "ấm áp",
+          "tháo vát",
+          "đủ đầy",
+          "vững vàng",
+          "nuôi dưỡng"
+        ],
+        "reversed": [
+          "quên chăm sóc bản thân",
+          "mất cân bằng",
+          "bao bọc quá mức",
+          "bất an",
+          "ôm đồm"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý năng lượng nuôi dưỡng thiết thực, khi người hỏi biết chăm lo cho bản thân và những người xung quanh bằng sự ấm áp và tháo vát. Năng lượng của lá là sự vững vàng, đủ đầy và khả năng tạo ra một không gian an toàn từ những nguồn lực sẵn có. Lá có thể chỉ một người mang phẩm chất chu đáo, rộng lượng. Mặt cần lưu ý là việc lo cho mọi người dễ khiến người hỏi gánh quá nhiều mà quên nhu cầu của mình.",
+        "reversed": "Ở chiều ngược, sự chăm sóc có thể mất cân bằng: người hỏi dồn hết sức cho người khác hay cho công việc mà bỏ quên chính mình, hoặc bao bọc quá mức đến thành kiểm soát. Lá cũng có thể chỉ cảm giác bất an về sự ổn định, khiến người hỏi lo toan nhiều hơn mức cần. Đây là lúc nuôi dưỡng bản thân như cách mình vẫn chăm lo cho người khác, và để những người xung quanh cùng chia sẻ."
+      },
+      "imagery": "Một nhân vật đội vương miện ngồi trên ngai đá chạm khắc hoa quả, hai tay nâng một đồng tiền vàng lớn khắc ngôi sao năm cánh đặt trong lòng và cúi nhìn nó. Phía trên là vòm hoa hồng rủ xuống, xung quanh là khu vườn xanh tươi. Ở góc dưới của hình có một chú thỏ nhỏ."
+    },
+    "king-of-pentacles": {
+      "keywords": {
+        "upright": [
+          "vững vàng",
+          "thịnh vượng",
+          "kỷ luật",
+          "lãnh đạo thực tế",
+          "đáng tin cậy",
+          "thành tựu"
+        ],
+        "reversed": [
+          "cứng nhắc",
+          "coi trọng địa vị",
+          "kiểm soát quá mức",
+          "chạy theo vật chất",
+          "quản lý thiếu cân nhắc"
+        ]
+      },
+      "meaning": {
+        "upright": "Lá này gợi ý sự vững vàng của người đã gây dựng được nền tảng bằng kỷ luật, kinh nghiệm và cách quản lý nguồn lực khôn ngoan. Năng lượng của lá là sự đáng tin cậy, rộng lượng và khả năng dẫn dắt những việc thực tế tới kết quả cụ thể. Lá có thể chỉ một người mang phẩm chất điềm tĩnh, có trách nhiệm. Mặt cần lưu ý là sự chú trọng thành tựu và an toàn có thể khiến người hỏi bảo thủ, ngại thay đổi.",
+        "reversed": "Ở chiều ngược, sự vững vàng có thể biến thành cứng nhắc, khi người hỏi bám vào quyền kiểm soát hoặc đo giá trị bằng địa vị và những gì sở hữu. Lá cũng có thể chỉ việc quản lý nguồn lực thiếu cân nhắc, hay theo đuổi thành công đến mức bỏ quên các mối quan hệ. Đây là lúc nhớ lại điều thật sự tạo nên sự an toàn bền lâu, và dùng sự ổn định của mình để nâng đỡ thay vì chỉ để nắm giữ."
+      },
+      "imagery": "Một nhân vật đội vương miện ngồi trên ngai chạm hình đầu bò, khoác áo choàng sẫm màu thêu kín họa tiết chùm nho. Một tay cầm quyền trượng, tay kia giữ một đồng tiền vàng khắc ngôi sao năm cánh đặt trên đầu gối. Xung quanh là cành lá nho sum suê, phía sau là tường thành và các ngọn tháp của một tòa lâu đài."
+    }
+  }
+}

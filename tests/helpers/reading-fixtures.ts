@@ -3,6 +3,7 @@
 // (snapshot thật từ catalog), cấu hình AI cho test. Không gọi LLM thật — test inject FakeProvider.
 import type { Prisma, PrismaClient, ReadingStatus } from "@/generated/prisma/client";
 import type { AiConfig } from "@/lib/config";
+import type { Topic } from "@/modules/reading/schemas";
 import { buildSnapshot } from "@/modules/reading/snapshot";
 import { SPREAD_CONFIG, type SpreadType } from "@/modules/reading/spread-config";
 import { getCatalog } from "@/modules/tarot";
@@ -59,7 +60,7 @@ export async function seedReading(db: PrismaClient, userId: string, opts: SeedRe
       orientation: (i % 2 === 0 ? "upright" : "reversed") as "upright" | "reversed",
       displayOrder: i,
     };
-    const snapshot = (i === 0 && opts.brokenSnapshot ? opts.brokenSnapshot : buildSnapshot(card, drawn, spread)) as Prisma.InputJsonValue;
+    const snapshot = (i === 0 && opts.brokenSnapshot ? opts.brokenSnapshot : buildSnapshot(card, drawn, spread, (opts.topic ?? "career") as Topic)) as Prisma.InputJsonValue;
     return { ...drawn, snapshot };
   });
   return db.reading.create({

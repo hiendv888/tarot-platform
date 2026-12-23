@@ -1,0 +1,100 @@
+{
+  "ace-of-cups": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "two-of-cups": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "three-of-cups": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "four-of-cups": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "five-of-cups": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "six-of-cups": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "fail", "reason": "D1: bầu trời trên hình gốc Sáu Cốc là xanh da trời nhạt (cùng tông với Ba Cốc, Mười Cốc), không phải 'vàng ấm' như bản nháp ghi. Các chi tiết còn lại (trẻ nhỏ trao cốc hoa, bệ đá, bóng người cầm giáo đi xa) đều đúng, chỉ riêng màu trời sai." }
+  },
+  "seven-of-cups": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "eight-of-cups": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "nine-of-cups": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "ten-of-cups": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "page-of-cups": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "knight-of-cups": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "queen-of-cups": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "king-of-cups": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  }
+}

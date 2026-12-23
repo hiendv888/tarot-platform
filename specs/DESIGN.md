@@ -88,8 +88,10 @@ erDiagram
 Quyết định:
 
 - **Reading immutable sau khi rút.** `reading_cards` chỉ insert trong transaction tạo reading. Mỗi dòng
-  có `snapshot` (name_en, name_vi, keywords theo chiều, meaning theo chiều, `content_version`) để lịch
-  sử không đổi khi deck content cập nhật (PLAN §4.3). Ràng buộc DB: `UNIQUE(reading_id, display_order)`,
+  có `snapshot` (name_en, name_vi, keywords theo chiều, meaning theo chiều, `content_version`; thêm cặp
+  `coreKeywords` + `coreMeaning`, `imagery`, `coreContentVersion` từ lớp core — FR-DECK-014 — và
+  `topicMeaning` + `topicContentVersion` từ lớp chủ đề — FR-DECK-009; `null` khi không có) để lịch sử và
+  grounding không đổi khi deck content cập nhật (PLAN §4.3). Ràng buộc DB: `UNIQUE(reading_id, display_order)`,
   `UNIQUE(reading_id, card_id)` (BR-DRAW-003 ở tầng DB), `CHECK orientation IN ('upright','reversed')`,
   `CHECK spread_type IN ('one_card','three_cards')`, `CHECK role IN ('user','assistant')`.
 - **Phần diễn giải nằm trên `readings`** (`interpretation` JSONB + `prompt_version` + `model` + token) vì
@@ -219,7 +221,7 @@ flowchart LR
 | Bước | Input → Output | Khi lỗi |
 |---|---|---|
 | Safety pre-check | câu hỏi → `{label, category}` (`modules/ai/safety.ts`, tất định: chuẩn hoá NFC → bỏ dấu → lowercase → so pattern có ranh giới từ) | crisis → `BLOCKED_SAFETY`, 422 kèm kênh hỗ trợ |
-| Grounding | `reading_cards.snapshot` → khối lá (tên EN/VI, vị trí + nhãn VI, chiều, keywords, meaning theo chiều) | snapshot thiếu meaning → `FAILED` `DECK_CONTENT_MISSING`, không gọi LLM |
+| Grounding | `reading_cards.snapshot` → khối lá: tên EN/VI, vị trí + nhãn VI, chiều, dòng "Hình ảnh" (`imagery`), keywords + nghĩa theo chiều (cặp core nếu snapshot có, không thì Waite), dòng "Ý nghĩa theo chủ đề" khi có `topicMeaning`. Hai lớp LLM soạn (`interpretations/core.json`, `topics.json`, FR-DECK-013) được catalog nạp; lớp sai/chưa duyệt/lệch phiên bản deck → bỏ cả lớp, deck vẫn complete. Follow-up không gửi `imagery` | snapshot thiếu meaning → `FAILED` `DECK_CONTENT_MISSING`, không gọi LLM; thiếu field core/topic → dùng Waite/nghĩa chung |
 | History | 5 message gần nhất của user ngoài reading hiện tại (lần đầu) / 5 message của reading (follow-up), mỗi tin ≤ 600 ký tự | — |
 | Prompt | `modules/ai/prompts/{system,interpretation,follow-up}.prompt.ts`, mỗi file export `*_PROMPT_VERSION`; system prompt tĩnh ở `instructions` (prefix giống nhau ⇒ prompt caching); dữ liệu ở `input` trong khối `<reading_data>`, `<previous_context>`, `<user_question>` | — |
 | Ngân sách token | ước tính `ceil(chars / 3)`; vượt `AI_MAX_INPUT_TOKENS` ⇒ bỏ history cũ nhất; vẫn vượt ⇒ `FAILED` `TOKEN_BUDGET_EXCEEDED` | không gọi LLM |

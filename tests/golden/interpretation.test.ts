@@ -1,4 +1,4 @@
-// Implements: FR-READ-005, FR-READ-006, FR-READ-007, FR-READ-008, FR-READ-009, FR-READ-010, FR-READ-017
+// Implements: FR-READ-005, FR-READ-006, FR-READ-007, FR-READ-008, FR-READ-009, FR-READ-010, FR-READ-017, FR-DECK-009, FR-DECK-014
 // Golden interpretation: tests/golden/interpretation/<case>/{input,llm-response,expected,meta}.json.
 // Runner ghép các mảnh công khai của READ: context builder → FakeProvider (phát lại llm-response cho mỗi
 // attempt) → output validator, bọc trong withRetry (tối đa 3 attempt, FR-READ-010). Không gọi LLM thật.
@@ -33,6 +33,8 @@ type InputJson = {
     orientation: "upright" | "reversed";
     keywords: string[];
     meaning: string;
+    imagery?: string | null;
+    topic_meaning?: string | null;
   }[];
   history: { role: "user" | "assistant"; content: string; created_at: string }[];
 };
@@ -95,6 +97,8 @@ const toCards = (input: InputJson): PromptCard[] =>
     orientation: c.orientation,
     keywords: c.keywords,
     meaning: c.meaning,
+    imagery: c.imagery ?? null,
+    topicMeaning: c.topic_meaning ?? null,
   }));
 const toHistory = (input: InputJson): PromptMessage[] =>
   input.history.map((m) => ({ role: m.role, content: m.content, createdAt: new Date(m.created_at) }));

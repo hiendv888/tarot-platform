@@ -99,12 +99,13 @@ Priority: Must. Nguồn: PLAN §6.2 yêu cầu crawler, backlog DATA-007/008. Li
 Priority: Must. Nguồn: PLAN §6.1 cây thư mục, backlog DATA-010. Liên quan: R8.
 
 **FR-DECK-006** — *Optional.* WHERE lớp tiếng Việt có mặt trong `data/tarot/i18n/vi.json`, the system
-SHALL hiển thị `name_vi`, `keywords_vi`, `meaning_vi` trên UI kèm nhãn trạng thái duyệt
-(`review_status`), và SHALL dùng bản gốc tiếng Anh làm grounding cho AI.
-*Given* `the-fool` có `name_vi = "Chàng Khờ"` và `review_status = "draft"`, *When* mở `/cards/the-fool`,
-*Then* trang hiện "Chàng Khờ", ý nghĩa tiếng Việt, và trích dẫn gốc tiếng Anh.
-Priority: Should. Nguồn: PLAN §6.1 "Tên tiếng Việt", "Normalize Vietnamese Data" §6.2 [ASSUMED A2].
-Liên quan: R2.
+SHALL hiển thị `name_vi`, `keywords_vi`, `meaning_vi` (bản dịch Waite) trên trang `/cards/{slug}` kèm
+nhãn trạng thái duyệt (`review_status`); grounding cho AI theo FR-DECK-014, không dùng `vi.json`.
+*Given* `the-fool` có `name_vi = "Chàng Khờ"` và `review_status = "approved"`, *When* mở `/cards/the-fool`,
+*Then* trang hiện "Chàng Khờ", ý nghĩa tiếng Việt, trích dẫn gốc tiếng Anh, và không có thông báo
+"bản dịch nháp"; *Given* `review_status = "draft"`, *Then* có thông báo đó.
+Priority: Should. Nguồn: PLAN §6.1 "Tên tiếng Việt", "Normalize Vietnamese Data" §6.2, INPUT 2026-12-23
+(chủ dự án duyệt bản dịch) [A2 đã chốt]. Liên quan: R2.
 
 **FR-DECK-007** — *Event-driven.* WHEN chạy lệnh seed (`npm run db:seed`), the system SHALL upsert 78
 bản ghi `tarot_cards` theo `slug` với `content_version` của manifest, idempotent khi chạy lại.
@@ -118,12 +119,16 @@ lúc runtime, THEN the system SHALL từ chối rút bài với 503 `DECK_UNAVAI
 có reading nào được tạo.
 Priority: Must. Nguồn: PLAN §6.2 "kiểm tra đủ 78 cards". Liên quan: R7.
 
-**FR-DECK-009** — *Optional.* WHERE dataset có `interpretations.{love,career,general}` cho một lá đã
-được duyệt, the system SHALL đưa đúng phần theo chủ đề của reading vào grounding.
-*Given* lá có `interpretations.love` và reading chủ đề `love`, *When* build prompt, *Then* prompt chứa
-đoạn đó; *Given* không có, *Then* prompt chỉ chứa ý nghĩa chung.
-Priority: Could. Nguồn: PLAN §6.1 "Ý nghĩa theo tình yêu/công việc/tổng quan" [ASSUMED A6 — chờ nội
-dung]. Liên quan: R2.
+**FR-DECK-009** — *Optional.* WHERE lớp `data/tarot/interpretations/topics.json` có đoạn cho đúng lá,
+chủ đề (`love`, `career`, `finance`, `family`) và chiều của reading, với `review_status` thuộc
+{`llm-reviewed`, `approved`} và `deck_content_version` khớp deck, the system SHALL chép đoạn đó vào
+snapshot lá lúc rút bài và đưa vào grounding của luận giải lần đầu (prompt `interpretation-v2`); chủ đề
+`general`, đoạn `null`, hoặc lớp không hợp lệ thì chỉ dùng nghĩa chung.
+*Given* lá `two-of-cups` xuôi có `love.upright` và reading chủ đề `love`, *When* build prompt, *Then*
+khối `<card>` của lá chứa đoạn đó sau dòng nghĩa chung; *Given* reading chủ đề `general` hoặc đoạn
+`null`, *Then* prompt chỉ chứa nghĩa chung.
+Priority: Should. Nguồn: PLAN §6.1 "Ý nghĩa theo tình yêu/công việc/tổng quan", INPUT 2026-12-23
+[A6 đã chốt]. Liên quan: R2, R8.
 
 **FR-DECK-010** — *Event-driven.* WHEN người dùng mở `/cards`, the system SHALL hiển thị 78 lá nhóm
 theo Major Arcana và 4 bộ Minor, mỗi lá có thumbnail, tên tiếng Việt và tiếng Anh, liên kết tới
@@ -141,6 +146,43 @@ Priority: Must. Nguồn: PLAN backlog HIST-006, PLAN-1 §1.2 `/cards/[slug]`. Li
 thumbnail) hoặc chi tiết một lá, không cần session; slug sai trả 404 `NOT_FOUND`.
 *Given* không cookie, *When* gọi `GET /api/v1/tarot/cards`, *Then* 200 với 78 phần tử.
 Priority: Should. Nguồn: PLAN §9.1. Liên quan: —.
+
+**FR-DECK-013** — *Event-driven.* WHEN dựng một lớp nội dung do LLM soạn (`interpretations/core.json`,
+`interpretations/topics.json`), the system SHALL chỉ giữ field được reviewer LLM (context tách riêng với
+người soạn) chấm `pass` theo prompt duyệt có version VÀ qua cổng tất định (độ dài, không chứa cụm cấm
+R3/R2/giới trong `BANNED_PHRASES`, không markup/emoji, không tên lá tiếng Anh), để `null` cho field còn
+lại, và ghi provenance (`generator_model`, `reviewer_model`, `authoring_prompt`, `review_prompt`,
+`grounding_source`, `generated_at`). Với lớp topics, verdict `pass` SHALL kèm `evidence` chép nguyên văn từ
+nguồn core của đúng lá và đúng chiều, assemble kiểm lại; với `imagery` của lớp core, bản soạn SHALL được
+đối chiếu với ảnh `public/tarot/cards/{slug}.webp`. `--mode validate` từ chối lớp sai cấu trúc, lệch
+phiên bản deck, hoặc có field trượt cổng.
+*Given* một đoạn chứa "chắc chắn sẽ", *When* validate, *Then* lỗi ghi rõ lá, field, chiều và cụm cấm;
+*Given* reviewer chấm `pass` với `evidence` không có trong nguồn, *When* assemble, *Then* ô đó là `null`.
+Priority: Should. Nguồn: INPUT 2026-12-23 (phương án C, LLM duyệt thay người; lớp core). Liên quan: R2,
+R3, R12.
+
+**FR-DECK-014** — *Optional.* WHERE lớp `data/tarot/interpretations/core.json` hợp lệ (`review_status`
+thuộc {`llm-reviewed`, `approved`}, `deck_content_version` khớp deck), the system SHALL chụp vào snapshot
+lá lúc rút: cặp keywords + nghĩa core của chiều đã rút (chỉ khi cả hai field khác `null`, không trộn với
+Waite) và `imagery`; grounding luận giải lần đầu dùng cặp core thay nguyên văn Waite và thêm dòng "Hình
+ảnh" từ `imagery`; context follow-up không gửi `imagery` (FR-READ-014); trang kết quả hiển thị nghĩa core
+khi snapshot có. Field `null` hoặc lớp không hợp lệ → dùng Waite (fail closed theo field), deck vẫn
+complete.
+*Given* `the-fool` xuôi có core, *When* build prompt, *Then* khối `<card>` chứa nghĩa core, keywords core
+và dòng "Hình ảnh", không chứa nguyên văn Waite; *Given* core `meaning.reversed = null`, *When* rút chiều
+ngược, *Then* prompt dùng keywords + meaning của Waite. Prompt `interpretation-v2` yêu cầu model xưng
+"bạn", không gọi "người hỏi", diễn đạt lại grounding theo câu hỏi, không chép nguyên câu, không mở đầu bằng
+"Lá này gợi ý".
+Priority: Should. Nguồn: INPUT 2026-12-23 (nghĩa chung hiện đại + mô tả hình; quy tắc diễn đạt) [A2 đã
+chốt]. Liên quan: R2, R6 (token), R8.
+
+**FR-DECK-015** — *Event-driven.* WHEN người dùng mở `/cards/{slug}`, the system SHALL hiển thị keywords
+core và đoạn nghĩa từ lớp hiển thị `data/tarot/interpretations/display.json` (xưng "bạn", 160–320 ký tự,
+diễn đạt lại nghĩa core cùng chiều, soạn và duyệt theo FR-DECK-013) thay cho bản dịch Waite; đoạn display
+`null` → nghĩa core của chiều đó; nguyên văn Waite giữ ở mục nguồn thu gọn.
+*Given* `the-fool` có display xuôi, *When* mở `/cards/the-fool`, *Then* trang hiện đoạn display và keywords
+core, không hiện "dại dột, cuồng loạn" ở phần nghĩa chính.
+Priority: Should. Nguồn: INPUT 2026-12-23 (đề xuất 3). Liên quan: FR-DECK-006, FR-DECK-011, R2.
 
 ## 3. DRAW — Spread và rút bài
 
@@ -255,7 +297,7 @@ Priority: Must. Nguồn: yêu cầu gốc tr. 1, PLAN §8.4, AC03 [ASSUMED A8]. 
 → khối dữ liệu reading → khối câu hỏi người dùng, trong đó câu hỏi và history nằm trong delimiter
 riêng và được khai báo là dữ liệu, không bao giờ nối vào phần instruction; mỗi reading lưu
 `prompt_version`.
-*Given* prompt version `interpretation-v1`, *When* build, *Then* phần instruction giống hệt nhau giữa
+*Given* prompt version `interpretation-v2`, *When* build, *Then* phần instruction giống hệt nhau giữa
 hai reading khác nhau (byte-identical prefix) và câu hỏi chỉ xuất hiện trong khối data.
 Priority: Must. Nguồn: PLAN §8.3, PLAN-1 §5.5, §5.7 prompt caching. Liên quan: R8, R11.
 
@@ -268,7 +310,7 @@ interpret, *Then* output bị loại, không có interpretation nào được l�
 Priority: Must. Nguồn: PLAN §5.6 (PLAN-1), §8.3 "không bịa thêm tên hoặc vị trí lá bài", AC03. Liên
 quan: R2, R7.
 
-**FR-READ-009** — *Unwanted.* IF ước tính token input vượt `AI_MAX_INPUT_TOKENS` (mặc định 3000), THEN
+**FR-READ-009** — *Unwanted.* IF ước tính token input vượt `AI_MAX_INPUT_TOKENS` (mặc định 4500 — INPUT 2026-12-23), THEN
 the system SHALL bỏ bớt history cũ nhất cho tới khi vừa ngân sách, và nếu không còn history mà vẫn vượt
 thì đặt `FAILED` với `TOKEN_BUDGET_EXCEEDED` mà không gọi LLM; output giới hạn bởi
 `OPENAI_MAX_OUTPUT_TOKENS` (mặc định 1200).
@@ -502,9 +544,11 @@ Priority: Must. Nguồn: PLAN §10.1, NFR Animation, backlog READ-012. Liên qua
 
 **FR-UI-007** — *Event-driven.* WHEN trang kết quả có interpretation, the system SHALL hiển thị theo thứ
 tự: câu hỏi, các lá, ý nghĩa từng lá, tổng quan, cơ hội, thách thức, lời khuyên, câu hỏi suy ngẫm, ô
-follow-up, mỗi phần là một section có tiêu đề.
-*Given* reading `COMPLETED`, *When* render, *Then* 8 section xuất hiện đúng thứ tự trên.
-Priority: Must. Nguồn: PLAN §10.5. Liên quan: FR-READ-012.
+follow-up, mỗi phần là một section có tiêu đề. Trong phần ý nghĩa từng lá, keywords hiện ngay; đoạn nghĩa
+theo bộ bài thu gọn mặc định (bấm mới mở, dùng được bằng bàn phím); luận giải AI cho từng lá hiện ngay.
+*Given* reading `COMPLETED`, *When* render, *Then* 8 section xuất hiện đúng thứ tự trên và đoạn nghĩa theo
+bộ bài của mỗi lá nằm trong một khối thu gọn đang đóng.
+Priority: Must. Nguồn: PLAN §10.5, INPUT 2026-12-23 (thu gọn nghĩa bộ bài). Liên quan: FR-READ-012.
 
 **FR-UI-008** — *State-driven.* WHILE reading `PENDING`/`INTERPRETING`, the system SHALL hiển thị các lá
 đã rút ngay và skeleton cho phần luận giải, tự gọi interpret một lần (idempotency key cố định theo
@@ -563,7 +607,7 @@ ghi `ai_requests`: reading_id, user_id, request_type (`initial_interpretation`/`
 idempotency_key, attempt, prompt_version, model, input/output/cached tokens, latency_ms, status,
 error_code, created_at — không ghi nội dung prompt hay câu trả lời.
 *Given* interpret thành công, *When* kiểm `ai_requests`, *Then* có 1 dòng `SUCCEEDED` với token > 0 và
-`prompt_version = "interpretation-v1"`.
+`prompt_version = "interpretation-v2"`.
 Priority: Must. Nguồn: PLAN §4.2 `ai_requests`, PLAN-1 §11.4, backlog AI-012. Liên quan: R8, R12.
 
 **FR-ANA-002** — *Ubiquitous.* The system SHALL tính chi phí ước tính theo bảng giá từng model trong
@@ -696,16 +740,18 @@ Priority: Must. Nguồn: PLAN backlog QA-014. Liên quan: FR-HIST-006.
 | 5 | PLAN-1 §4.1: `interpretations.finance` cho mỗi lá | PLAN §6.1: "Không bắt buộc meaning theo tài chính ở MVP" | B | Phần 2 mới hơn |
 | 6 | PLAN-1 §5.6 output có `opportunities` | PLAN §8.3 output có `positive_aspects` | B (`positive_aspects`, UI gọi "Cơ hội") | Phần 2 mới hơn |
 | 7 | PLAN §17 tài liệu đặt ở `docs/*.md` | `CLAUDE.md`: `docs/` read-only, spec ở `specs/` | `specs/` | Quy ước repo; `docs/` là nguồn yêu cầu |
-| 9 | PLAN §10.1: "Tôn trọng prefers-reduced-motion" (FR-UI-006 cũ áp cả màn chuẩn bị năng lượng) | INPUT 2026-12-23: màn chuẩn bị năng lượng luôn chuyển động, bỏ công tắc giảm chuyển động ở màn này | B cho riêng màn chuẩn bị; các màn khác giữ A | Bản mới hơn thắng; "Bỏ qua" dùng được ngay vẫn cho người dùng rời màn có chuyển động |
 | 8 | PLAN §12: thông báo rõ dữ liệu được lưu và gửi OpenAI (FR-CONT-003 cũ: hiển thị cả trên form câu hỏi) | INPUT 2026-12-23: bỏ thông báo dưới form câu hỏi | B — chỉ còn ở `/privacy` + link footer | Bản mới hơn thắng; minh bạch vẫn giữ qua trang `/privacy` |
+| 9 | PLAN §10.1: "Tôn trọng prefers-reduced-motion" (FR-UI-006 cũ áp cả màn chuẩn bị năng lượng) | INPUT 2026-12-23: màn chuẩn bị năng lượng luôn chuyển động, bỏ công tắc giảm chuyển động ở màn này | B cho riêng màn chuẩn bị; các màn khác giữ A | Bản mới hơn thắng; "Bỏ qua" dùng được ngay vẫn cho người dùng rời màn có chuyển động |
+| 10 | PLAN §6.1 + A6 cũ: ý nghĩa theo chủ đề `love/career/general`, không tự sinh, chờ chủ dự án | INPUT 2026-12-23: LLM soạn + LLM duyệt, dùng cho MVP | B, với 4 khoá `love/career/finance/family` khớp 5 chủ đề UI (`general` = nghĩa chung) | INPUT mới hơn; #5 chỉ nói finance "không bắt buộc", không cấm |
+| 11 | PLAN §4.3 + A2 cũ: grounding = nguyên văn Waite có nguồn/license | INPUT 2026-12-23: nghĩa chung hiện đại + mô tả hình do LLM soạn | B (lớp core), Waite làm fallback theo field | INPUT mới hơn; Waite 1910 làm luận giải lệch cách đọc hiện nay |
 
 ## Depth Enforcement Pass
 
 | Bước | Kết quả |
 |---|---|
-| 1. Đếm FR theo module | USER 8 · DECK 12 · DRAW 9 · READ 19 · HIST 9 · CONT 6 · UI 11 · ADM 4 · ANA 2 · SEC 9 · OPS 6 — tổng 95. Module có LLM (`READ`) nhiều FR nhất. ANA 2 FR là đủ vì dashboard nằm ở ADM |
+| 1. Đếm FR theo module | USER 8 · DECK 15 · DRAW 9 · READ 19 · HIST 9 · CONT 6 · UI 11 · ADM 4 · ANA 2 · SEC 9 · OPS 6 — tổng 98 (FR-DECK-013..015 thêm theo INPUT 2026-12-23). Module có LLM (`READ`) nhiều FR nhất. ANA 2 FR là đủ vì dashboard nằm ở ADM |
 | 2. Truy nguồn | Mọi FR trỏ PLAN §/backlog ID hoặc R-rule. 13 điểm `[ASSUMED]` (A1–A13) liệt kê ở OVERVIEW §9. Không FR nào không truy được nguồn |
 | 3. Phủ ngược | Đã duyệt PLAN §1–§18. Không map vào FR (ghi scope OUT trong OVERVIEW §3): spread 5 lá, đăng nhập, thanh toán, voice, share link, theme, song ngữ, user_summary, blog. Lighthouse (QA-010) và backup (QA-012) thành NFR |
 | 4. Failure path | Đã có: LLM timeout/lỗi (READ-010), output sai (READ-008), quá token (READ-009), không cấu hình AI (READ-018), function chết giữa chừng (READ-019), hết lượt retry (READ-011), hết quota/follow-up (READ-016), câu hỏi khủng hoảng (DRAW-007, READ-003), prompt injection (READ-017), câu hỏi rỗng/quá dài (DRAW-005), rate limit (DRAW-006, SEC-001), đọc reading người khác (HIST-002), deck thiếu (DECK-004, DECK-008, READ-005), session hỏng (USER-003), CSRF (SEC-002), env thiếu (OPS-002). Webhook/credit: không áp dụng (không có PAY) |
 | 5. NFR đo được | Mọi NFR trong NON_FUNCTIONAL.md có metric + cách đo |
-| 6. Phủ non-negotiable | R1 → DRAW-002/003/004/009 · R2 → READ-005/008, DECK-006 · R3 → READ-012, CONT-002 · R4 → READ-002/003, DRAW-007, UI-011 · R5 → HIST-006, SEC-005/006, CONT-003/006, ADM-003 · R6 → READ-004/009/011/015/016, SEC-001 · R7 → READ-008/010/019, DECK-008, OPS-002 · R8 → READ-007/018, ANA-001, OPS-001 · R9 → USER-002, HIST-002, SEC-002 · R10 → SEC-003/006/008, OPS-002 · R11 → READ-007/017, SEC-007 · R12 → ANA-001, ADM-004, USER-005. Mỗi rule có ≥ 1 dòng trong BOUNDARIES.md |
+| 6. Phủ non-negotiable | R1 → DRAW-002/003/004/009 · R2 → READ-005/008, DECK-006/009/013/014 · R3 → READ-012, CONT-002 · R4 → READ-002/003, DRAW-007, UI-011 · R5 → HIST-006, SEC-005/006, CONT-003/006, ADM-003 · R6 → READ-004/009/011/015/016, SEC-001 · R7 → READ-008/010/019, DECK-008, OPS-002 · R8 → READ-007/018, ANA-001, OPS-001 · R9 → USER-002, HIST-002, SEC-002 · R10 → SEC-003/006/008, OPS-002 · R11 → READ-007/017, SEC-007 · R12 → ANA-001, ADM-004, USER-005. Mỗi rule có ≥ 1 dòng trong BOUNDARIES.md |

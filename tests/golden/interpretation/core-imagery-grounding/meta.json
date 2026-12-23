@@ -1,0 +1,10 @@
+{
+  "prompt_version": "interpretation-v2",
+  "model": "fake-tarot-model",
+  "fr": [
+    "FR-DECK-014",
+    "FR-READ-005",
+    "FR-READ-007"
+  ],
+  "description": "Nghĩa chung hiện đại + mô tả hình từ lớp core (nội dung thật của The Star): khối <card> có dòng Hình ảnh trước keywords và nghĩa core; imagery không lọt vào instructions."
+}

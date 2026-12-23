@@ -80,7 +80,7 @@ describe("interpret service", () => {
 
     const row = await db.reading.findUniqueOrThrow({ where: { id: reading.id } });
     expect(row.status).toBe("COMPLETED");
-    expect(row.promptVersion).toBe("interpretation-v1");
+    expect(row.promptVersion).toBe("interpretation-v2");
     expect(row.model).toBe("m-read");
     expect(row.interpretation).toEqual(res.interpretation);
     expect(row.inputTokens).toBe(res.usage.input_tokens);
@@ -95,7 +95,7 @@ describe("interpret service", () => {
       requestType: "initial_interpretation",
       idempotencyKey: "interp-key-1",
       attempt: 1,
-      promptVersion: "interpretation-v1",
+      promptVersion: "interpretation-v2",
       model: "m-read",
       status: "SUCCEEDED",
       errorCode: null,
@@ -534,7 +534,7 @@ describe("interpret service — ai_requests lifecycle and cost caps (R6, R12)", 
       attempt: 1,
       requestType: "initial_interpretation",
       idempotencyKey: "k-started",
-      promptVersion: "interpretation-v1",
+      promptVersion: "interpretation-v2",
       model: "m-read",
       inputTokens: 0,
       outputTokens: 0,

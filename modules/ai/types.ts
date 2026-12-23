@@ -14,6 +14,10 @@ export type PromptCard = {
   orientation: CardOrientation;
   keywords: string[];
   meaning: string;
+  /** Mô tả hình của lá (lớp core, FR-DECK-014); chỉ luận giải lần đầu, follow-up không gửi. */
+  imagery?: string | null;
+  /** Đoạn ý nghĩa theo chủ đề từ snapshot (FR-DECK-009); null/undefined → chỉ dùng nghĩa chung. */
+  topicMeaning?: string | null;
 };
 
 /** Lá trong context follow-up: không kèm ý nghĩa dài (FR-READ-014). */

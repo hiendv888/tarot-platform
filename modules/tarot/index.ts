@@ -1,6 +1,8 @@
-// Implements: FR-DECK-008, FR-DECK-012
+// Implements: FR-DECK-008, FR-DECK-012, FR-DECK-009, FR-DECK-014
 // Catalog từ dataset đóng gói trong bundle server (không đọc DB khi rút bài — PLAN §4.4).
 import deck from "@/data/tarot/deck.json";
+import core from "@/data/tarot/interpretations/core.json";
+import topics from "@/data/tarot/interpretations/topics.json";
 import vi from "@/data/tarot/i18n/vi.json";
 import { createCatalog, requireComplete, type Catalog, type TarotCard } from "./catalog";
 
@@ -9,7 +11,7 @@ export * from "./catalog";
 let cached: Catalog | undefined;
 
 export function getCatalog(): Catalog {
-  cached ??= createCatalog(deck as unknown, vi as unknown);
+  cached ??= createCatalog(deck as unknown, vi as unknown, { core: core as unknown, topics: topics as unknown });
   return cached;
 }
 

@@ -1,0 +1,156 @@
+{
+  "the-fool": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "the-magician": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "fail", "reason": "D1: hình gốc không có vòm hoa phía trên đầu nhân vật. Hoa hồng và hoa huệ trong tranh RWS mọc thành luống ở phần dưới/phía trước bàn, không 'kết thành vòm phía trên' như bản nháp mô tả — chi tiết vòm hoa là bịa." }
+  },
+  "the-high-priestess": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "the-empress": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "the-emperor": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "the-hierophant": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "the-lovers": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "fail", "reason": "D1: vị trí hai cây bị đảo ngược so với hình gốc. Trong tranh RWS, cây lá hình ngọn lửa (Tree of Life, phía sau nhân vật nam truyền thống) nằm bên PHẢI; cây có rắn quấn quanh thân (Tree of Knowledge, phía sau nhân vật nữ truyền thống) nằm bên TRÁI. Bản nháp ghi ngược: cây lửa ở bên trái, cây rắn ở bên phải." }
+  },
+  "the-chariot": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "strength": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "the-hermit": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "wheel-of-fortune": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "justice": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "the-hanged-man": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "death": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "temperance": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "fail", "reason": "D1: màu cánh thiên thần sai. Trong tranh gốc RWS, cánh của thiên thần Tiết Chế có màu cam (orange), không phải màu đỏ như bản nháp ghi ('đôi cánh đỏ')." }
+  },
+  "the-devil": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "the-tower": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "the-star": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "the-moon": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "the-sun": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "judgement": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  },
+  "the-world": {
+    "keywords.upright":  { "verdict": "pass", "reason": "" },
+    "keywords.reversed": { "verdict": "pass", "reason": "" },
+    "meaning.upright":   { "verdict": "pass", "reason": "" },
+    "meaning.reversed":  { "verdict": "pass", "reason": "" },
+    "imagery":           { "verdict": "pass", "reason": "" }
+  }
+}

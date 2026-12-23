@@ -143,7 +143,7 @@ describe("daily reading", () => {
           data: {
             userId: a.id, question: DAILY_QUESTION, topic: "general", spreadType: "one_card", spreadVersion: 1,
             contentVersion: getCatalog().contentVersion, isDaily: true, dailyDate: toDbDate(day),
-            cards: { create: [{ ...drawn, snapshot: buildSnapshot(card, drawn, "one_card") }] },
+            cards: { create: [{ ...drawn, snapshot: buildSnapshot(card, drawn, "one_card", "general") }] },
           },
         });
         markInserted(r.id);

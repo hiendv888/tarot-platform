@@ -1,0 +1,17 @@
+{
+  "status": "COMPLETED",
+  "error_code": null,
+  "provider_calls": 1,
+  "max_output_tokens": 1200,
+  "card_blocks": 1,
+  "history_used": 0,
+  "question_only_in_user_question_block": true,
+  "no_foreign_card_names": true,
+  "input_must_contain": [
+    "Ý nghĩa (chiều xuôi): Lá này gợi ý một sự kết nối hai chiều, khi hai bên nhìn thấy nhau, tôn trọng nhau và sẵn lòng cùng bước. Mối gắn kết ấy có thể là tình cảm, tình bạn hay một sự hợp tác, miễn là có sự đồng điệu và cho nhận cân bằng. Năng lượng của lá nhấn mạnh việc lắng nghe và trao đi chân thành, để điều chung được xây trên sự tin cậy thay vì kỳ vọng một phía.",
+    "Chủ đề: Tình yêu (love)"
+  ],
+  "input_must_not_contain": [
+    "Ý nghĩa theo chủ đề"
+  ]
+}

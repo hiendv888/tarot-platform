@@ -73,7 +73,7 @@ const envSchema = z.object({
   OPENAI_MODEL_FOLLOWUP: optionalString,
   OPENAI_MAX_OUTPUT_TOKENS: intWithDefault(1200),
   OPENAI_TIMEOUT_MS: intWithDefault(30000),
-  AI_MAX_INPUT_TOKENS: intWithDefault(3000),
+  AI_MAX_INPUT_TOKENS: intWithDefault(4500), // INPUT 2026-12-23: grounding v2 (core + imagery + chủ đề) + đủ 5 tin history
   AI_MAX_REQUESTS_PER_USER: intWithDefault(30),
   AI_MAX_REQUESTS_PER_DAY: intWithDefault(2000),
   AI_PRICING_JSON: pricingJson,

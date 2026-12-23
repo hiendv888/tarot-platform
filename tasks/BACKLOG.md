@@ -83,5 +83,6 @@ Thứ tự build theo topological của cột `Depends` (task), không theo số
 | T-031 | DONE | E8 | P0 | Header bảo mật, quét bundle secret, /api/health | T-021, T-008 | FR-SEC-004, FR-SEC-008, FR-OPS-005 |
 | T-032 | DONE | E8 | P0 | E2E Playwright: TC01, TC05, refresh identity, history, keyboard, reduced motion, axe | T-027, T-028, T-029, T-031 | FR-OPS-001, FR-UI-009, FR-HIST-002 |
 | T-033 | DONE | E8 | P0 | Deploy: vercel-build (migrate + seed), smoke, backup script, tài liệu deploy, production | T-032 | FR-OPS-003, FR-OPS-006 |
-| T-034 | BLOCKED | E2 | P2 | Nội dung ý nghĩa theo chủ đề (tình yêu, công việc, tổng quan) cho 78 lá | T-008 | FR-DECK-009 |
+| T-034 | DONE | E2 | P1 | Nghĩa chung hiện đại + imagery (core) và ý nghĩa theo chủ đề cho 78 lá (LLM soạn + LLM duyệt), grounding v2, trang kết quả gọn | T-008, T-018 | FR-DECK-009, FR-DECK-013, FR-DECK-014 |
 | T-035 | DONE | E8 | P1 | Uptime check hằng ngày: Vercel Cron gọi /api/health (chống Supabase Free tự pause) | T-031, T-033 | FR-OPS-005 |
+| T-036 | PENDING | E2 | P1 | /cards hiển thị lớp display (xưng "bạn") + keywords core thay bản dịch Waite; Waite thành mục nguồn thu gọn | T-034 | FR-DECK-015 |

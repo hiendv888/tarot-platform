@@ -1,0 +1,81 @@
+{
+  "ace-of-wands": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "two-of-wands": {
+    "verdict": "fail",
+    "wrong": [
+      "quy ước trái/phải chưa ghi rõ: thêm \"của nhân vật\" (orchestrator chuẩn hoá, nội dung giữ nguyên)"
+    ],
+    "fixed": "Một nhân vật đội mũ đỏ đứng trên mái thành có lỗ châu mai, tay phải của nhân vật cầm một quả địa cầu nhỏ, tay trái giữ một cây gậy tựa vào tường thành. Cây gậy thứ hai được cố định bằng một vòng sắt ở phía bên kia. Trên mặt tường đá có biểu tượng hoa hồng, chữ thập và hoa huệ. Trước mặt nhân vật là vùng đất và mặt nước trải dài phía xa."
+  },
+  "three-of-wands": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "four-of-wands": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "five-of-wands": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "six-of-wands": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "seven-of-wands": {
+    "verdict": "fail",
+    "wrong": [
+      "tư thế cầm gậy: bản nháp ghi hai tay nắm ngang cây gậy, ảnh là cây gậy cầm chéo trước người, đầu trên chếch lên phía trên bên trái hình, đầu dưới chúc xuống bên phải",
+      "bối cảnh: bản nháp ghi phía sau là đồi xa, ảnh chỉ có bầu trời xanh trơn phía sau, không có đồi xa"
+    ],
+    "fixed": "Một người trẻ mặc áo xanh lá đứng trên đỉnh một gò đất phủ cỏ xanh, hai tay nắm một cây gậy dài cầm chéo trước người, đầu trên chếch lên phía trên bên trái hình, trong tư thế chống đỡ. Từ phía dưới mép hình, sáu cây gậy khác chĩa lên về phía nhân vật, không thấy người cầm. Hai chân nhân vật mang hai chiếc giày khác kiểu nhau, một bên giày thấp, một bên ủng cao cổ. Phía sau chỉ có bầu trời xanh trơn."
+  },
+  "eight-of-wands": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "nine-of-wands": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "ten-of-wands": {
+    "verdict": "fail",
+    "wrong": [
+      "nền đất: bản nháp ghi dưới chân là cánh đồng đã cày xới, ảnh là nền đất vàng phẳng, không có luống cày"
+    ],
+    "fixed": "Một nhân vật cúi gập người, nhìn từ phía sau lưng, hai tay ôm một bó mười cây gậy đâm chồi xoè lên phía trước, đầu vùi vào giữa bó gậy nên không thấy khuôn mặt. Nhân vật đang bước sang bên phải hình, về phía một ngôi nhà mái đỏ nằm giữa hàng cây ở phía xa. Dưới chân là một nền đất vàng phẳng, phía trên là bầu trời xanh."
+  },
+  "page-of-wands": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "knight-of-wands": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  },
+  "queen-of-wands": {
+    "verdict": "fail",
+    "wrong": [
+      "trái/phải: bản nháp ghi tay phải cầm cây gậy, tay trái cầm bông hướng dương; theo góc nhìn người xem, cây gậy ở bên trái hình, bông hướng dương ở bên phải hình"
+    ],
+    "fixed": "Một nhân vật đội vương miện, mặc bộ áo vàng phủ dài, vai khoác tấm choàng xám nhạt, ngồi trên ngai có chạm hình sư tử và hoa hướng dương. Ở bên trái hình, một tay nhân vật cầm cây gậy cao đâm chồi; ở bên phải hình, tay kia cầm một bông hướng dương. Trước chân ngai là một con mèo đen ngồi nhìn thẳng ra phía trước. Phía sau ngai là bầu trời xanh trải rộng."
+  },
+  "king-of-wands": {
+    "verdict": "pass",
+    "wrong": [],
+    "fixed": ""
+  }
+}
