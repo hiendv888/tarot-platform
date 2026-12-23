@@ -320,4 +320,32 @@ describe("history api", () => {
     expect((await detail(r.id, a.sid)).status).toBe(404);
     expect((await remove(r.id, a.sid)).status).toBe(404);
   });
+
+  // Review m5 (R5): idempotency_key mang id reading (và có thể là chuỗi client tự đặt) — không được sống sót sau xoá.
+  it("clears idempotency_key on the detached ai_requests of the deleted reading only", async () => {
+    const a = await newSession("198.51.100.72");
+    const r = await seedReading(a.id, { status: "COMPLETED" });
+    const other = await seedReading(a.id, { status: "COMPLETED" });
+    const row = (readingId: string, idempotencyKey: string, requestType: "initial_interpretation" | "follow_up") => ({
+      readingId, userId: a.id, requestType, idempotencyKey, attempt: 1, promptVersion: "p1", model: "fake", latencyMs: 5, status: "SUCCEEDED" as const,
+    });
+    await db.aiRequest.createMany({
+      data: [
+        row(r.id, `interpret:${r.id}:1`, "initial_interpretation"),
+        row(r.id, "fu-key-0001", "follow_up"),
+        row(other.id, `interpret:${other.id}:1`, "initial_interpretation"),
+      ],
+    });
+    const ids = (await db.aiRequest.findMany({ where: { readingId: r.id }, select: { id: true } })).map((x) => x.id);
+    expect(ids).toHaveLength(2);
+
+    expect((await remove(r.id, a.sid)).status).toBe(204);
+
+    const detached = await db.aiRequest.findMany({ where: { id: { in: ids } } });
+    expect(detached).toHaveLength(2);
+    for (const d of detached) expect({ readingId: d.readingId, idempotencyKey: d.idempotencyKey }).toEqual({ readingId: null, idempotencyKey: null });
+    expect(await db.aiRequest.count({ where: { idempotencyKey: { contains: r.id } } })).toBe(0);
+    // Reading còn lại không bị đụng.
+    expect(await db.aiRequest.findFirstOrThrow({ where: { readingId: other.id } })).toMatchObject({ idempotencyKey: `interpret:${other.id}:1` });
+  });
 });

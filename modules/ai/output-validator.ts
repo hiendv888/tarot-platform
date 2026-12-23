@@ -1,6 +1,7 @@
-// Implements: FR-READ-008, FR-READ-010, FR-READ-017
+// Implements: FR-READ-005, FR-READ-008, FR-READ-010, FR-READ-017
 // Hậu kiểm output LLM trước khi lưu: JSON + Zod strict, chuỗi bắt buộc không rỗng, cards_analysis khớp
-// đúng tập lá đã rút (name_en, position, orientation), không chứa canary của system prompt.
+// đúng tập lá đã rút (name_en, position, orientation), free text không nhắc tên lá tiếng Anh nào ngoài tập
+// đã rút (R2), không chứa canary của system prompt.
 // Lỗi là InvalidOutputError (retryable — FR-READ-010); message không mang nội dung output (R5).
 import { AppError } from "@/lib/http/errors";
 import {
@@ -11,9 +12,11 @@ import {
 } from "@/modules/ai/prompts/output.schema";
 import { TAROT_CANARY } from "@/modules/ai/prompts/system.prompt";
 import type { PromptCard } from "@/modules/ai/types";
+import { getCatalog } from "@/modules/tarot";
 import type { z } from "zod";
+import { createForeignCardDetector } from "./history-redaction";
 
-export type InvalidOutputReason = "not_json" | "schema" | "empty_field" | "cards_mismatch" | "canary";
+export type InvalidOutputReason = "not_json" | "schema" | "empty_field" | "cards_mismatch" | "foreign_card" | "canary";
 
 export class InvalidOutputError extends AppError {
   /** Output sai được thử lại như lỗi tạm thời (withRetry đọc cờ này). */
@@ -67,10 +70,31 @@ function assertCardsMatch(analysis: Interpretation["cards_analysis"], drawn: Dra
   if (!same) throw new InvalidOutputError("cards_mismatch");
 }
 
+/** Mọi trường văn bản tự do của output (card_name đã được assertCardsMatch kiểm riêng). */
+function freeTextOf(out: Interpretation): string[] {
+  return [
+    out.summary,
+    out.overall_interpretation,
+    out.advice,
+    out.disclaimer,
+    ...out.positive_aspects,
+    ...out.challenges,
+    ...out.reflection_questions,
+    ...out.cards_analysis.map((a) => a.interpretation),
+  ];
+}
+
+/** Free text nhắc lá không có trong reading = bịa lá, dù cards_analysis khớp (R2, FR-READ-008). */
+function assertNoForeignCard(out: Interpretation, drawn: DrawnCard[]): void {
+  const mentionsForeign = createForeignCardDetector(getCatalog().cards, drawn);
+  if (freeTextOf(out).some(mentionsForeign)) throw new InvalidOutputError("foreign_card");
+}
+
 export function validateInterpretation(text: string, drawn: DrawnCard[]): Interpretation {
   assertNoCanary(text);
   const parsed = parseWith(InterpretationSchema, parseJson(text));
   assertCardsMatch(parsed.cards_analysis, drawn);
+  assertNoForeignCard(parsed, drawn);
   return parsed;
 }
 

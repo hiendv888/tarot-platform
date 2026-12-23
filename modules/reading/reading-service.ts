@@ -45,14 +45,23 @@ function loadCompleteCatalog(): Catalog {
   }
 }
 
-export async function createReading(db: PrismaClient, args: CreateReadingInput): Promise<ReadingDto> {
-  const { userId, ip, question, topic, spreadType, isDaily = false, dailyDate, now } = args;
-
-  // R4: câu hỏi khủng hoảng dừng trước khi rút bài, trước limiter, không tạo dòng nào.
+/**
+ * R4: câu hỏi khủng hoảng → 422 `CRISIS_DETECTED` kèm kênh hỗ trợ. Thuần, không chạm DB — route gọi nó
+ * TRƯỚC `ensureSessionUser` để limiter tạo session (30/giờ/IP) không che kênh hỗ trợ bằng 429, và
+ * `createReading` gọi lại để mọi đường tạo reading đều qua safety.
+ */
+export function assertNotCrisis(question: string): void {
   if (classifyQuestion(question).label === "crisis") {
     log.warn("reading.crisis_blocked", { route: "readings.create" });
     throw new AppError("CRISIS_DETECTED", { resources: SUPPORT_RESOURCES });
   }
+}
+
+export async function createReading(db: PrismaClient, args: CreateReadingInput): Promise<ReadingDto> {
+  const { userId, ip, question, topic, spreadType, isDaily = false, dailyDate, now } = args;
+
+  // R4: câu hỏi khủng hoảng dừng trước khi rút bài, trước limiter, không tạo dòng nào.
+  assertNotCrisis(question);
 
   await enforce(db, { ...limitRule("reading_create_user", userId), now });
   await enforce(db, { ...limitRule("reading_create_ip", ip), now });

@@ -1,0 +1,9 @@
+{
+  "prompt_version": "interpretation-v1",
+  "model": "fake-tarot-model",
+  "fr": [
+    "FR-READ-005",
+    "FR-READ-006"
+  ],
+  "description": "History của reading khác nhắc The Tower, The Moon, The Hanged Man (mọi kiểu hoa/thường, khoảng trắng thừa, dạng bỏ 'The' của tên nhiều chữ) và 'lá Tòa Tháp'/'Lá Mặt Trăng': trước khi vào <previous_context>, mọi tên lá ngoài reading hiện tại (The Star) bị thay bằng 'một lá bài khác' / 'lá bài khác'; tên lá của reading hiện tại giữ nguyên (review M3)."
+}

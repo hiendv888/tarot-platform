@@ -1,6 +1,7 @@
 // Implements: FR-READ-005, FR-READ-006, FR-READ-007, FR-READ-009, FR-READ-014
 // Dựng context tất định cho provider: grounding chỉ bằng snapshot lá đã rút (R2), history ≤ 5 tin mới nhất
-// cắt 600 ký tự, ngân sách token ước tính ceil(chars/3) trên instructions + input; vượt thì bỏ tin cũ nhất,
+// đã che tên lá của reading khác (FR-READ-005) rồi cắt 600 ký tự, ngân sách token ước tính ceil(chars/3)
+// trên instructions + input; vượt thì bỏ tin cũ nhất,
 // hết history mà vẫn vượt ⇒ TokenBudgetError. Thiếu ý nghĩa lá ⇒ DeckContentMissingError. Cả hai lỗi
 // xảy ra TRƯỚC lời gọi LLM (R7).
 import { AppError } from "@/lib/http/errors";
@@ -21,6 +22,8 @@ import {
   INTERPRETATION_SCHEMA_NAME,
 } from "@/modules/ai/prompts/output.schema";
 import type { FollowUpCard, PromptCard, PromptMessage, ReadingTopic, SpreadKind } from "@/modules/ai/types";
+import { getCatalog } from "@/modules/tarot";
+import { createHistoryRedactor } from "./history-redaction";
 
 export const HISTORY_LIMIT = 5;
 export const HISTORY_MESSAGE_MAX_CHARS = 600;
@@ -60,6 +63,11 @@ export type InterpretationContextParams = {
   /** Message cũ của user ở các reading khác (caller loại reading hiện tại), thứ tự bất kỳ. */
   history: PromptMessage[];
   maxInputTokens: number;
+  /**
+   * Che tên lá trong nội dung history trước khi cắt độ dài. Mặc định: thay mọi tên lá của deck 78 lá
+   * không thuộc `cards` bằng "một lá bài khác" (FR-READ-005 — history đến từ reading khác).
+   */
+  redactHistory?: (content: string) => string;
 };
 
 export type FollowUpContextParams = {
@@ -77,12 +85,17 @@ export const estimateTokens = (chars: number): number => Math.ceil(chars / 3);
 
 const isBlank = (s: string | undefined | null) => !s || s.trim() === "";
 
-/** 5 tin mới nhất theo createdAt, xếp cũ → mới, mỗi tin cắt ở 600 ký tự (theo code point). */
-export function selectHistory(history: PromptMessage[]): PromptMessage[] {
+const identity = (s: string) => s;
+
+/**
+ * 5 tin mới nhất theo createdAt, xếp cũ → mới; nội dung qua `redact` TRƯỚC khi cắt ở 600 ký tự (theo code
+ * point), để vết cắt không để lọt nửa tên lá ("The Hang…").
+ */
+export function selectHistory(history: PromptMessage[], redact: (content: string) => string = identity): PromptMessage[] {
   return [...history]
     .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
     .slice(-HISTORY_LIMIT)
-    .map((m) => ({ ...m, content: Array.from(m.content).slice(0, HISTORY_MESSAGE_MAX_CHARS).join("") }));
+    .map((m) => ({ ...m, content: Array.from(redact(m.content)).slice(0, HISTORY_MESSAGE_MAX_CHARS).join("") }));
 }
 
 function fitBudget(
@@ -107,7 +120,8 @@ export function buildInterpretationContext(params: InterpretationContextParams):
     throw new DeckContentMissingError();
   }
   const instructions = INTERPRETATION_INSTRUCTIONS;
-  const fitted = fitBudget(instructions, selectHistory(params.history), params.maxInputTokens, (history) =>
+  const redact = params.redactHistory ?? createHistoryRedactor(getCatalog().cards, cards);
+  const fitted = fitBudget(instructions, selectHistory(params.history, redact), params.maxInputTokens, (history) =>
     buildInterpretationInput({
       question: params.question,
       topic: params.topic,
