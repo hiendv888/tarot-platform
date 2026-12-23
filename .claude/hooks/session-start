@@ -1,0 +1,122 @@
+#!/usr/bin/env bash
+# SessionStart hook for Tarot Platform
+#
+# Injects the 'using-tarot' bootstrap so the agent orients itself to the product,
+# the non-negotiables and the skill map without the user typing a slash command.
+# Also re-surfaces SDD phase, backlog state and the last pipeline phase — exactly
+# what gets lost on a compact.
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PROJECT_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
+[ -n "${CLAUDE_PROJECT_DIR:-}" ] && PROJECT_ROOT="$CLAUDE_PROJECT_DIR"
+
+BOOTSTRAP_FILE="${PROJECT_ROOT}/.claude/skills/using-tarot/SKILL.md"
+bootstrap_content=""
+[ -f "$BOOTSTRAP_FILE" ] && bootstrap_content="$(cat "$BOOTSTRAP_FILE")"
+
+if [ -z "$bootstrap_content" ]; then
+    bootstrap_content=$(cat <<'FALLBACK'
+# Tarot Platform (bootstrap fallback)
+
+Website tarot. Server rút bài, LLM chỉ diễn giải, reading là dữ liệu nhạy cảm, tiền do ledger quyết.
+Vòng đời SDD: /specify → /plan → /tasks → /implement → /verify → /review.
+Đọc CLAUDE.md ở repo root trước khi viết code.
+FALLBACK
+)
+fi
+
+# --- Backlog state: survive compaction / resume --------------------------------
+backlog_message=""
+BACKLOG="${PROJECT_ROOT}/tasks/BACKLOG.md"
+if [ -f "$BACKLOG" ]; then
+    in_progress="$(grep -icE '^\s*\|[^|]*\|\s*(IN[_ -]?PROGRESS|RUNNING)\b' "$BACKLOG" 2>/dev/null || true)"
+    pending="$(grep -icE '^\s*\|[^|]*\|\s*PENDING\b' "$BACKLOG" 2>/dev/null || true)"
+    blocked="$(grep -icE '^\s*\|[^|]*\|\s*BLOCKED\b' "$BACKLOG" 2>/dev/null || true)"
+    done_n="$(grep -icE '^\s*\|[^|]*\|\s*DONE\b' "$BACKLOG" 2>/dev/null || true)"
+    backlog_message=$'\n\n<tarot-backlog-state>tasks/BACKLOG.md: '"${done_n:-0}"' done, '"${in_progress:-0}"' in progress, '"${blocked:-0}"' blocked, '"${pending:-0}"' pending. Đọc BACKLOG trước khi bắt đầu task mới; không re-run task đã done.</tarot-backlog-state>'
+    if [ -n "${CLAUDE_ENV_FILE:-}" ]; then
+        # Values are counts, but quote anyway: the env file is sourced before every
+        # Bash command and one unquoted metacharacter breaks the tool for the session.
+        {
+            printf "TAROT_TASKS_IN_PROGRESS='%s'\n" "${in_progress:-0}"
+            printf "TAROT_TASKS_PENDING='%s'\n" "${pending:-0}"
+        } >> "$CLAUDE_ENV_FILE" 2>/dev/null || true
+    fi
+fi
+
+# --- Pipeline state: the thing a compaction loses first ------------------------
+# /pipeline writes pipeline-status.md after every phase so a resumed or compacted
+# session can tell what already ran. Re-inject the last phase row, otherwise the
+# agent re-runs a completed phase or loses the gate verdict.
+pipeline_message=""
+STATUS_FILE="${PROJECT_ROOT}/pipeline-status.md"
+if [ -f "$STATUS_FILE" ]; then
+    # Last data row of the phase table: "| Phase N: NAME | STATUS | ... | GATE |".
+    last_row="$(grep -E '^\|[[:space:]]*Phase [0-9]' "$STATUS_FILE" 2>/dev/null | tail -1 || true)"
+    if [ -n "$last_row" ]; then
+        # Strip the outer pipes first, then split. The gate cell is fields 5..NF rejoined
+        # so a literal '|' inside a gate value is not truncated.
+        row_inner="$(printf '%s' "$last_row" | sed -E 's/^[[:space:]]*\|//; s/\|[[:space:]]*$//')"
+        pl_phase="$(printf '%s' "$row_inner" | awk -F'|' '{gsub(/^ +| +$/,"",$1); print $1}')"
+        pl_status="$(printf '%s' "$row_inner" | awk -F'|' '{gsub(/^ +| +$/,"",$2); print $2}')"
+        pl_gate="$(printf '%s' "$row_inner" | awk -F'|' '{s=""; for(i=5;i<=NF;i++){s=s (i>5?"|":"") $i} gsub(/^ +| +$/,"",s); print s}')"
+        pipeline_message=$'\n\n<tarot-pipeline-state>pipeline-status.md — pha cuối ghi nhận: '"${pl_phase:-unknown}"' (status: '"${pl_status:-unknown}"', gate: '"${pl_gate:-n/a}"'). Đọc pipeline-status.md và tiếp tục bằng /resume; KHÔNG chạy lại pha đã DONE.</tarot-pipeline-state>'
+        if [ -n "${CLAUDE_ENV_FILE:-}" ]; then
+            # Gate/phase values come from a markdown table and routinely contain shell
+            # metacharacters. Quote everything and escape embedded single quotes.
+            shquote() { local q="'\''"; printf "'%s'" "${1//\'/${q}}"; }
+            {
+                [ -n "$pl_phase" ]  && printf 'TAROT_PIPELINE_PHASE=%s\n'  "$(shquote "$pl_phase")"
+                [ -n "$pl_status" ] && printf 'TAROT_PIPELINE_STATUS=%s\n' "$(shquote "$pl_status")"
+            } >> "$CLAUDE_ENV_FILE" 2>/dev/null || true
+        fi
+    fi
+fi
+
+# --- SDD phase: tell the agent which phase it is actually in -------------------
+phase_message=""
+has_source="no"
+if [ -f "${PROJECT_ROOT}/specs/INPUT.md" ]; then
+    has_source="yes"
+elif [ -d "${PROJECT_ROOT}/docs" ] && find "${PROJECT_ROOT}/docs" -type f ! -name 'README.md' ! -name '.gitkeep' 2>/dev/null | grep -q .; then
+    has_source="yes"
+fi
+
+if [ ! -f "${PROJECT_ROOT}/specs/FUNCTIONAL.md" ]; then
+    if [ "$has_source" = "no" ]; then
+        phase_message=$'\n\n<tarot-phase>Phase 0 — chưa có nguồn yêu cầu (docs/ rỗng, chưa có specs/INPUT.md). Chờ chủ dự án đưa yêu cầu. Yêu cầu đến qua hội thoại thì ghi nguyên văn vào specs/INPUT.md rồi chạy /specify. Không viết code sản phẩm ở phase này.</tarot-phase>'
+    else
+        phase_message=$'\n\n<tarot-phase>Phase 1 — đã có nguồn yêu cầu nhưng specs/ chưa được populate. Bước tiếp theo là /specify. Không /plan, /tasks hay viết code trước khi spec qua cổng.</tarot-phase>'
+    fi
+elif [ ! -f "${PROJECT_ROOT}/specs/DESIGN.md" ]; then
+    phase_message=$'\n\n<tarot-phase>Phase 2 — specs/ đã có nhưng chưa có DESIGN.md. Bước tiếp theo là /plan.</tarot-phase>'
+elif [ ! -f "$BACKLOG" ]; then
+    phase_message=$'\n\n<tarot-phase>Phase 3 — DESIGN.md đã có nhưng chưa có tasks/BACKLOG.md. Bước tiếp theo là /tasks.</tarot-phase>'
+fi
+
+escape_for_json() {
+    local s="$1"
+    s="${s//\\/\\\\}"
+    s="${s//\"/\\\"}"
+    s="${s//$'\n'/\\n}"
+    s="${s//$'\r'/\\r}"
+    s="${s//$'\t'/\\t}"
+    printf '%s' "$s"
+}
+
+bootstrap_escaped=$(escape_for_json "$bootstrap_content")
+backlog_escaped=$(escape_for_json "$backlog_message")
+phase_escaped=$(escape_for_json "$phase_message")
+pipeline_escaped=$(escape_for_json "$pipeline_message")
+
+session_context="<tarot-bootstrap>\nRepo này là Tarot Platform. Bootstrap 'using-tarot' dưới đây là bản đồ sản phẩm, non-negotiable và skill map. Đây là orientation, không phải task: làm theo yêu cầu thực tế của user trước.\n\n${bootstrap_escaped}${phase_escaped}${pipeline_escaped}${backlog_escaped}\n</tarot-bootstrap>"
+
+if [ -n "${CURSOR_PLUGIN_ROOT:-}" ]; then
+  printf '{\n  "additional_context": "%s"\n}\n' "$session_context"
+else
+  printf '{\n  "hookSpecificOutput": {\n    "hookEventName": "SessionStart",\n    "additionalContext": "%s"\n  }\n}\n' "$session_context"
+fi
+
+exit 0

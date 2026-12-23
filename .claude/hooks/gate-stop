@@ -1,0 +1,69 @@
+#!/bin/sh
+''''exec "$(command -v python3 || command -v python || echo true)" "$0" "$@" #'''
+# ^ sh/python polyglot — fails OPEN if no Python.
+"""Stop hook — do not end a turn with a task left mid-flight in the backlog.
+
+`/implement` and the workflow scripts move a task to IN_PROGRESS in tasks/BACKLOG.md
+before touching code. If the turn ends there, the backlog claims work is running that
+nothing is running, and the next session resumes from a lie. This hook blocks the stop
+and tells Claude to reach a terminal state (done, blocked, or reverted to pending).
+
+DESIGN — conservative, fail-OPEN. It must never wedge a session:
+  * no tasks/BACKLOG.md          -> exit 0 (any non-backlog session is unaffected)
+  * stop_hook_active in payload  -> exit 0 (anti-re-fire, no infinite stop loop)
+  * any parse error              -> exit 0
+  * blocks ONLY on an explicit IN_PROGRESS/RUNNING row; ambiguity never blocks.
+
+Contract: exit 0 = allow stop; exit 2 = block + stderr fed back to Claude.
+"""
+
+import json
+import os
+import re
+import sys
+
+_RUNNING_RE = re.compile(r"(?im)^\s*\|[^|\n]*\|\s*(IN[_\s-]?PROGRESS|RUNNING)\b")
+_TASK_ID_RE = re.compile(r"(?im)^\s*\|\s*(T-\d+)[^|\n]*\|\s*(?:IN[_\s-]?PROGRESS|RUNNING)\b")
+
+
+def _find_backlog() -> str:
+    candidates = []
+    proj = os.environ.get("CLAUDE_PROJECT_DIR")
+    if proj:
+        candidates.append(os.path.join(proj, "tasks", "BACKLOG.md"))
+    candidates.append(os.path.join(os.getcwd(), "tasks", "BACKLOG.md"))
+    for path in candidates:
+        if os.path.isfile(path):
+            return path
+    return ""
+
+
+def main() -> int:
+    try:
+        payload = json.load(sys.stdin)
+    except Exception:
+        return 0
+    try:
+        if isinstance(payload, dict) and payload.get("stop_hook_active"):
+            return 0
+        path = _find_backlog()
+        if not path:
+            return 0
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+        if not _RUNNING_RE.search(text):
+            return 0
+        ids = ", ".join(sorted(set(_TASK_ID_RE.findall(text)))) or "một task"
+        print(
+            f"tasks/BACKLOG.md còn {ids} ở trạng thái IN_PROGRESS. Đưa task về trạng thái terminal "
+            "trước khi kết thúc lượt: hoàn thành (done + /verify), hoặc ghi blocked kèm lý do, hoặc "
+            "trả về pending nếu chưa bắt đầu thật. Không để backlog nói dối phiên làm việc sau.",
+            file=sys.stderr,
+        )
+        return 2
+    except Exception:
+        return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
