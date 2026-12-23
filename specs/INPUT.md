@@ -118,3 +118,13 @@ Merge main, deploy luôn
 dùng key đã gửi trước đó
 
 Claude chấm (Recommended)
+
+> Sau eval (v2 3,97 → v3 4,94/5) và review, Claude (phiên b9) hỏi ba điểm: deploy epic T-038..T-042 lên
+> production; trần chi phí khi trần output tăng 1200 → 2500 (giữ 2000 lời gọi/ngày + theo dõi / hạ 1000 / thêm
+> trần USD/ngày); có thêm `context` vào hook guard-secrets-pii không.
+
+Deploy ngay (Recommended)
+
+Giữ 2000 + theo dõi (Recommended)
+
+Không thêm (Recommended)
