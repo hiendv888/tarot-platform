@@ -1,10 +1,11 @@
 """Fixture dùng chung cho test crawler.
 
-Implements: FR-DECK-002, FR-DECK-003, FR-DECK-004
+Implements: FR-DECK-002, FR-DECK-003, FR-DECK-004, FR-DECK-006
 """
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -57,6 +58,32 @@ def write_images(root: Path, cards: list[dict]) -> None:
     back = root / "public" / "tarot" / "card-back.webp"
     back.parent.mkdir(parents=True, exist_ok=True)
     Image.new("RGB", (600, 1000), (48, 36, 77)).save(back, "WEBP", quality=80)
+
+
+def make_vi(cards: list[dict], content_version: str = CONTENT_VERSION) -> dict:
+    """Lớp tiếng Việt hợp lệ (nội dung giả) cho đúng các lá truyền vào."""
+    return {
+        "content_version": content_version,
+        "review_status": "draft",
+        "translator": "machine-assisted",
+        "cards": {
+            card["slug"]: {
+                "name_vi": f"Lá {card['number']}",
+                "keywords_vi": {
+                    "upright": ["từ xuôi"] * len(card["keywords"]["upright"]),
+                    "reversed": ["từ ngược"] * len(card["keywords"]["reversed"]),
+                },
+                "meaning_vi": {"upright": "Nghĩa xuôi.", "reversed": "Nghĩa ngược."},
+            }
+            for card in cards
+        },
+    }
+
+
+def write_vi(root: Path, cards: list[dict]) -> None:
+    path = root / "data" / "tarot" / "i18n" / "vi.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(make_vi(cards), ensure_ascii=False), encoding="utf-8")
 
 
 @pytest.fixture

@@ -1,8 +1,8 @@
-"""Kiểm dataset deck: schema, đủ 78 lá, id/slug duy nhất, meaning không rỗng, file, manifest, ảnh.
+"""Kiểm dataset deck: schema, đủ 78 lá, id/slug duy nhất, meaning không rỗng, file, manifest, ảnh, vi.json.
 
 Mỗi lỗi là một dòng, mở đầu bằng `id (slug)` của lá khi lỗi thuộc về một lá.
 
-Implements: FR-DECK-003, FR-DECK-004, FR-DECK-005
+Implements: FR-DECK-003, FR-DECK-004, FR-DECK-005, FR-DECK-006
 """
 
 from __future__ import annotations
@@ -22,6 +22,8 @@ from settings import CONTENT_VERSION_PATTERN, EXPECTED_CARD_COUNT, Paths
 from sources.registry import is_public_domain
 
 _VALIDATOR = Draft202012Validator(CARD_SCHEMA)
+VI_REVIEW_STATUSES = frozenset({"draft", "reviewed", "approved"})
+VI_MAX_LENGTH_RATIO = 1.5
 
 
 def _label(card: dict) -> str:
@@ -163,6 +165,9 @@ def validate_dataset(paths: Paths) -> list[str]:
     if manifest is not None:
         errors += _validate_manifest(manifest, cards, paths)
     errors += validate_images(cards, paths)
+    vi = _load_json(paths.vi_file, errors)
+    if vi is not None:
+        errors += validate_vi(vi, cards)
     return errors
 
 
@@ -176,3 +181,61 @@ def report(errors: list[str], *, subject: str, card_count: int | None = None) ->
     suffix = f" — {card_count} cards" if card_count is not None else ""
     print(f"validate {subject}: OK{suffix}")
     return 0
+
+
+def _blank(value: object) -> bool:
+    return not isinstance(value, str) or not value.strip()
+
+
+def _validate_vi_card(label: str, entry: object, card: dict) -> list[str]:
+    if not isinstance(entry, dict):
+        return [f"{label}: vi.json entry is not an object"]
+    errors: list[str] = []
+    if _blank(entry.get("name_vi")):
+        errors.append(f"{label}: vi.json name_vi is empty")
+    keywords = entry.get("keywords_vi") if isinstance(entry.get("keywords_vi"), dict) else {}
+    meanings = entry.get("meaning_vi") if isinstance(entry.get("meaning_vi"), dict) else {}
+    for orientation in ("upright", "reversed"):
+        words = keywords.get(orientation)
+        expected = len(card.get("keywords", {}).get(orientation, []))
+        if not isinstance(words, list) or any(_blank(w) for w in words):
+            errors.append(f"{label}: vi.json keywords_vi.{orientation} must be a list of non-empty strings")
+        elif len(words) != expected:
+            errors.append(f"{label}: vi.json keywords_vi.{orientation} has {len(words)} items, EN has {expected}")
+        text = meanings.get(orientation)
+        source = card.get("meaning", {}).get(orientation, "")
+        if _blank(text):
+            errors.append(f"{label}: vi.json meaning_vi.{orientation} is empty")
+        elif len(text) > VI_MAX_LENGTH_RATIO * len(source):
+            errors.append(
+                f"{label}: vi.json meaning_vi.{orientation} is {len(text)} chars, "
+                f"over {VI_MAX_LENGTH_RATIO}× EN ({len(source)} chars)"
+            )
+    return errors
+
+
+def validate_vi(vi: object, cards: list[dict]) -> list[str]:
+    """Lớp tiếng Việt: header hợp lệ, đủ slug của deck, không trường rỗng, khớp số keyword và độ dài EN."""
+    if not isinstance(vi, dict):
+        return ["vi.json: not a JSON object"]
+    errors: list[str] = []
+    versions = {c.get("content_version") for c in cards}
+    if len(versions) == 1 and vi.get("content_version") not in versions:
+        errors.append(f"vi.json: content_version {vi.get('content_version')!r} != deck {next(iter(versions))!r}")
+    if vi.get("review_status") not in VI_REVIEW_STATUSES:
+        errors.append(f"vi.json: review_status {vi.get('review_status')!r} not in {sorted(VI_REVIEW_STATUSES)}")
+    if _blank(vi.get("translator")):
+        errors.append("vi.json: translator is empty")
+    entries = vi.get("cards")
+    if not isinstance(entries, dict):
+        return [*errors, "vi.json: cards is not an object"]
+    for card in cards:
+        label = _label(card)
+        if card.get("slug") not in entries:
+            errors.append(f"{label}: missing in vi.json")
+            continue
+        errors += _validate_vi_card(label, entries[card["slug"]], card)
+    known = {c.get("slug") for c in cards}
+    for slug in sorted(set(entries) - known):
+        errors.append(f"vi.json: unknown slug {slug}")
+    return errors
