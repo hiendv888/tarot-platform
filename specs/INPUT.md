@@ -111,3 +111,10 @@ Merge main, deploy luôn
 
 1. cho merge
 2. làm đủ A B C D
+
+> Câu hỏi của Claude (phiên b9) cho phương án C: cấp OPENAI_API_KEY cho lần chạy eval bằng cách nào (bạn tự
+> chạy / đặt vào .env.local / nhờ phiên infra pull) và ai chấm điểm output (Claude chấm / model OpenAI chấm).
+
+dùng key đã gửi trước đó
+
+Claude chấm (Recommended)

@@ -396,5 +396,7 @@ không gọi AI); `draft.ts` lưu thêm `context`. Trang kết quả: hiển th�
 
 **Eval (T-042).** `evals/interpretation/` (case, rubric có version) + `scripts/eval-interpretation.ts` chạy
 bằng `tsx`, ngoài vitest, không import module `server-only`; dùng `buildInterpretationContext`,
-`validateInterpretation`, grounding thật và `OpenAIProvider` với model/biến thể truyền vào; judge là một
-model khác cấu hình qua env; kết quả ghi `evals/out/` (gitignore).
+`validateInterpretation`, grounding thật và `OpenAIProvider` với model/biến thể truyền vào; người chấm nằm
+ngoài script (Claude, theo quyết định INPUT 2026-12-23): script ghi `judge-input.jsonl` ẩn danh (blind id,
+không có tên model) + `blind-map.json`, người chấm đọc `rubric.v1.md` và ghi `scores.json`, lệnh `report`
+gộp điểm thành `report.md`; kết quả ghi `evals/out/` (gitignore). Key đọc từ `.env.eval.local` (gitignore).
