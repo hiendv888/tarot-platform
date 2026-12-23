@@ -1,12 +1,13 @@
-// Implements: FR-UI-007, FR-UI-008, FR-UI-011, FR-HIST-008, FR-READ-012 — phần client của trang kết quả.
+// Implements: FR-UI-007, FR-UI-008, FR-UI-010, FR-UI-011, FR-HIST-008, FR-READ-012 — phần client của trang kết quả.
 // Reading COMPLETED (từ server) hiển thị luận giải đã lưu, không gọi interpret (BR12, R6). PENDING/INTERPRETING/
 // FAILED còn lượt: tự gọi interpret đúng một lần khi mở trang (ref chặn lần hai, kể cả StrictMode), 202 ⇒ poll.
 // Lá bài luôn hiện ngay — AI không bao giờ chặn lá. Lỗi ⇒ thông báo + "Thử lại" trên cùng reading (R7).
-// 422 CRISIS_DETECTED / BLOCKED_SAFETY ⇒ chỉ màn hình hỗ trợ, không lá bài (R4).
+// 422 CRISIS_DETECTED / BLOCKED_SAFETY ⇒ chỉ màn hình hỗ trợ, không lá bài (R4). Ô hỏi tiếp chỉ hiện khi đã có luận giải.
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { getReading, interpretReading, type ReadingDetail } from "@/components/reading/api-client";
+import { getReading, interpretReading, type ChatMessage, type ReadingDetail } from "@/components/reading/api-client";
+import { FollowUpChat } from "@/components/reading/follow-up-chat";
 import {
   initialInterpretView,
   interpretFailureCopy,
@@ -24,6 +25,8 @@ import { resultText as t } from "@/lib/i18n/result";
 export type InterpretationPanelProps = {
   /** Reading của owner, đã đọc ở server (owner check theo session — R9). */
   reading: ReadingDetail;
+  /** Hội thoại đã lưu (server đọc khi reading COMPLETED); `null` ⇒ ô hỏi tiếp tự tải khi luận giải xong. */
+  initialMessages?: ChatMessage[] | null;
 };
 
 const sleep = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
@@ -34,7 +37,7 @@ function toAnalysis(view: InterpretView): AnalysisDisplay {
   return { kind: "none" };
 }
 
-export function InterpretationPanel({ reading }: InterpretationPanelProps) {
+export function InterpretationPanel({ reading, initialMessages = null }: InterpretationPanelProps) {
   const [view, setView] = useState<InterpretView>(() => initialInterpretView(reading));
   const aliveRef = useRef(false);
   const lockRef = useRef(false);
@@ -83,7 +86,14 @@ export function InterpretationPanel({ reading }: InterpretationPanelProps) {
 
   if (view.kind === "crisis") return <SupportScreen resources={view.resources} />;
 
-  return <ReadingView reading={reading} analysis={toAnalysis(view)} status={<InterpretStatus view={view} onRetry={retry} />} />;
+  return (
+    <ReadingView
+      reading={reading}
+      analysis={toAnalysis(view)}
+      status={<InterpretStatus view={view} onRetry={retry} />}
+      followUp={view.kind === "ready" ? <FollowUpChat readingId={reading.id} initialMessages={initialMessages} /> : null}
+    />
+  );
 }
 
 function InterpretStatus({ view, onRetry }: { view: InterpretView; onRetry: () => void }) {

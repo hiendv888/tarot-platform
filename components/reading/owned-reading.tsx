@@ -1,11 +1,11 @@
-// Implements: FR-HIST-008, FR-UI-008, FR-HIST-002 — phần server của /reading/result/{id} và /history/{id}: đọc reading
+// Implements: FR-HIST-008, FR-UI-008, FR-UI-010, FR-HIST-002 — phần server của /reading/result/{id} và /history/{id}: đọc reading
 // qua historyApi với userId lấy từ cookie session (R9). Không có session, id sai dạng, reading của người khác hay đã
 // xoá đều là notFound() (404 đồng nhất). Chỉ đọc DB — không bao giờ gọi LLM ở đây (FR-HIST-008, R6).
 // Phải nằm trong <Suspense> vì đọc cookie và params lúc request (Cache Components).
 import "server-only";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { parseReadingDetail } from "@/components/reading/api-client";
+import { parseMessages, parseReadingDetail, type ChatMessage } from "@/components/reading/api-client";
 import { InterpretationPanel } from "@/components/reading/interpretation-panel";
 import { Skeleton } from "@/components/ui/skeleton";
 import { isAppError } from "@/lib/http/errors";
@@ -34,7 +34,10 @@ export async function OwnedReading({ params }: { params: Promise<{ id: string }>
   // Snapshot hỏng ⇒ fail closed qua error boundary, không hiển thị lá đoán mò (R7). Message không chứa nội dung.
   const reading = parseReadingDetail(dto);
   if (!reading) throw new Error("reading payload invalid");
-  return <InterpretationPanel reading={reading} />;
+  // Hội thoại đã lưu render cùng trang (FR-HIST-008: xem lại không gọi LLM). Parse lỗi ⇒ client tự tải lại.
+  const messages: ChatMessage[] | null =
+    reading.status === "completed" ? parseMessages(await historyApi.messages(reading.id, user.id)) : null;
+  return <InterpretationPanel reading={reading} initialMessages={messages} />;
 }
 
 /** Khung chờ trong static shell, trước khi reading của owner được đọc. */

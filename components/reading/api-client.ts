@@ -1,5 +1,5 @@
-// Implements: FR-UI-005, FR-UI-011, FR-DRAW-003, FR-DRAW-004, FR-UI-007, FR-UI-008, FR-HIST-007, FR-HIST-008,
-// FR-HIST-009, FR-SEC-005 — client gọi API reading từ trình duyệt.
+// Implements: FR-UI-005, FR-UI-011, FR-DRAW-003, FR-DRAW-004, FR-UI-007, FR-UI-008, FR-UI-010, FR-HIST-007,
+// FR-HIST-008, FR-HIST-009, FR-SEC-005 — client gọi API reading từ trình duyệt.
 // R1: chỉ gửi {question, topic, spread_type}; lá bài luôn lấy từ response của server. Mọi response được parse
 // có kiểu; 201 sai hình dạng ⇒ INVALID_RESPONSE (fail closed, không hiển thị lá đoán mò — R7).
 // Lỗi được trả thành union có kiểu, hàm không bao giờ ném. Không log nội dung câu hỏi/kết quả (R5).
@@ -474,6 +474,56 @@ function parseReadingListCard(raw: unknown): ReadingListCard | null {
     thumb,
     display_order,
   };
+}
+
+// --- Hỏi tiếp (FR-UI-010, FR-HIST-008). ---
+
+/** Như interpret: server có thể thử provider tới 3 lần. Hết giờ ⇒ "Gửi lại" cùng khoá (server trả kết quả đã lưu). */
+export const FOLLOW_UP_TIMEOUT_MS = 100_000;
+
+export type ChatMessage = { id: string; role: "user" | "assistant"; content: string; created_at: string };
+export type FollowUpOutcome = { kind: "answered"; message: ChatMessage } | { kind: "processing" };
+export type FollowUpBody = { question: string; idempotency_key: string };
+
+/** Hội thoại của reading, cũ trước. Hai message đầu là câu hỏi gốc + tóm tắt luận giải. */
+export async function getMessages(id: string, options: ApiClientOptions = {}): Promise<ApiResult<ChatMessage[]>> {
+  return apiRequest(`${readingPath(id)}/messages`, { method: "GET" }, parseMessages, options);
+}
+
+/**
+ * Gửi câu hỏi tiếp. Body dựng tường minh từ hai trường; cùng `idempotency_key` gửi lại ⇒ server trả câu trả lời đã lưu
+ * (FR-READ-015). 200 ⇒ câu trả lời; 202 ⇒ request trước cùng khoá đang xử lý, caller gửi lại sau ít giây.
+ */
+export async function askFollowUp(
+  id: string,
+  body: FollowUpBody,
+  options: ApiClientOptions = {},
+): Promise<ApiResult<FollowUpOutcome>> {
+  const payload = { question: body.question, idempotency_key: body.idempotency_key };
+  return apiRequest(`${readingPath(id)}/follow-up`, { method: "POST", body: payload }, parseFollowUpOutcome, {
+    timeoutMs: FOLLOW_UP_TIMEOUT_MS,
+    ...options,
+  });
+}
+
+export function parseMessages(json: unknown): ChatMessage[] | null {
+  if (!isRecord(json) || !Array.isArray(json.messages)) return null;
+  const messages = json.messages.map(parseChatMessage);
+  return messages.every((m): m is ChatMessage => m !== null) ? messages : null;
+}
+
+function parseChatMessage(raw: unknown): ChatMessage | null {
+  if (!isRecord(raw)) return null;
+  const { id, role, content, created_at } = raw;
+  if (!isNonEmptyString(id) || (role !== "user" && role !== "assistant") || typeof content !== "string") return null;
+  return { id, role, content, created_at: typeof created_at === "string" ? created_at : "" };
+}
+
+function parseFollowUpOutcome(json: unknown): FollowUpOutcome | null {
+  if (!isRecord(json)) return null;
+  if (json.status === "processing") return { kind: "processing" };
+  const message = parseChatMessage(json.message);
+  return message && message.role === "assistant" && message.content.trim() !== "" ? { kind: "answered", message } : null;
 }
 
 /** 204 No Content: body rỗng là đúng hình dạng. */
