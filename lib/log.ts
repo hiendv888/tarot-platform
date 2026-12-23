@@ -7,6 +7,7 @@ const ALLOWED_FIELDS = [
   "requestId",
   "readingId",
   "userId",
+  "aiRequestId",
   "status",
   "errorCode",
   "errorName",

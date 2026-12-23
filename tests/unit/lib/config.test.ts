@@ -42,7 +42,22 @@ describe("config", () => {
     expect(cfg.openaiTimeoutMs).toBe(30000);
     expect(cfg.aiMaxInputTokens).toBe(3000);
     expect(cfg.aiMaxRequestsPerUser).toBe(30);
+    expect(cfg.aiMaxRequestsPerDay).toBe(2000);
     expect(cfg.aiProvider).toBe("openai");
+  });
+
+  it("AI_MAX_REQUESTS_PER_DAY sets the system-wide daily AI cap; non-positive or non-integer is a ConfigError", () => {
+    expect(loadConfig({ ...base, AI_MAX_REQUESTS_PER_DAY: "150" }).aiMaxRequestsPerDay).toBe(150);
+    expect(loadConfig({ ...base, AI_MAX_REQUESTS_PER_DAY: " " }).aiMaxRequestsPerDay).toBe(2000);
+    for (const bad of ["0", "-5", "1.5", "abc"]) {
+      try {
+        loadConfig({ ...base, AI_MAX_REQUESTS_PER_DAY: bad });
+        expect.unreachable();
+      } catch (e) {
+        expect(e).toBeInstanceOf(ConfigError);
+        expect((e as ConfigError).missing).toEqual(["AI_MAX_REQUESTS_PER_DAY"]);
+      }
+    }
   });
 
   it("defaults AI_PROVIDER to fake under NODE_ENV=test", () => {
@@ -137,5 +152,14 @@ describe("aiConfig", () => {
   it("enables the fake provider outside production", () => {
     const ai = aiConfig(loadConfig({ ...base, NODE_ENV: "test" }));
     expect(ai.enabled && ai.provider).toBe("fake");
+  });
+
+  it("carries the per-user and system-wide daily caps", () => {
+    const ai = aiConfig(loadConfig({ ...base, NODE_ENV: "test", AI_MAX_REQUESTS_PER_USER: "7", AI_MAX_REQUESTS_PER_DAY: "90" }));
+    expect(ai.enabled).toBe(true);
+    if (ai.enabled) {
+      expect(ai.maxRequestsPerUser).toBe(7);
+      expect(ai.maxRequestsPerDay).toBe(90);
+    }
   });
 });

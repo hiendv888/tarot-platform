@@ -9,7 +9,7 @@ const textOf = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, "
 const sample: AdminMetrics = {
   range: "7d",
   readings: { total: 12, completed: 9, failed: 2, blocked: 1 },
-  aiRequests: { total: 4, succeeded: 3, failed: 1, errorRate: 0.25, byType: { initial_interpretation: 3, follow_up: 1 } },
+  aiRequests: { total: 5, succeeded: 3, failed: 1, inFlight: 1, errorRate: 0.25, byType: { initial_interpretation: 4, follow_up: 1 } },
   tokens: { input: 12_345, output: 6_789, cached: 1_000, avgPerCompletedReading: 2_500.4 },
   latencyMs: { avg: 1_234.5, p95: 3_850 },
   cost: {
@@ -25,7 +25,7 @@ const sample: AdminMetrics = {
 const empty: AdminMetrics = {
   range: "24h",
   readings: { total: 0, completed: 0, failed: 0, blocked: 0 },
-  aiRequests: { total: 0, succeeded: 0, failed: 0, errorRate: null, byType: { initial_interpretation: 0, follow_up: 0 } },
+  aiRequests: { total: 0, succeeded: 0, failed: 0, inFlight: 0, errorRate: null, byType: { initial_interpretation: 0, follow_up: 0 } },
   tokens: { input: 0, output: 0, cached: 0, avgPerCompletedReading: null },
   latencyMs: { avg: null, p95: null },
   cost: { estimatedUsd: 0, unpricedRequests: 0, byModel: [] },
@@ -56,6 +56,11 @@ describe("admin dashboard view (FR-ADM-002, FR-ANA-002)", () => {
     expect(text).toContain("3.850 ms");
     expect(text).toContain("2.500");
     expect(text).toContain("0,1234 USD");
+  });
+
+  it("shows AI requests still in flight (STARTED) apart from finished ones; error rate is over finished requests only", () => {
+    expect(text).toContain("Chưa kết thúc 1");
+    expect(text).toContain("1 lỗi / 4 request đã kết thúc");
   });
 
   it("flags unpriced requests next to the cost so it never silently under-reports", () => {

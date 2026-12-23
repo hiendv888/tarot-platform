@@ -23,7 +23,9 @@ enum AiRequestType {
   follow_up
 }
 
+/// STARTED: dòng ghi trước khi gọi LLM (giữ chỗ quota), cập nhật thành SUCCEEDED/FAILED khi lời gọi kết thúc.
 enum AiRequestStatus {
+  STARTED
   SUCCEEDED
   FAILED
 }
@@ -162,7 +164,7 @@ model AiRequest {
   inputTokens    Int             @default(0) @map("input_tokens")
   outputTokens   Int             @default(0) @map("output_tokens")
   cachedTokens   Int             @default(0) @map("cached_tokens")
-  latencyMs      Int             @map("latency_ms")
+  latencyMs      Int             @default(0) @map("latency_ms")
   status         AiRequestStatus
   errorCode      String?         @map("error_code")
   createdAt      DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)

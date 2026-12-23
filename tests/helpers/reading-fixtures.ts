@@ -22,6 +22,7 @@ export function testAiConfig(overrides: Partial<EnabledAiConfig> = {}): EnabledA
     maxOutputTokens: 1200,
     maxInputTokens: 3000,
     maxRequestsPerUser: 30,
+    maxRequestsPerDay: 2000,
     ...overrides,
   };
 }
@@ -87,3 +88,35 @@ export async function cardRows(db: PrismaClient, readingId: string): Promise<str
 }
 
 export const noSleep = async (ms: number): Promise<void> => void ms;
+
+/** `n` dòng ai_requests SUCCEEDED đã kết thúc, created_at = now() của DB (hôm nay); `userId` null = user đã xoá. */
+export async function seedAiRequests(db: PrismaClient, userId: string | null, n: number): Promise<void> {
+  await db.aiRequest.createMany({
+    data: Array.from({ length: n }, () => ({
+      userId,
+      requestType: "follow_up" as const,
+      attempt: 1,
+      promptVersion: "follow-up-v1",
+      model: "m-follow",
+      latencyMs: 10,
+      status: "SUCCEEDED" as const,
+    })),
+  });
+}
+
+/** Chờ tới khi `cond` đúng (vd. FakeProvider đang trong lời gọi) — poll 5 ms, quá hạn thì ném lỗi. */
+export async function waitFor(cond: () => boolean | Promise<boolean>, timeoutMs = 5_000): Promise<void> {
+  const started = Date.now();
+  while (!(await cond())) {
+    if (Date.now() - started > timeoutMs) throw new Error("waitFor: condition not met in time");
+    await new Promise<void>((resolve) => setTimeout(resolve, 5));
+  }
+}
+
+/** Các dòng log JSON đã ghi qua một spy console.* (logger một dòng JSON). */
+export function loggedEntries(spy: { mock: { calls: unknown[][] } }): Record<string, unknown>[] {
+  return spy.mock.calls
+    .map((args) => args[0])
+    .filter((line): line is string => typeof line === "string" && line.startsWith("{"))
+    .map((line) => JSON.parse(line) as Record<string, unknown>);
+}

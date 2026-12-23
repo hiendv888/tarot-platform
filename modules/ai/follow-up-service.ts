@@ -3,10 +3,11 @@
 // không gọi LLM trùng cho cùng idempotency key.
 //   owner load → COMPLETED? (409) → safety câu hỏi mới (crisis → 422, không ghi gì) → key đã có câu trả
 //   lời → trả lại (0 lời gọi) / message user của key còn mới (< 120 s) → 202 / quá hạn → xoá, xử lý lại →
-//   ≥ 5 follow-up thành công → 409 → AI đã cấu hình? (503) → quota + limiter (429) → context (câu hỏi gốc,
-//   lá không ý nghĩa, summary + overall, ≤ 5 message của reading) → insert message user (unique
-//   (reading_id, idempotency_key, role) là khoá) → withRetry(provider.followUp + validate), mỗi attempt một
-//   dòng ai_requests → insert message assistant cùng key → 200. Lỗi cuối → xoá message user → 504/502.
+//   ≥ 5 follow-up thành công → 409 → AI đã cấu hình? (503) → quota user / trần ngày toàn hệ thống (429/503,
+//   chỉ đọc) + limiter (429) → context (câu hỏi gốc, lá không ý nghĩa, summary + overall, ≤ 5 message của
+//   reading) → insert message user (unique (reading_id, idempotency_key, role) là khoá) → withRetry(giữ chỗ
+//   ai_requests STARTED + provider.followUp + validate), mỗi attempt một dòng cập nhật theo id → insert message
+//   assistant cùng key → 200. Lỗi cuối (kể cả bị từ chối giữ chỗ: 429/503) → xoá message user → 504/502.
 import type { PrismaClient } from "@/generated/prisma/client";
 import { AppError } from "@/lib/http/errors";
 import { log } from "@/lib/log";
@@ -18,7 +19,7 @@ import {
   recentReadingMessages,
   type KeyedMessage,
 } from "./ai-repository";
-import { guardAiCost } from "./cost-guard";
+import { aiLimits, guardAiCost } from "./cost-guard";
 import { followUpPromptContext } from "./follow-up-context";
 import type { InterpretDeps } from "./interpretation-service";
 import { validateFollowUp } from "./output-validator";
@@ -99,7 +100,8 @@ export async function askFollowUp(deps: FollowUpDeps, args: FollowUpArgs): Promi
 
   // R4: câu hỏi tiếp cũng qua bộ phân loại tất định trước mọi lời gọi LLM; không ghi message nào.
   if (classifyQuestion(question).label === "crisis") {
-    log.warn("follow_up.crisis_blocked", { readingId: reading.id, userId, route: "readings.follow_up" });
+    // Không id: sự kiện crisis không được nối ngược về reading/user (R5).
+    log.warn("follow_up.crisis_blocked", { route: "readings.follow_up" });
     throw new AppError("CRISIS_DETECTED", { resources: SUPPORT_RESOURCES });
   }
 
@@ -117,7 +119,7 @@ export async function askFollowUp(deps: FollowUpDeps, args: FollowUpArgs): Promi
   const provider = deps.provider();
   const model = provider.modelFor("follow_up");
 
-  await guardAiCost(db, { userId, ip, maxPerDay: ai.maxRequestsPerUser, now });
+  await guardAiCost(db, { userId, ip, limits: aiLimits(ai), now });
 
   // Context dựng trước khi ghi: lỗi ngân sách token / dữ liệu lá không để lại message nào.
   const context = followUpPromptContext({
@@ -155,6 +157,7 @@ export async function askFollowUp(deps: FollowUpDeps, args: FollowUpArgs): Promi
         promptVersion: context.promptVersion,
         model,
       },
+      { limits: aiLimits(ai), now },
       () =>
         provider.followUp({
           instructions: context.instructions,

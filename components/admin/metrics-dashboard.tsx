@@ -1,4 +1,4 @@
-// Implements: FR-ADM-002, FR-ADM-003, FR-ANA-002
+// Implements: FR-ADM-002, FR-ADM-003, FR-ANA-001, FR-ANA-002
 // Dashboard admin: stat tile + bảng chi phí theo model. Chỉ nhận số liệu tổng hợp (AdminMetrics) —
 // không có prop nào mang câu hỏi, nội dung luận giải hay id user (R5).
 import Link from "next/link";
@@ -80,7 +80,7 @@ export function MetricsDashboard({ metrics }: { metrics: AdminMetrics }) {
           <StatTile
             label="AI request"
             value={int(aiRequests.total)}
-            detail={`Luận giải ${int(aiRequests.byType.initial_interpretation)} · Hỏi tiếp ${int(aiRequests.byType.follow_up)}`}
+            detail={`Luận giải ${int(aiRequests.byType.initial_interpretation)} · Hỏi tiếp ${int(aiRequests.byType.follow_up)} · Chưa kết thúc ${int(aiRequests.inFlight)}`}
           />
           <StatTile
             label="Tổng token"
@@ -96,7 +96,7 @@ export function MetricsDashboard({ metrics }: { metrics: AdminMetrics }) {
           <StatTile
             label="Tỉ lệ lỗi"
             value={pct(aiRequests.errorRate)}
-            detail={`${int(aiRequests.failed)} lỗi / ${int(aiRequests.total)} request`}
+            detail={`${int(aiRequests.failed)} lỗi / ${int(aiRequests.succeeded + aiRequests.failed)} request đã kết thúc`}
           />
           <StatTile
             label="Chi phí ước tính"

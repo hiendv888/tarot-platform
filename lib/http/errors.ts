@@ -22,6 +22,10 @@ export const ERROR_CATALOG = {
   SERVICE_UNAVAILABLE: { status: 503, message: "Dịch vụ tạm thời không khả dụng." },
   DECK_UNAVAILABLE: { status: 503, message: "Bộ bài đang được bảo trì. Vui lòng quay lại sau." },
   AI_NOT_CONFIGURED: { status: 503, message: "Tính năng luận giải chưa sẵn sàng." },
+  AI_DAILY_CAP_REACHED: {
+    status: 503,
+    message: "Hệ thống đã đạt giới hạn luận giải hôm nay. Vui lòng quay lại vào ngày mai.",
+  },
   AI_TIMEOUT: { status: 504, message: "Luận giải mất quá nhiều thời gian. Vui lòng thử lại." },
 } as const;
 

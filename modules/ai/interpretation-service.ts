@@ -1,11 +1,13 @@
 // Implements: FR-READ-001, FR-READ-003, FR-READ-004, FR-READ-005, FR-READ-009, FR-READ-010, FR-READ-011, FR-READ-016, FR-READ-018, FR-READ-019, FR-HIST-004, FR-ANA-001
 // Luận giải một reading ĐÚNG MỘT LẦN, fail closed (DESIGN §3a, §5):
 //   owner load → trạng thái (COMPLETED → kết quả đã lưu; BLOCKED_SAFETY → 422; INTERPRETING mới → 202;
-//   failure_count ≥ 3 → 409) → safety (crisis → BLOCKED_SAFETY, 422) → AI đã cấu hình? (503) → quota +
-//   limiter (429) → claim nguyên tử → grounding snapshot + history → context (ngân sách token) →
-//   withRetry(provider.interpret + validate), mỗi attempt một dòng ai_requests → MỘT transaction lưu
-//   COMPLETED + interpretation + prompt_version + model + token + 2 message; lỗi cuối → FAILED,
-//   failure_count + 1, last_error_code → 504 AI_TIMEOUT / 502.
+//   failure_count ≥ 3 → 409) → safety (crisis → BLOCKED_SAFETY, 422) → AI đã cấu hình? (503) → quota user /
+//   trần ngày toàn hệ thống (429/503, chỉ đọc) + limiter (429) → claim nguyên tử → grounding snapshot + history
+//   → context (ngân sách token) → withRetry(giữ chỗ ai_requests STARTED + provider.interpret + validate), mỗi
+//   attempt một dòng cập nhật theo id → MỘT transaction lưu COMPLETED + interpretation + prompt_version + model
+//   + token + 2 message; lỗi cuối → FAILED, failure_count + 1, last_error_code → 504 AI_TIMEOUT / 502.
+//   Attempt đầu bị từ chối giữ chỗ (request đồng thời đã dùng hết lượt) → trả reading về trạng thái trước claim
+//   (không tăng failure_count) → 429/503.
 // Không transaction nào mở trong lúc gọi provider. Mọi cập nhật sau claim đều khoá theo đúng claim của
 // request này (status INTERPRETING + interpret_started_at), nên request bị chiếm lại sau 120 s không ghi đè.
 import type { Prisma, PrismaClient } from "@/generated/prisma/client";
@@ -14,7 +16,7 @@ import { AppError } from "@/lib/http/errors";
 import { log } from "@/lib/log";
 import { findReadingForAi, recentUserHistory, type AiReading } from "./ai-repository";
 import { buildInterpretationContext, DeckContentMissingError, TokenBudgetError } from "./context-builder";
-import { guardAiCost } from "./cost-guard";
+import { aiLimits, guardAiCost, isAiBudgetError } from "./cost-guard";
 import { toPromptCards } from "./grounding";
 import { InvalidOutputError, validateInterpretation } from "./output-validator";
 import { isProviderError, type AIProvider } from "./provider";
@@ -108,6 +110,25 @@ const heldBy = (claim: Claim) => ({
   interpretStartedAt: claim.startedAt,
 });
 
+/**
+ * Attempt đầu bị từ chối giữ chỗ (quota/trần ngày) — chưa có lời gọi LLM nào: trả reading về đúng trạng thái
+ * trước claim (không tăng failure_count) để luận giải được sau. Lỗi ở bước này chỉ log; claim tự hết hạn sau 120 s.
+ */
+async function releaseClaim(db: PrismaClient, claim: Claim, before: AiReading): Promise<void> {
+  try {
+    await db.reading.updateMany({
+      where: heldBy(claim),
+      data: { status: before.status, interpretStartedAt: before.interpretStartedAt },
+    });
+  } catch (error) {
+    log.error("reading.interpret_release_failed", {
+      readingId: claim.id,
+      userId: claim.userId,
+      errorName: error instanceof Error ? error.name : typeof error,
+    });
+  }
+}
+
 /** Lỗi cuối → FAILED + failure_count + 1 + last_error_code, chỉ khi request này còn giữ claim. */
 async function failClaim(db: PrismaClient, claim: Claim, code: string): Promise<void> {
   await db.reading.updateMany({
@@ -148,7 +169,8 @@ export async function interpretReading(deps: InterpretDeps, args: InterpretArgs)
       where: { id: reading.id, userId, status: { in: ["PENDING", "FAILED", "INTERPRETING"] } },
       data: { status: "BLOCKED_SAFETY" },
     });
-    log.warn("reading.crisis_blocked", { readingId: reading.id, userId, route: "readings.interpret" });
+    // Không id: sự kiện crisis không được nối ngược về reading/user (R5).
+    log.warn("reading.crisis_blocked", { route: "readings.interpret" });
     throw crisisError();
   }
 
@@ -157,7 +179,7 @@ export async function interpretReading(deps: InterpretDeps, args: InterpretArgs)
   const provider = deps.provider();
   const model = provider.modelFor("interpretation");
 
-  await guardAiCost(db, { userId, ip, maxPerDay: ai.maxRequestsPerUser, now });
+  await guardAiCost(db, { userId, ip, limits: aiLimits(ai), now });
 
   const claim: Claim = { id: reading.id, userId, startedAt: now };
   if (!(await claimReading(db, claim))) return currentOutcome(db, claim, now);
@@ -167,6 +189,10 @@ export async function interpretReading(deps: InterpretDeps, args: InterpretArgs)
     return await interpretClaimed(deps, ai, provider, reading, claim, model, args.idempotencyKey, stats);
   } catch (error) {
     if (error instanceof ClaimLostError) return currentOutcome(db, claim, now);
+    if (isAiBudgetError(error)) {
+      await releaseClaim(db, claim, reading);
+      throw error;
+    }
     const code = failureCode(error);
     try {
       await failClaim(db, claim, code);
@@ -230,6 +256,7 @@ async function interpretClaimed(
       promptVersion: context.promptVersion,
       model,
     },
+    { limits: aiLimits(ai), now: claim.startedAt },
     () =>
       provider.interpret({
         instructions: context.instructions,
