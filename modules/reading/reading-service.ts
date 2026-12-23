@@ -1,0 +1,103 @@
+// Implements: FR-DRAW-003, FR-DRAW-004, FR-DRAW-006, FR-DRAW-007, FR-DRAW-009, FR-DECK-008
+// Tạo reading. Thứ tự cố định (DESIGN §4, R1/R4/R7): safety → rate limit → deck đủ 78 lá → rút bằng
+// CSPRNG → persist reading + reading_cards (kèm snapshot) trong MỘT transaction → trả DTO. Không gọi LLM.
+// Đây là nơi duy nhất insert `reading_cards`; module không có hàm nào cập nhật lá đã rút (FR-DRAW-009).
+import type { PrismaClient } from "@/generated/prisma/client";
+import { AppError } from "@/lib/http/errors";
+import { log } from "@/lib/log";
+import { classifyQuestion } from "@/modules/ai/safety";
+import { SUPPORT_RESOURCES } from "@/modules/ai/support-resources";
+import { limitRule } from "@/modules/security/limits";
+import { enforce } from "@/modules/security/rate-limiter";
+import { DeckUnavailableError, getCompleteCatalog, type Catalog } from "@/modules/tarot";
+import { drawCards } from "./draw-engine";
+import { toReadingDto, type ReadingDto } from "./dto";
+import { cryptoRandomSource } from "./random";
+import type { Topic } from "./schemas";
+import { buildSnapshot } from "./snapshot";
+import { SPREAD_CONFIG_VERSION, type SpreadType } from "./spread-config";
+
+export type CreateReadingInput = {
+  /** Luôn là id lấy từ session ở server (R9). */
+  userId: string;
+  ip: string;
+  /** Đã trim và kiểm độ dài ở schema request. */
+  question: string;
+  topic: Topic;
+  spreadType: SpreadType;
+  isDaily?: boolean;
+  /** Ngày `YYYY-MM-DD` theo giờ Việt Nam, chỉ cho daily reading (unique theo user). */
+  dailyDate?: string;
+  /** Đồng hồ cho rate limiter; mặc định thời điểm hiện tại. */
+  now?: Date;
+};
+
+function loadCompleteCatalog(): Catalog {
+  try {
+    return getCompleteCatalog();
+  } catch (err) {
+    if (err instanceof DeckUnavailableError) {
+      log.error("deck.unavailable", { count: err.problems.length });
+      throw new AppError("DECK_UNAVAILABLE");
+    }
+    throw err;
+  }
+}
+
+/** `YYYY-MM-DD` → Date UTC nửa đêm, đúng giá trị cho cột `@db.Date`. */
+export function toDbDate(day: string): Date {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new RangeError("dailyDate must be YYYY-MM-DD");
+  return new Date(`${day}T00:00:00.000Z`);
+}
+
+export async function createReading(db: PrismaClient, args: CreateReadingInput): Promise<ReadingDto> {
+  const { userId, ip, question, topic, spreadType, isDaily = false, dailyDate, now } = args;
+
+  // R4: câu hỏi khủng hoảng dừng trước khi rút bài, trước limiter, không tạo dòng nào.
+  if (classifyQuestion(question).label === "crisis") {
+    log.warn("reading.crisis_blocked", { route: "readings.create" });
+    throw new AppError("CRISIS_DETECTED", { resources: SUPPORT_RESOURCES });
+  }
+
+  await enforce(db, { ...limitRule("reading_create_user", userId), now });
+  await enforce(db, { ...limitRule("reading_create_ip", ip), now });
+
+  const catalog = loadCompleteCatalog();
+  const drawn = drawCards(
+    catalog.cards.map((c) => c.id),
+    spreadType,
+    cryptoRandomSource,
+  );
+  const cards = drawn.map((d) => {
+    const card = catalog.byId.get(d.cardId);
+    if (!card) throw new AppError("DECK_UNAVAILABLE");
+    return {
+      cardId: d.cardId,
+      position: d.position,
+      orientation: d.orientation,
+      displayOrder: d.displayOrder,
+      snapshot: buildSnapshot(card, d, spreadType),
+    };
+  });
+
+  const reading = await db.$transaction((tx) =>
+    tx.reading.create({
+      data: {
+        userId,
+        question,
+        topic,
+        spreadType,
+        spreadVersion: SPREAD_CONFIG_VERSION,
+        contentVersion: catalog.contentVersion,
+        status: "PENDING",
+        isDaily,
+        dailyDate: dailyDate === undefined ? null : toDbDate(dailyDate),
+        cards: { create: cards },
+      },
+      include: { cards: { orderBy: { displayOrder: "asc" } } },
+    }),
+  );
+
+  log.info("reading.created", { readingId: reading.id, userId, status: reading.status });
+  return toReadingDto(reading);
+}
