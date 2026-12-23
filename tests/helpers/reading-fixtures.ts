@@ -72,6 +72,34 @@ export function readingDto(overrides: Record<string, unknown> = {}) {
   };
 }
 
+/** Phần tử của GET /api/v1/readings: lá không có ảnh lớn/ý nghĩa, không có interpretation. */
+export function listItemDto(overrides: Record<string, unknown> = {}) {
+  const r = readingDto(overrides);
+  return {
+    id: r.id,
+    status: r.status,
+    topic: r.topic,
+    spread_type: r.spread_type,
+    question: r.question,
+    is_daily: r.is_daily,
+    created_at: r.created_at,
+    cards: [0, 1, 2].map((k) => {
+      const c = apiCard(k);
+      return {
+        card_id: c.card_id,
+        slug: c.slug,
+        name_en: c.name_en,
+        name_vi: c.name_vi,
+        position: c.position,
+        position_label: c.position_label,
+        orientation: c.orientation,
+        thumb: c.thumb,
+        display_order: c.display_order,
+      };
+    }),
+  };
+}
+
 export function completedReadingDto(overrides: Record<string, unknown> = {}) {
   return readingDto({ status: "completed", interpretation: interpretationFixture(), ...overrides });
 }

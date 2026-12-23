@@ -4,6 +4,7 @@
 // Phải nằm trong <Suspense> vì đọc cookie và params lúc request (Cache Components).
 import "server-only";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { parseReadingDetail } from "@/components/reading/api-client";
 import { InterpretationPanel } from "@/components/reading/interpretation-panel";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -23,6 +24,8 @@ async function findOwned(id: string, userId: string): Promise<ReadingDto | null>
 }
 
 export async function OwnedReading({ params }: { params: Promise<{ id: string }> }) {
+  // Prerender dừng ở đây: session + DB chỉ đọc khi có request thật (không chạy lúc build, không có env bí mật).
+  await connection();
   const { id } = await params;
   const user = await getSessionUser();
   if (!user) notFound();

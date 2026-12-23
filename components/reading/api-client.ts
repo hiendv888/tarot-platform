@@ -1,5 +1,5 @@
-// Implements: FR-UI-005, FR-UI-011, FR-DRAW-003, FR-DRAW-004, FR-UI-007, FR-UI-008, FR-HIST-008 — client gọi API
-// reading từ trình duyệt.
+// Implements: FR-UI-005, FR-UI-011, FR-DRAW-003, FR-DRAW-004, FR-UI-007, FR-UI-008, FR-HIST-007, FR-HIST-008,
+// FR-HIST-009, FR-SEC-005 — client gọi API reading từ trình duyệt.
 // R1: chỉ gửi {question, topic, spread_type}; lá bài luôn lấy từ response của server. Mọi response được parse
 // có kiểu; 201 sai hình dạng ⇒ INVALID_RESPONSE (fail closed, không hiển thị lá đoán mò — R7).
 // Lỗi được trả thành union có kiểu, hàm không bao giờ ném. Không log nội dung câu hỏi/kết quả (R5).
@@ -134,7 +134,8 @@ export async function apiRequest<T>(
     });
     const json = parseJson(await response.text());
     if (response.ok) {
-      const data = json === undefined ? null : parseOk(json);
+      // Body rỗng (vd. 204) vẫn đi qua parser: chỉ parser của endpoint 204 chấp nhận `undefined`.
+      const data = parseOk(json);
       return data === null ? clientFailure("INVALID_RESPONSE", response.status) : { ok: true, status: response.status, data };
     }
     return errorFromResponse(response, json);
@@ -382,6 +383,102 @@ function parseInterpretOutcome(json: unknown, id: string): InterpretOutcome | nu
   if (json.status !== "completed") return null;
   const interpretation = parseInterpretation(json.interpretation);
   return interpretation ? { kind: "completed", interpretation } : null;
+}
+
+// --- Lịch sử (FR-HIST-007, FR-HIST-009) và xoá toàn bộ dữ liệu (FR-SEC-005). ---
+
+export const HISTORY_PAGE_SIZE = 20;
+export type ListOrder = "desc" | "asc";
+export type HistoryQuery = { topic: Topic | null; order: ListOrder; cursor: string | null };
+
+export type ReadingListCard = Pick<
+  ReadingCard,
+  "card_id" | "slug" | "name_en" | "name_vi" | "position" | "position_label" | "orientation" | "thumb" | "display_order"
+>;
+/** Mục lịch sử: không có ý nghĩa lá, không có interpretation; `question` đã bị server cắt ≤ 120 ký tự. */
+export type ReadingListItem = Omit<ReadingDetail, "cards" | "interpretation" | "failure_count"> & { cards: ReadingListCard[] };
+export type ReadingListPage = { readings: ReadingListItem[]; next_cursor: string | null };
+
+/** Query của `GET /api/v1/readings`: chỉ giới hạn, thứ tự, chủ đề, cursor — không bao giờ có câu hỏi (R5). */
+export function historyQueryString({ topic, order, cursor }: HistoryQuery): string {
+  const query = new URLSearchParams({ limit: String(HISTORY_PAGE_SIZE), order });
+  if (topic) query.set("topic", topic);
+  if (cursor) query.set("cursor", cursor);
+  return query.toString();
+}
+
+/** Lịch sử của trình duyệt hiện tại (server lọc theo session; không có session ⇒ trang rỗng). */
+export async function listReadings(query: HistoryQuery, options: ApiClientOptions = {}): Promise<ApiResult<ReadingListPage>> {
+  return apiRequest(`${READINGS_ENDPOINT}?${historyQueryString(query)}`, { method: "GET" }, parseReadingListPage, options);
+}
+
+/** Xoá cứng một reading (204). 404 ⇒ đã không còn — UI bỏ khỏi danh sách. */
+export async function deleteReading(id: string, options: ApiClientOptions = {}): Promise<ApiResult<true>> {
+  return apiRequest(readingPath(id), { method: "DELETE" }, acceptNoContent, options);
+}
+
+export const USERS_ME_ENDPOINT = "/api/v1/users/me";
+
+/** Xoá cứng toàn bộ dữ liệu của trình duyệt này; server xoá luôn cookie session (204). */
+export async function deleteMyData(options: ApiClientOptions = {}): Promise<ApiResult<true>> {
+  return apiRequest(USERS_ME_ENDPOINT, { method: "DELETE" }, acceptNoContent, options);
+}
+
+export function parseReadingListPage(json: unknown): ReadingListPage | null {
+  if (!isRecord(json) || !Array.isArray(json.readings)) return null;
+  const cursor = json.next_cursor;
+  if (cursor !== null && cursor !== undefined && typeof cursor !== "string") return null;
+  const readings = json.readings.map(parseReadingListItem);
+  if (!readings.every((r): r is ReadingListItem => r !== null)) return null;
+  return { readings, next_cursor: typeof cursor === "string" && cursor.length > 0 ? cursor : null };
+}
+
+function parseReadingListItem(raw: unknown): ReadingListItem | null {
+  if (!isRecord(raw)) return null;
+  const { id, spread_type } = raw;
+  if (typeof id !== "string" || !READING_ID.test(id)) return null;
+  if (typeof spread_type !== "string" || !isSpreadType(spread_type)) return null;
+  const status = READING_STATUSES.find((s) => s === raw.status);
+  if (!status || !Array.isArray(raw.cards)) return null;
+  const cards = raw.cards.map(parseReadingListCard);
+  if (!cards.every((c): c is ReadingListCard => c !== null)) return null;
+  return {
+    id,
+    status,
+    topic: isTopic(raw.topic) ? raw.topic : null,
+    spread_type,
+    question: typeof raw.question === "string" ? raw.question : "",
+    is_daily: raw.is_daily === true,
+    created_at: typeof raw.created_at === "string" ? raw.created_at : "",
+    cards: [...cards].sort((a, b) => a.display_order - b.display_order),
+  };
+}
+
+function parseReadingListCard(raw: unknown): ReadingListCard | null {
+  if (!isRecord(raw)) return null;
+  const { card_id, slug, name_en, name_vi, position, orientation, thumb, display_order } = raw;
+  if (!isNonEmptyString(card_id) || !isNonEmptyString(slug) || !isNonEmptyString(name_en) || !isNonEmptyString(position)) {
+    return null;
+  }
+  if (orientation !== "upright" && orientation !== "reversed") return null;
+  if (typeof thumb !== "string" || !CARD_IMAGE_PATH.test(thumb)) return null;
+  if (typeof display_order !== "number" || !Number.isInteger(display_order) || display_order < 0) return null;
+  return {
+    card_id,
+    slug,
+    name_en,
+    name_vi: isNonEmptyString(name_vi) ? name_vi : name_en,
+    position,
+    position_label: isNonEmptyString(raw.position_label) ? raw.position_label : "",
+    orientation,
+    thumb,
+    display_order,
+  };
+}
+
+/** 204 No Content: body rỗng là đúng hình dạng. */
+function acceptNoContent(json: unknown): true | null {
+  return json === undefined ? true : null;
 }
 
 function parseCardAnalysis(raw: unknown): CardAnalysis | null {

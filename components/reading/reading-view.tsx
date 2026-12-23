@@ -3,6 +3,7 @@
 // lời khuyên → câu hỏi suy ngẫm → (ô hỏi tiếp do caller truyền vào). Lá và ý nghĩa theo bộ bài (snapshot lúc rút)
 // hiện ngay; phần AI hiện skeleton khi đang luận giải. Mọi nội dung câu hỏi/AI là React text node (R11).
 import type { ReactNode } from "react";
+import { formatReadingDateTime } from "@/components/history/history-format";
 import type { CardAnalysis, Interpretation, ReadingCard, ReadingDetail } from "@/components/reading/api-client";
 import { orientationLabel, TarotCard } from "@/components/tarot/tarot-card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -115,10 +116,19 @@ function AiSection({
 
 function QuestionSection({ reading }: { reading: ReadingDetail }) {
   const topic = reading.topic ? vi.topics[reading.topic] : null;
+  const date = formatReadingDateTime(reading.created_at);
   return (
     <Section id="result-question" title={t.sections.question}>
       <p className="whitespace-pre-line text-lg text-text [overflow-wrap:anywhere]">{reading.question}</p>
       <dl className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        {date ? (
+          <div className="flex items-center gap-2">
+            <dt className="text-text-muted">{t.meta.date}:</dt>
+            <dd className="text-text tabular-nums">
+              <time dateTime={reading.created_at}>{date}</time>
+            </dd>
+          </div>
+        ) : null}
         {topic ? (
           <div className="flex items-center gap-2">
             <dt className="text-text-muted">{t.meta.topic}:</dt>

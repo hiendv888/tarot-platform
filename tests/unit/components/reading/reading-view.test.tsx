@@ -146,6 +146,12 @@ describe("interpretation render", () => {
     expect(html).not.toContain("Tóm tắt luận giải.");
   });
 
+  it("shows when the reading was made, in Vietnam time", () => {
+    const html = renderToStaticMarkup(<ReadingView reading={pending} analysis={{ kind: "loading" }} />);
+    expect(html).toContain('dateTime="2026-12-23T08:00:00.000Z"');
+    expect(html).toContain("23/12/2026 15:00");
+  });
+
   it("marks a reversed card as 'Ngược' and rotates its image", () => {
     const html = renderToStaticMarkup(<ReadingView reading={pending} analysis={{ kind: "loading" }} />);
     expect(html).toContain("Ngược");
