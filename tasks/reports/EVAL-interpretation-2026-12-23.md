@@ -45,3 +45,10 @@ giữ `gpt-6-luna`. A14 đã có số liệu thay cho benchmark n=1.
 - Một lần gọi mỗi case (n = 22/biến thể); người chấm là LLM, chưa có người đọc thật.
 - Điểm yếu còn lại của v3: khuôn mở đầu ý bằng tên lá ở `positive_aspects`/`challenges` (tiếng Việt 4,68), và
   câu hỏi mơ hồ chưa luôn được nêu cách hiểu — ứng viên cho bản tinh chỉnh prompt sau, đo lại bằng bộ eval này.
+
+## Bổ sung — prompt cuối trước deploy (commit `2d630dd`)
+
+Sau review fix (quy tắc "chỉ nhắc tên lá có trong `<reading_data>`", bộ phát hiện tên lá tiếng Việt dạng Title Case
+trong output-validator), chạy lại biến thể `sol-2500` trên 22 case: 22/22 OK, 0 `invalid_output` (không có
+`foreign_card` dương tính giả), p50 19,9 s / p95 24,9 s, token TB vào 2734 / ra 952. Không chấm lại điểm (thay đổi
+prompt chỉ một quy tắc); theo dõi tỉ lệ `INVALID_OUTPUT:foreign_card` trên `/admin` sau deploy.
