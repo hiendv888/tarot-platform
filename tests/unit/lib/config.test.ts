@@ -47,17 +47,14 @@ describe("config", () => {
     expect(cfg.aiProvider).toBe("openai");
   });
 
-  it("AI_MAX_REQUESTS_PER_DAY sets the system-wide daily AI cap; non-positive or non-integer is a ConfigError", () => {
+  // Review fix 2026-12-23 (FR-OPS-002): giá trị AI sai chỉ tắt AI, không còn là ConfigError cho cả app.
+  it("AI_MAX_REQUESTS_PER_DAY sets the system-wide daily AI cap; non-positive or non-integer disables AI only", () => {
     expect(loadConfig({ ...base, AI_MAX_REQUESTS_PER_DAY: "150" }).aiMaxRequestsPerDay).toBe(150);
     expect(loadConfig({ ...base, AI_MAX_REQUESTS_PER_DAY: " " }).aiMaxRequestsPerDay).toBe(2000);
     for (const bad of ["0", "-5", "1.5", "abc"]) {
-      try {
-        loadConfig({ ...base, AI_MAX_REQUESTS_PER_DAY: bad });
-        expect.unreachable();
-      } catch (e) {
-        expect(e).toBeInstanceOf(ConfigError);
-        expect((e as ConfigError).missing).toEqual(["AI_MAX_REQUESTS_PER_DAY"]);
-      }
+      const cfg = loadConfig({ ...base, NODE_ENV: "test", AI_MAX_REQUESTS_PER_DAY: bad });
+      expect(cfg.invalidAiEnv, bad).toEqual(["AI_MAX_REQUESTS_PER_DAY"]);
+      expect(aiConfig(cfg), bad).toEqual({ enabled: false, reason: "invalid_ai_config" });
     }
   });
 
@@ -210,21 +207,70 @@ describe("aiConfig: interpretation output cap and time budget", () => {
     expect(ai.readingTimeoutMs).toBe(45000);
   });
 
-  it("rejects a reading timeout that alone would exceed the route budget, or a non-positive value, as a ConfigError", () => {
+  // Review fix 2026-12-23 (FR-OPS-002, R7): timeout vượt ngân sách route hay giá trị không hợp lệ ⇒ AI tắt (503
+  // AI_NOT_CONFIGURED ở route AI), session/lịch sử/xoá dữ liệu vẫn chạy.
+  it("a reading timeout that alone would exceed the route budget, or a non-positive value, disables AI (invalid_ai_config)", () => {
     for (const bad of [String(INTERPRET_PROVIDER_BUDGET_MS + 1), "200000", "0", "-1", "abc"]) {
-      try {
-        loadConfig({ ...base, OPENAI_TIMEOUT_MS_READING: bad });
-        expect.unreachable();
-      } catch (e) {
-        expect(e).toBeInstanceOf(ConfigError);
-        expect((e as ConfigError).missing).toEqual(["OPENAI_TIMEOUT_MS_READING"]);
-      }
+      const cfg = loadConfig({ ...base, NODE_ENV: "test", OPENAI_TIMEOUT_MS_READING: bad });
+      expect(cfg.invalidAiEnv, bad).toEqual(["OPENAI_TIMEOUT_MS_READING"]);
+      expect(aiConfig(cfg), bad).toEqual({ enabled: false, reason: "invalid_ai_config" });
     }
+    const cfg = loadConfig({ ...base, NODE_ENV: "test", OPENAI_MAX_OUTPUT_TOKENS_READING: "0" });
+    expect(cfg.invalidAiEnv).toEqual(["OPENAI_MAX_OUTPUT_TOKENS_READING"]);
+    expect(aiConfig(cfg)).toEqual({ enabled: false, reason: "invalid_ai_config" });
+  });
+});
+
+// Implements: FR-OPS-002 — review fix 2026-12-23: biến env riêng của AI sai không được làm hỏng cả app.
+describe("config: invalid AI-only env disables AI instead of throwing", () => {
+  const AI_ONLY_BAD: Record<string, string> = {
+    AI_PROVIDER: "anthropic",
+    OPENAI_MAX_OUTPUT_TOKENS: "many",
+    OPENAI_TIMEOUT_MS: "-30",
+    OPENAI_MAX_OUTPUT_TOKENS_READING: "2500.5",
+    OPENAI_TIMEOUT_MS_READING: "200000",
+    AI_MAX_INPUT_TOKENS: "0",
+    AI_MAX_REQUESTS_PER_USER: "lots",
+    AI_MAX_REQUESTS_PER_DAY: "-1",
+  };
+
+  it.each(Object.entries(AI_ONLY_BAD))("%s=%s: loadConfig succeeds, aiConfig is disabled with invalid_ai_config", (key, bad) => {
+    const env = { ...base, NODE_ENV: "production", OPENAI_API_KEY: "k", OPENAI_MODEL: "m", [key]: bad };
+    const cfg = loadConfig(env);
+    expect(cfg.invalidAiEnv).toEqual([key]);
+    expect(cfg.sessionSecret).toBe(base.ANONYMOUS_SESSION_SECRET);
+    expect(cfg.databaseUrl).toBe(base.DATABASE_URL);
+    expect(aiConfig(cfg)).toEqual({ enabled: false, reason: "invalid_ai_config" });
+  });
+
+  it("disables the fake provider too (fail closed even outside production)", () => {
+    const cfg = loadConfig({ ...base, NODE_ENV: "test", AI_PROVIDER: "fake", OPENAI_TIMEOUT_MS_READING: "200000" });
+    expect(aiConfig(cfg)).toEqual({ enabled: false, reason: "invalid_ai_config" });
+  });
+
+  it("lists every invalid AI variable by name and never carries the raw values", () => {
+    const cfg = loadConfig({
+      ...base,
+      OPENAI_TIMEOUT_MS_READING: "999999-bad-timeout",
+      OPENAI_MAX_OUTPUT_TOKENS_READING: "bad-output-cap",
+    });
+    expect([...cfg.invalidAiEnv].sort()).toEqual(["OPENAI_MAX_OUTPUT_TOKENS_READING", "OPENAI_TIMEOUT_MS_READING"]);
+    const dumped = JSON.stringify(cfg);
+    expect(dumped).not.toContain("999999-bad-timeout");
+    expect(dumped).not.toContain("bad-output-cap");
+  });
+
+  it("a valid configuration has no invalid AI variables", () => {
+    expect(loadConfig({ ...base, NODE_ENV: "test" }).invalidAiEnv).toEqual([]);
+  });
+
+  it("core variables still fail closed: a missing session secret is a ConfigError naming only the core variable", () => {
     try {
-      loadConfig({ ...base, OPENAI_MAX_OUTPUT_TOKENS_READING: "0" });
+      loadConfig({ DATABASE_URL: base.DATABASE_URL, OPENAI_TIMEOUT_MS_READING: "200000" });
       expect.unreachable();
     } catch (e) {
-      expect((e as ConfigError).missing).toEqual(["OPENAI_MAX_OUTPUT_TOKENS_READING"]);
+      expect(e).toBeInstanceOf(ConfigError);
+      expect((e as ConfigError).missing).toEqual(["ANONYMOUS_SESSION_SECRET"]);
     }
   });
 });

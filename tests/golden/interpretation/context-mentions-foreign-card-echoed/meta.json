@@ -1,0 +1,10 @@
+{
+  "prompt_version": "interpretation-v3",
+  "model": "fake-tarot-model",
+  "fr": [
+    "FR-READ-020",
+    "FR-READ-008",
+    "FR-READ-010"
+  ],
+  "description": "Cùng input với context-mentions-foreign-card nhưng output nhắc lại tên tiếng Việt của lá không rút (\"Tòa Tháp\") trong overall_interpretation: bị loại INVALID_OUTPUT (foreign_card) ở mọi attempt luận giải (2 với timeout 55 s), không có kết quả COMPLETED (review fix 2026-12-23, R2)."
+}

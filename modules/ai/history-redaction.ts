@@ -2,7 +2,8 @@
 // Tên lá trong văn bản tự do. Hai việc, cùng một bộ so khớp tên:
 //   1. Che tên lá của reading KHÁC trong history trước khi vào <previous_context> (FR-READ-005: prompt
 //      không chứa tên lá nào ngoài các lá đã rút; FR-READ-006: history lấy từ mọi reading khác).
-//   2. Tìm tên lá tiếng Anh ngoài tập đã rút trong free text của output LLM (FR-READ-008, output-validator).
+//   2. Tìm tên lá (tiếng Anh, và tiếng Việt dạng Title Case — review fix 2026-12-23) ngoài tập đã rút trong free
+//      text của output LLM (FR-READ-008, output-validator).
 // Thuần, không I/O, không log (R5). So khớp trọn tên: hai đầu không dính chữ/số (Unicode), khoảng trắng giữa
 // các chữ của tên co giãn được, tên dài thử trước (The Hanged Man thắng Hanged Man).
 
@@ -93,26 +94,54 @@ export function redactForeignCardNames(text: string, deck: CardNames[], drawn: C
   return createHistoryRedactor(deck, drawn)(text);
 }
 
+/** Lá đã rút cho bộ phát hiện: `nameVi` (snapshot) tuỳ chọn — thiếu thì lấy tên tiếng Việt từ catalog theo `nameEn`. */
+export type DetectorCard = Pick<CardNames, "nameEn"> & Partial<Pick<CardNames, "nameVi">>;
+
+/** Dạng chuẩn giữ hoa thường: NFC, gộp khoảng trắng. */
+const spacedName = (s: string) => words(s).join(" ");
+
 /**
- * Dựng hàm báo có tên lá tiếng Anh ngoài `drawn` trong một chuỗi hay không (cho output-validator).
- * Tên nhiều chữ: không phân biệt hoa/thường. Tên một chữ (Strength, Justice, Death, Temperance, Judgement):
- * phân biệt hoa/thường, để từ thường viết thường ("death", "justice") không bị coi là tên lá.
+ * Dựng hàm báo có tên lá ngoài `drawn` trong một chuỗi hay không (cho output-validator, R2).
+ * Tiếng Anh — tên nhiều chữ: không phân biệt hoa/thường. Tên một chữ (Strength, Justice, Death, Temperance,
+ * Judgement): phân biệt hoa/thường, để từ thường viết thường ("death", "justice") không bị coi là tên lá.
+ * Tiếng Việt — tên của 78 lá trong catalog (đều từ hai chữ): phân biệt hoa/thường theo đúng dạng Title Case của tên
+ * ("Tòa Tháp", "Sức Mạnh"), để cụm từ thường ("sức mạnh nội tâm", "Sức mạnh…" đầu câu) không bị bắt.
+ * Tên của lá đã rút được so khớp cùng lúc (tên dài thử trước) và bỏ qua. Với tiếng Việt, một chỗ khớp thuộc lá đã
+ * rút khi một tên của lá đã rút (không phân biệt hoa/thường) bắt đầu ở cùng vị trí và phủ hết chỗ khớp: rút Hoàng
+ * Hậu Gậy thì "Hoàng Hậu Gậy" (hay "Hoàng Hậu gậy") không bị đọc thành Hoàng Hậu (The Empress) lạ; rút Hoàng Hậu thì
+ * "Hoàng Hậu Gậy" vẫn là lá lạ.
  */
-export function createForeignCardDetector(
-  deck: Pick<CardNames, "nameEn">[],
-  drawn: Pick<CardNames, "nameEn">[],
-): (text: string) => boolean {
+export function createForeignCardDetector(deck: CardNames[], drawn: DetectorCard[]): (text: string) => boolean {
   const own = ownKeys(drawn);
   // So khớp cả tên của lá đã rút (rồi bỏ qua) để một tên lạ nằm trong tên lá đã rút không bị tính.
-  const names = [...deck, ...drawn].map((c) => words(c.nameEn).join(" ")).filter(Boolean);
+  const names = [...deck, ...drawn].map((c) => spacedName(c.nameEn)).filter(Boolean);
   const multi = names.filter((n) => n.includes(" "));
   const single = names.filter((n) => !n.includes(" "));
-  const patterns = [
+  const english = [
     multi.length > 0 ? new RegExp(`${NOT_WORD_BEFORE}(?:${alternation(multi)})${NOT_WORD_AFTER}`, "giu") : null,
     single.length > 0 ? new RegExp(`${NOT_WORD_BEFORE}(?:${alternation(single)})${NOT_WORD_AFTER}`, "gu") : null,
   ].filter((p): p is RegExp => p !== null);
+
+  const ownVi = new Set<string>();
+  for (const c of drawn) if (c.nameVi) ownVi.add(spacedName(c.nameVi));
+  for (const c of deck) if (own.has(keyOf(c.nameEn))) ownVi.add(spacedName(c.nameVi));
+  ownVi.delete("");
+  const viNames = [...deck.map((c) => spacedName(c.nameVi)), ...ownVi].filter(Boolean);
+  const vietnamese =
+    viNames.length > 0 ? new RegExp(`${NOT_WORD_BEFORE}(?:${alternation(viNames)})${NOT_WORD_AFTER}`, "gu") : null;
+  // Sticky, không phân biệt hoa/thường: tên lá đã rút bắt đầu đúng tại vị trí cho trước.
+  const ownViAt = ownVi.size > 0 ? new RegExp(`(?:${alternation(ownVi)})${NOT_WORD_AFTER}`, "iuy") : null;
+
+  const coveredByOwn = (text: string, match: RegExpMatchArray): boolean => {
+    if (!ownViAt) return false;
+    ownViAt.lastIndex = match.index ?? 0;
+    const hit = ownViAt.exec(text);
+    return hit !== null && hit[0].length >= match[0].length;
+  };
+
   return (text: string): boolean => {
     const normalized = nfc(text);
-    return patterns.some((p) => [...normalized.matchAll(p)].some((m) => !own.has(keyOf(m[0]))));
+    if (english.some((p) => [...normalized.matchAll(p)].some((m) => !own.has(keyOf(m[0]))))) return true;
+    return vietnamese !== null && [...normalized.matchAll(vietnamese)].some((m) => !coveredByOwn(normalized, m));
   };
 }

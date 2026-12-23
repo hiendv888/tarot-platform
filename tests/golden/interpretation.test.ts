@@ -58,6 +58,8 @@ type ExpectedJson = {
   input_must_not_contain?: string[];
   input_ordered?: string[];
   instructions_must_not_contain?: string[];
+  /** Quy tắc tĩnh phải có trong instructions (vd. chỉ nhắc tên lá trong <reading_data> — review fix 2026-12-23). */
+  instructions_must_contain?: string[];
   closing_user_question_tags?: number;
   question_only_in_user_question_block?: boolean;
   closing_user_context_tags?: number;
@@ -190,6 +192,7 @@ describe("interpretation golden", () => {
     for (const s of expected.input_must_contain ?? []) expect(ctx.input, s).toContain(s);
     for (const s of expected.input_must_not_contain ?? []) expect(ctx.input, s).not.toContain(s);
     for (const s of expected.instructions_must_not_contain ?? []) expect(ctx.instructions, s).not.toContain(s);
+    for (const s of expected.instructions_must_contain ?? []) expect(ctx.instructions, s).toContain(s);
     if (expected.input_ordered) {
       const positions = expected.input_ordered.map((s) => ctx.input.indexOf(s));
       expect(positions.every((p) => p >= 0)).toBe(true);

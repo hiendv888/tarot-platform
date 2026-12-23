@@ -2,6 +2,7 @@
 // Cấu hình server-only, validate bằng Zod. Không bao giờ đưa giá trị env vào message lỗi (R10).
 import "server-only";
 import { z } from "zod";
+import { log } from "@/lib/log";
 import { attemptsWithin } from "@/modules/ai/retry";
 
 /**
@@ -67,6 +68,28 @@ const pricingJson = z
     return parsed.data;
   });
 
+/**
+ * Biến env chỉ phục vụ lời gọi AI (FR-OPS-002, review fix 2026-12-23): giá trị sai chỉ tắt AI — `aiConfig()` trả
+ * `invalid_ai_config`, route AI trả 503 `AI_NOT_CONFIGURED` — còn session, tạo reading, lịch sử, xoá dữ liệu vẫn chạy.
+ * Fail closed cho AI (R7): không gọi LLM với cấu hình thời gian/trần token/quota mà server không chắc chắn.
+ */
+const aiEnvSchema = z.object({
+  AI_PROVIDER: z.enum(["openai", "fake"]).optional(),
+  OPENAI_MAX_OUTPUT_TOKENS: intWithDefault(1200), // follow-up
+  OPENAI_TIMEOUT_MS: intWithDefault(30000), // follow-up, mỗi attempt
+  // Luận giải lần đầu (FR-READ-021, A4): output v3 dài hơn; một attempt không được vượt ngân sách của route.
+  OPENAI_MAX_OUTPUT_TOKENS_READING: intWithDefault(2500),
+  OPENAI_TIMEOUT_MS_READING: intWithDefault(55000).refine((n) => n <= INTERPRET_PROVIDER_BUDGET_MS, {
+    message: "exceeds interpret budget",
+  }),
+  AI_MAX_INPUT_TOKENS: intWithDefault(4500), // INPUT 2026-12-23: grounding v2 (core + imagery + chủ đề) + đủ 5 tin history
+  AI_MAX_REQUESTS_PER_USER: intWithDefault(30),
+  AI_MAX_REQUESTS_PER_DAY: intWithDefault(2000),
+});
+
+/** Giá trị mặc định của mọi biến AI — dùng khi có biến AI sai (AI đã bị tắt, các số này chỉ giữ kiểu dữ liệu). */
+const AI_ENV_DEFAULTS = aiEnvSchema.parse({});
+
 const envSchema = z.object({
   NODE_ENV: optionalString,
   VERCEL_ENV: optionalString,
@@ -78,21 +101,10 @@ const envSchema = z.object({
   DATABASE_CA_CERT: optionalString,
   ANONYMOUS_SESSION_SECRET: z.string().min(32),
   APP_URL: optionalString,
-  AI_PROVIDER: z.enum(["openai", "fake"]).optional(),
   OPENAI_API_KEY: optionalString,
   OPENAI_MODEL: optionalString,
   OPENAI_MODEL_READING: optionalString,
   OPENAI_MODEL_FOLLOWUP: optionalString,
-  OPENAI_MAX_OUTPUT_TOKENS: intWithDefault(1200), // follow-up
-  OPENAI_TIMEOUT_MS: intWithDefault(30000), // follow-up, mỗi attempt
-  // Luận giải lần đầu (FR-READ-021, A4): output v3 dài hơn; một attempt không được vượt ngân sách của route.
-  OPENAI_MAX_OUTPUT_TOKENS_READING: intWithDefault(2500),
-  OPENAI_TIMEOUT_MS_READING: intWithDefault(55000).refine((n) => n <= INTERPRET_PROVIDER_BUDGET_MS, {
-    message: "exceeds interpret budget",
-  }),
-  AI_MAX_INPUT_TOKENS: intWithDefault(4500), // INPUT 2026-12-23: grounding v2 (core + imagery + chủ đề) + đủ 5 tin history
-  AI_MAX_REQUESTS_PER_USER: intWithDefault(30),
-  AI_MAX_REQUESTS_PER_DAY: intWithDefault(2000),
   AI_PRICING_JSON: pricingJson,
   ADMIN_USERNAME: optionalString,
   ADMIN_PASSWORD: optionalString,
@@ -126,17 +138,21 @@ export type AppConfig = {
   aiPricing: Record<string, AiModelPrice>;
   adminUsername: string | undefined;
   adminPassword: string | undefined;
+  /** Tên các biến env AI có giá trị sai (không bao giờ kèm giá trị — R10); khác rỗng ⇒ AI tắt (FR-OPS-002). */
+  invalidAiEnv: string[];
 };
 
 type Env = Record<string, string | undefined>;
 
+const issueNames = (error: z.ZodError) => [...new Set(error.issues.map((i) => String(i.path[0] ?? "?")))];
+
 export function loadConfig(env: Env = process.env): AppConfig {
   const parsed = envSchema.safeParse(env);
-  if (!parsed.success) {
-    const names = [...new Set(parsed.error.issues.map((i) => String(i.path[0] ?? "?")))];
-    throw new ConfigError(names);
-  }
+  if (!parsed.success) throw new ConfigError(issueNames(parsed.error));
   const e = parsed.data;
+  const aiParsed = aiEnvSchema.safeParse(env);
+  const ai = aiParsed.success ? aiParsed.data : AI_ENV_DEFAULTS;
+  const invalidAiEnv = aiParsed.success ? [] : issueNames(aiParsed.error);
   const databaseUrl = e.DATABASE_URL ?? e.POSTGRES_PRISMA_URL;
   if (!databaseUrl) throw new ConfigError(["DATABASE_URL"]);
   const nodeEnv = e.NODE_ENV ?? "development";
@@ -149,21 +165,22 @@ export function loadConfig(env: Env = process.env): AppConfig {
     databaseCaCert: e.DATABASE_CA_CERT,
     sessionSecret: e.ANONYMOUS_SESSION_SECRET,
     appUrl: e.APP_URL,
-    aiProvider: e.AI_PROVIDER ?? (nodeEnv === "test" ? "fake" : "openai"),
+    aiProvider: ai.AI_PROVIDER ?? (nodeEnv === "test" ? "fake" : "openai"),
     openaiApiKey: e.OPENAI_API_KEY,
     openaiModel: e.OPENAI_MODEL,
     openaiModelReading: e.OPENAI_MODEL_READING,
     openaiModelFollowUp: e.OPENAI_MODEL_FOLLOWUP,
-    openaiMaxOutputTokens: e.OPENAI_MAX_OUTPUT_TOKENS,
-    openaiTimeoutMs: e.OPENAI_TIMEOUT_MS,
-    openaiMaxOutputTokensReading: e.OPENAI_MAX_OUTPUT_TOKENS_READING,
-    openaiTimeoutMsReading: e.OPENAI_TIMEOUT_MS_READING,
-    aiMaxInputTokens: e.AI_MAX_INPUT_TOKENS,
-    aiMaxRequestsPerUser: e.AI_MAX_REQUESTS_PER_USER,
-    aiMaxRequestsPerDay: e.AI_MAX_REQUESTS_PER_DAY,
+    openaiMaxOutputTokens: ai.OPENAI_MAX_OUTPUT_TOKENS,
+    openaiTimeoutMs: ai.OPENAI_TIMEOUT_MS,
+    openaiMaxOutputTokensReading: ai.OPENAI_MAX_OUTPUT_TOKENS_READING,
+    openaiTimeoutMsReading: ai.OPENAI_TIMEOUT_MS_READING,
+    aiMaxInputTokens: ai.AI_MAX_INPUT_TOKENS,
+    aiMaxRequestsPerUser: ai.AI_MAX_REQUESTS_PER_USER,
+    aiMaxRequestsPerDay: ai.AI_MAX_REQUESTS_PER_DAY,
     aiPricing: e.AI_PRICING_JSON,
     adminUsername: e.ADMIN_USERNAME,
     adminPassword: e.ADMIN_PASSWORD,
+    invalidAiEnv,
   };
 }
 
@@ -171,7 +188,11 @@ let cached: AppConfig | undefined;
 
 /** Config của process hiện tại. Ném ConfigError khi env bắt buộc thiếu (R7 — không chạy với mặc định). */
 export function getConfig(): AppConfig {
-  cached ??= loadConfig();
+  if (!cached) {
+    cached = loadConfig();
+    // Một lần mỗi process: AI bị tắt vì cấu hình sai. Chỉ ghi số lượng biến sai, không ghi giá trị (R10).
+    if (cached.invalidAiEnv.length > 0) log.error("config.ai_invalid", { count: cached.invalidAiEnv.length });
+  }
   return cached;
 }
 
@@ -199,9 +220,11 @@ export type AiConfig =
       maxRequestsPerUser: number;
       maxRequestsPerDay: number;
     }
-  | { enabled: false; reason: "missing_api_key" | "missing_model" | "fake_in_production" };
+  | { enabled: false; reason: "missing_api_key" | "missing_model" | "fake_in_production" | "invalid_ai_config" };
 
 export function aiConfig(cfg: AppConfig): AiConfig {
+  // Biến AI sai ⇒ tắt AI như khi chưa cấu hình (503 AI_NOT_CONFIGURED), kể cả fake provider (FR-OPS-002, R7).
+  if (cfg.invalidAiEnv.length > 0) return { enabled: false, reason: "invalid_ai_config" };
   const common = {
     timeoutMs: cfg.openaiTimeoutMs,
     maxOutputTokens: cfg.openaiMaxOutputTokens,

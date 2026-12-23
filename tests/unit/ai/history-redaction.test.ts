@@ -1,7 +1,8 @@
-// Implements: FR-READ-005, FR-READ-006
+// Implements: FR-READ-005, FR-READ-006, FR-READ-008
 // Che tên lá của reading khác trong history trước khi vào <previous_context> (review M3, R2).
 import { describe, expect, it } from "vitest";
 import {
+  createForeignCardDetector,
   createHistoryRedactor,
   FOREIGN_CARD_PLACEHOLDER,
   redactForeignCardNames,
@@ -71,10 +72,76 @@ describe("history redaction", () => {
     expect(redactForeignCardNames("lá Tòa Tháp".normalize("NFD"), deck, star)).toBe("lá bài khác");
   });
 
+  // Review fix 2026-12-23: bộ phát hiện lá lạ của output-validator nay bắt cả tên tiếng Việt; bộ che history
+  // giữ nguyên quy tắc "chỉ sau chữ lá" (câu hỏi người dùng ở đầu câu như "Thế Giới…" không bị che).
+  it("history redaction still leaves Vietnamese names without 'lá' untouched", () => {
+    expect(redactForeignCardNames("Tòa Tháp, Sức Mạnh và Hoàng Hậu Gậy", deck, star)).toBe("Tòa Tháp, Sức Mạnh và Hoàng Hậu Gậy");
+  });
+
   it("createHistoryRedactor builds the matcher once and is reusable", () => {
     const redact = createHistoryRedactor(deck, star);
     expect(redact("The Tower")).toBe(FOREIGN_CARD_PLACEHOLDER);
     expect(redact("The Star")).toBe("The Star");
     expect(redact("")).toBe("");
+  });
+});
+
+// Implements: FR-READ-008 — review fix 2026-12-23 (R2): bộ phát hiện lá lạ cho output-validator bắt cả tên tiếng
+// Việt của 78 lá (lấy từ catalog), phân biệt hoa thường theo đúng dạng Title Case của tên, NFC, ranh giới từ.
+describe("foreign card detector (Vietnamese names)", () => {
+  const byEn = (nameEn: string) => deck.find((c) => c.nameEn === nameEn)!;
+  const detect = (text: string, drawnEn: string[]) =>
+    createForeignCardDetector(deck, drawnEn.map((n) => ({ nameEn: n })))(text);
+
+  it("flags every Vietnamese name of a card that was not drawn, and none of the drawn one", () => {
+    for (const card of deck) {
+      const own = card.nameEn === "The Star";
+      expect(detect(`Bạn thấy ${card.nameVi} ở đây.`, ["The Star"]), card.nameVi).toBe(!own);
+    }
+  });
+
+  it("matches the exact Title Case only: lowercase or sentence-case phrases are ordinary words", () => {
+    expect(detect("Tòa Tháp sắp đổ.", ["The Star"])).toBe(true);
+    for (const text of [
+      "sức mạnh nội tâm của bạn",
+      "Sức mạnh nội tâm là điểm tựa.",
+      "Thế giới đang đổi.",
+      "tòa tháp cũ",
+      "TÒA THÁP", // không phải dạng tên
+    ]) {
+      expect(detect(text, ["The Star"]), text).toBe(false);
+    }
+  });
+
+  it("normalises NFD text, lets whitespace stretch, and requires whole words", () => {
+    expect(detect("Tòa Tháp".normalize("NFD"), ["The Star"])).toBe(true);
+    expect(detect("Tòa\n  Tháp", ["The Star"])).toBe(true);
+    expect(detect("Tòa Thápx và xTòa Tháp", ["The Star"])).toBe(false);
+  });
+
+  it("handles overlapping names: a drawn Hoàng Hậu Gậy is not read as a foreign Hoàng Hậu, and vice versa", () => {
+    expect(byEn("Queen of Wands").nameVi).toBe("Hoàng Hậu Gậy");
+    expect(byEn("The Empress").nameVi).toBe("Hoàng Hậu");
+    // Rút Hoàng Hậu Gậy: tên đầy đủ (kể cả viết khác hoa thường ở chữ cuối) không bị cắt thành The Empress.
+    expect(detect("Hoàng Hậu Gậy cho thấy sự tự tin.", ["Queen of Wands"])).toBe(false);
+    expect(detect("Hoàng Hậu gậy cho thấy sự tự tin.", ["Queen of Wands"])).toBe(false);
+    expect(detect("Hoàng Hậu đứng một mình.", ["Queen of Wands"])).toBe(true);
+    // Rút The Empress: Hoàng Hậu là của mình, Hoàng Hậu Gậy / Hoàng Hậu Cốc là lá khác.
+    expect(detect("Hoàng Hậu nuôi dưỡng.", ["The Empress"])).toBe(false);
+    expect(detect("Hoàng Hậu Gậy rực lửa.", ["The Empress"])).toBe(true);
+    expect(detect("Hoàng Hậu Cốc dịu dàng.", ["The Empress"])).toBe(true);
+  });
+
+  it("uses the drawn card's own nameVi when given (snapshot), besides the catalog name", () => {
+    const detector = createForeignCardDetector(deck, [{ nameEn: "The Star", nameVi: "Ngôi Sao" }]);
+    expect(detector("Ngôi Sao soi đường.")).toBe(false);
+    expect(detector("Mặt Trăng mờ ảo.")).toBe(true);
+  });
+
+  it("keeps the English rules unchanged", () => {
+    expect(detect("The Tower", ["The Star"])).toBe(true);
+    expect(detect("the tower", ["The Star"])).toBe(true);
+    expect(detect("death và strength là từ thường", ["The Star"])).toBe(false);
+    expect(detect("The Star", ["The Star"])).toBe(false);
   });
 });
