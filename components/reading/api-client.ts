@@ -1,4 +1,5 @@
-// Implements: FR-UI-005, FR-UI-011, FR-DRAW-003, FR-DRAW-004 — client gọi API reading từ trình duyệt.
+// Implements: FR-UI-005, FR-UI-011, FR-DRAW-003, FR-DRAW-004, FR-UI-007, FR-UI-008, FR-HIST-008 — client gọi API
+// reading từ trình duyệt.
 // R1: chỉ gửi {question, topic, spread_type}; lá bài luôn lấy từ response của server. Mọi response được parse
 // có kiểu; 201 sai hình dạng ⇒ INVALID_RESPONSE (fail closed, không hiển thị lá đoán mò — R7).
 // Lỗi được trả thành union có kiểu, hàm không bao giờ ném. Không log nội dung câu hỏi/kết quả (R5).
@@ -176,7 +177,8 @@ export function parseRetryAfter(value: string | null, nowMs: number): number | n
 function errorFromResponse(response: Response, json: unknown): ApiFailure {
   const envelope = isRecord(json) && isRecord(json.error) ? json.error : null;
   const serverCode = typeof envelope?.code === "string" && envelope.code.length > 0 ? envelope.code : null;
-  const code = response.status === 429 ? "RATE_LIMITED" : (serverCode ?? "HTTP_ERROR");
+  // 429 giữ mã của server khi có (vd. AI_QUOTA_EXCEEDED khác RATE_LIMITED); không có envelope ⇒ RATE_LIMITED.
+  const code = serverCode ?? (response.status === 429 ? "RATE_LIMITED" : "HTTP_ERROR");
   const message = typeof envelope?.message === "string" ? envelope.message.slice(0, MESSAGE_MAX_LENGTH) : "";
   return {
     ok: false,
@@ -277,4 +279,115 @@ function isNonEmptyString(value: unknown): value is string {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+// --- Trang kết quả (FR-UI-007, FR-UI-008, FR-HIST-008): đọc reading và gọi luận giải. ---
+
+/**
+ * Server có thể thử lại provider tới 3 lần, mỗi lần ≤ `OPENAI_TIMEOUT_MS` (30 s) — chờ đủ lâu để không bỏ dở
+ * một lời gọi sắp thành công. Hết giờ ⇒ TIMEOUT, người dùng "Thử lại" (server trả 202 nếu vẫn đang chạy).
+ */
+export const INTERPRET_TIMEOUT_MS = 100_000;
+
+export const READING_STATUSES = ["pending", "interpreting", "completed", "failed", "blocked_safety"] as const;
+export type ReadingStatus = (typeof READING_STATUSES)[number];
+
+export type CardAnalysis = { card_name: string; position: string; orientation: Orientation; interpretation: string };
+
+/** Output luận giải đã lưu (khớp `InterpretationSchema` ở server). Mọi trường chỉ được render dạng text (R11). */
+export type Interpretation = {
+  summary: string;
+  cards_analysis: CardAnalysis[];
+  overall_interpretation: string;
+  positive_aspects: string[];
+  challenges: string[];
+  advice: string;
+  reflection_questions: string[];
+  /** Có thể rỗng — UI luôn hiển thị disclaimer cố định độc lập với trường này (FR-READ-012). */
+  disclaimer: string;
+};
+
+/** ReadingDto phẳng của `GET /api/v1/readings/{id}` (và `POST /readings/daily`). */
+export type ReadingDetail = Omit<CreatedReading, "status"> & {
+  status: ReadingStatus;
+  /** Khác `null` khi và chỉ khi `status = "completed"`. */
+  interpretation: Interpretation | null;
+};
+
+export type InterpretOutcome = { kind: "completed"; interpretation: Interpretation } | { kind: "interpreting" };
+
+export function readingPath(id: string): string {
+  return `${READINGS_ENDPOINT}/${encodeURIComponent(id)}`;
+}
+
+/** Reading của chính user (server lọc theo session; reading của người khác là 404 — R9). */
+export async function getReading(id: string, options: ApiClientOptions = {}): Promise<ApiResult<ReadingDetail>> {
+  return apiRequest(readingPath(id), { method: "GET" }, parseReadingDetail, options);
+}
+
+/**
+ * Yêu cầu luận giải. Chỉ gửi `idempotency_key` — lá bài luôn là lá server đã rút (R1).
+ * 200 ⇒ interpretation (mới hoặc đã lưu); 202 ⇒ đang luận giải ở request khác, caller poll `getReading`.
+ */
+export async function interpretReading(
+  id: string,
+  idempotencyKey: string,
+  options: ApiClientOptions = {},
+): Promise<ApiResult<InterpretOutcome>> {
+  return apiRequest(
+    `${readingPath(id)}/interpret`,
+    { method: "POST", body: { idempotency_key: idempotencyKey } },
+    (json) => parseInterpretOutcome(json, id),
+    { timeoutMs: INTERPRET_TIMEOUT_MS, ...options },
+  );
+}
+
+/** `null` khi body không đúng hình dạng (fail closed — không hiển thị nội dung dở dang, R7). */
+export function parseInterpretation(json: unknown): Interpretation | null {
+  if (!isRecord(json)) return null;
+  const { summary, overall_interpretation, advice, disclaimer } = json;
+  if (!isNonEmptyString(summary) || !isNonEmptyString(overall_interpretation) || !isNonEmptyString(advice)) return null;
+  const positive = stringArray(json.positive_aspects);
+  const challenges = stringArray(json.challenges);
+  const reflection = stringArray(json.reflection_questions);
+  if (!positive || !challenges || !reflection || !Array.isArray(json.cards_analysis)) return null;
+  const analyses = json.cards_analysis.map(parseCardAnalysis);
+  if (!analyses.every((a): a is CardAnalysis => a !== null)) return null;
+  return {
+    summary,
+    cards_analysis: analyses,
+    overall_interpretation,
+    positive_aspects: positive,
+    challenges,
+    advice,
+    reflection_questions: reflection,
+    disclaimer: typeof disclaimer === "string" ? disclaimer : "",
+  };
+}
+
+export function parseReadingDetail(json: unknown): ReadingDetail | null {
+  const base = parseCreatedReading(json);
+  if (!base || !isRecord(json)) return null;
+  const status = READING_STATUSES.find((s) => s === json.status);
+  if (!status) return null;
+  if (status !== "completed") return { ...base, status, interpretation: null };
+  const interpretation = parseInterpretation(json.interpretation);
+  return interpretation ? { ...base, status, interpretation } : null;
+}
+
+function parseInterpretOutcome(json: unknown, id: string): InterpretOutcome | null {
+  if (!isRecord(json)) return null;
+  if (json.reading_id !== undefined && json.reading_id !== id) return null;
+  if (json.status === "interpreting") return { kind: "interpreting" };
+  if (json.status !== "completed") return null;
+  const interpretation = parseInterpretation(json.interpretation);
+  return interpretation ? { kind: "completed", interpretation } : null;
+}
+
+function parseCardAnalysis(raw: unknown): CardAnalysis | null {
+  if (!isRecord(raw)) return null;
+  const { card_name, position, orientation, interpretation } = raw;
+  if (!isNonEmptyString(card_name) || typeof position !== "string" || !isNonEmptyString(interpretation)) return null;
+  if (orientation !== "upright" && orientation !== "reversed") return null;
+  return { card_name, position, orientation, interpretation };
 }
