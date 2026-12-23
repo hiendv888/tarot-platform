@@ -496,6 +496,18 @@ có dạng `Thập tự Celtic (celtic_cross, nhóm chuyên sâu), 10 lá — <m
 mô tả, trong đó có "cái giá" của từng hướng.
 Priority: Must. Nguồn: INPUT 2026-12-23. Liên quan: R2, R8, R11.
 
+**FR-READ-024** — *Ubiquitous.* The system SHALL luận giải lần đầu bằng prompt `interpretation-v4` gọn: tổng nội
+dung AI viết khoảng 450 từ cho trải 3 lá và khoảng 250 từ cho trải 1 lá; `summary` 2 câu; mỗi phần tử
+`cards_analysis` 3 câu — câu đầu là ý chính của lá gắn với tình huống người dùng (đứng riêng được), câu 2 áp vào
+chi tiết người dùng nêu, câu 3 một dấu hiệu cụ thể nên để ý; `overall_interpretation` 2–3 câu chỉ nói mối nối giữa
+các lá, không kể lại từng lá; `positive_aspects` và `challenges` mỗi phần 1–2 ý ngắn, không lặp phần phân tích lá,
+không mở đầu bằng tên lá; `advice` 2–3 bước, mỗi bước một câu; `reflection_questions` 2 câu. Giữ mọi quy tắc khác
+của FR-READ-021 (bám bối cảnh, không quyết định thay ở câu hỏi "có nên", không disclaimer AI). Thay FR-READ-021 ở
+phần độ dài; schema output không đổi.
+*Given* bộ eval 22 case, *When* chạy `interpretation-v4` với cấu hình production, *Then* trải 3 lá trung bình
+360–540 từ, điểm độ cụ thể ≥ 4,5 và điểm súc tích cao hơn v3.
+Priority: Must. Nguồn: INPUT 2026-12-23 ("diễn giải hơi dài gây rườm rà khi đọc"). Liên quan: R3, R8, FR-READ-021, FR-OPS-007.
+
 ## 5. HIST — Lịch sử và hội thoại
 
 **FR-HIST-001** — *Event-driven.* WHEN user gọi `GET /api/v1/readings?limit=&cursor=&topic=`, the system
@@ -712,6 +724,15 @@ vì giọng đó có thể là giọng online gửi văn bản lên máy chủ c
 cục bộ, *When* bấm "Nghe", *Then* phát lần lượt các phần bằng giọng đó, bấm "Dừng" thì huỷ; *Given* chỉ có giọng vi
 online, *Then* nút bị vô hiệu, có câu giải thích, không phát.
 Priority: Should. Nguồn: INPUT 2026-12-23 (tham khảo có nghe luận giải) [ASSUMED A17]. Liên quan: R5.
+
+**FR-UI-017** — *Event-driven.* WHEN trang kết quả hoặc chi tiết lịch sử hiển thị luận giải, the system SHALL mở
+sẵn thông điệp chính (`summary`), câu đầu (ý chính) của phân tích từng lá và lời khuyên; phần còn lại của phân tích
+từng lá, "câu chuyện của trải bài", cơ hội, thách thức và câu hỏi suy ngẫm nằm trong vùng thu gọn bấm mới mở
+(`<details>`/nút có `aria-expanded`), áp dụng cho cả reading v2/v3 đã lưu; disclaimer cố định, khối đánh giá
+👍/👎 và ô hỏi tiếp giữ nguyên.
+*Given* reading hoàn tất 3 lá, *When* mở trang kết quả trên mobile 360 px, *Then* màn hình đầu thấy thông điệp chính,
+các phần thu gọn mở được bằng bàn phím và trình đọc màn hình báo trạng thái mở/đóng.
+Priority: Must. Nguồn: INPUT 2026-12-23 ("diễn giải hơi dài gây rườm rà khi đọc"). Liên quan: FR-UI-007, FR-UI-013, FR-READ-024.
 
 ## 8. ADM — Quản trị
 

@@ -458,3 +458,16 @@ bằng `tsx`, ngoài vitest, không import module `server-only`; dùng `buildInt
 ngoài script (Claude, theo quyết định INPUT 2026-12-23): script ghi `judge-input.jsonl` ẩn danh (blind id,
 không có tên model) + `blind-map.json`, người chấm đọc `rubric.v1.md` và ghi `scores.json`, lệnh `report`
 gộp điểm thành `report.md`; kết quả ghi `evals/out/` (gitignore). Key đọc từ `.env.eval.local` (gitignore).
+
+## 11. Delta 2026-12-23 — luận giải gọn (T-048, T-049)
+
+Nguồn: INPUT 2026-12-23 "diễn giải hơi dài gây rườm rà khi đọc"; v3 đo được ~800 từ/3 lá.
+- **Prompt `interpretation-v4`** (T-048): chỉ đổi khối TASK — ngân sách từ theo FR-READ-024, câu đầu mỗi phân tích lá
+  là ý chính đứng riêng được (UI dựa vào quy ước này), bỏ yêu cầu nêu tên lá ở đầu ý `positive_aspects`/`challenges`
+  (vẫn gắn với lá), overall không kể lại từng lá. Schema output, config, budget không đổi; follow-up giữ nguyên.
+- **Eval**: rubric-v2 thêm tiêu chí `concision` (súc tích, dễ đọc) và đặt `length_fit` theo mục tiêu ~450 từ/3 lá;
+  so v4 với v3 bằng chấm blind gộp như lần trước; đạt khi FR-READ-024 *Then* đúng.
+- **UI** (T-049): `reading-view.tsx` tách câu đầu của `cards_analysis[].interpretation` (tách câu theo dấu kết câu
+  tiếng Việt, fallback cả đoạn) làm ý chính mở sẵn, phần còn lại thu gọn; gom overall + cơ hội + thách thức + câu hỏi
+  suy ngẫm vào vùng thu gọn "Xem thêm"; thứ tự: thông điệp chính → lá → ý chính từng lá → lời khuyên → xem thêm →
+  đánh giá → disclaimer → hỏi tiếp. Áp dụng cho reading v2/v3 đã lưu.

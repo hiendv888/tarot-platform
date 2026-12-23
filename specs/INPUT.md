@@ -133,3 +133,16 @@ Không thêm (Recommended)
 
 tham khảo phần trả bài chuyên sâu (https://keepember.com/vi/tarot)
 => apply thêm tính năng cho site hiện tại
+
+## 2026-12-23 — luận giải v3 dài, rườm rà khi đọc
+
+> Ngữ cảnh: sau deploy interpretation-v3 (main a048cae), chủ dự án thử production. Claude (phiên b9) đo reading
+> thật 3 lá: 790 từ (~4 phút đọc; v3 TB 807 từ, v2 TB 575 từ); phân tích từng lá 42%, "câu chuyện" 15% kể lại
+> từng lá, cơ hội + thách thức 14% lặp ý phần lá. Đề xuất: prompt v4 gọn (cắt phần lặp, giữ độ cụ thể) + trang kết
+> quả thu gọn (mở sẵn thông điệp chính, ý chính từng lá, lời khuyên); đo lại bằng eval với tiêu chí súc tích.
+
+đã thử xem nhưng diễn giải hơi dài gây rườm rà khi đọc
+
+Gọn prompt + thu gọn UI (Recommended)
+
+~450 từ, đọc ~2 phút (Recommended)
