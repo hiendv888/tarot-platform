@@ -1,4 +1,4 @@
-// Implements: FR-READ-005, FR-READ-006, FR-READ-007, FR-READ-012, FR-READ-020, FR-READ-021, FR-DECK-009, FR-DECK-014
+// Implements: FR-READ-005, FR-READ-006, FR-READ-007, FR-READ-012, FR-READ-020, FR-READ-021, FR-READ-022, FR-READ-023, FR-DECK-009, FR-DECK-014
 // Prompt luận giải lần đầu có version (R8). `instructions` = system prompt tĩnh + nhiệm vụ tĩnh;
 // mọi dữ liệu động (lá, history, câu hỏi, bối cảnh) chỉ nằm trong `input`, bọc thẻ XML và đã escape (R11).
 // v2: khối <card> có thể kèm dòng "Hình ảnh" (imagery, FR-DECK-014) và "Ý nghĩa theo chủ đề" (FR-DECK-009).
