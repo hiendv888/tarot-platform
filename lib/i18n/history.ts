@@ -5,7 +5,7 @@ export const historyText = {
   metaTitle: "Lịch sử trải bài",
   detailMetaTitle: "Chi tiết lần trải bài",
   title: "Lịch sử trải bài",
-  lead: "Các lần trải bài được lưu trên trình duyệt này. Chỉ bạn xem được.",
+  lead: "Các lần trải bài được lưu trên máy chủ, gắn với trình duyệt này. Chỉ bạn xem được.",
   loading: "Đang tải lịch sử…",
   filters: {
     label: "Lọc và sắp xếp",
