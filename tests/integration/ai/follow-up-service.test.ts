@@ -380,7 +380,8 @@ describe("follow-up service — ai_requests lifecycle and cost caps (R6, R12)", 
     const rows = await db.aiRequest.findMany({ where: { requestType: "follow_up" } });
     expect(rows).toHaveLength(1);
     expect(rows[0].id).toBe(during[0].id);
-    expect(rows[0]).toMatchObject({ readingId: null, userId: user.id, status: "SUCCEEDED", idempotencyKey: "fu-key-del" });
+    // Xoá reading gỡ cả reading_id và idempotency_key khỏi ai_requests (review m5, R5) — bản ghi chi phí vẫn giữ.
+    expect(rows[0]).toMatchObject({ readingId: null, userId: user.id, status: "SUCCEEDED", idempotencyKey: null });
     expect(rows[0].inputTokens).toBeGreaterThan(0);
     expect(await db.conversationMessage.count({ where: { userId: user.id } })).toBe(0);
   });

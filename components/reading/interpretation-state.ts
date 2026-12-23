@@ -33,6 +33,7 @@ export type PollStep = { kind: "continue" } | { kind: "settle"; view: InterpretV
 const TERMINAL_CODES: ReadonlySet<string> = new Set([
   "RETRY_LIMIT_REACHED",
   "AI_QUOTA_EXCEEDED",
+  "AI_DAILY_CAP_REACHED",
   "NOT_FOUND",
   "VALIDATION_ERROR",
 ]);
@@ -195,6 +196,8 @@ export function interpretFailureCopy(view: InterpretView): FailureCopy {
       };
     case "AI_QUOTA_EXCEEDED":
       return { ...f.quotaExceeded, detail: null };
+    case "AI_DAILY_CAP_REACHED":
+      return { ...f.dailyCap, detail: null };
     case "RETRY_LIMIT_REACHED":
       return { ...f.retryLimit, detail: null };
     case "NOT_FOUND":

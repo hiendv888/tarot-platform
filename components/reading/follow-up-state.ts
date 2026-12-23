@@ -156,7 +156,7 @@ export function crisisFromAction(action: ChatAction): SupportLink[] | null {
 }
 
 /** Lỗi mà gửi lại cùng câu hỏi không thể thành công ngay. */
-const NO_RETRY: ReadonlySet<string> = new Set(["AI_QUOTA_EXCEEDED", "AI_NOT_CONFIGURED", "VALIDATION_ERROR", "NOT_FOUND"]);
+const NO_RETRY: ReadonlySet<string> = new Set(["AI_QUOTA_EXCEEDED", "AI_DAILY_CAP_REACHED", "AI_NOT_CONFIGURED", "VALIDATION_ERROR", "NOT_FOUND"]);
 
 /** Câu cố định theo mã lỗi — không dùng message thô của server. */
 export function followUpFailureCopy(failure: ApiFailure): { text: string; canRetry: boolean } {
@@ -167,6 +167,8 @@ export function followUpFailureCopy(failure: ApiFailure): { text: string; canRet
       return { text: e.rateLimited, canRetry };
     case "AI_QUOTA_EXCEEDED":
       return { text: e.quotaExceeded, canRetry };
+    case "AI_DAILY_CAP_REACHED":
+      return { text: e.dailyCap, canRetry };
     case "AI_NOT_CONFIGURED":
       return { text: e.unavailable, canRetry };
     case "VALIDATION_ERROR":

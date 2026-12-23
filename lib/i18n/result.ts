@@ -51,6 +51,10 @@ export const resultText = {
       body: "Hãy đợi một chút rồi thử lại.",
       retryIn: (minutes: number) => `Bạn có thể thử lại sau khoảng ${minutes} phút.`,
     },
+    dailyCap: {
+      title: "Hệ thống đã đạt giới hạn luận giải hôm nay",
+      body: "Các lá bài của bạn vẫn được lưu. Hãy quay lại vào ngày mai để xem luận giải.",
+    },
     quotaExceeded: {
       title: "Bạn đã dùng hết lượt luận giải hôm nay",
       body: "Các lá bài của bạn vẫn được lưu. Hãy quay lại vào ngày mai để xem luận giải.",
@@ -92,6 +96,7 @@ export const resultText = {
       generic: "Chưa nhận được câu trả lời. Bạn có thể gửi lại.",
       rateLimited: "Bạn hỏi hơi nhanh. Hãy đợi một chút rồi gửi lại.",
       quotaExceeded: "Bạn đã dùng hết lượt luận giải hôm nay. Hãy quay lại vào ngày mai.",
+      dailyCap: "Hệ thống đã đạt giới hạn luận giải hôm nay. Vui lòng quay lại vào ngày mai.",
       unavailable: "Tính năng hỏi tiếp chưa sẵn sàng.",
       validation: "Câu hỏi cần từ 1 đến 500 ký tự.",
       notFound: "Không tìm thấy lần trải bài này.",
