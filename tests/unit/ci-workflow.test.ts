@@ -13,6 +13,12 @@ describe("CI workflow", () => {
     },
   );
 
+  it("runs the Playwright e2e job after the quality gate (T-032)", () => {
+    expect(ci).toMatch(/\n {2}e2e:\n {4}needs: quality\n/);
+    expect(ci).toContain("npx playwright install --with-deps chromium");
+    expect(ci).toContain("npm run e2e");
+  });
+
   it("uses a PostgreSQL service for integration tests", () => {
     expect(ci).toMatch(/services:\s*\n\s*postgres:/);
     expect(ci).toContain("TEST_DATABASE_URL");
