@@ -1,3 +1,4 @@
+# Implements: FR-OPS-001 — cổng chất lượng cho mọi PR vào main và push lên main (PLAN §11.2).
 name: CI
 
 on:
@@ -12,13 +13,36 @@ permissions:
 jobs:
   quality:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: tarot
+          POSTGRES_PASSWORD: tarot
+          POSTGRES_DB: tarot_test
+        ports:
+          - 54329:5432
+        options: >-
+          --health-cmd "pg_isready -U tarot -d tarot_test"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    env:
+      # DB dùng một lần trong job CI, không phải credential môi trường thật.
+      TEST_DATABASE_URL: postgresql://tarot:tarot@localhost:54329/tarot_test
+      DATABASE_URL: postgresql://tarot:tarot@localhost:54329/tarot_test
+      AI_PROVIDER: fake
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
+      - name: Session secret tạm cho job
+        run: echo "ANONYMOUS_SESSION_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
       - run: npm ci
+      - run: npx prisma validate
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm test
+      - run: npm run test:integration
+      - run: npm run test:golden
       - run: npm run build
