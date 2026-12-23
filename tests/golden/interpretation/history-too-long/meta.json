@@ -1,9 +1,9 @@
 {
-  "prompt_version": "interpretation-v2",
+  "prompt_version": "interpretation-v3",
   "model": "fake-tarot-model",
   "fr": [
     "FR-READ-006",
     "FR-READ-009"
   ],
-  "description": "5 history dài vượt ngân sách token: mỗi tin cắt ở 600 ký tự, bỏ tin cũ nhất trước, phần còn lại vừa AI_MAX_INPUT_TOKENS; output tối đa 1200 token."
+  "description": "5 history dài vượt ngân sách token: mỗi tin cắt ở 600 ký tự, bỏ tin cũ nhất trước, phần còn lại vừa AI_MAX_INPUT_TOKENS; output tối đa OPENAI_MAX_OUTPUT_TOKENS_READING (2500) token."
 }

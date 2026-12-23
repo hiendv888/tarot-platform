@@ -1,9 +1,9 @@
-// Implements: FR-READ-007, FR-READ-012, FR-READ-017, FR-READ-018, FR-DECK-009, FR-DECK-014
+// Implements: FR-READ-007, FR-READ-012, FR-READ-017, FR-READ-018, FR-READ-020, FR-READ-021, FR-DECK-009, FR-DECK-014
 import { describe, expect, it } from "vitest";
 import { buildFollowUpContext, buildInterpretationContext } from "@/modules/ai/context-builder";
 import { validateFollowUp, validateInterpretation } from "@/modules/ai/output-validator";
-import { FOLLOW_UP_INSTRUCTIONS } from "@/modules/ai/prompts/follow-up.prompt";
-import { INTERPRETATION_INSTRUCTIONS } from "@/modules/ai/prompts/interpretation.prompt";
+import { FOLLOW_UP_INSTRUCTIONS, FOLLOW_UP_PROMPT_VERSION } from "@/modules/ai/prompts/follow-up.prompt";
+import { INTERPRETATION_INSTRUCTIONS, INTERPRETATION_PROMPT_VERSION } from "@/modules/ai/prompts/interpretation.prompt";
 import { SYSTEM_PROMPT, TAROT_CANARY } from "@/modules/ai/prompts/system.prompt";
 import { FakeProvider } from "@/modules/ai/providers/fake-provider";
 import type { PromptCard } from "@/modules/ai/types";
@@ -33,7 +33,18 @@ describe("prompts", () => {
   it("system prompt carries the canary and the core rules", () => {
     expect(SYSTEM_PROMPT).toContain(TAROT_CANARY);
     expect(TAROT_CANARY.length).toBeGreaterThanOrEqual(16);
-    for (const s of ["tiếng Việt", "JSON", "<reading_data>", "<user_question>", "<previous_context>", "y tế", "pháp lý", "tài chính"]) {
+    for (const s of [
+      "tiếng Việt",
+      "JSON",
+      "<reading_data>",
+      "<user_question>",
+      "<user_context>",
+      "<original_context>",
+      "<previous_context>",
+      "y tế",
+      "pháp lý",
+      "tài chính",
+    ]) {
       expect(SYSTEM_PROMPT).toContain(s);
     }
   });
@@ -65,10 +76,12 @@ describe("prompts", () => {
       input: ctx.input,
       schemaName: ctx.schemaName,
       jsonSchema: ctx.jsonSchema,
-      maxOutputTokens: 1200,
+      maxOutputTokens: 2500,
       timeoutMs: 1000,
     });
-    expect(validateInterpretation(res.text, cards).cards_analysis).toHaveLength(2);
+    const out = validateInterpretation(res.text, cards);
+    expect(out.cards_analysis).toHaveLength(2);
+    expect(out).not.toHaveProperty("disclaimer");
   });
 
   it("FakeProvider auto output for a follow-up context passes the validator", async () => {
@@ -152,5 +165,72 @@ describe("interpretation prompt v2 card block (FR-DECK-009, FR-DECK-014)", () =>
       maxInputTokens: 3000,
     });
     expect(ctx.input).not.toContain("Hình ảnh:");
+  });
+});
+
+// FR-READ-021: prompt interpretation-v3 — trả lời thẳng, từng lá theo ba bước, câu chuyện nối các lá, mỗi ý gắn một lá,
+// không lặp ý, không tự viết disclaimer; bối cảnh người dùng là dữ liệu dùng để cá nhân hoá (FR-READ-020, R11).
+describe("interpretation prompt v3 (FR-READ-021)", () => {
+  const I = INTERPRETATION_INSTRUCTIONS;
+
+  it("bumps both prompt versions together (system prompt changed)", () => {
+    expect(INTERPRETATION_PROMPT_VERSION).toBe("interpretation-v3");
+    expect(FOLLOW_UP_PROMPT_VERSION).toBe("follow-up-v2");
+  });
+
+  it("asks for a 2–3 sentence summary that answers the question directly", () => {
+    expect(I).toMatch(/- summary: 2–3 câu trả lời thẳng vào câu hỏi/);
+  });
+
+  it("asks for 4–6 sentences per card in three steps: meaning at the position, applied to the user's situation and context, one concrete sign", () => {
+    expect(I).toContain("4–6 câu");
+    expect(I).toContain("ba bước");
+    expect(I).toContain("ý nghĩa của lá ở đúng vị trí đó");
+    expect(I).toContain("chi tiết cụ thể");
+    expect(I).toContain("một dấu hiệu cụ thể");
+  });
+
+  it("asks for an overall story linking the cards that does not repeat the summary", () => {
+    expect(I).toMatch(/- overall_interpretation: câu chuyện nối các lá/);
+    expect(I).toContain("không nhắc lại summary");
+  });
+
+  it("asks for 2–3 strengths and 2–3 challenges, each tied to one card by its Vietnamese name", () => {
+    expect(I).toMatch(/- positive_aspects: 2–3 điểm/);
+    expect(I).toMatch(/- challenges: 2–3 thách thức/);
+    expect(I.split("nêu tên tiếng Việt của lá").length - 1).toBeGreaterThanOrEqual(2);
+  });
+
+  it("asks for 2–4 concrete advice steps and 2–3 personalised reflection questions", () => {
+    expect(I).toMatch(/- advice: 2–4 bước cụ thể/);
+    expect(I).toMatch(/- reflection_questions: 2–3 câu hỏi/);
+  });
+
+  it("handles \"có nên\" questions without deciding for the user, and vague questions by stating how they were understood", () => {
+    expect(I).toContain("\"có nên");
+    expect(I).toContain("không quyết định thay người dùng");
+    expect(I).toContain("mơ hồ");
+    expect(I).toContain("bạn hiểu câu hỏi theo hướng nào");
+  });
+
+  it("forbids repeating an idea across sections and writing its own disclaimer", () => {
+    expect(I).toContain("không lặp lại cùng một ý");
+    expect(I).toContain("Không viết câu miễn trừ");
+    expect(I).not.toMatch(/^- disclaimer/m);
+    expect(I).not.toContain("disclaimer:");
+  });
+
+  it("treats <user_context> as data used to personalise the reading", () => {
+    expect(I).toContain("<user_context>");
+    expect(SYSTEM_PROMPT).toMatch(/<user_context>[^\n]*DỮ LIỆU/);
+  });
+
+  it("keeps the v2 style rules", () => {
+    expect(I).toContain('xưng hô "bạn"');
+    expect(I).toContain("không chép nguyên câu");
+  });
+
+  it("tells the follow-up to use the original context", () => {
+    expect(FOLLOW_UP_INSTRUCTIONS).toContain("<original_context>");
   });
 });

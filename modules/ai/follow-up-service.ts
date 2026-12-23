@@ -1,11 +1,11 @@
-// Implements: FR-READ-013, FR-READ-014, FR-READ-015, FR-READ-016, FR-READ-018, FR-ANA-001
+// Implements: FR-READ-013, FR-READ-014, FR-READ-015, FR-READ-016, FR-READ-018, FR-READ-020, FR-ANA-001
 // Hỏi tiếp trong phạm vi MỘT reading đã COMPLETED (DESIGN §3b, §5): không đổi lá, không tạo reading,
 // không gọi LLM trùng cho cùng idempotency key.
 //   owner load → COMPLETED? (409) → safety câu hỏi mới (crisis → 422, không ghi gì) → key đã có câu trả
 //   lời → trả lại (0 lời gọi) / message user của key còn mới (< 120 s) → 202 / quá hạn → xoá, xử lý lại →
 //   ≥ 5 follow-up thành công → 409 → AI đã cấu hình? (503) → quota user / trần ngày toàn hệ thống (429/503,
-//   chỉ đọc) + limiter (429) → context (câu hỏi gốc, lá không ý nghĩa, summary + overall, ≤ 5 message của
-//   reading) → insert message user (unique (reading_id, idempotency_key, role) là khoá) → withRetry(giữ chỗ
+//   chỉ đọc) + limiter (429) → context (câu hỏi gốc, bối cảnh gốc, lá không ý nghĩa, summary + overall, ≤ 5
+//   message của reading; trần output/timeout của follow-up, không dùng trần của luận giải) → insert message user (unique (reading_id, idempotency_key, role) là khoá) → withRetry(giữ chỗ
 //   ai_requests STARTED + provider.followUp + validate), mỗi attempt một dòng cập nhật theo id → insert message
 //   assistant cùng key → 200. Lỗi cuối (kể cả bị từ chối giữ chỗ: 429/503) → xoá message user → 504/502.
 import type { PrismaClient } from "@/generated/prisma/client";
@@ -125,6 +125,7 @@ export async function askFollowUp(deps: FollowUpDeps, args: FollowUpArgs): Promi
   const context = followUpPromptContext({
     readingId: reading.id,
     originalQuestion: reading.question,
+    originalContext: reading.context,
     cards: reading.cards,
     interpretation: reading.interpretation,
     messages: await recentReadingMessages(db, reading.id, userId),

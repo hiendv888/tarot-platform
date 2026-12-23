@@ -1,6 +1,8 @@
-// Implements: FR-READ-008, FR-READ-012, FR-READ-013
+// Implements: FR-READ-008, FR-READ-012, FR-READ-013, FR-READ-021
 // Schema output: Zod để kiểm ở server, JSON Schema strict cho OpenAI Structured Outputs (mọi field required,
 // additionalProperties false). Hai bản phải khớp nhau — unit test đối chiếu danh sách field.
+// v3 (FR-READ-021): không còn `disclaimer` — UI luôn hiển thị câu tham khảo cố định (FR-READ-012). Interpretation v2
+// đã lưu (có disclaimer) vẫn được đọc ở client và follow-up; schema này chỉ kiểm output mới của LLM.
 import { z } from "zod";
 
 const text = z.string().trim().min(1);
@@ -25,8 +27,6 @@ export const InterpretationSchema = z
     challenges: z.array(text),
     advice: text,
     reflection_questions: z.array(text),
-    // Có thể rỗng: UI luôn hiển thị disclaimer cố định độc lập với trường này (FR-READ-012).
-    disclaimer: z.string().trim(),
   })
   .strict();
 
@@ -53,7 +53,6 @@ export const INTERPRETATION_JSON_SCHEMA: Record<string, unknown> = {
     "challenges",
     "advice",
     "reflection_questions",
-    "disclaimer",
   ],
   properties: {
     summary: str,
@@ -76,7 +75,6 @@ export const INTERPRETATION_JSON_SCHEMA: Record<string, unknown> = {
     challenges: strArray,
     advice: str,
     reflection_questions: strArray,
-    disclaimer: str,
   },
 };
 

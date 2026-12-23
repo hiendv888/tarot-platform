@@ -1,7 +1,7 @@
-// Implements: FR-READ-013, FR-READ-014, FR-READ-007, FR-READ-010, FR-READ-017
+// Implements: FR-READ-013, FR-READ-014, FR-READ-007, FR-READ-010, FR-READ-017, FR-READ-020
 // Golden follow-up: tests/golden/follow-up/<case>/{input,llm-response,expected,meta}.json.
 // Runner ghép đúng các mảnh mà service dùng: followUpPromptContext (lọc message theo reading, lá không kèm
-// ý nghĩa, summary + overall) → FakeProvider.followUp (phát lại llm-response mỗi attempt) → validateFollowUp,
+// ý nghĩa, summary + overall, bối cảnh gốc nếu có) → FakeProvider.followUp (phát lại llm-response mỗi attempt) → validateFollowUp,
 // bọc trong withRetry (tối đa 3 attempt). Không gọi LLM thật. expected.json viết từ FR, không chép từ output.
 // `{{TAROT_CANARY}}` trong llm-response được thay bằng canary hiện hành (giả lập model làm lộ system prompt).
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -22,6 +22,8 @@ import { withRetry } from "@/modules/ai/retry";
 type InputJson = {
   reading_id: string;
   original_question: string;
+  /** Bối cảnh người dùng nhập khi tạo reading (FR-READ-020). */
+  original_context?: string | null;
   locale: "vi";
   max_input_tokens?: number;
   cards: { position: string; orientation: string; display_order: number; snapshot: Record<string, unknown> }[];
@@ -90,6 +92,7 @@ async function run(name: string) {
     ctx = followUpPromptContext({
       readingId: input.reading_id,
       originalQuestion: input.original_question,
+      originalContext: input.original_context ?? null,
       cards: input.cards.map((c) => ({ position: c.position, orientation: c.orientation, displayOrder: c.display_order, snapshot: c.snapshot })),
       interpretation: input.interpretation,
       messages: input.messages.map((m) => ({ role: m.role, content: m.content, createdAt: new Date(m.created_at), readingId: m.reading_id })),

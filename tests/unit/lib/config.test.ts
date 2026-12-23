@@ -1,6 +1,7 @@
-// Implements: FR-OPS-002, FR-READ-018
+// Implements: FR-OPS-002, FR-READ-018, FR-READ-021
 import { describe, expect, it } from "vitest";
-import { aiConfig, ConfigError, loadConfig } from "@/lib/config";
+import { aiConfig, ConfigError, INTERPRET_MAX_DURATION_S, INTERPRET_PROVIDER_BUDGET_MS, loadConfig } from "@/lib/config";
+import { RETRY_DEFAULTS } from "@/modules/ai/retry";
 
 const base = {
   DATABASE_URL: "postgresql://u:p@localhost:5432/db",
@@ -160,6 +161,70 @@ describe("aiConfig", () => {
     if (ai.enabled) {
       expect(ai.maxRequestsPerUser).toBe(7);
       expect(ai.maxRequestsPerDay).toBe(90);
+    }
+  });
+});
+
+// Implements: FR-READ-021 — trần output + thời gian chờ riêng cho luận giải lần đầu; follow-up giữ biến cũ.
+describe("aiConfig: interpretation output cap and time budget", () => {
+  const enabled = (env: Record<string, string> = {}) => {
+    const ai = aiConfig(loadConfig({ ...base, NODE_ENV: "test", ...env }));
+    if (!ai.enabled) throw new Error("expected enabled fake AI config");
+    return ai;
+  };
+  /** Thời gian chờ tệ nhất của mọi attempt: n × timeout + backoff tối đa (base · 2^i + jitter) giữa các attempt. */
+  const worstCaseMs = (attempts: number, timeoutMs: number) =>
+    attempts * timeoutMs +
+    Array.from({ length: attempts - 1 }, (_, i) => RETRY_DEFAULTS.baseMs * 2 ** i + RETRY_DEFAULTS.jitterMs).reduce((a, b) => a + b, 0);
+
+  it("defaults: reading 2500 output tokens / 55 s per attempt; follow-up keeps 1200 / 30 s (A4)", () => {
+    const cfg = loadConfig({ ...base, NODE_ENV: "production" });
+    expect(cfg.openaiMaxOutputTokensReading).toBe(2500);
+    expect(cfg.openaiTimeoutMsReading).toBe(55000);
+    const ai = enabled();
+    expect(ai.readingMaxOutputTokens).toBe(2500);
+    expect(ai.readingTimeoutMs).toBe(55000);
+    expect(ai.maxOutputTokens).toBe(1200);
+    expect(ai.timeoutMs).toBe(30000);
+  });
+
+  it("allows 2 interpretation attempts at 55 s, and every attempt plus backoff fits the interpret route maxDuration", () => {
+    expect(enabled().readingMaxAttempts).toBe(2);
+    expect(INTERPRET_PROVIDER_BUDGET_MS).toBeLessThan(INTERPRET_MAX_DURATION_S * 1000);
+    for (const timeout of [1000, 20000, 30000, 37000, 40000, 55000, 57000, 80000, INTERPRET_PROVIDER_BUDGET_MS]) {
+      const ai = enabled({ OPENAI_TIMEOUT_MS_READING: String(timeout) });
+      expect(ai.readingMaxAttempts, `timeout ${timeout}`).toBeGreaterThanOrEqual(1);
+      expect(ai.readingMaxAttempts, `timeout ${timeout}`).toBeLessThanOrEqual(RETRY_DEFAULTS.maxAttempts);
+      expect(worstCaseMs(ai.readingMaxAttempts, timeout), `timeout ${timeout}`).toBeLessThanOrEqual(INTERPRET_PROVIDER_BUDGET_MS);
+      // Thêm một attempt nữa thì vượt ngân sách (hoặc đã chạm trần 3 attempt): không bỏ phí thời gian cho phép.
+      if (ai.readingMaxAttempts < RETRY_DEFAULTS.maxAttempts) {
+        expect(worstCaseMs(ai.readingMaxAttempts + 1, timeout), `timeout ${timeout}`).toBeGreaterThan(INTERPRET_PROVIDER_BUDGET_MS);
+      }
+    }
+    expect(enabled({ OPENAI_TIMEOUT_MS_READING: "30000" }).readingMaxAttempts).toBe(3);
+  });
+
+  it("reads the interpretation overrides from env", () => {
+    const ai = enabled({ OPENAI_MAX_OUTPUT_TOKENS_READING: "3000", OPENAI_TIMEOUT_MS_READING: "45000" });
+    expect(ai.readingMaxOutputTokens).toBe(3000);
+    expect(ai.readingTimeoutMs).toBe(45000);
+  });
+
+  it("rejects a reading timeout that alone would exceed the route budget, or a non-positive value, as a ConfigError", () => {
+    for (const bad of [String(INTERPRET_PROVIDER_BUDGET_MS + 1), "200000", "0", "-1", "abc"]) {
+      try {
+        loadConfig({ ...base, OPENAI_TIMEOUT_MS_READING: bad });
+        expect.unreachable();
+      } catch (e) {
+        expect(e).toBeInstanceOf(ConfigError);
+        expect((e as ConfigError).missing).toEqual(["OPENAI_TIMEOUT_MS_READING"]);
+      }
+    }
+    try {
+      loadConfig({ ...base, OPENAI_MAX_OUTPUT_TOKENS_READING: "0" });
+      expect.unreachable();
+    } catch (e) {
+      expect((e as ConfigError).missing).toEqual(["OPENAI_MAX_OUTPUT_TOKENS_READING"]);
     }
   });
 });

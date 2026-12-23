@@ -1,4 +1,4 @@
-// Implements: FR-READ-001, FR-READ-003, FR-READ-004, FR-READ-010, FR-READ-018, FR-HIST-002
+// Implements: FR-READ-001, FR-READ-003, FR-READ-004, FR-READ-010, FR-READ-018, FR-READ-021, FR-HIST-002
 // POST /api/v1/readings/{id}/interpret qua route handler thật + PostgreSQL thật. getProvider được thay bằng
 // FakeProvider (không gọi OpenAI); cấu hình AI đọc từ env như production.
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -15,7 +15,8 @@ vi.mock("@/modules/ai/provider-factory", async (importOriginal) => ({
 import { POST as interpretRoute, maxDuration } from "@/app/api/v1/readings/[id]/interpret/route";
 import { POST as createRoute } from "@/app/api/v1/readings/route";
 import { POST as postSession } from "@/app/api/v1/session/route";
-import { aiConfig, resetConfigCache, type AppConfig } from "@/lib/config";
+import { aiConfig, INTERPRET_MAX_DURATION_S, INTERPRET_PROVIDER_BUDGET_MS, loadConfig, resetConfigCache, type AppConfig } from "@/lib/config";
+import { RETRY_DEFAULTS } from "@/modules/ai/retry";
 import { ProviderError } from "@/modules/ai/provider";
 import { interpretBodySchema } from "@/modules/ai/schemas";
 import { FakeProvider } from "@/modules/ai/providers/fake-provider";
@@ -84,8 +85,15 @@ afterAll(async () => {
 });
 
 describe("POST /api/v1/readings/{id}/interpret", () => {
-  it("declares maxDuration = 120 s (3 attempts x 30 s + backoff)", () => {
+  it("declares maxDuration = 120 s, and every interpretation attempt + backoff of the default config fits in it (FR-READ-021)", () => {
     expect(maxDuration).toBe(120);
+    expect(maxDuration).toBe(INTERPRET_MAX_DURATION_S);
+    const c = aiConfig(loadConfig({ ANONYMOUS_SESSION_SECRET: SECRET, DATABASE_URL: TEST_DATABASE_URL, AI_PROVIDER: "fake" }));
+    if (!c.enabled) throw new Error("expected enabled AI config");
+    const backoff = Array.from({ length: c.readingMaxAttempts - 1 }, (_, i) => RETRY_DEFAULTS.baseMs * 2 ** i + RETRY_DEFAULTS.jitterMs);
+    const worstCase = c.readingMaxAttempts * c.readingTimeoutMs + backoff.reduce((a, b) => a + b, 0);
+    expect(worstCase).toBeLessThanOrEqual(INTERPRET_PROVIDER_BUDGET_MS);
+    expect(INTERPRET_PROVIDER_BUDGET_MS).toBeLessThan(maxDuration * 1000);
   });
 
   it("200 completed for a reading created via POST /readings, with the exact contract shape and private no-store", async () => {
@@ -110,7 +118,7 @@ describe("POST /api/v1/readings/{id}/interpret", () => {
     expect(body.reading_id).toBe(reading.id);
     expect(body.status).toBe("completed");
     expect(Object.keys(body.interpretation).sort()).toEqual(
-      ["advice", "cards_analysis", "challenges", "disclaimer", "overall_interpretation", "positive_aspects", "reflection_questions", "summary"],
+      ["advice", "cards_analysis", "challenges", "overall_interpretation", "positive_aspects", "reflection_questions", "summary"],
     );
     expect(Object.keys(body.interpretation.cards_analysis[0]).sort()).toEqual(["card_name", "interpretation", "orientation", "position"]);
     expect(Object.keys(body.usage).sort()).toEqual(["input_tokens", "output_tokens"]);

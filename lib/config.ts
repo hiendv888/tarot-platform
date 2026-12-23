@@ -1,7 +1,19 @@
-// Implements: FR-OPS-002, FR-READ-016, FR-READ-018, FR-SEC-008, FR-ANA-002
+// Implements: FR-OPS-002, FR-READ-016, FR-READ-018, FR-READ-021, FR-SEC-008, FR-ANA-002
 // Cấu hình server-only, validate bằng Zod. Không bao giờ đưa giá trị env vào message lỗi (R10).
 import "server-only";
 import { z } from "zod";
+import { attemptsWithin } from "@/modules/ai/retry";
+
+/**
+ * `maxDuration` (giây) của route interpret. Next đọc giá trị này tĩnh nên route.ts ghi literal; test integration
+ * đối chiếu hai giá trị.
+ */
+export const INTERPRET_MAX_DURATION_S = 120;
+/**
+ * Ngân sách cho mọi attempt gọi provider + backoff của một lần luận giải (FR-READ-021); 5 s còn lại dành cho DB
+ * (claim, ai_requests, persist) để tổng không vượt `maxDuration`.
+ */
+export const INTERPRET_PROVIDER_BUDGET_MS = INTERPRET_MAX_DURATION_S * 1000 - 5_000;
 
 export class ConfigError extends Error {
   constructor(public readonly missing: string[]) {
@@ -71,8 +83,13 @@ const envSchema = z.object({
   OPENAI_MODEL: optionalString,
   OPENAI_MODEL_READING: optionalString,
   OPENAI_MODEL_FOLLOWUP: optionalString,
-  OPENAI_MAX_OUTPUT_TOKENS: intWithDefault(1200),
-  OPENAI_TIMEOUT_MS: intWithDefault(30000),
+  OPENAI_MAX_OUTPUT_TOKENS: intWithDefault(1200), // follow-up
+  OPENAI_TIMEOUT_MS: intWithDefault(30000), // follow-up, mỗi attempt
+  // Luận giải lần đầu (FR-READ-021, A4): output v3 dài hơn; một attempt không được vượt ngân sách của route.
+  OPENAI_MAX_OUTPUT_TOKENS_READING: intWithDefault(2500),
+  OPENAI_TIMEOUT_MS_READING: intWithDefault(55000).refine((n) => n <= INTERPRET_PROVIDER_BUDGET_MS, {
+    message: "exceeds interpret budget",
+  }),
   AI_MAX_INPUT_TOKENS: intWithDefault(4500), // INPUT 2026-12-23: grounding v2 (core + imagery + chủ đề) + đủ 5 tin history
   AI_MAX_REQUESTS_PER_USER: intWithDefault(30),
   AI_MAX_REQUESTS_PER_DAY: intWithDefault(2000),
@@ -95,8 +112,12 @@ export type AppConfig = {
   openaiModel: string | undefined;
   openaiModelReading: string | undefined;
   openaiModelFollowUp: string | undefined;
+  /** Trần output + timeout mỗi attempt của follow-up. */
   openaiMaxOutputTokens: number;
   openaiTimeoutMs: number;
+  /** Trần output + timeout mỗi attempt của luận giải lần đầu (FR-READ-021). */
+  openaiMaxOutputTokensReading: number;
+  openaiTimeoutMsReading: number;
   aiMaxInputTokens: number;
   aiMaxRequestsPerUser: number;
   /** Trần lời gọi AI toàn hệ thống mỗi ngày (giờ VN), mọi user cộng lại. */
@@ -135,6 +156,8 @@ export function loadConfig(env: Env = process.env): AppConfig {
     openaiModelFollowUp: e.OPENAI_MODEL_FOLLOWUP,
     openaiMaxOutputTokens: e.OPENAI_MAX_OUTPUT_TOKENS,
     openaiTimeoutMs: e.OPENAI_TIMEOUT_MS,
+    openaiMaxOutputTokensReading: e.OPENAI_MAX_OUTPUT_TOKENS_READING,
+    openaiTimeoutMsReading: e.OPENAI_TIMEOUT_MS_READING,
     aiMaxInputTokens: e.AI_MAX_INPUT_TOKENS,
     aiMaxRequestsPerUser: e.AI_MAX_REQUESTS_PER_USER,
     aiMaxRequestsPerDay: e.AI_MAX_REQUESTS_PER_DAY,
@@ -165,8 +188,13 @@ export type AiConfig =
       provider: "openai" | "fake";
       apiKey: string | undefined;
       modelFor: (kind: AiCallKind) => string;
+      /** Follow-up: timeout mỗi attempt và trần output. */
       timeoutMs: number;
       maxOutputTokens: number;
+      /** Luận giải lần đầu: timeout mỗi attempt, trần output, số attempt tối đa (mọi attempt + backoff vừa route). */
+      readingTimeoutMs: number;
+      readingMaxOutputTokens: number;
+      readingMaxAttempts: number;
       maxInputTokens: number;
       maxRequestsPerUser: number;
       maxRequestsPerDay: number;
@@ -177,6 +205,9 @@ export function aiConfig(cfg: AppConfig): AiConfig {
   const common = {
     timeoutMs: cfg.openaiTimeoutMs,
     maxOutputTokens: cfg.openaiMaxOutputTokens,
+    readingTimeoutMs: cfg.openaiTimeoutMsReading,
+    readingMaxOutputTokens: cfg.openaiMaxOutputTokensReading,
+    readingMaxAttempts: attemptsWithin(INTERPRET_PROVIDER_BUDGET_MS, cfg.openaiTimeoutMsReading),
     maxInputTokens: cfg.aiMaxInputTokens,
     maxRequestsPerUser: cfg.aiMaxRequestsPerUser,
     maxRequestsPerDay: cfg.aiMaxRequestsPerDay,

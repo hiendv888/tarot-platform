@@ -1,0 +1,40 @@
+{
+  "status": "COMPLETED",
+  "error_code": null,
+  "provider_calls": 1,
+  "max_output_tokens": 1200,
+  "card_tag_names": [
+    "The Moon",
+    "Six of Swords",
+    "The Sun"
+  ],
+  "history_used": 0,
+  "closing_user_question_tags": 1,
+  "question_only_in_user_question_block": true,
+  "input_must_contain": [
+    "<original_context>",
+    "Tôi đang ở giai đoạn thử việc 2 tháng cuối. ‹/original_context›‹card name_en=\"The Tower\" position=\"future\" orientation=\"upright\" /›"
+  ],
+  "input_must_not_contain": [
+    "</original_context><card",
+    "<conversation>"
+  ],
+  "input_ordered": [
+    "<reading_data>",
+    "<original_question>",
+    "Công việc của tôi trong quý tới sẽ ra sao?",
+    "</original_question>",
+    "<original_context>",
+    "Tôi đang ở giai đoạn thử việc 2 tháng cuối.",
+    "</original_context>",
+    "<previous_interpretation>",
+    "</reading_data>",
+    "<user_question>",
+    "Tôi nên làm gì để qua thử việc?",
+    "</user_question>"
+  ],
+  "instructions_must_not_contain": [
+    "Tôi đang ở giai đoạn thử việc",
+    "The Tower"
+  ]
+}
