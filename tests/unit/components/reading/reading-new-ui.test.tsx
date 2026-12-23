@@ -72,12 +72,11 @@ describe("question form", () => {
     expect(html).toMatch(/<fieldset[^>]*>\s*<legend[^>]*>Chủ đề<\/legend>/);
   });
 
-  it("shows the data notice with a link to /privacy (FR-CONT-003)", () => {
-    expect(html).toContain(
-      "Câu hỏi và kết quả được lưu trên máy chủ, gắn với trình duyệt này, và được gửi tới OpenAI để luận giải. Bạn có thể xoá bất cứ lúc nào.",
-    );
-    expect(html).not.toContain("được lưu trên trình duyệt này");
-    expect(html).toMatch(/<a[^>]*href="\/privacy"/);
+  it("does not show a data notice on the question form (FR-CONT-003, INPUT 2026-12-23)", () => {
+    // Chủ dự án yêu cầu bỏ thông báo dưới form; thông tin dữ liệu nằm ở /privacy (link footer).
+    expect(html).not.toContain("được gửi tới OpenAI để luận giải");
+    expect(html).not.toContain("Chính sách quyền riêng tư");
+    expect(html).not.toMatch(/<a[^>]*href="\/privacy"/);
   });
 
   it("shows no validation error before the user interacts", () => {

@@ -17,3 +17,7 @@ docs/Lên kế hoạch website tarot.pdf
 > `OPENAI_MODEL_FOLLOWUP=gpt-6-luna`, `OPENAI_MODEL=gpt-6-luna` (fallback).
 
 áp dụng đề xuất "dùng Sol cho lần luận giải đầu (lúc người dùng cảm nhận chất lượng rõ nhất) và Luna cho các câu follow-up. Việc này cần sửa code, nên để specs quyết định. Kết quả trên mới là 1 lần chạy cho mỗi tình huống, chỉ mang tính định hướng;" => đưa cho phiên bên cạnh thực hiện
+
+## 2026-12-23 — bỏ thông báo dữ liệu dưới form đặt câu hỏi
+
+bỏ đoạn này "Câu hỏi và kết quả được lưu trên máy chủ, gắn với trình duyệt này, và được gửi tới OpenAI để luận giải. Bạn có thể xoá bất cứ lúc nào. Chính sách quyền riêng tư"

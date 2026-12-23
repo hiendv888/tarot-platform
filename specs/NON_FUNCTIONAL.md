@@ -21,7 +21,7 @@
 | NFR-SEC-005 | Dependency không có lỗ hổng nghiêm trọng đã biết | 0 advisory `critical` từ `npm audit --omit=dev` | Chạy trong `/verify` check 2 (ghi số lượng `high` là WARN) | Should | — |
 | NFR-PRIV-001 | Xoá là xoá thật | Sau DELETE, 0 dòng nội dung (reading, cards, messages) còn trong DB ngay trong request; backup Supabase tự hết hạn theo chu kỳ của gói (≤ 7 ngày gói free/pro) | Integration test TC09 query trực tiếp DB | Must | R5, FR-HIST-006, FR-SEC-005 |
 | NFR-PRIV-002 | Không PII trong log | 0 lần xuất hiện câu hỏi/nội dung reading trong log khi chạy suite TC01 | Test bắt log (spy logger) + boundary scan R5 | Must | R5, FR-SEC-006 |
-| NFR-PRIV-003 | Minh bạch dữ liệu | Thông báo lưu trữ + gửi OpenAI hiển thị trên 100% form nhập câu hỏi và có trang `/privacy` | E2E kiểm text trên `/reading/new` | Must | FR-CONT-003 |
+| NFR-PRIV-003 | Minh bạch dữ liệu | Trang `/privacy` nêu lưu trữ + gửi OpenAI + cách xoá; link `/privacy` có ở footer 100% trang (form câu hỏi không hiển thị thông báo — INPUT 2026-12-23) | Unit test trang privacy + footer; e2e `/privacy` 200 | Must | FR-CONT-003 |
 | NFR-COST-001 | Context nhỏ | ≤ 5 message history; input ước tính ≤ `AI_MAX_INPUT_TOKENS` (3000); output ≤ `OPENAI_MAX_OUTPUT_TOKENS` (1200) | Unit test context builder; dashboard token trung bình | Must | R6, FR-READ-006, FR-READ-009 |
 | NFR-COST-002 | Xem lại không tốn token | 0 lời gọi LLM khi mở lịch sử/chi tiết/kết quả đã `COMPLETED` | Integration test đếm lời gọi fake provider (AC05) | Must | R6, FR-HIST-003 |
 | NFR-COST-003 | Trần lời gọi AI theo user và toàn hệ thống | ≤ `AI_MAX_REQUESTS_PER_USER` (30) lời gọi/user/ngày; ≤ `AI_MAX_REQUESTS_PER_DAY` (2000) lời gọi/ngày toàn hệ thống; ≤ 5 follow-up/reading | Integration test FR-READ-016 | Must | R6 |

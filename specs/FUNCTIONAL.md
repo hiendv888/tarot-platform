@@ -432,11 +432,14 @@ dẫn sử dụng từng bước, và tuyên bố tarot chỉ mang tính tham kh
 *Given* `/about`, *When* render, *Then* có mục "Hướng dẫn" và câu tuyên bố tham khảo.
 Priority: Must. Nguồn: PLAN-1 §1.2 `/about`. Liên quan: R3.
 
-**FR-CONT-003** — *Event-driven.* WHEN người dùng mở `/privacy` hoặc xem form câu hỏi, the system SHALL
-thông báo: câu hỏi và kết quả được lưu theo trình duyệt, được gửi tới OpenAI để luận giải, không dùng
-để định danh cá nhân, và cách xoá từng reading hoặc toàn bộ dữ liệu.
-*Given* form câu hỏi, *When* render, *Then* có dòng thông báo kèm link `/privacy`.
-Priority: Must. Nguồn: PLAN §12 "Nên có thông báo rõ ràng". Liên quan: R5, NFR-PRIV-003.
+**FR-CONT-003** — *Event-driven.* WHEN người dùng mở `/privacy`, the system SHALL thông báo: câu hỏi và
+kết quả được lưu trên máy chủ gắn với trình duyệt, được gửi tới OpenAI để luận giải, không dùng để định
+danh cá nhân, và cách xoá từng reading hoặc toàn bộ dữ liệu; mọi trang có link tới `/privacy` ở footer.
+Form câu hỏi không hiển thị thông báo dữ liệu.
+*Given* `/privacy`, *When* render, *Then* có đủ các ý trên; *Given* form câu hỏi, *When* render, *Then* không
+có dòng thông báo dữ liệu.
+Priority: Must. Nguồn: PLAN §12 "Nên có thông báo rõ ràng", INPUT 2026-12-23 (bỏ thông báo dưới form).
+Liên quan: R5, NFR-PRIV-003.
 
 **FR-CONT-004** — *Ubiquitous.* The system SHALL cung cấp `title`, `description`, Open Graph cho mọi trang
 public; mỗi `/cards/{slug}` có title và description riêng theo tên lá.
@@ -688,6 +691,7 @@ Priority: Must. Nguồn: PLAN backlog QA-014. Liên quan: FR-HIST-006.
 | 5 | PLAN-1 §4.1: `interpretations.finance` cho mỗi lá | PLAN §6.1: "Không bắt buộc meaning theo tài chính ở MVP" | B | Phần 2 mới hơn |
 | 6 | PLAN-1 §5.6 output có `opportunities` | PLAN §8.3 output có `positive_aspects` | B (`positive_aspects`, UI gọi "Cơ hội") | Phần 2 mới hơn |
 | 7 | PLAN §17 tài liệu đặt ở `docs/*.md` | `CLAUDE.md`: `docs/` read-only, spec ở `specs/` | `specs/` | Quy ước repo; `docs/` là nguồn yêu cầu |
+| 8 | PLAN §12: thông báo rõ dữ liệu được lưu và gửi OpenAI (FR-CONT-003 cũ: hiển thị cả trên form câu hỏi) | INPUT 2026-12-23: bỏ thông báo dưới form câu hỏi | B — chỉ còn ở `/privacy` + link footer | Bản mới hơn thắng; minh bạch vẫn giữ qua trang `/privacy` |
 
 ## Depth Enforcement Pass
 

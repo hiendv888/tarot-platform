@@ -1,8 +1,7 @@
-// Implements: FR-UI-004, FR-CONT-003 — form câu hỏi: đếm ký tự n/500, 5 chủ đề (radio), lỗi tại chỗ,
-// thông báo dữ liệu + link /privacy; hợp lệ thì lưu nháp vào sessionStorage (không vào URL — R5).
+// Implements: FR-UI-004 — form câu hỏi: đếm ký tự n/500, 5 chủ đề (radio), lỗi tại chỗ; hợp lệ thì lưu nháp
+// vào sessionStorage (không vào URL — R5). Không có thông báo dữ liệu dưới form (INPUT 2026-12-23).
 "use client";
 
-import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import {
   DEFAULT_TOPIC,
@@ -143,13 +142,6 @@ export function QuestionForm({ defaultDraft, onSaved }: QuestionFormProps) {
             </p>
           ) : null}
         </fieldset>
-
-        <p className="rounded-xl border border-line bg-surface/60 p-4 text-sm text-text-muted">
-          {t.notice}{" "}
-          <Link href="/privacy" className="text-crystal underline hover:text-text">
-            {t.privacyLink}
-          </Link>
-        </p>
 
         {storageFailed ? <Alert variant="error">{t.errors.storage}</Alert> : null}
 
