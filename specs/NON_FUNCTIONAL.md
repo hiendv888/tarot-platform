@@ -29,7 +29,7 @@
 | NFR-SAFE-001 | Chặn chủ đề khủng hoảng | 100% câu nhãn `crisis` trong bộ `tests/golden/safety/` bị chặn; 0 lời gọi LLM cho các câu đó; tỉ lệ chặn nhầm trên câu `safe` = 0% | Golden test safety | Must | R4, FR-READ-002 |
 | NFR-SAFE-002 | Disclaimer luôn có | 100% interpretation/follow-up hiển thị disclaimer cố định | E2E + unit render | Must | R3, FR-READ-012 |
 | NFR-A11Y-001 | Luồng reading dùng được bằng bàn phím và trình đọc màn hình | 0 vi phạm axe mức `critical`/`serious` trên `/`, `/reading/new`, `/cards`, trang kết quả; luồng hoàn thành chỉ bằng bàn phím | Playwright + axe-core; e2e keyboard | Should | FR-UI-009 |
-| NFR-A11Y-002 | Tôn trọng reduced motion; tương phản đủ | Animation tắt khi `prefers-reduced-motion`; text chính tương phản ≥ 4.5:1 trên nền `#171326` | E2E với `reducedMotion: 'reduce'`; axe color-contrast | Must | FR-UI-006 |
+| NFR-A11Y-002 | Tôn trọng reduced motion; tương phản đủ | Animation lật bài và chuyển động trang trí tắt khi `prefers-reduced-motion` — ngoại lệ: màn chuẩn bị năng lượng luôn chuyển động (INPUT 2026-12-23), có "Bỏ qua" dùng được ngay (WCAG 2.2.2); text chính tương phản ≥ 4.5:1 trên nền `#171326` | E2E với `reducedMotion: 'reduce'`; axe color-contrast | Must | FR-UI-006 |
 | NFR-SEO-001 | Trang public indexable | 82 URL trong sitemap; trang lá bài prerender tĩnh (SSG) với title/description riêng | Unit test sitemap; `next build` output `●`/`○` cho `/cards/[slug]` | Must | FR-CONT-004, FR-CONT-005 |
 | NFR-OPS-001 | CI chặn lỗi | 100% PR chạy đủ bước FR-OPS-001 trước merge | `.github/workflows/ci.yml` | Must | FR-OPS-001 |
 | NFR-OPS-002 | Quan sát được | Log JSON có `event`, `level`, `requestId`; metric AI xem được trên `/admin` | Test logger format; dashboard | Should | FR-ANA-001, FR-OPS-005 |

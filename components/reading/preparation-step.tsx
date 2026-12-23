@@ -1,9 +1,8 @@
-// Implements: FR-UI-003, FR-UI-006 — bước chuẩn bị: thạch anh, hướng dẫn thở; "Tôi đã sẵn sàng" và "Bỏ qua" dùng được
-// ngay, không chờ animation. Đầu bước có công tắc "Giảm chuyển động" (tắt hạt sáng/glow trước khi chúng làm phiền).
-// Bước này không gọi AI; công tắc chỉ best-effort PATCH preferences.
+// Implements: FR-UI-003, FR-UI-006 — bước chuẩn bị: thạch anh luôn chuyển động, hướng dẫn thở; "Tôi đã sẵn sàng" và
+// "Bỏ qua" dùng được ngay, không chờ animation (cũng là cách rời màn có chuyển động). Không có công tắc giảm chuyển
+// động ở màn này (INPUT 2026-12-23). Bước này không gọi AI.
 "use client";
 
-import { ReduceMotionToggle } from "@/components/motion/reduce-motion-toggle";
 import { BreathingGuide } from "@/components/reading/breathing-guide";
 import { Crystal } from "@/components/tarot/crystal";
 import { Button } from "@/components/ui/button";
@@ -27,9 +26,8 @@ export function PreparationStep({ onContinue }: PreparationStepProps) {
           {t.title}
         </h1>
         <p className="text-text-muted">{t.lead}</p>
-        <ReduceMotionToggle appearance="link" />
       </div>
-      <Crystal className="w-32 sm:w-40" />
+      <Crystal className="my-6 w-32 sm:w-40" />
       <BreathingGuide />
       <div className="flex w-full flex-col items-center gap-2 sm:flex-row sm:justify-center">
         <Button size="lg" onClick={onContinue} className="w-full sm:w-auto">

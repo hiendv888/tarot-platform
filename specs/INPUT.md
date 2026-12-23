@@ -21,3 +21,7 @@ docs/Lên kế hoạch website tarot.pdf
 ## 2026-12-23 — bỏ thông báo dữ liệu dưới form đặt câu hỏi
 
 bỏ đoạn này "Câu hỏi và kết quả được lưu trên máy chủ, gắn với trình duyệt này, và được gửi tới OpenAI để luận giải. Bạn có thể xoá bất cứ lúc nào. Chính sách quyền riêng tư"
+
+## 2026-12-23 — màn chuẩn bị năng lượng luôn chuyển động, thêm hiệu ứng thạch anh, bỏ công tắc giảm chuyển động
+
+màn chuẩn bị năng lượng, luôn để chuyển động và thêm hiệu ứng cho đá thạch anh, "bỏ dòng giảm chuyển động: tắt"

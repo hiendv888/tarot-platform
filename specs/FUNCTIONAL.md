@@ -471,10 +471,13 @@ mobile-first, không cuộn ngang.
 Priority: Must. Nguồn: PLAN §10.1, backlog UI-007, READ-011. Liên quan: NFR-PERF-002.
 
 **FR-UI-003** — *Event-driven.* WHEN người dùng mở `/reading/new`, the system SHALL hiển thị viên thạch
-anh phát sáng với hạt sáng chuyển động (2–3 giây), hướng dẫn hít thở theo nhịp và tập trung vào câu
-hỏi, nút "Tôi đã sẵn sàng" và nút "Bỏ qua" dùng được ngay; bước này không gọi AI.
+anh luôn chuyển động — hào quang co giãn theo nhịp thở, hai vòng sáng xoay, lõi sáng, tinh thể lơ lửng,
+vệt sáng quét qua mặt tinh thể, tia lấp lánh ở đỉnh mặt cắt, hạt sáng bay lên liên tục — cùng hướng dẫn
+hít thở theo nhịp và tập trung vào câu hỏi, nút "Tôi đã sẵn sàng" và nút "Bỏ qua" dùng được ngay; màn
+này không có công tắc giảm chuyển động; bước này không gọi AI.
 *Given* `/reading/new`, *When* bấm "Bỏ qua" ngay lập tức, *Then* form câu hỏi hiện ra.
-Priority: Must. Nguồn: PLAN F03, §10.3, PLAN-1 §3.2 "cho phép Skip". Liên quan: FR-UI-006.
+Priority: Must. Nguồn: PLAN F03, §10.3, PLAN-1 §3.2 "cho phép Skip", INPUT 2026-12-23 (luôn chuyển động,
+thêm hiệu ứng, bỏ công tắc). Liên quan: FR-UI-006.
 
 **FR-UI-004** — *Event-driven.* WHEN người dùng nhập câu hỏi, the system SHALL hiển thị bộ đếm ký tự
 (tối đa 500), chọn chủ đề (Tình yêu, Công việc, Tài chính, Gia đình, Tổng quan), báo lỗi tại chỗ khi
@@ -490,7 +493,9 @@ tới `/reading/result/{id}`.
 Priority: Must. Nguồn: PLAN F05–F07, §10.4, backlog READ-006..010. Liên quan: R1.
 
 **FR-UI-006** — *State-driven.* WHILE `prefers-reduced-motion: reduce` hoặc preference `reduceMotion`
-bật, the system SHALL tắt hạt sáng, hiệu ứng phát sáng chuyển động và animation lật (hiện mặt lá ngay).
+bật, the system SHALL tắt animation lật (hiện mặt lá ngay) và các chuyển động trang trí ngoài màn chuẩn bị
+năng lượng; màn chuẩn bị năng lượng (`/reading/new` bước 1) luôn chuyển động theo INPUT 2026-12-23, người
+dùng rời màn ngay bằng "Bỏ qua".
 *Given* trình duyệt bật reduced motion, *When* rút bài, *Then* lá hiện mặt trước ngay, không có
 animation lật.
 Priority: Must. Nguồn: PLAN §10.1, NFR Animation, backlog READ-012. Liên quan: NFR-A11Y-002.
@@ -691,6 +696,7 @@ Priority: Must. Nguồn: PLAN backlog QA-014. Liên quan: FR-HIST-006.
 | 5 | PLAN-1 §4.1: `interpretations.finance` cho mỗi lá | PLAN §6.1: "Không bắt buộc meaning theo tài chính ở MVP" | B | Phần 2 mới hơn |
 | 6 | PLAN-1 §5.6 output có `opportunities` | PLAN §8.3 output có `positive_aspects` | B (`positive_aspects`, UI gọi "Cơ hội") | Phần 2 mới hơn |
 | 7 | PLAN §17 tài liệu đặt ở `docs/*.md` | `CLAUDE.md`: `docs/` read-only, spec ở `specs/` | `specs/` | Quy ước repo; `docs/` là nguồn yêu cầu |
+| 9 | PLAN §10.1: "Tôn trọng prefers-reduced-motion" (FR-UI-006 cũ áp cả màn chuẩn bị năng lượng) | INPUT 2026-12-23: màn chuẩn bị năng lượng luôn chuyển động, bỏ công tắc giảm chuyển động ở màn này | B cho riêng màn chuẩn bị; các màn khác giữ A | Bản mới hơn thắng; "Bỏ qua" dùng được ngay vẫn cho người dùng rời màn có chuyển động |
 | 8 | PLAN §12: thông báo rõ dữ liệu được lưu và gửi OpenAI (FR-CONT-003 cũ: hiển thị cả trên form câu hỏi) | INPUT 2026-12-23: bỏ thông báo dưới form câu hỏi | B — chỉ còn ở `/privacy` + link footer | Bản mới hơn thắng; minh bạch vẫn giữ qua trang `/privacy` |
 
 ## Depth Enforcement Pass

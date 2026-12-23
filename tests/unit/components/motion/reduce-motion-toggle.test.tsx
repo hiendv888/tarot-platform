@@ -116,10 +116,9 @@ describe("reduce motion toggle: render", () => {
     expect(html).toMatch(/role="switch"[^>]*><span>Giảm chuyển động<\/span>/);
   });
 
-  it("appears in the /reading/new preparation step header", () => {
+  it("does not appear on the /reading/new preparation step (INPUT 2026-12-23: màn này luôn chuyển động)", () => {
     const html = renderToStaticMarkup(<PreparationStep onContinue={() => {}} />);
-    expect(switchTag(html)).toBeDefined();
-    expect(html.indexOf('role="switch"')).toBeLessThan(html.indexOf("Tôi đã sẵn sàng"));
+    expect(switchTag(html)).toBeUndefined();
   });
 
   it("appears on /history, with or without a session", () => {

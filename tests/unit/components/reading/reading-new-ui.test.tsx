@@ -1,5 +1,5 @@
-// Implements: FR-UI-003, FR-UI-004, FR-CONT-003, FR-UI-006 — /reading/new: bước chuẩn bị (thạch anh, thở, nút dùng ngay)
-// và form câu hỏi (đếm ký tự, 5 chủ đề, thông báo dữ liệu + link /privacy). Render bằng react-dom/server.
+// Implements: FR-UI-003, FR-UI-004, FR-CONT-003, FR-UI-006 — /reading/new: bước chuẩn bị (thạch anh luôn chuyển động,
+// thở, nút dùng ngay) và form câu hỏi (đếm ký tự, 5 chủ đề, không thông báo dữ liệu). Render bằng react-dom/server.
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { PreparationStep } from "@/components/reading/preparation-step";
@@ -34,8 +34,22 @@ describe("preparation step", () => {
     }
   });
 
-  it("does not render light particles before the client knows the motion preference", () => {
-    expect(html).not.toContain("data-particle");
+  it("has no 'Giảm chuyển động' toggle on the preparation step (INPUT 2026-12-23)", () => {
+    expect(html).not.toContain('data-testid="reduce-motion-toggle"');
+    expect(html).not.toContain("Giảm chuyển động");
+  });
+
+  it("always renders the animated crystal layers, independent of the motion preference (INPUT 2026-12-23)", () => {
+    // Màn chuẩn bị năng lượng luôn chuyển động: SSR (snapshot "reduced") vẫn có đủ lớp hiệu ứng.
+    for (const effect of ["aura", "halo", "float", "shine", "sparkle", "core"]) {
+      expect(html, effect).toContain(`data-crystal-effect="${effect}"`);
+    }
+    expect((html.match(/data-particle=""/g) ?? []).length).toBeGreaterThanOrEqual(14);
+    expect((html.match(/data-crystal-effect="sparkle"/g) ?? []).length).toBeGreaterThanOrEqual(5);
+  });
+
+  it("always animates the breathing ring on the preparation step", () => {
+    expect(html).toContain('data-breath-ring="animated"');
   });
 });
 
