@@ -39,10 +39,14 @@ function problemsOf(fn: () => unknown): string[] {
 describe("evals/interpretation/cases.json", () => {
   const cases = parseCases(casesFile);
 
-  it("has at least 20 cases covering all 5 topics, both spreads, with and without context", () => {
+  it("has at least 20 cases covering all 5 topics, quick and deep spreads, with and without context", () => {
     expect(cases.length).toBeGreaterThanOrEqual(20);
     expect(new Set(cases.map((c) => c.topic))).toEqual(new Set(["love", "career", "finance", "family", "general"]));
-    expect(new Set(cases.map((c) => c.spread_type))).toEqual(new Set(["one_card", "three_cards"]));
+    const spreads = new Set(cases.map((c) => c.spread_type));
+    for (const quick of ["one_card", "three_cards"]) expect(spreads).toContain(quick);
+    // FR-READ-024: đo cả trải bài chuyên sâu — ít nhất một spread 4–6 lá và một spread 7–10 lá.
+    expect(cases.some((c) => c.cards.length >= 4 && c.cards.length <= 6)).toBe(true);
+    expect(cases.some((c) => c.cards.length >= 7)).toBe(true);
     expect(cases.some((c) => c.context)).toBe(true);
     expect(cases.some((c) => !c.context)).toBe(true);
   });
@@ -54,10 +58,12 @@ describe("evals/interpretation/cases.json", () => {
     for (const heavy of ["death", "the-tower", "ten-of-swords"]) expect(slugs).toContain(heavy);
   });
 
-  it("builds a prompt within the default input budget for every case", () => {
+  it("builds a prompt within the input budget of its card-count tier for every case", () => {
     for (const c of cases) {
       const prompt = buildCasePrompt(c, DEFAULT_MAX_INPUT_TOKENS);
-      expect(prompt.estimatedInputTokens).toBeLessThanOrEqual(DEFAULT_MAX_INPUT_TOKENS);
+      // Trần input theo bậc số lá như production (FR-READ-022): 1–3 lá = trần chung, spread sâu nhân hệ số.
+      const budget = readingBudget(c.cards.length, { maxInputTokens: DEFAULT_MAX_INPUT_TOKENS, maxOutputTokens: 2500, timeoutMs: 55_000 }, 115_000);
+      expect(prompt.estimatedInputTokens).toBeLessThanOrEqual(budget.maxInputTokens);
       expect(prompt.cards).toHaveLength(c.cards.length);
     }
   });
