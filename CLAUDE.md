@@ -1,6 +1,7 @@
 # Tarot Platform
 
-> **Trạng thái: chưa có yêu cầu chính thức.** Framework SDD đã dựng sẵn (kế thừa từ SaleFlowAI).
+> **Trạng thái: đã có nguồn yêu cầu đầu tiên trong `docs/`, chưa chạy `/specify`.** Framework SDD đã dựng
+> sẵn (kế thừa từ SaleFlowAI).
 > Mô tả sản phẩm, non-negotiable, module code và layout bên dưới là **[ĐỀ XUẤT]** — `/specify` chốt
 > chúng với chủ dự án khi có yêu cầu, rồi xoá nhãn `[ĐỀ XUẤT]` và khối trạng thái này. Trước khi
 > chốt, không viết code sản phẩm.
@@ -113,6 +114,6 @@ không sửa test. Chi tiết bộ công cụ: `.claude/README.md`.
 
 ## Git, CI/CD, deploy
 
-Chưa thiết lập. Repo chưa `git init`; các skill dựa vào git (commit theo task, `git log --grep=T-NNN`)
-nên cần init trước `/implement`. Quy trình CI/CD và môi trường deploy bổ sung vào đây sau khi
+Repo: `git@github.com:hiendv888/tarot-platform.git`. Các skill dựa vào git (commit theo task,
+`git log --grep=T-NNN`). Quy trình CI/CD và môi trường deploy bổ sung vào đây sau khi
 `specs/TECHNICAL.md` chốt stack và hạ tầng.

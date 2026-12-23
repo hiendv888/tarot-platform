@@ -4,12 +4,12 @@ description: "Phase 6 — review code Tarot Platform theo 6 trục, read-only: s
 user-invocable: true
 disable-model-invocation: false
 argument-hint: "[T-NNN | --module=READ | --full]"
-allowed-tools: Read, Grep, Glob, Bash, Agent
+allowed-tools: Read, Grep, Glob, Bash, Write, Agent
 ---
 
 # Phase 6: REVIEW
 
-Read-only. Sinh `tasks/reports/REVIEW-<scope>-<date>.md`. Với `--full` có thể giao trục 1 cho
+Read-only với code — chỉ ghi đúng một file `tasks/reports/REVIEW-<scope>-<date>.md`. Với `--full` có thể giao trục 1 cho
 subagent `spec-compliance-reviewer` và trục 5 cho `security-privacy-reviewer` (`.claude/agents/`),
 chạy song song; tự làm các trục còn lại và hợp nhất.
 
