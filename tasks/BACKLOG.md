@@ -61,7 +61,7 @@ Thứ tự build theo topological của cột `Depends` (task), không theo số
 | T-009 | PENDING | E3 | P0 | Session ẩn danh: token CSPRNG, HMAC, cookie, /session, /users/me | T-002, T-003, T-010 | FR-USER-001, FR-USER-002, FR-USER-003, FR-USER-004, FR-USER-005, FR-USER-006, FR-USER-008 |
 | T-010 | PENDING | E3 | P0 | Rate limiter cửa sổ cố định trên PostgreSQL | T-003 | FR-SEC-001 |
 | T-011 | PENDING | E3 | P0 | Preferences + xoá toàn bộ dữ liệu của tôi | T-009 | FR-USER-007, FR-SEC-005 |
-| T-012 | PENDING | E4 | P0 | Spread config có version + draw engine CSPRNG (Fisher–Yates) | T-008 | FR-DRAW-001, FR-DRAW-002 |
+| T-012 | DONE | E4 | P0 | Spread config có version + draw engine CSPRNG (Fisher–Yates) | T-008 | FR-DRAW-001, FR-DRAW-002 |
 | T-013 | PENDING | E4 | P0 | Safety pre-check tất định cho chủ đề khủng hoảng + golden safety | T-001 | FR-READ-002 |
 | T-014 | PENDING | E4 | P0 | POST /api/v1/readings: validate, safety, rate limit, rút, persist + snapshot | T-009, T-010, T-012, T-013 | FR-DRAW-003, FR-DRAW-004, FR-DRAW-005, FR-DRAW-006, FR-DRAW-007, FR-DRAW-009, FR-DECK-008 |
 | T-015 | PENDING | E4 | P0 | History API: list cursor + topic, detail, delete, messages — owner 404 | T-014 | FR-HIST-001, FR-HIST-002, FR-HIST-003, FR-HIST-005, FR-HIST-006 |
