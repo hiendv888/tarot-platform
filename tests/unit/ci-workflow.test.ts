@@ -6,7 +6,7 @@ const ci = readFileSync(".github/workflows/ci.yml", "utf8");
 const pkg = JSON.parse(readFileSync("package.json", "utf8")) as { scripts: Record<string, string> };
 
 describe("CI workflow", () => {
-  it.each(["prisma validate", "npm run lint", "npm run typecheck", "npm test", "npm run test:integration", "npm run test:golden", "npm run build"])(
+  it.each(["prisma validate", "npm run lint", "npm run typecheck", "npm test", "npm run test:integration", "npm run test:golden", "npm run build", "npm run scan:bundle"])(
     "runs %s",
     (step) => {
       expect(ci).toContain(step);

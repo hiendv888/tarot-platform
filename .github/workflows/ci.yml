@@ -46,6 +46,7 @@ jobs:
       - run: npm run test:integration
       - run: npm run test:golden
       - run: npm run build
+      - run: npm run scan:bundle
 
   # Implements: FR-OPS-001, FR-UI-009, FR-HIST-002 — e2e Playwright trên bản build production với AI_PROVIDER=fake
   # (không gọi OpenAI thật), DB Postgres riêng của job. Chỉ chạy khi cổng `quality` đã xanh.
