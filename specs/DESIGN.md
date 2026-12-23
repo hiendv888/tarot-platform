@@ -223,9 +223,9 @@ flowchart LR
 | Safety pre-check | câu hỏi → `{label, category}` (`modules/ai/safety.ts`, tất định: chuẩn hoá NFC → bỏ dấu → lowercase → so pattern có ranh giới từ) | crisis → `BLOCKED_SAFETY`, 422 kèm kênh hỗ trợ |
 | Grounding | `reading_cards.snapshot` → khối lá: tên EN/VI, vị trí + nhãn VI, chiều, dòng "Hình ảnh" (`imagery`), keywords + nghĩa theo chiều (cặp core nếu snapshot có, không thì Waite), dòng "Ý nghĩa theo chủ đề" khi có `topicMeaning`. Hai lớp LLM soạn (`interpretations/core.json`, `topics.json`, FR-DECK-013) được catalog nạp; lớp sai/chưa duyệt/lệch phiên bản deck → bỏ cả lớp, deck vẫn complete. Follow-up không gửi `imagery` | snapshot thiếu meaning → `FAILED` `DECK_CONTENT_MISSING`, không gọi LLM; thiếu field core/topic → dùng Waite/nghĩa chung |
 | History | 5 message gần nhất của user ngoài reading hiện tại (lần đầu) / 5 message của reading (follow-up), mỗi tin ≤ 600 ký tự | — |
-| Prompt | `modules/ai/prompts/{system,interpretation,follow-up}.prompt.ts`, mỗi file export `*_PROMPT_VERSION`; system prompt tĩnh ở `instructions` (prefix giống nhau ⇒ prompt caching); dữ liệu ở `input` trong khối `<reading_data>`, `<previous_context>`, `<user_question>` | — |
+| Prompt | `modules/ai/prompts/{system,interpretation,follow-up}.prompt.ts`, mỗi file export `*_PROMPT_VERSION`; system prompt tĩnh ở `instructions` (prefix giống nhau ⇒ prompt caching); dữ liệu ở `input` trong khối `<reading_data>`, `<previous_context>`, `<user_question>`, `<user_context>` (follow-up: `<original_question>`, `<original_context>`) | — |
 | Ngân sách token | ước tính `ceil(chars / 3)`; vượt `AI_MAX_INPUT_TOKENS` ⇒ bỏ history cũ nhất; vẫn vượt ⇒ `FAILED` `TOKEN_BUDGET_EXCEEDED` | không gọi LLM |
-| LLM gateway | `AIProvider.interpret(input)`; OpenAI: `responses.create({ model, instructions, input, text.format json_schema strict, max_output_tokens, store: false }, { timeout, maxRetries: 0 })` | timeout/429/5xx/network/invalid output ⇒ retry tối đa 2 lần, backoff `500ms × 2^n` + jitter 0–250 ms; 400/401/403/refusal/incomplete ⇒ dừng |
+| LLM gateway | `AIProvider.interpret(input)`; OpenAI: `responses.create({ model, instructions, input, text.format json_schema strict, max_output_tokens, store: false }, { timeout, maxRetries: 0 })` | timeout/429/5xx/network/invalid output ⇒ retry (follow-up tối đa 3 attempt; luận giải số attempt theo §10), backoff `500ms × 2^n` + jitter 0–250 ms; 400/401/403/refusal/incomplete ⇒ dừng |
 | Post-check | Zod parse; `cards_analysis` khớp đúng tập (name_en, position, orientation); chuỗi non-empty; không chứa canary `TAROT_CANARY` của system prompt | `INVALID_OUTPUT` ⇒ retry như trên |
 | Persist | transaction: reading `COMPLETED` + interpretation + `prompt_version` + `model` + token; 2 conversation message | lỗi DB ⇒ `FAILED` `PERSIST_FAILED` |
 | Charge | không áp dụng; chi phí ghi `ai_requests` từng attempt | — |
@@ -369,7 +369,9 @@ Nguồn: INPUT 2026-12-23 (góp ý người dùng thử "ngắn quá, chung chun
   Thêm vào danh sách bảng của test helper (`tests/helpers/db.ts`, `tests/e2e/db.ts`).
 
 **Safety.** `classifyQuestion` chạy riêng trên `question` và `context` (nếu có) ở ba chỗ: tạo reading, trước
-khi gọi LLM luận giải, và khi dựng follow-up không cần kiểm lại context (đã kiểm lúc tạo và lúc luận giải).
+khi gọi LLM luận giải, và trước mỗi follow-up (câu hỏi mới + câu hỏi gốc + context gốc — R4 "trước follow-up";
+bắt cả trường hợp bộ từ khoá đổi sau khi reading đã COMPLETED). Ngoài phân loại riêng từng phần, phân loại
+thêm chuỗi ghép question + context để bắt cụm từ bị tách ngang hai ô (A7 ưu tiên chặn nhầm hơn bỏ sót).
 
 **Prompt.** `interpretation-v3` và follow-up bump một version (system prompt thêm thẻ dữ liệu
 `<user_context>` / `<original_context>`, nên theo quy ước phải bump cả hai). Thứ tự input luận giải:

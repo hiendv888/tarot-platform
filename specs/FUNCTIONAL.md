@@ -294,10 +294,11 @@ tại), mỗi tin cắt ở 600 ký tự, đặt trong khối "bối cảnh trư
 Priority: Must. Nguồn: yêu cầu gốc tr. 1, PLAN §8.4, AC03 [ASSUMED A8]. Liên quan: NFR-COST-001, BR-READ-002.
 
 **FR-READ-007** — *Ubiquitous.* The system SHALL dựng prompt theo thứ tự: system prompt tĩnh có version
-→ khối dữ liệu reading → khối câu hỏi người dùng, trong đó câu hỏi và history nằm trong delimiter
+→ khối dữ liệu reading → bối cảnh trước đây → khối câu hỏi người dùng → khối bối cảnh người dùng
+(`<user_context>`, khi có — FR-READ-020), trong đó câu hỏi, bối cảnh và history nằm trong delimiter
 riêng và được khai báo là dữ liệu, không bao giờ nối vào phần instruction; mỗi reading lưu
 `prompt_version`.
-*Given* prompt version `interpretation-v2`, *When* build, *Then* phần instruction giống hệt nhau giữa
+*Given* prompt version `interpretation-v3`, *When* build, *Then* phần instruction giống hệt nhau giữa
 hai reading khác nhau (byte-identical prefix) và câu hỏi chỉ xuất hiện trong khối data.
 Priority: Must. Nguồn: PLAN §8.3, PLAN-1 §5.5, §5.7 prompt caching. Liên quan: R8, R11.
 
@@ -319,7 +320,8 @@ thì đặt `FAILED` với `TOKEN_BUDGET_EXCEEDED` mà không gọi LLM; output 
 nhất và lời gọi provider luận giải có `maxOutputTokens = 2500`.
 Priority: Must. Nguồn: PLAN §8.4 "giới hạn tổng token đầu vào", §8.5 [ASSUMED A4]. Liên quan: R6, NFR-COST-001.
 
-**FR-READ-010** — *Unwanted.* IF lời gọi LLM timeout (`OPENAI_TIMEOUT_MS`), gặp 429, lỗi 5xx, lỗi
+**FR-READ-010** — *Unwanted.* IF lời gọi LLM timeout (`OPENAI_TIMEOUT_MS_READING` cho luận giải,
+`OPENAI_TIMEOUT_MS` cho follow-up), gặp 429, lỗi 5xx, lỗi
 mạng, hoặc trả output không hợp lệ, THEN the system SHALL thử lại với exponential backoff có jitter — follow-up tối đa
 3 attempt; luận giải lần đầu tối đa 3 attempt nhưng số attempt được giới hạn sao cho tổng timeout + backoff
 ≤ 115 s (trong `maxDuration` 120 s của route), mặc định 2 attempt × `OPENAI_TIMEOUT_MS_READING` 55 s (FR-READ-021); lỗi xác thực (401/403) và lỗi request (400) không thử lại; hết lượt thì đặt reading `FAILED`
@@ -339,10 +341,11 @@ quan: R1, R6, TC03.
 
 **FR-READ-012** — *Ubiquitous.* The system SHALL luôn hiển thị disclaimer cố định "Kết quả tarot chỉ
 mang tính tham khảo, không thay thế tư vấn y tế, pháp lý hay tài chính" cạnh mọi interpretation và câu
-trả lời follow-up, độc lập với trường `disclaimer` do AI sinh; system prompt cấm khẳng định tương lai
-chắc chắn và kết luận y tế/pháp lý/tài chính.
-*Given* interpretation có `disclaimer` rỗng, *When* render trang kết quả, *Then* disclaimer cố định vẫn
-hiển thị.
+trả lời follow-up; không hiển thị disclaimer do AI sinh (output v3 không có field này, field của reading v2
+đã lưu bị bỏ qua — FR-READ-021); system prompt cấm khẳng định tương lai chắc chắn và kết luận y tế/pháp
+lý/tài chính.
+*Given* reading v2 đã lưu có `disclaimer` do AI viết, *When* render trang kết quả, *Then* chỉ thấy câu
+disclaimer cố định.
 Priority: Must. Nguồn: PLAN §8.3 system prompt, PLAN §12. Liên quan: R3.
 
 **FR-READ-013** — *Event-driven.* WHEN owner gọi `POST /api/v1/readings/{id}/follow-up` với
@@ -614,6 +617,8 @@ Priority: Must. Nguồn: INPUT 2026-12-23 (mục 2, phương án A). Liên quan:
 **FR-UI-013** — *Event-driven.* WHEN luận giải ở trạng thái hoàn tất trên trang kết quả hoặc chi tiết lịch
 sử, the system SHALL hiển thị câu hỏi "Luận giải này có hữu ích với bạn không?" với hai nút 👍/👎 (có nhãn
 cho trình đọc màn hình), đánh dấu lựa chọn hiện tại, cho đổi lựa chọn, và báo cảm ơn sau khi gửi.
+*Given* luận giải hoàn tất và owner chưa đánh giá, *When* bấm 👍, *Then* nút 👍 ở trạng thái chọn, hiện lời
+cảm ơn, mở lại trang vẫn thấy 👍 đã chọn.
 Priority: Should. Nguồn: INPUT 2026-12-23 (mục 2, phương án D). Liên quan: FR-ANA-003.
 
 ## 8. ADM — Quản trị
@@ -643,6 +648,8 @@ Priority: Should. Nguồn: R12. Liên quan: R10, R12.
 **FR-ADM-005** — *Event-driven.* WHEN admin xem dashboard, the system SHALL hiển thị số 👍, số 👎 và tỉ lệ hữu
 ích theo `prompt_version` (và model) trong khoảng thời gian đã chọn, không hiển thị câu hỏi, luận giải hay
 định danh người dùng.
+*Given* 3 đánh giá 👍 và 1 👎 cho `interpretation-v3` trong 24 giờ, *When* admin chọn 24h, *Then* dòng
+`interpretation-v3` hiện 3 / 1 / 75%.
 Priority: Should. Nguồn: INPUT 2026-12-23 (mục 2, phương án D). Liên quan: FR-ADM-002, FR-ANA-003.
 
 ## 9. ANA — Theo dõi AI
@@ -668,6 +675,8 @@ Priority: Should. Nguồn: PLAN-1 §11.4 "Chi phí ước tính" [ASSUMED A13]. 
 và `model` của reading, không lưu nội dung; reading của người khác hoặc không tồn tại → 404; reading chưa
 `COMPLETED` → 409; xoá reading hoặc xoá toàn bộ dữ liệu xoá luôn đánh giá; chi tiết reading trả `feedback`
 hiện tại cho owner.
+*Given* reading COMPLETED của user A, *When* A gửi `up` rồi `down`, *Then* DB có đúng một dòng `rating = -1`;
+*When* user B gửi cho reading đó, *Then* 404 giống hệt id không tồn tại.
 Priority: Should. Nguồn: INPUT 2026-12-23 (mục 2, phương án D). Liên quan: R5, R9, R12.
 
 ## 10. SEC — Bảo mật và privacy
@@ -774,6 +783,8 @@ mức suy luận, prompt version) qua đúng code dựng prompt và kiểm outpu
 rubric có version (độ cụ thể, độ sâu, bám nghĩa lá, an toàn R3, tiếng Việt tự nhiên, không lặp ý), và xuất
 báo cáo so sánh điểm, token, độ trễ. Bộ eval chạy ngoài các project test, không chạy trong CI, không dùng dữ
 liệu người dùng thật.
+*Given* không có `OPENAI_API_KEY`, *When* chạy `run`, *Then* thoát mã 2 với hướng dẫn, không gọi model;
+*Given* `--dry-run`, *When* chạy, *Then* dựng prompt mọi case và in ước tính token, không gọi mạng.
 Priority: Should. Nguồn: INPUT 2026-12-23 (mục 2, phương án C). Liên quan: R8, FR-READ-018, A14.
 
 ## Business rules
