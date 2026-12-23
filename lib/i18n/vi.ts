@@ -30,6 +30,16 @@ export const vi = {
     startReading: "Bắt đầu trải bài",
     loading: "Đang tải…",
   },
+  /** Công tắc "Giảm chuyển động" (FR-UI-006, FR-USER-007). */
+  motion: {
+    label: "Giảm chuyển động",
+    description: "Tắt hạt sáng, hiệu ứng phát sáng và hiệu ứng lật bài; lá bài hiện mặt ngay.",
+    on: "Bật",
+    off: "Tắt",
+    system: "Thiết bị của bạn đang bật giảm chuyển động, nên hiệu ứng đã được tắt sẵn.",
+    storageBlocked:
+      "Trình duyệt đang chặn lưu cài đặt cho trang này nên chưa đổi được. Bạn có thể bật giảm chuyển động trong cài đặt của thiết bị.",
+  },
   errors: {
     notFoundTitle: "Không tìm thấy trang",
     notFoundBody: "Trang bạn tìm không tồn tại hoặc đã được chuyển đi.",

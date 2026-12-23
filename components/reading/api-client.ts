@@ -1,5 +1,5 @@
 // Implements: FR-UI-005, FR-UI-011, FR-DRAW-003, FR-DRAW-004, FR-DRAW-008, FR-UI-007, FR-UI-008, FR-UI-010,
-// FR-HIST-007, FR-HIST-008, FR-HIST-009, FR-SEC-005 — client gọi API reading từ trình duyệt.
+// FR-HIST-007, FR-HIST-008, FR-HIST-009, FR-SEC-005, FR-USER-007 — client gọi API reading từ trình duyệt.
 // R1: chỉ gửi {question, topic, spread_type}; lá bài luôn lấy từ response của server. Mọi response được parse
 // có kiểu; 201 sai hình dạng ⇒ INVALID_RESPONSE (fail closed, không hiển thị lá đoán mò — R7).
 // Lỗi được trả thành union có kiểu, hàm không bao giờ ném. Không log nội dung câu hỏi/kết quả (R5).
@@ -422,6 +422,42 @@ export const USERS_ME_ENDPOINT = "/api/v1/users/me";
 /** Xoá cứng toàn bộ dữ liệu của trình duyệt này; server xoá luôn cookie session (204). */
 export async function deleteMyData(options: ApiClientOptions = {}): Promise<ApiResult<true>> {
   return apiRequest(USERS_ME_ENDPOINT, { method: "DELETE" }, acceptNoContent, options);
+}
+
+// --- Cài đặt người dùng (FR-USER-007, FR-UI-006). ---
+
+export const PREFERENCES_ENDPOINT = `${USERS_ME_ENDPOINT}/preferences`;
+
+/** `users.preferences` như server trả về; key vắng mặt = chưa đặt. */
+export type UserPreferences = { reduceMotion?: boolean; defaultSpread?: SpreadType };
+export type ReduceMotionPatch = { reduceMotion: boolean };
+
+/**
+ * Lưu preference "giảm chuyển động" ở server. Body dựng tường minh từ một trường — server từ chối key lạ (400).
+ * Chưa có session ⇒ 401 `UNAUTHORIZED` (lỗi có kiểu, không ném): preference vẫn có hiệu lực ở trình duyệt này.
+ */
+export async function updatePreferences(
+  patch: ReduceMotionPatch,
+  options: ApiClientOptions = {},
+): Promise<ApiResult<UserPreferences>> {
+  const payload = { reduceMotion: patch.reduceMotion === true };
+  return apiRequest(PREFERENCES_ENDPOINT, { method: "PATCH", body: payload }, parsePreferences, options);
+}
+
+/** `{ preferences }` của PATCH /users/me/preferences; sai kiểu ⇒ `null` (INVALID_RESPONSE). */
+export function parsePreferences(json: unknown): UserPreferences | null {
+  if (!isRecord(json) || !isRecord(json.preferences)) return null;
+  const { reduceMotion, defaultSpread } = json.preferences;
+  const out: UserPreferences = {};
+  if (reduceMotion !== undefined) {
+    if (typeof reduceMotion !== "boolean") return null;
+    out.reduceMotion = reduceMotion;
+  }
+  if (defaultSpread !== undefined) {
+    if (typeof defaultSpread !== "string" || !isSpreadType(defaultSpread)) return null;
+    out.defaultSpread = defaultSpread;
+  }
+  return out;
 }
 
 export function parseReadingListPage(json: unknown): ReadingListPage | null {
