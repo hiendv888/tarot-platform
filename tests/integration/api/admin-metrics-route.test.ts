@@ -1,4 +1,4 @@
-// Implements: FR-ADM-001, FR-ADM-002, FR-ADM-003, FR-ANA-002
+// Implements: FR-ADM-001, FR-ADM-002, FR-ADM-003, FR-ADM-005, FR-ANA-002
 // GET /api/v1/admin/metrics kiểm lại Basic auth ở server (defense in depth — không chỉ dựa vào proxy).
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -110,6 +110,24 @@ describe("admin metrics route (FR-ADM-002, FR-ADM-003, FR-ANA-002)", () => {
     expect(body.cost.unpricedRequests).toBe(1);
     expect(r.text).not.toContain(SECRET_QUESTION);
     expect(r.text).not.toContain(userId);
+  });
+
+  it("includes feedback counts per prompt_version + model without user ids (FR-ADM-005)", async () => {
+    const userId = await seed();
+    const reading = await db.reading.findFirstOrThrow({ where: { userId } });
+    await db.readingFeedback.create({ data: { readingId: reading.id, userId, rating: -1, promptVersion: "interpretation-v2", model: "model-priced" } });
+    const r = await getMetrics("/api/v1/admin/metrics?range=24h", basic(ADMIN_USER, ADMIN_PASS));
+    expect(r.status).toBe(200);
+    const body = (await r.json()) as { feedback: unknown };
+    expect(body.feedback).toEqual({
+      up: 0,
+      down: 1,
+      helpfulRate: 0,
+      byVersion: [{ promptVersion: "interpretation-v2", model: "model-priced", up: 0, down: 1, helpfulRate: 0 }],
+    });
+    expect(r.text).not.toContain(userId);
+    expect(r.text).not.toContain(reading.id);
+    expect(r.text).not.toContain(SECRET_QUESTION);
   });
 
   it("accepts each documented range and rejects others with 400", async () => {

@@ -1,9 +1,9 @@
-// Implements: FR-HIST-001, FR-HIST-002, FR-HIST-003, FR-HIST-005, FR-HIST-006, FR-DRAW-008
+// Implements: FR-HIST-001, FR-HIST-002, FR-HIST-003, FR-HIST-005, FR-HIST-006, FR-DRAW-008, FR-ANA-003
 // Repository duy nhất cho reading/message của user (DESIGN §7, R9). Mọi hàm export đều BẮT BUỘC
 // `userId` lấy từ session và lọc theo nó ngay trong câu truy vấn: reading của người khác và id không
 // tồn tại cho cùng một kết quả (null/false) để tầng trên trả 404 đồng nhất. Id không phải UUID → coi
 // như không tồn tại (không để Postgres ném lỗi cast).
-import type { ConversationMessage, Prisma, PrismaClient } from "@/generated/prisma/client";
+import { Prisma, type ConversationMessage, type PrismaClient } from "@/generated/prisma/client";
 import { AppError } from "@/lib/http/errors";
 import { toDbDate } from "@/modules/reading/calendar";
 import type { ReadingListRecord, ReadingRecord } from "@/modules/reading/dto";
@@ -42,6 +42,8 @@ export function decodeCursor(cursor: string): { createdAt: Date; id: string } | 
 }
 
 const cardsInOrder = { orderBy: { displayOrder: "asc" } } as const;
+/** Chi tiết reading của owner: lá theo display_order + đánh giá hiện tại (chỉ điểm, FR-ANA-003). */
+const OWNED_INCLUDE = { cards: cardsInOrder, feedback: { select: { rating: true } } } satisfies Prisma.ReadingInclude;
 
 const LIST_SELECT = {
   id: true,
@@ -86,7 +88,7 @@ export async function listReadings(db: PrismaClient, userId: string, opts: ListR
 export async function findOwnedReading(db: PrismaClient, id: string, userId: string): Promise<OwnedReading | null> {
   requireUserId(userId);
   if (!isUuid(id)) return null;
-  return db.reading.findFirst({ where: { id, userId }, include: { cards: cardsInOrder } });
+  return db.reading.findFirst({ where: { id, userId }, include: OWNED_INCLUDE });
 }
 
 /** Daily reading của user cho ngày `YYYY-MM-DD` (giờ Việt Nam), hoặc null (FR-DRAW-008). */
@@ -94,7 +96,7 @@ export async function findOwnedDailyReading(db: PrismaClient, userId: string, da
   requireUserId(userId);
   return db.reading.findFirst({
     where: { userId, dailyDate: toDbDate(dailyDate) },
-    include: { cards: cardsInOrder },
+    include: OWNED_INCLUDE,
   });
 }
 
@@ -133,4 +135,39 @@ export async function listMessages(db: PrismaClient, readingId: string, userId: 
     where: { readingId, userId },
     orderBy: [{ createdAt: "asc" }, { role: "desc" }, { id: "asc" }],
   });
+}
+
+export type SaveFeedbackResult = "saved" | "not_found" | "not_completed";
+
+/**
+ * Ghi đánh giá 👍/👎 (1/-1) của owner cho reading (FR-ANA-003): một dòng mỗi reading — gửi lại thì cập nhật (upsert
+ * theo `reading_id` unique, một câu INSERT … ON CONFLICT nên hai request đồng thời vẫn ra một dòng). `prompt_version`
+ * và `model` chép từ reading, không bao giờ từ client; không lưu nội dung. Reading không thuộc user / không tồn tại /
+ * id sai dạng ⇒ "not_found"; chưa COMPLETED ⇒ "not_completed". Reading bị xoá giữa lúc kiểm và lúc ghi (vi phạm khoá
+ * ngoại) cũng là "not_found" — không để lại dòng mồ côi.
+ */
+export async function saveOwnedFeedback(db: PrismaClient, id: string, userId: string, rating: 1 | -1): Promise<SaveFeedbackResult> {
+  requireUserId(userId);
+  if (!isUuid(id)) return "not_found";
+  const reading = await db.reading.findFirst({
+    where: { id, userId },
+    select: { status: true, promptVersion: true, model: true },
+  });
+  if (!reading) return "not_found";
+  if (reading.status !== "COMPLETED") return "not_completed";
+  // Đường COMPLETED duy nhất luôn ghi hai cột này (T-038); thiếu là dữ liệu hỏng — fail closed, không bịa phiên bản.
+  if (!reading.promptVersion || !reading.model) throw new Error("completed reading has no prompt_version/model");
+  const data = { rating, promptVersion: reading.promptVersion, model: reading.model };
+  try {
+    await db.readingFeedback.upsert({
+      where: { readingId: id },
+      create: { readingId: id, userId, ...data },
+      update: data,
+      select: { id: true },
+    });
+  } catch (err) {
+    if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2003") return "not_found";
+    throw err;
+  }
+  return "saved";
 }

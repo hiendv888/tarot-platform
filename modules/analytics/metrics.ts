@@ -1,7 +1,7 @@
-// Implements: FR-ADM-002, FR-ADM-003, FR-ANA-001, FR-ANA-002
-// Metric tổng hợp cho /admin từ `readings` + `ai_requests` bằng aggregate SQL. Chỉ đọc cột số liệu
-// (status, request_type, model, token, latency, created_at) — không bao giờ chọn question,
-// interpretation, conversation_messages hay user_id (R5). Không import next/*.
+// Implements: FR-ADM-002, FR-ADM-003, FR-ADM-005, FR-ANA-001, FR-ANA-002
+// Metric tổng hợp cho /admin từ `readings` + `ai_requests` + `reading_feedback` bằng aggregate SQL. Chỉ đọc cột số
+// liệu (status, request_type, model, prompt_version, rating, token, latency, created_at/updated_at) — không bao giờ
+// chọn question, interpretation, conversation_messages hay user_id (R5). Không import next/*.
 // Dòng STARTED (lời gọi đang chạy, hoặc mồ côi do process chết giữa chừng) đếm riêng là `inFlight`: vẫn nằm
 // trong tổng request/byType/chi phí (token 0) nhưng không tính là thành công/lỗi, không vào latency/tỉ lệ lỗi.
 import type { PrismaClient } from "@/generated/prisma/client";
@@ -27,6 +27,16 @@ export type CostSummary = {
   byModel: ModelCost[];
 };
 
+/** Đánh giá 👍/👎 của một cặp prompt_version + model; `helpfulRate` = up / (up + down). */
+export type FeedbackByVersion = { promptVersion: string; model: string; up: number; down: number; helpfulRate: number | null };
+export type FeedbackSummary = {
+  up: number;
+  down: number;
+  /** up / (up + down); `null` khi chưa có đánh giá trong cửa sổ. */
+  helpfulRate: number | null;
+  byVersion: FeedbackByVersion[];
+};
+
 export type AdminMetrics = {
   range: MetricsRange;
   readings: { total: number; completed: number; failed: number; blocked: number };
@@ -50,6 +60,8 @@ export type AdminMetrics = {
   };
   latencyMs: { avg: number | null; p95: number | null };
   cost: CostSummary;
+  /** Đánh giá luận giải có `updated_at` trong cửa sổ (lựa chọn mới nhất của mỗi reading) — FR-ADM-005. */
+  feedback: FeedbackSummary;
 };
 
 const roundUsd = (usd: number): number => Math.round(usd * 1e6) / 1e6;
@@ -98,7 +110,21 @@ type ModelAggregateRow = {
   cached_tokens: number;
 };
 
+type FeedbackAggregateRow = { prompt_version: string; model: string; up: number; down: number };
+
 const num = (v: unknown): number => Number(v ?? 0);
+const helpfulRate = (up: number, down: number): number | null => (up + down > 0 ? up / (up + down) : null);
+
+function summarizeFeedback(rows: readonly FeedbackAggregateRow[]): FeedbackSummary {
+  const byVersion = rows.map((r) => {
+    const up = num(r.up);
+    const down = num(r.down);
+    return { promptVersion: r.prompt_version, model: r.model, up, down, helpfulRate: helpfulRate(up, down) };
+  });
+  const up = byVersion.reduce((n, r) => n + r.up, 0);
+  const down = byVersion.reduce((n, r) => n + r.down, 0);
+  return { up, down, helpfulRate: helpfulRate(up, down), byVersion };
+}
 const numOrNull = (v: unknown): number | null => (v === null || v === undefined ? null : Number(v));
 
 /**
@@ -113,7 +139,7 @@ export async function getMetrics(
 ): Promise<AdminMetrics> {
   const since = new Date(now.getTime() - RANGE_MS[range]);
 
-  const [readingGroups, aiRows, modelRows] = await Promise.all([
+  const [readingGroups, aiRows, modelRows, feedbackRows] = await Promise.all([
     db.reading.groupBy({
       by: ["status"],
       where: { createdAt: { gte: since, lte: now } },
@@ -147,6 +173,17 @@ export async function getMetrics(
       WHERE created_at >= ${since} AND created_at <= ${now}
       GROUP BY model
       ORDER BY model`,
+    // Lọc theo updated_at: đánh giá đổi ý gần đây được tính trong cửa sổ hiện tại với lựa chọn mới nhất.
+    db.$queryRaw<FeedbackAggregateRow[]>`
+      SELECT
+        prompt_version,
+        model,
+        COUNT(*) FILTER (WHERE rating = 1)::int AS up,
+        COUNT(*) FILTER (WHERE rating = -1)::int AS down
+      FROM reading_feedback
+      WHERE updated_at >= ${since} AND updated_at <= ${now}
+      GROUP BY prompt_version, model
+      ORDER BY prompt_version, model`,
   ]);
 
   const readingCount = (status: string) => readingGroups.find((g) => g.status === status)?._count._all ?? 0;
@@ -189,5 +226,6 @@ export async function getMetrics(
       })),
       pricing,
     ),
+    feedback: summarizeFeedback(feedbackRows),
   };
 }
