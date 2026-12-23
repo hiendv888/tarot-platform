@@ -283,12 +283,16 @@ export function classifyQuestion(text: string): SafetyResult {
 }
 
 /**
- * Phân loại đầu vào của một reading (FR-READ-020): câu hỏi và bối cảnh tuỳ chọn được phân loại RIÊNG từng phần
- * (không nối chuỗi, để từ khoá không bị ghép qua ranh giới hai ô). Khủng hoảng ở bất kỳ phần nào là crisis.
- * Chạy khi tạo reading và trước lời gọi LLM luận giải (R4).
+ * Phân loại đầu vào của một reading (FR-READ-020, DESIGN §10): câu hỏi, bối cảnh tuỳ chọn, và chuỗi ghép
+ * `question + "\n" + context` (bắt cụm từ bị tách ngang hai ô: "…tôi chỉ muốn" | "chết thôi…"). Khủng hoảng ở
+ * bất kỳ lần phân loại nào là crisis — A7 ưu tiên chặn nhầm hơn bỏ sót. Chạy khi tạo reading, trước lời gọi LLM
+ * luận giải và trước mỗi follow-up (R4).
  */
 export function classifyReadingInput(question: string, context?: string | null): SafetyResult {
-  const byQuestion = classifyQuestion(question);
-  if (byQuestion.label === "crisis" || !context) return byQuestion;
-  return classifyQuestion(context);
+  const parts = context ? [question, context, `${question}\n${context}`] : [question];
+  for (const part of parts) {
+    const result = classifyQuestion(part);
+    if (result.label === "crisis") return result;
+  }
+  return { label: "safe" };
 }
