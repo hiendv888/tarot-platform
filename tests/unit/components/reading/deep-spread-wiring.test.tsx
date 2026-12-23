@@ -253,7 +253,7 @@ describe("read-aloud sections from an interpretation (FR-UI-016)", () => {
   it("reads summary → each card in reading order → story → opportunities → challenges → advice → reflection", () => {
     const reading = detail(completedReadingDto());
     expect(readAloudSections(reading.cards, interpretationOf(reading))).toEqual([
-      { title: s.overview, text: "Tóm tắt luận giải." },
+      { title: s.mainMessage, text: "Tóm tắt luận giải." },
       { title: "Quá khứ: Chàng Khờ (xuôi)", text: "Phân tích lá Chàng Khờ." },
       { title: "Hiện tại: Cái Chết (ngược)", text: "Phân tích lá Cái Chết." },
       { title: "Tương lai: Mặt Trời (xuôi)", text: "Phân tích lá Mặt Trời." },

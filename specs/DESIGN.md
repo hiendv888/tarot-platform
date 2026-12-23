@@ -370,7 +370,8 @@ trên mobile; nút "Rút ngẫu nhiên tất cả" chọn các lá úp còn thi�
 `components/tarot/spread-layout.tsx` theo `layout` (Thập tự Celtic: chữ thập + cột). Nghe luận giải:
 `components/reading/read-aloud.tsx` dùng `speechSynthesis`, chỉ client, ẩn khi không hỗ trợ. Chỉ phát bằng giọng vi-VN
 cục bộ (`pickVietnameseVoice` bỏ giọng `localService === false`, `speakChunk` gán tường minh `utterance.voice`, không
-có giọng ⇒ không gọi `speak()`); máy chỉ có giọng online ⇒ nút vô hiệu kèm lý do (review fix R5, 2026-12-23).
+có giọng ⇒ không gọi `speak()`); máy chỉ có giọng online ⇒ nút vô hiệu kèm lý do (review fix R5, 2026-12-23). Vị trí nút (FR-UI-017, T-049): ngay sau "Thông điệp chính", trước các lá — để nút vô hiệu kèm lý do
+không đẩy thông điệp chính khỏi màn hình đầu ở 360 px; read-aloud đọc đủ cả phần đang thu gọn.
 
 ## 9. Error handling, quan sát và vận hành
 

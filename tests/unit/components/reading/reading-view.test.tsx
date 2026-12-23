@@ -1,9 +1,12 @@
-// Implements: FR-UI-007, FR-UI-008, FR-READ-012, FR-READ-021, FR-UI-012, FR-SEC-007 — trang kết quả render tới string (react-dom/server):
-// thứ tự section, ghép cards_analysis với lá, disclaimer cố định, lá hiện ngay khi AI chưa xong, nội dung AI là text.
+// Implements: FR-UI-007, FR-UI-008, FR-READ-012, FR-READ-021, FR-UI-012, FR-SEC-007, FR-UI-017 — trang kết quả render tới string
+// (react-dom/server): thứ tự section, ghép cards_analysis với lá, disclaimer cố định, lá hiện ngay khi AI chưa xong, nội dung
+// AI là text; bố cục thu gọn (FR-UI-017): mở sẵn thông điệp chính, ý chính từng lá, lời khuyên — phần còn lại trong <details>.
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { parseInterpretation, parseReadingDetail, type ReadingDetail } from "@/components/reading/api-client";
+import { readAloudSections } from "@/components/reading/read-aloud-sections";
 import { matchCardAnalyses, ReadingView } from "@/components/reading/reading-view";
+import { buildSpeechQueue } from "@/components/reading/speech-queue";
 import { resultText } from "@/lib/i18n/result";
 import { feedbackText } from "@/lib/i18n/feedback";
 import { vi } from "@/lib/i18n/vi";
@@ -25,36 +28,67 @@ function headings(html: string, level: "h1" | "h2" | "h3"): string[] {
   return [...html.matchAll(new RegExp(`<${level}\\b[^>]*>([^<]*)</${level}>`, "g"))].map((m) => m[1]);
 }
 
+function testIds(html: string): string[] {
+  return [...html.matchAll(/data-testid="([^"]+)"/g)].map((m) => m[1]).filter((id) => id.startsWith("result-"));
+}
+
+/** HTML của section có data-testid cho trước (section không lồng section). */
+function section(html: string, testId: string): string {
+  return html.match(new RegExp(`<section[^>]*data-testid="${testId}"[^>]*>[\\s\\S]*?</section>`))?.[0] ?? "";
+}
+
+/** Các khối <details> (không lồng nhau trên trang kết quả) và phần HTML còn lại khi bỏ hết chúng — tức phần mở sẵn. */
+function detailsBlocks(html: string): string[] {
+  return html.match(/<details\b[^>]*>[\s\S]*?<\/details>/g) ?? [];
+}
+function openPart(html: string): string {
+  return html.replace(/<details\b[^>]*>[\s\S]*?<\/details>/g, "");
+}
+
 const completed = detail(completedReadingDto());
 const pending = detail(readingDto());
 const s = resultText.sections;
 
 describe("interpretation render", () => {
-  it("renders the sections in the PLAN §10.5 order", () => {
+  it("renders the sections in the FR-UI-017 order: main message → cards → each card → advice → more", () => {
     const html = renderToStaticMarkup(
       <ReadingView reading={completed} analysis={{ kind: "ready", interpretation: interpretation() }} />,
     );
     expect(headings(html, "h1")).toEqual([resultText.title]);
     expect(headings(html, "h2")).toEqual([
       s.question,
+      s.mainMessage,
       s.cards,
       s.cardMeanings,
-      s.overview,
+      s.advice,
+      resultText.story,
       s.opportunities,
       s.challenges,
-      s.advice,
       s.reflection,
+    ]);
+    expect(testIds(html)).toEqual([
+      "result-question",
+      "result-overview",
+      "result-cards",
+      "result-card-meanings",
+      "result-advice",
+      "result-more",
+      "result-story",
+      "result-opportunities",
+      "result-challenges",
+      "result-reflection",
+      "result-disclaimer",
     ]);
     const order = [
       completed.question,
+      "Tóm tắt luận giải.",
       "Chàng Khờ",
       "Ý nghĩa bộ bài 0.",
       "Phân tích lá Chàng Khờ.",
-      "Tóm tắt luận giải.",
+      "Lời khuyên cụ thể.",
       "Luận giải tổng thể.",
       "Cơ hội một",
       "Thách thức một",
-      "Lời khuyên cụ thể.",
       "Câu hỏi suy ngẫm một?",
       vi.disclaimer,
     ].map((text) => html.indexOf(text));
@@ -134,16 +168,20 @@ describe("interpretation render", () => {
     const html = renderToStaticMarkup(<ReadingView reading={v2} analysis={{ kind: "ready", interpretation: v2.interpretation! }} />);
     expect(html).toContain(vi.disclaimer);
     expect(html).not.toContain("Lưu ý riêng do AI viết.");
-    expect(headings(html, "h2")).toHaveLength(8);
+    expect(headings(html, "h2")).toHaveLength(9);
     expect(resultText).not.toHaveProperty("aiDisclaimerLabel");
   });
 
-  it("titles the overall interpretation as the story of the spread, after the direct answer (FR-READ-021)", () => {
+  it("titles the overall interpretation as the story of the spread, its own section after the main message (FR-READ-021)", () => {
     const html = renderToStaticMarkup(<ReadingView reading={completed} analysis={{ kind: "ready", interpretation: interpretation() }} />);
-    const overview = html.slice(html.indexOf('data-testid="result-overview"'), html.indexOf('data-testid="result-opportunities"'));
-    expect(headings(overview, "h3")).toEqual([resultText.story]);
-    expect(overview.indexOf("Tóm tắt luận giải.")).toBeLessThan(overview.indexOf(resultText.story));
-    expect(overview.indexOf(resultText.story)).toBeLessThan(overview.indexOf("Luận giải tổng thể."));
+    const overview = section(html, "result-overview");
+    expect(overview).toContain("Tóm tắt luận giải.");
+    expect(overview).not.toContain("Luận giải tổng thể.");
+    expect(headings(overview, "h3")).toEqual([]);
+    const story = section(html, "result-story");
+    expect(headings(story, "h2")).toEqual([resultText.story]);
+    expect(story).toContain("Luận giải tổng thể.");
+    expect(html.indexOf("Tóm tắt luận giải.")).toBeLessThan(html.indexOf("Luận giải tổng thể."));
   });
 
   // FR-UI-012 / FR-READ-020: bối cảnh người dùng đã nhập hiển thị lại ở phần câu hỏi (trang kết quả và lịch sử).
@@ -220,6 +258,191 @@ describe("interpretation render", () => {
     expect(html).toContain("status-slot");
     expect(html).toContain("Chàng Khờ");
     expect(html).toContain(vi.disclaimer);
+  });
+});
+
+// Implements: FR-UI-017 — trang kết quả thu gọn (T-049): mở sẵn thông điệp chính, câu đầu (ý chính) của phân tích từng lá
+// và lời khuyên; phần còn lại của từng lá ("Đọc thêm") và "Xem thêm" (câu chuyện, cơ hội, thách thức, suy ngẫm) nằm trong
+// <details> gốc đang đóng — dùng được bằng bàn phím, không cần JS. Áp cho mọi reading đã lưu (v2/v3/v4).
+describe("progressive disclosure (FR-UI-017)", () => {
+  const FOOL_LEAD = "Lá Chàng Khờ mời bạn bước ra khỏi vùng an toàn quen thuộc.";
+  const FOOL_REST = "Áp vào công việc, hãy thử một dự án nhỏ. Dấu hiệu nên để ý: một lời mời bất ngờ.";
+  const DEATH_LEAD = "Lá Cái Chết ngược cho thấy bạn đang níu giữ một điều đã cũ.";
+  const DEATH_REST = "Bạn nhắc tới nhóm mới — hãy để nhóm cũ lại phía sau.\nDấu hiệu: bạn hay so sánh hai nơi.";
+  const SUN_ONLY = "Phân tích lá Mặt Trời.";
+
+  const longInterpretation = (overrides: Record<string, unknown> = {}) =>
+    interpretation({
+      cards_analysis: [
+        { card_name: "The Fool", position: "past", orientation: "upright", interpretation: `${FOOL_LEAD} ${FOOL_REST}` },
+        { card_name: "Death", position: "present", orientation: "reversed", interpretation: `${DEATH_LEAD} ${DEATH_REST}` },
+        { card_name: "The Sun", position: "future", orientation: "upright", interpretation: SUN_ONLY },
+      ],
+      ...overrides,
+    });
+  const render = (reading: ReadingDetail = completed, i = longInterpretation()) =>
+    renderToStaticMarkup(<ReadingView reading={reading} analysis={{ kind: "ready", interpretation: i }} />);
+
+  it("keeps the main message, each card's main point and the advice open — outside every collapsed region", () => {
+    const open = openPart(render());
+    for (const text of ["Tóm tắt luận giải.", FOOL_LEAD, DEATH_LEAD, SUN_ONLY, "Lời khuyên cụ thể."]) expect(open).toContain(text);
+    expect(open).toContain(`data-testid="result-overview"`);
+    expect(open).toContain(`data-testid="result-advice"`);
+    // Nhãn luận giải AI của từng lá vẫn hiện (e2e đếm nhãn này).
+    expect(open.split(resultText.card.aiMeaning)).toHaveLength(4);
+  });
+
+  it("puts the rest of each card analysis behind a closed 'Đọc thêm' toggle named after the card", () => {
+    const html = render();
+    const more = detailsBlocks(html).filter((block) => block.includes('data-testid="card-analysis-more"'));
+    expect(more).toHaveLength(2);
+    for (const block of more) {
+      expect(block).not.toMatch(/<details[^>]*\sopen/);
+      expect(block).toMatch(/<summary\b[^>]*>[\s\S]*Đọc thêm[\s\S]*<\/summary>/);
+    }
+    expect(more[0]).toContain(FOOL_REST);
+    expect(more[0]).toContain(resultText.card.readMoreLabel("Chàng Khờ", "Quá khứ"));
+    expect(more[1]).toContain(DEATH_REST);
+    expect(more[1]).toContain(resultText.card.readMoreLabel("Cái Chết", "Hiện tại"));
+    // Phần còn lại không lọt ra ngoài vùng thu gọn; lá chỉ có một câu thì không có "Đọc thêm".
+    const open = openPart(html);
+    expect(open).not.toContain("Áp vào công việc");
+    expect(open).not.toContain("Bạn nhắc tới nhóm mới");
+    expect(html).not.toContain(resultText.card.readMoreLabel("Mặt Trời", "Tương lai"));
+  });
+
+  it("shows the main point before its 'Đọc thêm' toggle inside each card", () => {
+    const html = render();
+    const meanings = section(html, "result-card-meanings");
+    const fool = meanings.slice(meanings.indexOf("Chàng Khờ"), meanings.indexOf("Cái Chết"));
+    expect(fool.indexOf(resultText.card.aiMeaning)).toBeLessThan(fool.indexOf(FOOL_LEAD));
+    expect(fool.indexOf(FOOL_LEAD)).toBeLessThan(fool.indexOf('data-testid="card-analysis-more"'));
+  });
+
+  it("gathers the story, opportunities, challenges and reflection questions in one closed 'Xem thêm' region after the advice", () => {
+    const html = render();
+    const more = detailsBlocks(html).filter((block) => block.includes('data-testid="result-more"'));
+    expect(more).toHaveLength(1);
+    const [region] = more;
+    expect(region).not.toMatch(/<details[^>]*\sopen/);
+    const summary = region.match(/<summary\b[^>]*>([\s\S]*?)<\/summary>/)?.[1] ?? "";
+    expect(summary).toContain(resultText.more.toggle);
+    expect(summary).toContain(resultText.more.hint);
+    expect(testIds(region)).toEqual(["result-more", "result-story", "result-opportunities", "result-challenges", "result-reflection"]);
+    for (const text of ["Luận giải tổng thể.", "Cơ hội hai", "Thách thức một", "Câu hỏi suy ngẫm hai?"]) {
+      expect(region).toContain(text);
+      expect(openPart(html)).not.toContain(text);
+    }
+    expect(region).not.toContain("Lời khuyên cụ thể.");
+    expect(html.indexOf('data-testid="result-advice"')).toBeLessThan(html.indexOf('data-testid="result-more"'));
+  });
+
+  it("keeps feedback, the fixed disclaimer and the follow-up slot open, after the collapsed region", () => {
+    const html = renderToStaticMarkup(
+      <ReadingView
+        reading={completed}
+        analysis={{ kind: "ready", interpretation: longInterpretation() }}
+        followUp={<section id="follow-up-slot">chat</section>}
+      />,
+    );
+    const open = openPart(html);
+    for (const text of [feedbackText.question, vi.disclaimer, "follow-up-slot"]) {
+      expect(open).toContain(text);
+      expect(html.indexOf(text)).toBeGreaterThan(html.indexOf('data-testid="result-more"'));
+    }
+    expect(html.indexOf(feedbackText.question)).toBeLessThan(html.indexOf(vi.disclaimer));
+  });
+
+  it("puts the read-aloud control after the main message and the interpretation status under the cards", () => {
+    const html = renderToStaticMarkup(
+      <ReadingView
+        reading={completed}
+        analysis={{ kind: "ready", interpretation: longInterpretation() }}
+        status={<p>status-slot</p>}
+        readAloud={<div>read-aloud-slot</div>}
+      />,
+    );
+    const at = (text: string) => html.indexOf(text);
+    expect(at("Tóm tắt luận giải.")).toBeLessThan(at("read-aloud-slot"));
+    expect(at("read-aloud-slot")).toBeLessThan(at('data-testid="result-cards"'));
+    expect(at('data-testid="result-cards"')).toBeLessThan(at("status-slot"));
+    expect(at("status-slot")).toBeLessThan(at('data-testid="result-card-meanings"'));
+  });
+
+  it("shows skeletons for the open parts while interpreting, and no collapsed region yet", () => {
+    const html = renderToStaticMarkup(<ReadingView reading={pending} analysis={{ kind: "loading" }} />);
+    expect(section(html, "result-overview")).toContain("animate-pulse");
+    expect(section(html, "result-advice")).toContain("animate-pulse");
+    expect(html.indexOf('data-testid="result-overview"')).toBeLessThan(html.indexOf('data-testid="result-cards"'));
+    expect(html).not.toContain('data-testid="result-more"');
+    expect(html).not.toContain('data-testid="card-analysis-more"');
+    expect(html).not.toContain(resultText.more.toggle);
+  });
+
+  it("shows no collapsed region when there is no interpretation", () => {
+    const html = renderToStaticMarkup(<ReadingView reading={pending} analysis={{ kind: "none" }} />);
+    expect(html).not.toContain('data-testid="result-more"');
+    expect(html).not.toContain('data-testid="card-analysis-more"');
+  });
+
+  it("applies the same layout to a stored v2 interpretation (AI disclaimer field ignored)", () => {
+    const v2 = detail(
+      completedReadingDto({
+        interpretation: { ...interpretationFixture({ cards_analysis: longInterpretation().cards_analysis }), disclaimer: "Lưu ý riêng do AI viết." },
+      }),
+    );
+    const html = render(v2, v2.interpretation!);
+    expect(openPart(html)).toContain(FOOL_LEAD);
+    expect(openPart(html)).not.toContain("Áp vào công việc");
+    expect(detailsBlocks(html).filter((b) => b.includes('data-testid="card-analysis-more"'))).toHaveLength(2);
+    expect(html).not.toContain("Lưu ý riêng do AI viết.");
+  });
+
+  it("renders the main point and the rest of a card analysis as text (FR-SEC-007)", () => {
+    const html = renderToString(
+      <ReadingView
+        reading={completed}
+        analysis={{
+          kind: "ready",
+          interpretation: longInterpretation({
+            cards_analysis: [
+              {
+                card_name: "The Fool",
+                position: "past",
+                orientation: "upright",
+                interpretation: "Lá này mở ra <img src=x onerror=alert(1)> một hướng mới cho bạn. Phần sau <script>alert(1)</script> vẫn là chữ.",
+              },
+            ],
+          }),
+        }}
+      />,
+    );
+    expect(html).not.toMatch(/<img[^>]*onerror/i);
+    expect(html).not.toContain("<script>alert(1)</script>");
+    expect(html).toContain("Lá này mở ra &lt;img src=x onerror=alert(1)&gt; một hướng mới cho bạn.");
+    expect(html).toContain("Phần sau &lt;script&gt;alert(1)&lt;/script&gt; vẫn là chữ.");
+  });
+
+  // FR-UI-016: "Nghe luận giải" đọc từ dữ liệu luận giải, không từ DOM — phần thu gọn vẫn được đọc đủ.
+  it("still reads aloud everything, including the collapsed parts, with the main message titled as on the page", () => {
+    const i = longInterpretation();
+    const sections = readAloudSections(completed.cards, i);
+    expect(sections[0]).toEqual({ title: s.mainMessage, text: "Tóm tắt luận giải." });
+    const cardTexts = sections.slice(1, 4).map((section) => section.text);
+    expect(cardTexts).toEqual([`${FOOL_LEAD} ${FOOL_REST}`, `${DEATH_LEAD} ${DEATH_REST}`, SUN_ONLY]);
+    const spoken = buildSpeechQueue(sections).join(" ");
+    for (const text of [
+      FOOL_REST,
+      "Dấu hiệu: bạn hay so sánh hai nơi.",
+      resultText.story,
+      "Luận giải tổng thể.",
+      "Cơ hội một",
+      "Thách thức một",
+      "Lời khuyên cụ thể.",
+      "Câu hỏi suy ngẫm hai?",
+    ]) {
+      expect(spoken).toContain(text);
+    }
   });
 });
 

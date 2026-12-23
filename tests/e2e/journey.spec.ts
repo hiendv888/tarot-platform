@@ -1,5 +1,5 @@
-// Implements: FR-UI-005, FR-UI-007, FR-UI-008, FR-UI-010, FR-HIST-007, FR-HIST-008 — TC01: hỏi → rút → luận giải →
-// hỏi tiếp → lưu lịch sử, trên trình duyệt thật với fake LLM. Bấm nhanh 5 lá chỉ chọn 3 lá và gửi đúng MỘT request tạo
+// Implements: FR-UI-005, FR-UI-007, FR-UI-008, FR-UI-010, FR-HIST-007, FR-HIST-008, FR-UI-017 — TC01: hỏi → rút → luận giải
+// → hỏi tiếp → lưu lịch sử, trên trình duyệt thật với fake LLM. Bấm nhanh 5 lá chỉ chọn 3 lá và gửi đúng MỘT request tạo
 // reading; tải lại trang kết quả không gọi interpret lần nữa (BR12).
 import {
   DISCLAIMER_PREFIX,
@@ -18,12 +18,14 @@ import {
 
 const SECTION_ORDER = [
   "result-question",
+  "result-overview",
   "result-cards",
   "result-card-meanings",
-  "result-overview",
+  "result-advice",
+  "result-more",
+  "result-story",
   "result-opportunities",
   "result-challenges",
-  "result-advice",
   "result-reflection",
   "result-disclaimer",
   "follow-up-chat",
@@ -78,11 +80,14 @@ test("TC01: hỏi → 3 lá → luận giải → hỏi tiếp → lịch sử; 
   await expect(result.getByTestId("result-question")).toContainText(question);
   await expect(result.getByTestId("result-cards").getByRole("img")).toHaveCount(3);
   await expect(result.getByTestId("result-overview")).toBeVisible({ timeout: 20_000 });
+  // FR-UI-017: câu hỏi suy ngẫm nằm trong "Xem thêm" đóng sẵn — mở ra mới thấy.
+  await expect(result.getByTestId("result-reflection")).toBeHidden();
+  await result.getByTestId("result-more").locator("summary").click();
   await expect(result.getByTestId("result-reflection").getByRole("listitem").first()).toBeVisible();
   await expect(result.getByTestId("result-disclaimer")).toContainText(DISCLAIMER_PREFIX);
   await expect(page.getByTestId("follow-up-chat")).toBeVisible();
 
-  // 8 section + disclaimer + ô hỏi tiếp theo đúng thứ tự PLAN §10.5.
+  // Các section + disclaimer + ô hỏi tiếp theo đúng thứ tự FR-UI-017 (DESIGN §11).
   const order = await result.evaluate((root) =>
     Array.from(root.querySelectorAll<HTMLElement>("[data-testid]"))
       .map((el) => el.dataset.testid ?? "")

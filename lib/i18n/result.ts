@@ -1,5 +1,5 @@
-// Implements: FR-UI-007, FR-UI-008, FR-READ-012, FR-READ-021, FR-UI-012 — chuỗi giao diện tiếng Việt cho trang kết quả trải bài
-// (câu hỏi, lá, các phần luận giải, trạng thái luận giải). Chỉ chuỗi, không có domain logic.
+// Implements: FR-UI-007, FR-UI-008, FR-READ-012, FR-READ-021, FR-UI-012, FR-UI-017 — chuỗi giao diện tiếng Việt cho trang kết quả
+// trải bài (câu hỏi, lá, các phần luận giải, vùng thu gọn, trạng thái luận giải). Chỉ chuỗi, không có domain logic.
 
 export const resultText = {
   metaTitle: "Kết quả trải bài",
@@ -8,8 +8,9 @@ export const resultText = {
   sections: {
     question: "Câu hỏi của bạn",
     cards: "Các lá bài",
+    /** `summary` — mở sẵn ở đầu phần luận giải (FR-UI-017). */
+    mainMessage: "Thông điệp chính",
     cardMeanings: "Ý nghĩa từng lá",
-    overview: "Tổng quan",
     opportunities: "Cơ hội",
     challenges: "Thách thức",
     advice: "Lời khuyên",
@@ -26,10 +27,19 @@ export const resultText = {
     deckMeaning: "Ý nghĩa theo bộ bài",
     deckMeaningToggle: "Xem ý nghĩa lá theo bộ bài",
     aiMeaning: "Luận giải cho câu hỏi của bạn",
+    /** Mở phần còn lại của phân tích một lá — câu đầu (ý chính) luôn hiện sẵn (FR-UI-017). */
+    readMore: "Đọc thêm",
+    /** Phần chỉ dành cho trình đọc màn hình, nối sau "Đọc thêm" để mỗi nút có tên riêng. */
+    readMoreLabel: (card: string, position: string) => `phân tích lá ${card}, vị trí ${position}`,
+  },
+  /** Vùng thu gọn gom câu chuyện của trải bài, cơ hội, thách thức, câu hỏi suy ngẫm (FR-UI-017). */
+  more: {
+    toggle: "Xem thêm",
+    hint: "Câu chuyện của trải bài, cơ hội, thách thức và câu hỏi suy ngẫm",
   },
   /** Bối cảnh người dùng nhập khi đặt câu hỏi (FR-UI-012), hiển thị dưới câu hỏi. */
   contextLabel: "Bối cảnh bạn chia sẻ",
-  /** Tiêu đề phụ cho `overall_interpretation` trong phần Tổng quan (FR-READ-021). */
+  /** Tiêu đề phần `overall_interpretation` (FR-READ-021) — nằm trong vùng "Xem thêm" (FR-UI-017). */
   story: "Câu chuyện của trải bài",
   emptyList: "Không có nội dung cho phần này.",
   status: {
