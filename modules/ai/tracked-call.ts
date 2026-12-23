@@ -1,5 +1,6 @@
-// Implements: FR-READ-010, FR-READ-016, FR-READ-021, FR-ANA-001
-// Gọi provider qua withRetry (≤ 3 attempt hoặc `maxAttempts` của caller, backoff + jitter). MỖI attempt: giữ chỗ
+// Implements: FR-READ-010, FR-READ-016, FR-READ-021, FR-READ-022, FR-ANA-001
+// Gọi provider qua withRetry (≤ 3 attempt hoặc `maxAttempts` của caller, backoff + jitter; caller có thể chặn thử lại thêm
+// bằng `canRetry`, vd. hết thời gian trước deadline). MỖI attempt: giữ chỗ
 // trước (dòng ai_requests STARTED + kiểm trần ngày, cost-guard) → gọi provider → cập nhật đúng dòng đó theo id thành SUCCEEDED/FAILED,
 // kể cả attempt trả output sai (token đã tiêu vẫn được tính). Không lời gọi LLM nào không có dòng ai_requests.
 // Kết quả là outcome tường minh để service quyết định trạng thái reading:
@@ -36,10 +37,15 @@ export type TrackedCallBase = Omit<AiAttemptStart, "attempt">;
 export type TrackedCallBudget = { limits: AiLimits; now: Date };
 
 export type TrackedCallOptions = {
-  /** Số attempt tối đa; mặc định RETRY_DEFAULTS.maxAttempts (luận giải truyền số attempt vừa maxDuration). */
+  /** Số attempt tối đa; mặc định RETRY_DEFAULTS.maxAttempts (luận giải truyền trần theo ngân sách số lá). */
   maxAttempts?: number;
   sleep?: (ms: number) => Promise<void>;
   random?: () => number;
+  /**
+   * Điều kiện thử lại thêm ngoài cờ `retryable`, nhận số attempt vừa lỗi (1-based). Luận giải dùng để chỉ thử lại khi
+   * còn đủ thời gian trước deadline của ngân sách provider (attempt-deadline.ts, FR-READ-022).
+   */
+  canRetry?: (failedAttempt: number) => boolean;
 };
 
 export type TrackedOutcome<T> =
@@ -108,7 +114,8 @@ export async function callTracked<T>(
       maxAttempts: options.maxAttempts,
       sleep: options.sleep,
       random: options.random,
-      shouldRetry: (error) => !(error instanceof ReservationStop) && isRetryable(error),
+      shouldRetry: (error) =>
+        !(error instanceof ReservationStop) && isRetryable(error) && (options.canRetry?.(attempts) ?? true),
     });
     return { ok: true, ...out, attempts };
   } catch (error) {

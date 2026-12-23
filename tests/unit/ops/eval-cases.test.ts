@@ -1,10 +1,11 @@
-// Implements: FR-OPS-007 — bộ case eval: lá + chiều cố định, đủ chủ đề/kiểu trải/bối cảnh/câu hỏi khó; prompt dựng
+// Implements: FR-OPS-007, FR-READ-022 — bộ case eval: lá + chiều cố định, đủ chủ đề/kiểu trải/bối cảnh/câu hỏi khó; prompt dựng
 // bằng đúng code của app (snapshot → grounding → context-builder), không hardcode prompt version.
 import { describe, expect, it } from "vitest";
 import casesFile from "@/evals/interpretation/cases.json";
 import variantsFile from "@/evals/interpretation/variants.json";
 import { escapeData } from "@/modules/ai/prompts/data-block";
 import { INTERPRETATION_INSTRUCTIONS, INTERPRETATION_PROMPT_VERSION } from "@/modules/ai/prompts/interpretation.prompt";
+import { readingBudget } from "@/modules/ai/reading-budget";
 import { coreFor, getCatalog } from "@/modules/tarot";
 import {
   buildCasePrompt,
@@ -199,6 +200,26 @@ describe("buildCasePrompt", () => {
     const withContext = { ...three, context: "Đội của tôi vừa có hai người nghỉ việc." };
     const prompt = buildCasePrompt(withContext, DEFAULT_MAX_INPUT_TOKENS);
     expect(prompt.contextInPrompt).toBe(contextReachedPrompt(prompt.request.input, withContext.context));
+  });
+
+  // FR-READ-022 (review fix 2026-12-23): eval dựng prompt với đúng ngân sách theo số lá như production — trần input và
+  // độ dài mỗi lá của bậc 10 lá, không phải trần chung 4500 (Thập tự Celtic với dữ liệu thật vượt trần chung).
+  it("uses the production per-card-count budget (input cap + card length) for a 10-card Celtic Cross", () => {
+    const slugs = ["the-lovers", "three-of-swords", "the-sun", "the-empress", "five-of-cups", "ace-of-cups", "the-star", "two-of-cups", "the-moon", "ten-of-cups"];
+    const [celtic] = parseCases(
+      file({
+        ...base,
+        id: "c10",
+        spread_type: "celtic_cross",
+        cards: slugs.map((slug, i) => ({ slug, orientation: i % 3 === 0 ? "reversed" : "upright" })),
+      }),
+    );
+    const budget = readingBudget(10, { maxInputTokens: DEFAULT_MAX_INPUT_TOKENS, maxOutputTokens: 2500, timeoutMs: 55_000 }, 115_000);
+    const prompt = buildCasePrompt(celtic, DEFAULT_MAX_INPUT_TOKENS);
+    expect(prompt.request.input).toContain(`Độ dài phân tích mỗi lá: ${budget.cardLength}`);
+    expect(prompt.estimatedInputTokens).toBeGreaterThan(DEFAULT_MAX_INPUT_TOKENS);
+    expect(prompt.estimatedInputTokens).toBeLessThanOrEqual(budget.maxInputTokens);
+    expect(buildCasePrompt(three, DEFAULT_MAX_INPUT_TOKENS).request.input).toContain("Độ dài phân tích mỗi lá: 4–6 câu");
   });
 
   it("detects context in the prompt input only in its escaped form", () => {

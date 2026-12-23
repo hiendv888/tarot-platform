@@ -1,0 +1,11 @@
+{
+  "prompt_version": "interpretation-v4",
+  "model": "fake-tarot-model",
+  "fr": [
+    "FR-READ-022",
+    "FR-READ-023",
+    "FR-READ-009",
+    "FR-READ-020"
+  ],
+  "description": "Worst case Thập tự Celtic (review MINOR-8): 10 lá có khối grounding dài nhất trong dữ liệu thật (core + imagery + chủ đề love, chiều dài nhất của mỗi lá), câu hỏi 500 ký tự, bối cảnh 500 ký tự, 5 tin history 600+ ký tự. Trần mặc định của bậc 7–10 lá (input 9900, output 4000): luận giải hoàn tất, không TOKEN_BUDGET_EXCEEDED, trần bậc còn đủ chỗ cho cả 5 tin history (DESIGN §5 Ngân sách theo spread), đủ các khối prompt bắt buộc."
+}

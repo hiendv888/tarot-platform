@@ -7,12 +7,13 @@
 // hiển thị câu tham khảo cố định); bối cảnh người dùng nằm trong khối <user_context> sau câu hỏi (FR-READ-020).
 // Review fix 2026-12-23 (R2): thêm quy tắc chỉ nhắc tên lá trong <reading_data>, kể cả khi câu hỏi/bối cảnh nhắc lá
 // khác.
-// v4 (FR-READ-022/023, INPUT 2026-12-23 trải bài chuyên sâu): tên + mục đích spread và vai trò từng vị trí lấy từ
-// SPREAD_CONFIG (bỏ nhãn viết cứng); độ dài phân tích mỗi lá theo dòng dữ liệu do ngân sách số lá quyết định.
+// v4 (FR-READ-022/023, INPUT 2026-12-23 trải bài chuyên sâu): tên, nhóm, mục đích spread và vai trò từng vị trí lấy từ
+// SPREAD_CONFIG (bỏ nhãn viết cứng); độ dài phân tích mỗi lá theo dòng dữ liệu do ngân sách số lá quyết định. Text
+// SPREAD_CONFIG đi vào prompt được ghim sha256 kèm version (tests/unit/ai/prompt-v4-spreads.test.ts).
 import { cardOpenTag, escapeData, messageLine, optionalBlock, ORIENTATION_LABELS } from "@/modules/ai/prompts/data-block";
 import { SYSTEM_PROMPT } from "@/modules/ai/prompts/system.prompt";
 import type { PromptCard, PromptMessage, ReadingTopic, SpreadKind } from "@/modules/ai/types";
-import { SPREAD_CONFIG, positionHint } from "@/modules/reading/spread-config";
+import { SPREAD_CONFIG, positionHint, type SpreadGroup } from "@/modules/reading/spread-config";
 
 export const INTERPRETATION_PROMPT_VERSION = "interpretation-v4";
 
@@ -48,6 +49,9 @@ export const TOPIC_LABELS: Record<ReadingTopic, string> = {
   general: "Tổng quát",
 };
 
+/** Nhóm spread trong dòng "Kiểu trải bài" (FR-READ-023). Text đi vào prompt — đổi thì bump version. */
+const SPREAD_GROUP_LABELS: Record<SpreadGroup, string> = { quick: "nhóm nhanh", deep: "nhóm chuyên sâu" };
+
 export type InterpretationPromptData = {
   question: string;
   /** Bối cảnh tuỳ chọn (FR-READ-020); rỗng/null ⇒ không có khối <user_context>. */
@@ -78,10 +82,11 @@ function cardBlock(card: PromptCard, index: number, topic: ReadingTopic, spreadT
 
 /** Thứ tự khối: dữ liệu reading → bối cảnh trước đây → câu hỏi → bối cảnh người dùng nếu có (FR-READ-007, DESIGN §10). */
 export function buildInterpretationInput(data: InterpretationPromptData): string {
+  const spread = SPREAD_CONFIG[data.spreadType];
   const lines = [
     "<reading_data>",
     `Chủ đề: ${TOPIC_LABELS[data.topic]} (${data.topic})`,
-    `Kiểu trải bài: ${SPREAD_CONFIG[data.spreadType].label} (${data.spreadType}), ${data.cards.length} lá — ${SPREAD_CONFIG[data.spreadType].purpose}`,
+    `Kiểu trải bài: ${spread.label} (${data.spreadType}, ${SPREAD_GROUP_LABELS[spread.group]}), ${data.cards.length} lá — ${spread.purpose}`,
     `Độ dài phân tích mỗi lá: ${data.cardLength}`,
     ...data.cards.flatMap((card, i) => cardBlock(card, i, data.topic, data.spreadType)),
     "</reading_data>",

@@ -1,11 +1,12 @@
-// Implements: FR-READ-001, FR-READ-003, FR-READ-004, FR-READ-005, FR-READ-009, FR-READ-010, FR-READ-011, FR-READ-016, FR-READ-018, FR-READ-019, FR-READ-020, FR-READ-021, FR-HIST-004, FR-ANA-001
+// Implements: FR-READ-001, FR-READ-003, FR-READ-004, FR-READ-005, FR-READ-009, FR-READ-010, FR-READ-011, FR-READ-016, FR-READ-018, FR-READ-019, FR-READ-020, FR-READ-021, FR-READ-022, FR-HIST-004, FR-ANA-001
 // Luận giải một reading ĐÚNG MỘT LẦN, fail closed (DESIGN §3a, §5):
 //   owner load → trạng thái (COMPLETED → kết quả đã lưu; BLOCKED_SAFETY → 422; INTERPRETING mới → 202;
 //   failure_count ≥ 3 → 409) → safety trên câu hỏi + bối cảnh (crisis → BLOCKED_SAFETY, 422) → AI đã cấu hình? (503) → quota user /
 //   trần ngày toàn hệ thống (429/503, chỉ đọc) + limiter (429) → claim nguyên tử → grounding snapshot + history
 //   → context (bối cảnh trong <user_context>, ngân sách token) → withRetry(giữ chỗ ai_requests STARTED +
-//   provider.interpret + validate; trần output + timeout + số attempt riêng của luận giải sao cho mọi attempt vừa
-//   maxDuration của route — FR-READ-021), mỗi attempt một dòng cập nhật theo id → MỘT transaction lưu COMPLETED +
+//   provider.interpret + validate; trần input/output + timeout theo số lá (readingBudget); timeout mỗi attempt và quyết
+//   định thử lại theo deadline của ngân sách provider nên mọi attempt vừa maxDuration của route — FR-READ-021/022),
+//   mỗi attempt một dòng cập nhật theo id → MỘT transaction lưu COMPLETED +
 //   interpretation + prompt_version + model + token + 2 message; lỗi cuối → FAILED, failure_count + 1, last_error_code → 504 AI_TIMEOUT / 502.
 //   Attempt đầu bị từ chối giữ chỗ (request đồng thời đã dùng hết lượt) → trả reading về trạng thái trước claim
 //   (không tăng failure_count) → 429/503.
@@ -16,6 +17,7 @@ import { INTERPRET_PROVIDER_BUDGET_MS, type AiConfig } from "@/lib/config";
 import { AppError } from "@/lib/http/errors";
 import { log } from "@/lib/log";
 import { findReadingForAi, recentUserHistory, type AiReading } from "./ai-repository";
+import { attemptDeadline, monotonicClock, type Clock } from "./attempt-deadline";
 import { buildInterpretationContext, DeckContentMissingError, TokenBudgetError } from "./context-builder";
 import { aiLimits, guardAiCost, isAiBudgetError } from "./cost-guard";
 import { toPromptCards } from "./grounding";
@@ -43,6 +45,8 @@ export type InterpretDeps = {
   ai: AiConfig;
   sleep?: (ms: number) => Promise<void>;
   random?: () => number;
+  /** Đồng hồ đơn điệu (ms) cho deadline của ngân sách provider; inject trong test để tất định. */
+  clock?: Clock;
 };
 
 export type InterpretArgs = {
@@ -258,6 +262,9 @@ async function interpretClaimed(
     cardLength: budget.cardLength,
   });
 
+  // Deadline của ngân sách provider tính từ lúc bắt đầu gọi provider: timeout mỗi attempt là phần còn lại (không quá
+  // timeout của bậc), chỉ thử lại khi còn đủ thời gian — tổng chờ luôn ≤ INTERPRET_PROVIDER_BUDGET_MS (FR-READ-022).
+  const deadline = attemptDeadline(budget.timeoutMs, INTERPRET_PROVIDER_BUDGET_MS, deps.clock ?? monotonicClock);
   const outcome = await callTracked(
     db,
     {
@@ -277,10 +284,15 @@ async function interpretClaimed(
         schemaName: context.schemaName,
         jsonSchema: context.jsonSchema,
         maxOutputTokens: budget.maxOutputTokens,
-        timeoutMs: budget.timeoutMs,
+        timeoutMs: deadline.timeoutForNextAttempt(),
       }),
     (text) => validateInterpretation(text, cards),
-    { maxAttempts: budget.maxAttempts, sleep: deps.sleep, random: deps.random },
+    {
+      maxAttempts: budget.maxAttempts,
+      sleep: deps.sleep,
+      random: deps.random,
+      canRetry: (failedAttempt) => deadline.canRetryAfter(failedAttempt),
+    },
   );
   stats.attempts = outcome.attempts;
   if (!outcome.ok) throw outcome.error;

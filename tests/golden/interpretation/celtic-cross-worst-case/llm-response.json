@@ -1,0 +1,79 @@
+{
+  "summary": "Trải bài cho thấy mối quan hệ của bạn đang ở giai đoạn cần nói chuyện thẳng thắn hơn là chờ đợi. Hướng đi nghiêng về việc chủ động mở lời một cách bình tĩnh.",
+  "cards_analysis": [
+    {
+      "card_name": "Death",
+      "position": "present",
+      "orientation": "upright",
+      "interpretation": "Cái Chết ở vị trí Hiện trạng gợi ý bạn nhìn lại phần này của mối quan hệ một cách bình tĩnh. Hãy để ý cách hai bạn phản ứng trong lần gặp tới."
+    },
+    {
+      "card_name": "Wheel of Fortune",
+      "position": "challenge",
+      "orientation": "reversed",
+      "interpretation": "Vòng Quay May Mắn ở vị trí Thách thức gợi ý bạn nhìn lại phần này của mối quan hệ một cách bình tĩnh. Hãy để ý cách hai bạn phản ứng trong lần gặp tới."
+    },
+    {
+      "card_name": "The Emperor",
+      "position": "crown",
+      "orientation": "upright",
+      "interpretation": "Hoàng Đế ở vị trí Điều hướng tới gợi ý bạn nhìn lại phần này của mối quan hệ một cách bình tĩnh. Hãy để ý cách hai bạn phản ứng trong lần gặp tới."
+    },
+    {
+      "card_name": "The Magician",
+      "position": "foundation",
+      "orientation": "upright",
+      "interpretation": "Nhà Ảo Thuật ở vị trí Nền tảng gợi ý bạn nhìn lại phần này của mối quan hệ một cách bình tĩnh. Hãy để ý cách hai bạn phản ứng trong lần gặp tới."
+    },
+    {
+      "card_name": "The Hierophant",
+      "position": "recent_past",
+      "orientation": "reversed",
+      "interpretation": "Giáo Hoàng ở vị trí Quá khứ gần gợi ý bạn nhìn lại phần này của mối quan hệ một cách bình tĩnh. Hãy để ý cách hai bạn phản ứng trong lần gặp tới."
+    },
+    {
+      "card_name": "Judgement",
+      "position": "near_future",
+      "orientation": "reversed",
+      "interpretation": "Phán Xét ở vị trí Tương lai gần gợi ý bạn nhìn lại phần này của mối quan hệ một cách bình tĩnh. Hãy để ý cách hai bạn phản ứng trong lần gặp tới."
+    },
+    {
+      "card_name": "King of Swords",
+      "position": "self",
+      "orientation": "upright",
+      "interpretation": "Vua Kiếm ở vị trí Bản thân gợi ý bạn nhìn lại phần này của mối quan hệ một cách bình tĩnh. Hãy để ý cách hai bạn phản ứng trong lần gặp tới."
+    },
+    {
+      "card_name": "The High Priestess",
+      "position": "environment",
+      "orientation": "reversed",
+      "interpretation": "Nữ Tư Tế ở vị trí Môi trường xung quanh gợi ý bạn nhìn lại phần này của mối quan hệ một cách bình tĩnh. Hãy để ý cách hai bạn phản ứng trong lần gặp tới."
+    },
+    {
+      "card_name": "Three of Cups",
+      "position": "hopes_fears",
+      "orientation": "reversed",
+      "interpretation": "Ba Cốc ở vị trí Hy vọng và lo sợ gợi ý bạn nhìn lại phần này của mối quan hệ một cách bình tĩnh. Hãy để ý cách hai bạn phản ứng trong lần gặp tới."
+    },
+    {
+      "card_name": "Five of Swords",
+      "position": "outcome",
+      "orientation": "upright",
+      "interpretation": "Năm Kiếm ở vị trí Kết quả tiềm năng gợi ý bạn nhìn lại phần này của mối quan hệ một cách bình tĩnh. Hãy để ý cách hai bạn phản ứng trong lần gặp tới."
+    }
+  ],
+  "overall_interpretation": "Các lá nối với nhau từ một giai đoạn khép lại, qua những thay đổi chưa như ý, tới lời mời đối thoại thật lòng; kết quả tiềm năng phụ thuộc vào việc hai bạn có chịu lắng nghe nhau hay không.",
+  "positive_aspects": [
+    "Cái Chết cho thấy một giai đoạn cũ đang khép lại để mở chỗ cho điều mới.",
+    "Hoàng Đế gợi ý bạn có khả năng tạo ra khuôn khổ rõ ràng cho cuộc trò chuyện."
+  ],
+  "challenges": [
+    "Vòng Quay May Mắn nhắc rằng có những thay đổi bạn chưa kiểm soát được.",
+    "Năm Kiếm cảnh báo việc tranh hơn thua làm cả hai cùng mệt."
+  ],
+  "advice": "1. Chọn một buổi tối yên tĩnh để nói chuyện, không bàn chuyện tiền bạc ngay.\n2. Nói rõ điều bạn lo khi nghĩ tới chuyện sống chung.\n3. Hẹn lại một mốc để cùng nhìn lại sau một tháng.",
+  "reflection_questions": [
+    "Điều gì khiến bạn chần chừ khi nghĩ tới chuyện sống chung?",
+    "Bạn mong người ấy hiểu điều gì về mình mà bạn chưa nói ra?"
+  ]
+}

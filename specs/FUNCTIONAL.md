@@ -345,7 +345,8 @@ Priority: Must. Nguồn: PLAN §8.4 "giới hạn tổng token đầu vào", §8
 `OPENAI_TIMEOUT_MS` cho follow-up), gặp 429, lỗi 5xx, lỗi
 mạng, hoặc trả output không hợp lệ, THEN the system SHALL thử lại với exponential backoff có jitter — follow-up tối đa
 3 attempt; luận giải lần đầu tối đa 3 attempt nhưng số attempt được giới hạn sao cho tổng timeout + backoff
-≤ 115 s (trong `maxDuration` 120 s của route), mặc định 2 attempt × `OPENAI_TIMEOUT_MS_READING` 55 s (FR-READ-021); lỗi xác thực (401/403) và lỗi request (400) không thử lại; hết lượt thì đặt reading `FAILED`
+≤ 115 s (trong `maxDuration` 120 s của route), mặc định 2 attempt × `OPENAI_TIMEOUT_MS_READING` 55 s (FR-READ-021); attempt
+thử lại chạy theo deadline của ngân sách 115 s (FR-READ-022); lỗi xác thực (401/403) và lỗi request (400) không thử lại; hết lượt thì đặt reading `FAILED`
 với `error_code` tương ứng và không trả nội dung dở dang.
 *Given* fake provider timeout ở mọi attempt (mặc định 2), *When* interpret, *Then* response 504
 `AI_TIMEOUT` (lỗi cuối là timeout; lỗi provider khác → 502 `AI_UNAVAILABLE`, output sai → 502
@@ -379,8 +380,8 @@ thuộc reading đó, số reading của user không đổi.
 Priority: Must. Nguồn: PLAN §9.4, §11.1 (PLAN-1), AC04. Liên quan: R1, BR-READ-003.
 
 **FR-READ-014** — *Ubiquitous.* The system SHALL dựng context follow-up chỉ từ: câu hỏi gốc, danh sách
-lá (tên, vị trí, chiều — không kèm ý nghĩa dài), `summary` + `overall_interpretation` gốc, tối đa 5
-message gần nhất **thuộc reading hiện tại**, và câu hỏi mới.
+lá (tên, vị trí, chiều — không kèm ý nghĩa dài), `summary` + `overall_interpretation` gốc (overall cắt còn ≤ 2500 ký
+tự ở ranh giới từ, thêm "…" — FR-READ-022), tối đa 5 message gần nhất **thuộc reading hiện tại**, và câu hỏi mới.
 *Given* user có message ở reading A, *When* hỏi tiếp ở reading B, *Then* context không chứa message nào
 của reading A.
 Priority: Must. Nguồn: PLAN §8.3 follow-up prompt, §18.2, AC04. Liên quan: R5, NFR-COST-001.
@@ -446,8 +447,9 @@ vào prompt luận giải và follow-up trong khối dữ liệu riêng đã esc
 không gọi LLM.
 Priority: Must. Nguồn: INPUT 2026-12-23 (mục 2, phương án A). Liên quan: R4, R5, R11, FR-READ-002, FR-READ-009.
 
-**FR-READ-021** — *Ubiquitous.* The system SHALL luận giải lần đầu bằng prompt `interpretation-v3`:
-`summary` 2–3 câu trả lời thẳng câu hỏi; mỗi phần tử `cards_analysis` 4–6 câu (spread 1–3 lá; nhiều lá hơn theo FR-READ-022, prompt `interpretation-v4`) theo ba bước (ý nghĩa của lá
+**FR-READ-021** — *Ubiquitous.* The system SHALL luận giải lần đầu bằng prompt `interpretation-v4` (nội dung v3 + tên,
+nhóm, vị trí spread từ `SPREAD_CONFIG` — FR-READ-023; reading đã lưu với `interpretation-v3` giữ nguyên prompt version):
+`summary` 2–3 câu trả lời thẳng câu hỏi; mỗi phần tử `cards_analysis` 4–6 câu (spread 1–3 lá; nhiều lá hơn theo FR-READ-022) theo ba bước (ý nghĩa của lá
 ở vị trí đó → áp vào tình huống và bối cảnh người dùng nêu, nhắc chi tiết cụ thể của họ → một dấu hiệu cụ
 thể nên để ý); `overall_interpretation` là câu chuyện nối các lá, không lặp `summary`; `positive_aspects`
 và `challenges` mỗi phần 2–3 ý, mỗi ý gắn với một lá; `advice` 2–4 bước cụ thể; với câu hỏi "có nên" chỉ nêu
@@ -461,19 +463,37 @@ Priority: Must. Nguồn: INPUT 2026-12-23 (mục 2, phương án B; review m13).
 FR-READ-005..012.
 
 **FR-READ-022** — *Ubiquitous.* The system SHALL đặt ngân sách luận giải theo số lá của spread: trần token
-input, trần token output, timeout mỗi attempt và độ dài phân tích mỗi lá (≥ 5 lá: 2–3 câu/lá; 10 lá: 2 câu/lá)
-tăng/giảm theo số lá, sao cho tổng thời gian tối đa của mọi attempt nằm trong `maxDuration` của route interpret;
-spread lớn không được rơi vào `TOKEN_BUDGET_EXCEEDED` hay `AI_INCOMPLETE` với dữ liệu lá chuẩn.
+input, trần token output, timeout mỗi attempt và độ dài phân tích mỗi lá theo bậc, mỗi trần = giá trị env
+(`AI_MAX_INPUT_TOKENS`, `OPENAI_MAX_OUTPUT_TOKENS_READING`, `OPENAI_TIMEOUT_MS_READING`) × hệ số của bậc, làm tròn số
+nguyên — env là núm duy nhất, hạ env là hạ mọi bậc:
+
+| Số lá | Input | Output | Timeout | Mỗi lá | Mặc định (input / output / timeout) |
+|---|---|---|---|---|---|
+| 1–3 | ×1 | ×1 | ×1 | 4–6 câu | 4500 / 2500 / 55 s |
+| 4–6 | ×1.6 | ×1 | ×1 | 3–4 câu | 7200 / 2500 / 55 s |
+| 7–10 | ×2.2 | ×1.6 | ×2 (≤ ngân sách provider) | 2–3 câu | 9900 / 4000 / 110 s |
+
+Trần output khớp timeout theo throughput đo thật ~45 token/s (Preview 2026-12-23: Thập tự Celtic 2017 token / 46 s,
+Ngã rẽ 1416 / 30 s, đều trong trần). Attempt chạy theo deadline của ngân sách provider 115 s (trong `maxDuration` 120 s
+của route interpret): timeout mỗi attempt = min(timeout của bậc, thời gian còn lại); chỉ thử lại lỗi retryable khi sau
+backoff tệ nhất còn ≥ 30 s; tối đa 2 attempt, hoặc 3 khi ba attempt đủ timeout cộng backoff vẫn vừa 115 s (timeout
+ngắn) — tổng chờ không bao giờ vượt 115 s.
+Follow-up trên reading nhiều lá cắt `overall_interpretation` gốc còn ≤ 2500 ký tự (FR-READ-014). Spread lớn không được
+rơi vào `TOKEN_BUDGET_EXCEEDED` hay `AI_INCOMPLETE` với dữ liệu lá chuẩn.
 *Given* spread `celtic_cross` với 10 lá có đủ core + topic, *When* dựng prompt, *Then* ước tính input ≤ trần input
 của spread 10 lá và lời gọi provider có `maxOutputTokens`, `timeoutMs` của nhóm 10 lá; *Given* `one_card`, *Then*
-ngân sách giữ như cũ.
-Priority: Must. Nguồn: INPUT 2026-12-23 [ASSUMED A16]. Liên quan: R6, R7, FR-READ-009.
+ngân sách giữ như cũ; *Given* 10 lá, attempt 1 bị validator từ chối ở giây 46, *When* thử lại, *Then* attempt 2 có timeout
+= phần còn lại của 115 s sau backoff; *Given* attempt 1 timeout ở giây 110, *Then* không thử lại, reading `FAILED`.
+Priority: Must. Nguồn: INPUT 2026-12-23 [ASSUMED A16]; review fix 2026-12-23 (số đo thật Preview). Liên quan: R6, R7,
+FR-READ-009, FR-READ-010.
 
 **FR-READ-023** — *Ubiquitous.* The system SHALL đưa vào khối dữ liệu prompt tên spread, nhóm và mô tả từng vị trí
 lấy từ `SPREAD_CONFIG` (không nhãn spread viết cứng trong prompt), để luận giải mỗi lá theo đúng vai trò vị trí và
-phần tổng quan nêu liên hệ giữa các vị trí (ví dụ hai hướng của Ngã rẽ, hai người của Hai người).
-*Given* spread `crossroads`, *When* dựng prompt, *Then* khối `<reading_data>` chứa 5 vị trí với mô tả, trong đó có
-"cái giá" của từng hướng.
+phần tổng quan nêu liên hệ giữa các vị trí (ví dụ hai hướng của Ngã rẽ, hai người của Hai người). Dòng "Kiểu trải bài"
+có dạng `Thập tự Celtic (celtic_cross, nhóm chuyên sâu), 10 lá — <mục đích>` (nhóm `quick` ⇒ "nhóm nhanh"). Text
+`SPREAD_CONFIG` đi vào prompt được ghim sha256 cùng prompt version: đổi text ⇒ bump version (R8).
+*Given* spread `crossroads`, *When* dựng prompt, *Then* khối `<reading_data>` chứa nhóm "nhóm chuyên sâu" và 5 vị trí với
+mô tả, trong đó có "cái giá" của từng hướng.
 Priority: Must. Nguồn: INPUT 2026-12-23. Liên quan: R2, R8, R11.
 
 ## 5. HIST — Lịch sử và hội thoại
@@ -888,6 +908,7 @@ Priority: Should. Nguồn: INPUT 2026-12-23 (mục 2, phương án C). Liên qua
 | 12 | PLAN-1 §3.3: spread 5 lá "Giai đoạn 2"; OVERVIEW scope OUT "Spread 5 lá" | INPUT 2026-12-23: thêm trải bài chuyên sâu | B — Năm lá + 5 spread chuyên sâu khác vào scope | Bản mới hơn thắng |
 | 13 | FR-READ-009/T-039 v3: một trần input/output chung | INPUT 2026-12-23: spread tới 10 lá | Ngân sách theo số lá (FR-READ-022) | 10 lá vượt trần chung — fail closed sai mục đích |
 | 14 | INPUT 2026-12-23 (phiên b9): "Giữ 2000 lời gọi/ngày + theo dõi" — duyệt theo chi phí trần của spread 1–3 lá | INPUT 2026-12-23: trải bài chuyên sâu tới 10 lá — trần token mỗi attempt 7–10 lá khoảng gấp đôi | Trần 2000/ngày và 30/user tính theo lượt quota; attempt 7–10 lá = 2 lượt (FR-READ-016) [ASSUMED A16] | Đếm theo dòng thì kẻ tấn công chọn toàn Thập tự Celtic làm chi phí trần ngày gấp đôi mức đã duyệt; tính lượt giữ nguyên phong bì chi phí. Chờ chủ dự án xác nhận |
+| 15 | FR-READ-022 bản đầu: "≥ 5 lá 2–3 câu/lá; 10 lá 2 câu/lá", trần theo sàn cố định của bậc | Số đo thật Preview 2026-12-23 (Celtic 2017 token / 46 s, Ngã rẽ 1416 / 30 s) + review fix | 1–3 lá 4–6 câu, 4–6 lá 3–4 câu, 7–10 lá 2–3 câu; trần = env × hệ số bậc; attempt theo deadline | Code đã đạt chất lượng trong trần với các độ dài này; sàn cố định khiến hạ env không hạ được bậc sâu |
 | 9 | PLAN §10.1: "Tôn trọng prefers-reduced-motion" (FR-UI-006 cũ áp cả màn chuẩn bị năng lượng) | INPUT 2026-12-23: màn chuẩn bị năng lượng luôn chuyển động, bỏ công tắc giảm chuyển động ở màn này | B cho riêng màn chuẩn bị; các màn khác giữ A | Bản mới hơn thắng; "Bỏ qua" dùng được ngay vẫn cho người dùng rời màn có chuyển động |
 | 10 | PLAN §6.1 + A6 cũ: ý nghĩa theo chủ đề `love/career/general`, không tự sinh, chờ chủ dự án | INPUT 2026-12-23: LLM soạn + LLM duyệt, dùng cho MVP | B, với 4 khoá `love/career/finance/family` khớp 5 chủ đề UI (`general` = nghĩa chung) | INPUT mới hơn; #5 chỉ nói finance "không bắt buộc", không cấm |
 | 11 | PLAN §4.3 + A2 cũ: grounding = nguyên văn Waite có nguồn/license | INPUT 2026-12-23: nghĩa chung hiện đại + mô tả hình do LLM soạn | B (lớp core), Waite làm fallback theo field | INPUT mới hơn; Waite 1910 làm luận giải lệch cách đọc hiện nay |

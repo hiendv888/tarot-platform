@@ -1,4 +1,4 @@
-// Implements: FR-READ-005, FR-READ-006, FR-READ-007, FR-READ-008, FR-READ-009, FR-READ-010, FR-READ-017, FR-READ-020, FR-READ-021, FR-DECK-009, FR-DECK-014
+// Implements: FR-READ-005, FR-READ-006, FR-READ-007, FR-READ-008, FR-READ-009, FR-READ-010, FR-READ-017, FR-READ-020, FR-READ-021, FR-READ-022, FR-READ-023, FR-DECK-009, FR-DECK-014
 // Golden interpretation: tests/golden/interpretation/<case>/{input,llm-response,expected,meta}.json.
 // Runner ghép các mảnh công khai của READ: context builder → FakeProvider (phát lại llm-response cho mỗi
 // attempt) → output validator, bọc trong withRetry với số attempt luận giải của cấu hình mặc định
