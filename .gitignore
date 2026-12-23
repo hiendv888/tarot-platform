@@ -23,3 +23,8 @@ next-env.d.ts
 npm-debug.log*
 .env*
 !.env.example
+generated/
+playwright-report/
+test-results/
+blob-report/
+.claude/worktrees/

@@ -12,6 +12,13 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Artefact sinh ra, không phải source.
+    "coverage/**",
+    "generated/**",
+    "playwright-report/**",
+    "test-results/**",
+    "crawler/**",
+    ".claude/**",
   ]),
 ]);
 
