@@ -496,15 +496,17 @@ có dạng `Thập tự Celtic (celtic_cross, nhóm chuyên sâu), 10 lá — <m
 mô tả, trong đó có "cái giá" của từng hướng.
 Priority: Must. Nguồn: INPUT 2026-12-23. Liên quan: R2, R8, R11.
 
-**FR-READ-024** — *Ubiquitous.* The system SHALL luận giải lần đầu bằng prompt `interpretation-v4` gọn: tổng nội
-dung AI viết khoảng 450 từ cho trải 3 lá và khoảng 250 từ cho trải 1 lá; `summary` 2 câu; mỗi phần tử
-`cards_analysis` 3 câu — câu đầu là ý chính của lá gắn với tình huống người dùng (đứng riêng được), câu 2 áp vào
-chi tiết người dùng nêu, câu 3 một dấu hiệu cụ thể nên để ý; `overall_interpretation` 2–3 câu chỉ nói mối nối giữa
+**FR-READ-024** — *Ubiquitous.* The system SHALL luận giải lần đầu bằng prompt `interpretation-v5` gọn (v4 là bản trải bài chuyên sâu
+của phiên e1): tổng nội dung AI viết khoảng 450 từ cho trải 3 lá, khoảng 250 từ cho trải 1 lá, ≤ ~550 từ cho 4–6
+lá và ≤ ~700 từ cho 7–10 lá; `summary` 2 câu; độ dài mỗi phần tử `cards_analysis` theo bậc số lá do server tính
+(`modules/ai/reading-budget.ts`: 1–3 lá 3 câu, 4–6 lá 2–3 câu, 7–10 lá 2 câu), câu đầu luôn là ý chính của lá gắn
+với tình huống người dùng (đứng riêng được), các câu sau áp vào chi tiết người dùng nêu và một dấu hiệu cụ thể
+nên để ý; `overall_interpretation` 2–3 câu chỉ nói mối nối giữa
 các lá, không kể lại từng lá; `positive_aspects` và `challenges` mỗi phần 1–2 ý ngắn, không lặp phần phân tích lá,
 không mở đầu bằng tên lá; `advice` 2–3 bước, mỗi bước một câu; `reflection_questions` 2 câu. Giữ mọi quy tắc khác
 của FR-READ-021 (bám bối cảnh, không quyết định thay ở câu hỏi "có nên", không disclaimer AI). Thay FR-READ-021 ở
 phần độ dài; schema output không đổi.
-*Given* bộ eval 22 case, *When* chạy `interpretation-v4` với cấu hình production, *Then* trải 3 lá trung bình
+*Given* bộ eval 22 case, *When* chạy `interpretation-v5` với cấu hình production, *Then* trải 3 lá trung bình
 360–540 từ, điểm độ cụ thể ≥ 4,5 và điểm súc tích cao hơn v3.
 Priority: Must. Nguồn: INPUT 2026-12-23 ("diễn giải hơi dài gây rườm rà khi đọc"). Liên quan: R3, R8, FR-READ-021, FR-OPS-007.
 

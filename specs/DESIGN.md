@@ -462,12 +462,15 @@ gộp điểm thành `report.md`; kết quả ghi `evals/out/` (gitignore). Key 
 ## 11. Delta 2026-12-23 — luận giải gọn (T-048, T-049)
 
 Nguồn: INPUT 2026-12-23 "diễn giải hơi dài gây rườm rà khi đọc"; v3 đo được ~800 từ/3 lá.
-- **Prompt `interpretation-v4`** (T-048): chỉ đổi khối TASK — ngân sách từ theo FR-READ-024, câu đầu mỗi phân tích lá
-  là ý chính đứng riêng được (UI dựa vào quy ước này), bỏ yêu cầu nêu tên lá ở đầu ý `positive_aspects`/`challenges`
-  (vẫn gắn với lá), overall không kể lại từng lá. Schema output, config, budget không đổi; follow-up giữ nguyên.
+- **Prompt `interpretation-v5`** (T-048, dựng trên `interpretation-v4` trải bài chuyên sâu của phiên e1 sau khi merge
+  main): khối TASK — ngân sách từ theo FR-READ-024, độ dài mỗi lá lấy từ dòng "Độ dài phân tích mỗi lá" do
+  `reading-budget.ts` TIERS tính (1–3 lá 3 câu, 4–6 lá 2–3 câu, 7–10 lá 2 câu), câu đầu mỗi phân tích lá là ý chính
+  đứng riêng được (UI dựa vào quy ước này), bỏ yêu cầu nêu tên lá ở đầu ý `positive_aspects`/`challenges`
+  (vẫn gắn với lá), overall không kể lại từng lá. Schema output, budget token/timeout không đổi; follow-up giữ nguyên.
 - **Eval**: rubric-v2 thêm tiêu chí `concision` (súc tích, dễ đọc) và đặt `length_fit` theo mục tiêu ~450 từ/3 lá;
   so v4 với v3 bằng chấm blind gộp như lần trước; đạt khi FR-READ-024 *Then* đúng.
-- **UI** (T-049): `reading-view.tsx` tách câu đầu của `cards_analysis[].interpretation` (tách câu theo dấu kết câu
+- **UI** (T-049, dựng trên reading-view của e1: SpreadLayout, ReadAloud, giữ `data-testid` cho e2e `SECTION_ORDER`;
+  read-aloud vẫn đọc cả phần thu gọn): `reading-view.tsx` tách câu đầu của `cards_analysis[].interpretation` (tách câu theo dấu kết câu
   tiếng Việt, fallback cả đoạn) làm ý chính mở sẵn, phần còn lại thu gọn; gom overall + cơ hội + thách thức + câu hỏi
   suy ngẫm vào vùng thu gọn "Xem thêm"; thứ tự: thông điệp chính → lá → ý chính từng lá → lời khuyên → xem thêm →
   đánh giá → disclaimer → hỏi tiếp. Áp dụng cho reading v2/v3 đã lưu.
