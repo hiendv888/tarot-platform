@@ -1,5 +1,6 @@
-// Implements: FR-UI-008, FR-HIST-008, FR-UI-011 — quyết định tự gọi interpret, khoá idempotency theo lần thử,
-// ánh xạ lỗi → trạng thái hiển thị, và logic poll khi nhận 202 (2 s một lần, tối đa 60 s).
+// Implements: FR-UI-008, FR-HIST-008, FR-UI-011 — quyết định tự gọi interpret (chỉ PENDING/INTERPRETING; FAILED chờ
+// người dùng bấm "Thử lại"), khoá idempotency theo lần thử, ánh xạ lỗi → trạng thái hiển thị, và logic poll khi nhận
+// 202 (2 s một lần, tối đa 60 s).
 import { describe, expect, it } from "vitest";
 import {
   clientFailure,
@@ -12,6 +13,7 @@ import {
   MAX_INTERPRET_FAILURES,
   POLL_INTERVAL_MS,
   POLL_MAX_MS,
+  createInterpretRunner,
   initialInterpretView,
   interpretFailureCopy,
   interpretKey,
@@ -45,8 +47,9 @@ describe("interpretation state: auto interpret", () => {
     expect(shouldAutoInterpret(detail({ status: "interpreting" }))).toBe(true);
   });
 
-  it("re-interprets a failed reading only while retries are left", () => {
-    expect(shouldAutoInterpret(detail({ status: "failed", failure_count: 1 }))).toBe(true);
+  it("never re-interprets a failed reading on open — only the user's 'Thử lại' does (R6, FR-HIST-008)", () => {
+    expect(shouldAutoInterpret(detail({ status: "failed", failure_count: 0 }))).toBe(false);
+    expect(shouldAutoInterpret(detail({ status: "failed", failure_count: 1 }))).toBe(false);
     expect(shouldAutoInterpret(detail({ status: "failed", failure_count: MAX_INTERPRET_FAILURES }))).toBe(false);
   });
 
@@ -64,6 +67,17 @@ describe("interpretation state: auto interpret", () => {
       code: "RETRY_LIMIT_REACHED",
       canRetry: false,
     });
+  });
+
+  it("opens a failed reading with retries left on the error state with 'Thử lại', not on loading", () => {
+    expect(initialInterpretView(detail({ status: "failed", failure_count: 1 }))).toEqual({
+      kind: "failed",
+      code: "INTERPRET_FAILED",
+      canRetry: true,
+      retryAfterSec: null,
+    });
+    const copy = interpretFailureCopy(initialInterpretView(detail({ status: "failed", failure_count: 2 })));
+    expect(copy.title).toBe("Chưa luận giải được");
   });
 
   it("uses a stable key per reading and attempt", () => {
@@ -224,5 +238,74 @@ describe("interpretation state: polling after 202", () => {
       kind: "settle",
       view: { kind: "failed", code: "POLL_TIMEOUT" },
     });
+  });
+});
+
+describe("interpretation state: runner (auto start vs. user retry)", () => {
+  function runnerDeps() {
+    const keys: string[] = [];
+    let release: () => void = () => {};
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const d: InterpretDeps & { keys: string[]; release: () => void; hold: boolean } = {
+      keys,
+      release: () => release(),
+      hold: false,
+      interpret: async (key) => {
+        keys.push(key);
+        if (d.hold) await gate;
+        return failure("AI_TIMEOUT", 504);
+      },
+      fetchReading: async () => ({ ok: true, status: 200, data: detail({ status: "interpreting" }) }),
+      sleep: async () => {},
+      now: () => 0,
+      isActive: () => true,
+    };
+    return d;
+  }
+
+  it("opening a FAILED reading sends no interpret request", async () => {
+    for (const failure_count of [0, 1, 2, 3]) {
+      const d = runnerDeps();
+      const runner = createInterpretRunner(detail({ status: "failed", failure_count }), d);
+      expect(await runner.autoStart()).toBeNull();
+      expect(d.keys).toEqual([]);
+    }
+  });
+
+  it("clicking 'Thử lại' on a FAILED reading sends exactly one request, keyed on the next attempt", async () => {
+    const d = runnerDeps();
+    const runner = createInterpretRunner(detail({ status: "failed", failure_count: 1 }), d);
+    await runner.autoStart();
+    expect(d.keys).toEqual([]);
+    expect(await runner.retry()).toMatchObject({ kind: "failed", code: "AI_TIMEOUT", canRetry: true });
+    expect(d.keys).toEqual([interpretKey(READING_ID, 2)]);
+  });
+
+  it("ignores a double click while the retry is in flight", async () => {
+    const d = runnerDeps();
+    d.hold = true;
+    const runner = createInterpretRunner(detail({ status: "failed", failure_count: 1 }), d);
+    const first = runner.retry();
+    expect(runner.isRunning()).toBe(true);
+    expect(await runner.retry()).toBeNull();
+    d.release();
+    await first;
+    expect(d.keys).toEqual([interpretKey(READING_ID, 2)]);
+    expect(runner.isRunning()).toBe(false);
+  });
+
+  it("auto-starts a PENDING reading exactly once (StrictMode double effect)", async () => {
+    const d = runnerDeps();
+    const runner = createInterpretRunner(detail({ status: "pending", failure_count: 0 }), d);
+    await Promise.all([runner.autoStart(), runner.autoStart()]);
+    expect(d.keys).toEqual([interpretKey(READING_ID, 1)]);
+  });
+
+  it("never calls interpret for a COMPLETED reading on open (BR12)", async () => {
+    const d = runnerDeps();
+    expect(await createInterpretRunner(completed, d).autoStart()).toBeNull();
+    expect(d.keys).toEqual([]);
   });
 });

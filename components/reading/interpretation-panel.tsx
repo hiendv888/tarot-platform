@@ -1,19 +1,19 @@
 // Implements: FR-UI-007, FR-UI-008, FR-UI-010, FR-UI-011, FR-HIST-008, FR-READ-012 — phần client của trang kết quả.
-// Reading COMPLETED (từ server) hiển thị luận giải đã lưu, không gọi interpret (BR12, R6). PENDING/INTERPRETING/
-// FAILED còn lượt: tự gọi interpret đúng một lần khi mở trang (ref chặn lần hai, kể cả StrictMode), 202 ⇒ poll.
-// Lá bài luôn hiện ngay — AI không bao giờ chặn lá. Lỗi ⇒ thông báo + "Thử lại" trên cùng reading (R7).
+// Reading COMPLETED (từ server) hiển thị luận giải đã lưu, không gọi interpret (BR12, R6). PENDING/INTERPRETING: tự
+// gọi interpret đúng một lần khi mở trang (runner chặn lần hai, kể cả StrictMode), 202 ⇒ poll. FAILED: mở trang chỉ
+// hiện lỗi + "Thử lại" — không request nào tới khi người dùng bấm (R6). Lá bài luôn hiện ngay — AI không bao giờ chặn
+// lá. Lỗi ⇒ thông báo + "Thử lại" trên cùng reading (R7).
 // 422 CRISIS_DETECTED / BLOCKED_SAFETY ⇒ chỉ màn hình hỗ trợ, không lá bài (R4). Ô hỏi tiếp chỉ hiện khi đã có luận giải.
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getReading, interpretReading, type ChatMessage, type ReadingDetail } from "@/components/reading/api-client";
 import { FollowUpChat } from "@/components/reading/follow-up-chat";
 import {
+  createInterpretRunner,
   initialInterpretView,
   interpretFailureCopy,
-  interpretKey,
-  runInterpretation,
-  shouldAutoInterpret,
+  type InterpretRunner,
   type InterpretView,
 } from "@/components/reading/interpretation-state";
 import { ReadingView, type AnalysisDisplay } from "@/components/reading/reading-view";
@@ -40,48 +40,34 @@ function toAnalysis(view: InterpretView): AnalysisDisplay {
 export function InterpretationPanel({ reading, initialMessages = null }: InterpretationPanelProps) {
   const [view, setView] = useState<InterpretView>(() => initialInterpretView(reading));
   const aliveRef = useRef(false);
-  const lockRef = useRef(false);
-  const autoStartedRef = useRef(false);
-  // Lần thử tiếp theo = số lần thất bại server đã ghi + 1: tải lại trang ở cùng lần thử dùng lại đúng khoá.
-  const attemptRef = useRef(reading.failure_count);
-  const readingId = reading.id;
-  const autoStart = shouldAutoInterpret(reading);
-
-  const run = useCallback(async () => {
-    if (lockRef.current) return;
-    lockRef.current = true;
-    attemptRef.current += 1;
-    try {
-      const next = await runInterpretation(interpretKey(readingId, attemptRef.current), {
-        interpret: (key) => interpretReading(readingId, key),
-        fetchReading: () => getReading(readingId),
-        sleep,
-        now: () => Date.now(),
-        isActive: () => aliveRef.current,
-      });
-      if (next && aliveRef.current) setView(next);
-    } finally {
-      lockRef.current = false;
-    }
-  }, [readingId]);
+  // Một runner cho mỗi lần mount (owned-reading gắn `key = reading.id`): giữ khoá chạy và số lần thử.
+  const runnerRef = useRef<InterpretRunner | null>(null);
 
   useEffect(() => {
     aliveRef.current = true;
+    runnerRef.current ??= createInterpretRunner(reading, {
+      interpret: (key) => interpretReading(reading.id, key),
+      fetchReading: () => getReading(reading.id),
+      sleep,
+      now: () => Date.now(),
+      isActive: () => aliveRef.current,
+    });
+    // Chỉ PENDING/INTERPRETING mới gọi, và chỉ lần đầu (effect chạy lại ⇒ `null`); FAILED chờ người dùng bấm.
+    void runnerRef.current.autoStart().then((next) => {
+      if (next && aliveRef.current) setView(next);
+    });
     return () => {
       aliveRef.current = false;
     };
-  }, []);
-
-  useEffect(() => {
-    if (autoStartedRef.current || !autoStart) return;
-    autoStartedRef.current = true;
-    void run();
-  }, [autoStart, run]);
+  }, [reading]);
 
   function retry() {
-    if (lockRef.current) return;
+    const runner = runnerRef.current;
+    if (!runner || runner.isRunning()) return;
     setView({ kind: "loading" });
-    void run();
+    void runner.retry().then((next) => {
+      if (next && aliveRef.current) setView(next);
+    });
   }
 
   if (view.kind === "crisis") return <SupportScreen resources={view.resources} />;
