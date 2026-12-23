@@ -46,7 +46,7 @@ export function BreathingGuide() {
           {t[phase]} <span className="tabular-nums text-crystal">{secondsLeft}</span>
         </p>
       </div>
-      <p className="max-w-xs text-sm text-text-muted">{t.instructions}</p>
+      <p className="max-w-xs text-sm text-text-muted">{t.rhythm}</p>
     </div>
   );
 }

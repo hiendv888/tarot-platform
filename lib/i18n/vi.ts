@@ -70,7 +70,7 @@ export const vi = {
       skip: "Bỏ qua",
     },
     breathing: {
-      instructions: "Hít vào 4 giây, giữ 4 giây, thở ra 6 giây. Trong lúc thở, hãy nghĩ về điều bạn muốn hỏi.",
+      rhythm: "Hít vào 4 giây, giữ 4 giây, thở ra 6 giây. Trong lúc thở, hãy nghĩ về điều bạn muốn hỏi.",
       inhale: "Hít vào",
       hold: "Giữ hơi",
       exhale: "Thở ra",
