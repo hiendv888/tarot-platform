@@ -1,4 +1,5 @@
-// Implements: FR-UI-005, FR-UI-011, FR-DRAW-003, FR-DRAW-004 — client gọi API reading từ trình duyệt.
+// Implements: FR-UI-005, FR-UI-011, FR-DRAW-003, FR-DRAW-004, FR-DRAW-008, FR-UI-007, FR-UI-008, FR-UI-010,
+// FR-HIST-007, FR-HIST-008, FR-HIST-009, FR-SEC-005 — client gọi API reading từ trình duyệt.
 // R1: chỉ gửi {question, topic, spread_type}; lá bài luôn lấy từ response của server. Mọi response được parse
 // có kiểu; 201 sai hình dạng ⇒ INVALID_RESPONSE (fail closed, không hiển thị lá đoán mò — R7).
 // Lỗi được trả thành union có kiểu, hàm không bao giờ ném. Không log nội dung câu hỏi/kết quả (R5).
@@ -133,7 +134,8 @@ export async function apiRequest<T>(
     });
     const json = parseJson(await response.text());
     if (response.ok) {
-      const data = json === undefined ? null : parseOk(json);
+      // Body rỗng (vd. 204) vẫn đi qua parser: chỉ parser của endpoint 204 chấp nhận `undefined`.
+      const data = parseOk(json);
       return data === null ? clientFailure("INVALID_RESPONSE", response.status) : { ok: true, status: response.status, data };
     }
     return errorFromResponse(response, json);
@@ -176,7 +178,8 @@ export function parseRetryAfter(value: string | null, nowMs: number): number | n
 function errorFromResponse(response: Response, json: unknown): ApiFailure {
   const envelope = isRecord(json) && isRecord(json.error) ? json.error : null;
   const serverCode = typeof envelope?.code === "string" && envelope.code.length > 0 ? envelope.code : null;
-  const code = response.status === 429 ? "RATE_LIMITED" : (serverCode ?? "HTTP_ERROR");
+  // 429 giữ mã của server khi có (vd. AI_QUOTA_EXCEEDED khác RATE_LIMITED); không có envelope ⇒ RATE_LIMITED.
+  const code = serverCode ?? (response.status === 429 ? "RATE_LIMITED" : "HTTP_ERROR");
   const message = typeof envelope?.message === "string" ? envelope.message.slice(0, MESSAGE_MAX_LENGTH) : "";
   return {
     ok: false,
@@ -277,4 +280,281 @@ function isNonEmptyString(value: unknown): value is string {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+// --- Trang kết quả (FR-UI-007, FR-UI-008, FR-HIST-008): đọc reading và gọi luận giải. ---
+
+/**
+ * Server có thể thử lại provider tới 3 lần, mỗi lần ≤ `OPENAI_TIMEOUT_MS` (30 s) — chờ đủ lâu để không bỏ dở
+ * một lời gọi sắp thành công. Hết giờ ⇒ TIMEOUT, người dùng "Thử lại" (server trả 202 nếu vẫn đang chạy).
+ */
+export const INTERPRET_TIMEOUT_MS = 100_000;
+
+export const READING_STATUSES = ["pending", "interpreting", "completed", "failed", "blocked_safety"] as const;
+export type ReadingStatus = (typeof READING_STATUSES)[number];
+
+export type CardAnalysis = { card_name: string; position: string; orientation: Orientation; interpretation: string };
+
+/** Output luận giải đã lưu (khớp `InterpretationSchema` ở server). Mọi trường chỉ được render dạng text (R11). */
+export type Interpretation = {
+  summary: string;
+  cards_analysis: CardAnalysis[];
+  overall_interpretation: string;
+  positive_aspects: string[];
+  challenges: string[];
+  advice: string;
+  reflection_questions: string[];
+  /** Có thể rỗng — UI luôn hiển thị disclaimer cố định độc lập với trường này (FR-READ-012). */
+  disclaimer: string;
+};
+
+/** ReadingDto phẳng của `GET /api/v1/readings/{id}` (và `POST /readings/daily`). */
+export type ReadingDetail = Omit<CreatedReading, "status"> & {
+  status: ReadingStatus;
+  /** Khác `null` khi và chỉ khi `status = "completed"`. */
+  interpretation: Interpretation | null;
+};
+
+export type InterpretOutcome = { kind: "completed"; interpretation: Interpretation } | { kind: "interpreting" };
+
+export function readingPath(id: string): string {
+  return `${READINGS_ENDPOINT}/${encodeURIComponent(id)}`;
+}
+
+/** Reading của chính user (server lọc theo session; reading của người khác là 404 — R9). */
+export async function getReading(id: string, options: ApiClientOptions = {}): Promise<ApiResult<ReadingDetail>> {
+  return apiRequest(readingPath(id), { method: "GET" }, parseReadingDetail, options);
+}
+
+/**
+ * Yêu cầu luận giải. Chỉ gửi `idempotency_key` — lá bài luôn là lá server đã rút (R1).
+ * 200 ⇒ interpretation (mới hoặc đã lưu); 202 ⇒ đang luận giải ở request khác, caller poll `getReading`.
+ */
+export async function interpretReading(
+  id: string,
+  idempotencyKey: string,
+  options: ApiClientOptions = {},
+): Promise<ApiResult<InterpretOutcome>> {
+  return apiRequest(
+    `${readingPath(id)}/interpret`,
+    { method: "POST", body: { idempotency_key: idempotencyKey } },
+    (json) => parseInterpretOutcome(json, id),
+    { timeoutMs: INTERPRET_TIMEOUT_MS, ...options },
+  );
+}
+
+/** `null` khi body không đúng hình dạng (fail closed — không hiển thị nội dung dở dang, R7). */
+export function parseInterpretation(json: unknown): Interpretation | null {
+  if (!isRecord(json)) return null;
+  const { summary, overall_interpretation, advice, disclaimer } = json;
+  if (!isNonEmptyString(summary) || !isNonEmptyString(overall_interpretation) || !isNonEmptyString(advice)) return null;
+  const positive = stringArray(json.positive_aspects);
+  const challenges = stringArray(json.challenges);
+  const reflection = stringArray(json.reflection_questions);
+  if (!positive || !challenges || !reflection || !Array.isArray(json.cards_analysis)) return null;
+  const analyses = json.cards_analysis.map(parseCardAnalysis);
+  if (!analyses.every((a): a is CardAnalysis => a !== null)) return null;
+  return {
+    summary,
+    cards_analysis: analyses,
+    overall_interpretation,
+    positive_aspects: positive,
+    challenges,
+    advice,
+    reflection_questions: reflection,
+    disclaimer: typeof disclaimer === "string" ? disclaimer : "",
+  };
+}
+
+export function parseReadingDetail(json: unknown): ReadingDetail | null {
+  const base = parseCreatedReading(json);
+  if (!base || !isRecord(json)) return null;
+  const status = READING_STATUSES.find((s) => s === json.status);
+  if (!status) return null;
+  if (status !== "completed") return { ...base, status, interpretation: null };
+  const interpretation = parseInterpretation(json.interpretation);
+  return interpretation ? { ...base, status, interpretation } : null;
+}
+
+function parseInterpretOutcome(json: unknown, id: string): InterpretOutcome | null {
+  if (!isRecord(json)) return null;
+  if (json.reading_id !== undefined && json.reading_id !== id) return null;
+  if (json.status === "interpreting") return { kind: "interpreting" };
+  if (json.status !== "completed") return null;
+  const interpretation = parseInterpretation(json.interpretation);
+  return interpretation ? { kind: "completed", interpretation } : null;
+}
+
+// --- Lịch sử (FR-HIST-007, FR-HIST-009) và xoá toàn bộ dữ liệu (FR-SEC-005). ---
+
+export const HISTORY_PAGE_SIZE = 20;
+export type ListOrder = "desc" | "asc";
+export type HistoryQuery = { topic: Topic | null; order: ListOrder; cursor: string | null };
+
+export type ReadingListCard = Pick<
+  ReadingCard,
+  "card_id" | "slug" | "name_en" | "name_vi" | "position" | "position_label" | "orientation" | "thumb" | "display_order"
+>;
+/** Mục lịch sử: không có ý nghĩa lá, không có interpretation; `question` đã bị server cắt ≤ 120 ký tự. */
+export type ReadingListItem = Omit<ReadingDetail, "cards" | "interpretation" | "failure_count"> & { cards: ReadingListCard[] };
+export type ReadingListPage = { readings: ReadingListItem[]; next_cursor: string | null };
+
+/** Query của `GET /api/v1/readings`: chỉ giới hạn, thứ tự, chủ đề, cursor — không bao giờ có câu hỏi (R5). */
+export function historyQueryString({ topic, order, cursor }: HistoryQuery): string {
+  const query = new URLSearchParams({ limit: String(HISTORY_PAGE_SIZE), order });
+  if (topic) query.set("topic", topic);
+  if (cursor) query.set("cursor", cursor);
+  return query.toString();
+}
+
+/** Lịch sử của trình duyệt hiện tại (server lọc theo session; không có session ⇒ trang rỗng). */
+export async function listReadings(query: HistoryQuery, options: ApiClientOptions = {}): Promise<ApiResult<ReadingListPage>> {
+  return apiRequest(`${READINGS_ENDPOINT}?${historyQueryString(query)}`, { method: "GET" }, parseReadingListPage, options);
+}
+
+/** Xoá cứng một reading (204). 404 ⇒ đã không còn — UI bỏ khỏi danh sách. */
+export async function deleteReading(id: string, options: ApiClientOptions = {}): Promise<ApiResult<true>> {
+  return apiRequest(readingPath(id), { method: "DELETE" }, acceptNoContent, options);
+}
+
+export const USERS_ME_ENDPOINT = "/api/v1/users/me";
+
+/** Xoá cứng toàn bộ dữ liệu của trình duyệt này; server xoá luôn cookie session (204). */
+export async function deleteMyData(options: ApiClientOptions = {}): Promise<ApiResult<true>> {
+  return apiRequest(USERS_ME_ENDPOINT, { method: "DELETE" }, acceptNoContent, options);
+}
+
+export function parseReadingListPage(json: unknown): ReadingListPage | null {
+  if (!isRecord(json) || !Array.isArray(json.readings)) return null;
+  const cursor = json.next_cursor;
+  if (cursor !== null && cursor !== undefined && typeof cursor !== "string") return null;
+  const readings = json.readings.map(parseReadingListItem);
+  if (!readings.every((r): r is ReadingListItem => r !== null)) return null;
+  return { readings, next_cursor: typeof cursor === "string" && cursor.length > 0 ? cursor : null };
+}
+
+function parseReadingListItem(raw: unknown): ReadingListItem | null {
+  if (!isRecord(raw)) return null;
+  const { id, spread_type } = raw;
+  if (typeof id !== "string" || !READING_ID.test(id)) return null;
+  if (typeof spread_type !== "string" || !isSpreadType(spread_type)) return null;
+  const status = READING_STATUSES.find((s) => s === raw.status);
+  if (!status || !Array.isArray(raw.cards)) return null;
+  const cards = raw.cards.map(parseReadingListCard);
+  if (!cards.every((c): c is ReadingListCard => c !== null)) return null;
+  return {
+    id,
+    status,
+    topic: isTopic(raw.topic) ? raw.topic : null,
+    spread_type,
+    question: typeof raw.question === "string" ? raw.question : "",
+    is_daily: raw.is_daily === true,
+    created_at: typeof raw.created_at === "string" ? raw.created_at : "",
+    cards: [...cards].sort((a, b) => a.display_order - b.display_order),
+  };
+}
+
+function parseReadingListCard(raw: unknown): ReadingListCard | null {
+  if (!isRecord(raw)) return null;
+  const { card_id, slug, name_en, name_vi, position, orientation, thumb, display_order } = raw;
+  if (!isNonEmptyString(card_id) || !isNonEmptyString(slug) || !isNonEmptyString(name_en) || !isNonEmptyString(position)) {
+    return null;
+  }
+  if (orientation !== "upright" && orientation !== "reversed") return null;
+  if (typeof thumb !== "string" || !CARD_IMAGE_PATH.test(thumb)) return null;
+  if (typeof display_order !== "number" || !Number.isInteger(display_order) || display_order < 0) return null;
+  return {
+    card_id,
+    slug,
+    name_en,
+    name_vi: isNonEmptyString(name_vi) ? name_vi : name_en,
+    position,
+    position_label: isNonEmptyString(raw.position_label) ? raw.position_label : "",
+    orientation,
+    thumb,
+    display_order,
+  };
+}
+
+// --- Lá bài hôm nay (FR-DRAW-008). ---
+
+export const DAILY_ENDPOINT = `${READINGS_ENDPOINT}/daily`;
+
+/**
+ * Rút (hoặc lấy lại) lá bài hôm nay. Không gửi tham số nào: câu hỏi, chủ đề, spread và ngày (giờ VN) do server cố
+ * định (R1). 201 = vừa rút, 200 = reading đã có trong ngày — cùng hình dạng ReadingDto phẳng.
+ */
+export async function createDailyReading(options: ApiClientOptions = {}): Promise<ApiResult<ReadingDetail>> {
+  return apiRequest(
+    DAILY_ENDPOINT,
+    { method: "POST", body: {} },
+    (json) => {
+      const reading = parseReadingDetail(json);
+      return reading && reading.is_daily ? reading : null;
+    },
+    options,
+  );
+}
+
+// --- Hỏi tiếp (FR-UI-010, FR-HIST-008). ---
+
+/** Như interpret: server có thể thử provider tới 3 lần. Hết giờ ⇒ "Gửi lại" cùng khoá (server trả kết quả đã lưu). */
+export const FOLLOW_UP_TIMEOUT_MS = 100_000;
+
+export type ChatMessage = { id: string; role: "user" | "assistant"; content: string; created_at: string };
+export type FollowUpOutcome = { kind: "answered"; message: ChatMessage } | { kind: "processing" };
+export type FollowUpBody = { question: string; idempotency_key: string };
+
+/** Hội thoại của reading, cũ trước. Hai message đầu là câu hỏi gốc + tóm tắt luận giải. */
+export async function getMessages(id: string, options: ApiClientOptions = {}): Promise<ApiResult<ChatMessage[]>> {
+  return apiRequest(`${readingPath(id)}/messages`, { method: "GET" }, parseMessages, options);
+}
+
+/**
+ * Gửi câu hỏi tiếp. Body dựng tường minh từ hai trường; cùng `idempotency_key` gửi lại ⇒ server trả câu trả lời đã lưu
+ * (FR-READ-015). 200 ⇒ câu trả lời; 202 ⇒ request trước cùng khoá đang xử lý, caller gửi lại sau ít giây.
+ */
+export async function askFollowUp(
+  id: string,
+  body: FollowUpBody,
+  options: ApiClientOptions = {},
+): Promise<ApiResult<FollowUpOutcome>> {
+  const payload = { question: body.question, idempotency_key: body.idempotency_key };
+  return apiRequest(`${readingPath(id)}/follow-up`, { method: "POST", body: payload }, parseFollowUpOutcome, {
+    timeoutMs: FOLLOW_UP_TIMEOUT_MS,
+    ...options,
+  });
+}
+
+export function parseMessages(json: unknown): ChatMessage[] | null {
+  if (!isRecord(json) || !Array.isArray(json.messages)) return null;
+  const messages = json.messages.map(parseChatMessage);
+  return messages.every((m): m is ChatMessage => m !== null) ? messages : null;
+}
+
+function parseChatMessage(raw: unknown): ChatMessage | null {
+  if (!isRecord(raw)) return null;
+  const { id, role, content, created_at } = raw;
+  if (!isNonEmptyString(id) || (role !== "user" && role !== "assistant") || typeof content !== "string") return null;
+  return { id, role, content, created_at: typeof created_at === "string" ? created_at : "" };
+}
+
+function parseFollowUpOutcome(json: unknown): FollowUpOutcome | null {
+  if (!isRecord(json)) return null;
+  if (json.status === "processing") return { kind: "processing" };
+  const message = parseChatMessage(json.message);
+  return message && message.role === "assistant" && message.content.trim() !== "" ? { kind: "answered", message } : null;
+}
+
+/** 204 No Content: body rỗng là đúng hình dạng. */
+function acceptNoContent(json: unknown): true | null {
+  return json === undefined ? true : null;
+}
+
+function parseCardAnalysis(raw: unknown): CardAnalysis | null {
+  if (!isRecord(raw)) return null;
+  const { card_name, position, orientation, interpretation } = raw;
+  if (!isNonEmptyString(card_name) || typeof position !== "string" || !isNonEmptyString(interpretation)) return null;
+  if (orientation !== "upright" && orientation !== "reversed") return null;
+  return { card_name, position, orientation, interpretation };
 }
