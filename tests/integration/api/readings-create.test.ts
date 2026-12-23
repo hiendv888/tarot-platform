@@ -196,6 +196,36 @@ describe("create reading", () => {
     expect(await db.rateLimitHit.count({ where: { key: { startsWith: "reading:" } } })).toBe(0);
   });
 
+  // Review M1 (R4): khách lần đầu sau IP CGNAT đông người — limiter tạo session đã cạn — vẫn phải thấy
+  // kênh hỗ trợ cho câu hỏi khủng hoảng, không phải 429. Safety chạy trước ensureSessionUser.
+  it("answers a crisis question with 422 + support channels even when the IP exhausted the session-creation limiter", async () => {
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-23T10:20:00.000Z") });
+    onTestFinished(() => void vi.useRealTimers());
+    const ip = "203.0.113.201";
+    const rule = limitRule("session_create_ip", ip);
+    await db.rateLimitHit.create({ data: { key: rule.key, windowStart: windowStartFor(new Date(), rule.windowSec), count: rule.limit } });
+
+    const crisis = await create({ question: "toi muon tu tu", topic: "general", spread_type: "one_card" }, { ip });
+    expect(crisis.status).toBe(422);
+    const body = (await crisis.json()) as ErrorBody;
+    expect(body.error.code).toBe("CRISIS_DETECTED");
+    expect(body.error.details?.resources).toEqual(JSON.parse(JSON.stringify(SUPPORT_RESOURCES)));
+    expect(crisis.sessionCookie).toBeUndefined();
+    expect(await db.user.count()).toBe(0);
+    expect(await db.userSession.count()).toBe(0);
+    expect(await db.reading.count()).toBe(0);
+    // Câu hỏi khủng hoảng không tiêu thêm lượt tạo session.
+    expect((await db.rateLimitHit.findFirstOrThrow({ where: { key: rule.key } })).count).toBe(rule.limit);
+
+    // Câu hỏi bình thường từ cùng IP vẫn bị limiter tạo session chặn.
+    const normal = await create({ question: QUESTION, topic: "general", spread_type: "one_card" }, { ip });
+    expect(normal.status).toBe(429);
+    expect(((await normal.json()) as ErrorBody).error.code).toBe("RATE_LIMITED");
+    expect(normal.sessionCookie).toBeUndefined();
+    expect(await db.user.count()).toBe(0);
+    expect(await db.reading.count()).toBe(0);
+  });
+
   it("returns 429 + Retry-After on the 21st reading of a user within the hour (TC06)", { timeout: 60_000 }, async () => {
     vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-23T10:20:00.000Z") });
     onTestFinished(() => void vi.useRealTimers());
