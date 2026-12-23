@@ -57,7 +57,7 @@ Thứ tự build theo topological của cột `Depends` (task), không theo số
 | T-005 | DONE | E2 | P0 | Crawler Python: fetch Waite (Gutenberg), normalize 78 lá, validate, export JSON | — | FR-DECK-001, FR-DECK-002, FR-DECK-004, FR-DECK-005 |
 | T-006 | DONE | E2 | P0 | Crawler ảnh: Wikimedia Commons RWS → WebP + thumbnail, license | T-005 | FR-DECK-003 |
 | T-007 | DONE | E2 | P1 | Lớp tiếng Việt: tên lá, keywords, ý nghĩa (bản dịch nháp chờ duyệt) | T-005 | FR-DECK-006 |
-| T-008 | PENDING | E2 | P0 | Module tarot: catalog load + validate, search, seed DB, API /tarot/cards | T-003, T-005, T-007 | FR-DECK-007, FR-DECK-008, FR-DECK-012 |
+| T-008 | DONE | E2 | P0 | Module tarot: catalog load + validate, search, seed DB, API /tarot/cards | T-003, T-005, T-007 | FR-DECK-007, FR-DECK-008, FR-DECK-012 |
 | T-009 | DONE | E3 | P0 | Session ẩn danh: token CSPRNG, HMAC, cookie, /session, /users/me | T-002, T-003, T-010 | FR-USER-001, FR-USER-002, FR-USER-003, FR-USER-004, FR-USER-005, FR-USER-006, FR-USER-008 |
 | T-010 | DONE | E3 | P0 | Rate limiter cửa sổ cố định trên PostgreSQL | T-003 | FR-SEC-001 |
 | T-011 | DONE | E3 | P0 | Preferences + xoá toàn bộ dữ liệu của tôi | T-009 | FR-USER-007, FR-SEC-005 |
