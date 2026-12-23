@@ -102,7 +102,7 @@ Thực thể: `users` 1–n `user_sessions`; `users` 1–n `readings`; `readings
 
 | Hệ thống | Mục đích | Contract/tài liệu | Sandbox/credential |
 |---|---|---|---|
-| OpenAI API | Luận giải + follow-up | Responses API `POST /v1/responses`, `text.format: json_schema` | `OPENAI_API_KEY` có ở Production (2026-12-23), chưa có ở Preview/Development → fail closed; `OPENAI_MODEL_READING=gpt-6.2-sol` (luận giải đầu), `OPENAI_MODEL_FOLLOWUP=gpt-6-luna` (follow-up), `OPENAI_MODEL=gpt-6-luna` fallback — cả 3 môi trường (INPUT 2026-12-23) |
+| OpenAI API | Luận giải + follow-up | Responses API `POST /v1/responses`, `text.format: json_schema` | `OPENAI_API_KEY` có ở Production + Preview (dùng chung key, 2026-12-23), không có ở Development; `AI_PROVIDER`: Production/Preview `openai`, Development `fake`, CI `fake` (golden/e2e không gọi OpenAI); `OPENAI_MODEL_READING=gpt-6.2-sol` (luận giải đầu), `OPENAI_MODEL_FOLLOWUP=gpt-6-luna` (follow-up), `OPENAI_MODEL=gpt-6-luna` fallback — cả 3 môi trường (INPUT 2026-12-23) |
 | Supabase PostgreSQL | DB Preview/Production | Postgres connection string pooled (pgBouncer, 6543) + direct (5432) | Do session hạ tầng cấp qua Vercel Marketplace; `DATABASE_URL` (pooled), `DIRECT_URL` (direct) |
 | Vercel | Hosting, env, Git deploy | `vercel.json`, Git integration | Project `hiendv888s-projects/tarot-platform`, đã nối GitHub |
 | GitHub Actions | CI | `.github/workflows/ci.yml`, actions pin SHA | — |
@@ -115,5 +115,5 @@ Thực thể: `users` 1–n `user_sessions`; `users` 1–n `readings`; `readings
 |---|---|---|
 | Local | http://localhost:3000 | Docker Postgres `localhost:54329`; `AI_PROVIDER=fake` mặc định khi không có key |
 | CI | — | Postgres service container; `AI_PROVIDER=fake` |
-| Preview | `*.vercel.app` theo branch | DB Supabase preview riêng; `APP_URL` lấy từ `VERCEL_BRANCH_URL`/`VERCEL_URL` |
-| Production | https://tarot-platform-blush.vercel.app | Region `sin1`; DB Supabase production; push `main` = deploy |
+| Preview | `*.vercel.app` theo branch | DB Supabase preview riêng (dùng chung mọi branch); gọi OpenAI thật; `/admin` 404 (không có `ADMIN_*`); `APP_URL` lấy từ `VERCEL_BRANCH_URL`/`VERCEL_URL` |
+| Production | https://tarot-platform-blush.vercel.app | Region `sin1`; DB Supabase production; push `main` = deploy; `/admin` bật (`ADMIN_USERNAME`/`ADMIN_PASSWORD`) |
