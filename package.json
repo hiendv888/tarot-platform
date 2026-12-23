@@ -24,7 +24,8 @@
     "scan:bundle": "node scripts/scan-bundle.mjs .next/static",
     "db:seed": "tsx prisma/seed.ts",
     "vercel-build": "bash scripts/vercel-build.sh",
-    "smoke": "tsx scripts/smoke.ts"
+    "smoke": "tsx scripts/smoke.ts",
+    "db:backup": "bash scripts/db-backup.sh"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",

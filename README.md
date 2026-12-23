@@ -2,8 +2,10 @@
 
 Website tarot: đặt câu hỏi → chọn trải bài → rút bài → diễn giải → lưu lịch sử.
 
-**Trạng thái:** framework Spec-Driven Development đã dựng sẵn; đã có tài liệu yêu cầu đầu tiên trong `docs/`,
-chưa chạy `/specify`, chưa có code.
+Website tarot tiếng Việt, miễn phí, không đăng nhập: chuẩn bị năng lượng → đặt câu hỏi → server rút bài
+(CSPRNG) → AI (OpenAI) luận giải có cấu trúc → hỏi tiếp → lịch sử theo trình duyệt. Stack: Next.js 16.5 +
+Tailwind 4, Prisma 7 + Supabase PostgreSQL, OpenAI Responses API, Vercel (sin1). Spec: `specs/`, backlog:
+`tasks/BACKLOG.md`.
 
 ## Bắt đầu
 
@@ -23,3 +25,46 @@ tasks/     BACKLOG.md, task file T-NNN, báo cáo chất lượng
 .claude/   skills, hooks, agents, workflows — xem .claude/README.md
 CLAUDE.md  định hướng cho Claude: nguyên tắc, convention, vòng đời
 ```
+
+## Chạy local
+
+```bash
+npm ci                       # kèm prisma generate
+cp .env.example .env.local   # điền ANONYMOUS_SESSION_SECRET (openssl rand -hex 32)
+npm run db:up                # PostgreSQL Docker cổng 54329 (+ DB tarot_test, tarot_e2e)
+DIRECT_URL=postgresql://tarot:tarot@localhost:54329/tarot npm run db:setup   # migrate + seed 78 lá
+npm run dev                  # http://localhost:3000, AI_PROVIDER=fake khi không có key
+```
+
+Lệnh chuẩn (build, test, golden, e2e, …): `specs/TECHNICAL.md §Lệnh chuẩn`. Crawler dữ liệu lá bài:
+`npm run crawler:setup && crawler/.venv/bin/python crawler/main.py --mode all` (chỉ chạy local, không chạy
+trên Vercel).
+
+## Deploy
+
+| Môi trường | Kích hoạt | DB | AI |
+|---|---|---|---|
+| Preview | push branch bất kỳ ≠ `main` | Supabase `tarot-platform-preview` (chung mọi branch) | OpenAI thật |
+| Production | merge/push `main` | Supabase `tarot-platform-prod` | OpenAI thật |
+
+- Quy trình: branch → PR vào `main` (CI: lint, typecheck, unit, integration, golden, build, e2e) → Preview
+  để review → merge `main` = deploy Production.
+- Build trên Vercel chạy `npm run vercel-build`: `prisma migrate deploy` (không reset/`db push`) + seed deck
+  idempotent vào DB của môi trường đó, rồi `next build`. Lỗi migrate/seed làm build fail. Migration viết
+  theo kiểu expand/contract vì migrate chạy trước khi bản mới nhận traffic.
+- Biến môi trường (đặt trên Vercel, không commit): DB do Supabase integration quản lý (`POSTGRES_PRISMA_URL`
+  runtime, `POSTGRES_URL_NON_POOLING` migration) + `DATABASE_CA_CERT`; `ANONYMOUS_SESSION_SECRET`;
+  `AI_PROVIDER`, `OPENAI_API_KEY`, `OPENAI_MODEL_READING`, `OPENAI_MODEL_FOLLOWUP`, `OPENAI_MODEL`;
+  `AI_PRICING_JSON`; `ADMIN_USERNAME`/`ADMIN_PASSWORD` (chỉ Production). Danh sách đầy đủ: `.env.example`.
+
+## Vận hành
+
+- Smoke sau deploy: `npm run smoke -- https://<domain>` (trang public, health, tạo/xem/xoá reading; không gọi AI).
+  Preview có deployment protection: dùng `vercel curl <path> --deployment <url>`.
+- Health: `GET /api/health` → `{status, db, deck, ai}`. Supabase Free tự pause sau ~7 ngày không truy cập —
+  đặt uptime check gọi `/api/health` mỗi ngày.
+- Chi phí AI: `/admin` (Basic auth) — token, latency p95, tỉ lệ lỗi, chi phí ước tính theo `AI_PRICING_JSON`.
+- Backup: `DIRECT_URL=... npm run db:backup` (pg_dump custom format vào `backups/`, đã gitignore); khôi phục thử
+  bằng `pg_restore` vào DB Docker local.
+- Lighthouse (NFR-PERF-001): `npx lighthouse https://<domain> --preset=perf --form-factor=mobile`.
+

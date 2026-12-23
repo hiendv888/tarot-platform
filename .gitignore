@@ -28,3 +28,4 @@ playwright-report/
 test-results/
 blob-report/
 .claude/worktrees/
+backups/
