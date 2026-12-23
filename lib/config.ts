@@ -48,6 +48,7 @@ const envSchema = z.object({
   POSTGRES_PRISMA_URL: optionalString,
   DIRECT_URL: optionalString,
   POSTGRES_URL_NON_POOLING: optionalString,
+  DATABASE_CA_CERT: optionalString,
   ANONYMOUS_SESSION_SECRET: z.string().min(32),
   APP_URL: optionalString,
   AI_PROVIDER: z.enum(["openai", "fake"]).optional(),
@@ -71,6 +72,7 @@ export type AppConfig = {
   isProduction: boolean;
   databaseUrl: string;
   directUrl: string;
+  databaseCaCert: string | undefined;
   sessionSecret: string;
   appUrl: string | undefined;
   aiProvider: "openai" | "fake";
@@ -106,6 +108,7 @@ export function loadConfig(env: Env = process.env): AppConfig {
     isProduction: nodeEnv === "production",
     databaseUrl,
     directUrl: e.DIRECT_URL ?? e.POSTGRES_URL_NON_POOLING ?? databaseUrl,
+    databaseCaCert: e.DATABASE_CA_CERT,
     sessionSecret: e.ANONYMOUS_SESSION_SECRET,
     appUrl: e.APP_URL,
     aiProvider: e.AI_PROVIDER ?? (nodeEnv === "test" ? "fake" : "openai"),
