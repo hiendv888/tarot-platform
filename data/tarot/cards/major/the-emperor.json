@@ -1,0 +1,46 @@
+{
+  "id": "major_04",
+  "slug": "the-emperor",
+  "name_en": "The Emperor",
+  "arcana": "major",
+  "suit": null,
+  "number": 4,
+  "keywords": {
+    "upright": [
+      "stability",
+      "power",
+      "protection",
+      "realization",
+      "great person",
+      "aid",
+      "reason",
+      "conviction"
+    ],
+    "reversed": [
+      "benevolence",
+      "compassion",
+      "credit",
+      "confusion to enemies",
+      "obstruction",
+      "immaturity"
+    ]
+  },
+  "meaning": {
+    "upright": "Stability, power, protection, realization; a great person; aid, reason, conviction; also authority and will.",
+    "reversed": "Benevolence, compassion, credit; also confusion to enemies, obstruction, immaturity."
+  },
+  "description": "He has a form of the Crux ansata for his scepter and a globe in his left hand. He is crowned monarch—commanding, stately, seated on a throne, the arms of which are fronted by rams' heads. He is executive and realization, the power of this world, here clothed with the highest of its natural attributes. He is occasionally represented as seated on a cubic stone, which, however, confuses some of the issues. He is the virile power, to which the Empress responds, and in this sense is he who seeks to remove the Veil of Isis; yet she remains virgo intacta.",
+  "image": "/tarot/cards/the-emperor.webp",
+  "thumb": "/tarot/cards/thumbs/the-emperor.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 4. The Emperor; description: Part II §2, FOUR. THE EMPEROR, ¶1"
+  },
+  "content_version": "2026.12.23-1"
+}

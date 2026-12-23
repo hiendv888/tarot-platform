@@ -1,0 +1,41 @@
+{
+  "id": "pentacles_01",
+  "slug": "ace-of-pentacles",
+  "name_en": "Ace of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 1,
+  "keywords": {
+    "upright": [
+      "perfect contentment",
+      "felicity",
+      "ecstasy",
+      "speedy intelligence",
+      "gold"
+    ],
+    "reversed": [
+      "evil side of wealth",
+      "bad intelligence",
+      "great riches",
+      "comfortable material conditions"
+    ]
+  },
+  "meaning": {
+    "upright": "Perfect contentment, felicity, ecstasy; also speedy intelligence; gold.",
+    "reversed": "The evil side of wealth, bad intelligence; also great riches. In any case it shows prosperity, comfortable material conditions, but whether these are of advantage to the possessor will depend on whether the card is reversed or not."
+  },
+  "description": "A hand—issuing, as usual, from a cloud—holds up a pentacle.",
+  "image": "/tarot/cards/ace-of-pentacles.webp",
+  "thumb": "/tarot/cards/thumbs/ace-of-pentacles.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, PENTACLES. ACE."
+  },
+  "content_version": "2026.12.23-1"
+}

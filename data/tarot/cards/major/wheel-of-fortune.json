@@ -1,0 +1,41 @@
+{
+  "id": "major_10",
+  "slug": "wheel-of-fortune",
+  "name_en": "Wheel of Fortune",
+  "arcana": "major",
+  "suit": null,
+  "number": 10,
+  "keywords": {
+    "upright": [
+      "destiny",
+      "fortune",
+      "success",
+      "elevation",
+      "luck",
+      "felicity"
+    ],
+    "reversed": [
+      "increase",
+      "abundance",
+      "superfluity"
+    ]
+  },
+  "meaning": {
+    "upright": "Destiny, fortune, success, elevation, luck, felicity.",
+    "reversed": "Increase, abundance, superfluity."
+  },
+  "description": "In this symbol I have again followed the reconstruction of Eliphas Lévi, who has furnished several variants. It is legitimate—as I have intimated—to use Egyptian symbolism when this serves our purpose, provided that no theory of origin is implied therein. I have, however, presented Typhon in his serpent form. The symbolism is, of course, not exclusively Egyptian, as the four Living Creatures of Ezekiel occupy the angles of the card, and the wheel itself follows other indications of Lévi in respect of Ezekiel's vision, as illustrative of the particular Tarot Key. With the French occultist, and in the design itself, the symbolic picture stands for the perpetual motion of a fluidic universe and for the flux of human life. The Sphinx is the equilibrium therein. The transliteration of Taro as Rota is inscribed on the wheel, counterchanged with the letters of the Divine Name—to show that Providence is implied through all. But this is the Divine intention within, and the similar intention without is exemplified by the four Living Creatures. Sometimes the sphinx is represented couchant on a pedestal above, which defrauds the symbolism by stultifying the essential idea of stability amidst movement.",
+  "image": "/tarot/cards/wheel-of-fortune.webp",
+  "thumb": "/tarot/cards/thumbs/wheel-of-fortune.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 10. Wheel of Fortune; description: Part II §2, TEN. WHEEL OF FORTUNE, ¶1"
+  },
+  "content_version": "2026.12.23-1"
+}

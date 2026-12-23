@@ -1,0 +1,40 @@
+{
+  "id": "major_17",
+  "slug": "the-star",
+  "name_en": "The Star",
+  "arcana": "major",
+  "suit": null,
+  "number": 17,
+  "keywords": {
+    "upright": [
+      "loss",
+      "theft",
+      "privation",
+      "abandonment",
+      "hope and bright prospects"
+    ],
+    "reversed": [
+      "arrogance",
+      "haughtiness",
+      "impotence"
+    ]
+  },
+  "meaning": {
+    "upright": "Loss, theft, privation, abandonment; another reading says—hope and bright prospects.",
+    "reversed": "Arrogance, haughtiness, impotence."
+  },
+  "description": "A great, radiant star of eight rays, surrounded by seven lesser stars—also of eight rays. The female figure in the foreground is entirely naked. Her left knee is on the land and her right foot upon the water. She pours Water of Life from two great ewers, irrigating sea and land. Behind her is rising ground and on the right a shrub or tree, whereon a bird alights. The figure expresses eternal youth and beauty. The star is l'étoile flamboyante, which appears in Masonic symbolism, but has been confused therein. That which the figure communicates to the living scene is the substance of the heavens and the elements. It has been said truly that the mottoes of this card are \"Waters of Life freely\" and \"Gifts of the Spirit.\"",
+  "image": "/tarot/cards/the-star.webp",
+  "thumb": "/tarot/cards/thumbs/the-star.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 17. The Star; description: Part II §2, SEVENTEEN. THE STAR, ¶1"
+  },
+  "content_version": "2026.12.23-1"
+}

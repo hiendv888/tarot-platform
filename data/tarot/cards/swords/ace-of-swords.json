@@ -1,0 +1,41 @@
+{
+  "id": "swords_01",
+  "slug": "ace-of-swords",
+  "name_en": "Ace of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "number": 1,
+  "keywords": {
+    "upright": [
+      "triumph",
+      "excessive degree in everything",
+      "conquest",
+      "triumph of force",
+      "great force"
+    ],
+    "reversed": [
+      "conception",
+      "childbirth",
+      "augmentation",
+      "multiplicity"
+    ]
+  },
+  "meaning": {
+    "upright": "Triumph, the excessive degree in everything, conquest, triumph of force. It is a card of great force, in love as well as in hatred. The crown may carry a much higher significance than comes usually within the sphere of fortune-telling.",
+    "reversed": "The same, but the results are disastrous; another account says—conception—childbirth, augmentation, multiplicity."
+  },
+  "description": "A hand issues from a cloud, grasping a sword, the point of which is encircled by a crown.",
+  "image": "/tarot/cards/ace-of-swords.webp",
+  "thumb": "/tarot/cards/thumbs/ace-of-swords.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, SWORDS. ACE."
+  },
+  "content_version": "2026.12.23-1"
+}

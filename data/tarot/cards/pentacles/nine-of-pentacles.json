@@ -1,0 +1,42 @@
+{
+  "id": "pentacles_09",
+  "slug": "nine-of-pentacles",
+  "name_en": "Nine of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 9,
+  "keywords": {
+    "upright": [
+      "prudence",
+      "safety",
+      "success",
+      "accomplishment",
+      "certitude",
+      "discernment"
+    ],
+    "reversed": [
+      "roguery",
+      "deception",
+      "voided project",
+      "bad faith"
+    ]
+  },
+  "meaning": {
+    "upright": "Prudence, safety, success, accomplishment, certitude, discernment.",
+    "reversed": "Roguery, deception, voided project, bad faith."
+  },
+  "description": "A woman, with a bird upon her wrist, stands amidst a great abundance of grape-vines in the garden of a manorial house. It is a wide domain, suggesting plenty in all things. Possibly it is her own possession and testifies to material well-being.",
+  "image": "/tarot/cards/nine-of-pentacles.webp",
+  "thumb": "/tarot/cards/thumbs/nine-of-pentacles.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, PENTACLES. NINE."
+  },
+  "content_version": "2026.12.23-1"
+}

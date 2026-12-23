@@ -1,0 +1,39 @@
+{
+  "id": "pentacles_04",
+  "slug": "four-of-pentacles",
+  "name_en": "Four of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 4,
+  "keywords": {
+    "upright": [
+      "surety of possessions",
+      "gift",
+      "legacy",
+      "inheritance"
+    ],
+    "reversed": [
+      "suspense",
+      "delay",
+      "opposition"
+    ]
+  },
+  "meaning": {
+    "upright": "The surety of possessions, cleaving to that which one has, gift, legacy, inheritance.",
+    "reversed": "Suspense, delay, opposition"
+  },
+  "description": "A crowned figure, having a pentacle over his crown, clasps another with hands and arms; two pentacles are under his feet. He holds to that which he has.",
+  "image": "/tarot/cards/four-of-pentacles.webp",
+  "thumb": "/tarot/cards/thumbs/four-of-pentacles.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, PENTACLES. FOUR."
+  },
+  "content_version": "2026.12.23-1"
+}

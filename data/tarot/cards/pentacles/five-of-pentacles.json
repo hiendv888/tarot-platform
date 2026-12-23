@@ -1,0 +1,45 @@
+{
+  "id": "pentacles_05",
+  "slug": "five-of-pentacles",
+  "name_en": "Five of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 5,
+  "keywords": {
+    "upright": [
+      "material trouble above all",
+      "destitution",
+      "love and lovers",
+      "wife",
+      "husband",
+      "friend",
+      "mistress",
+      "concordance"
+    ],
+    "reversed": [
+      "disorder",
+      "chaos",
+      "ruin",
+      "discord",
+      "profligacy"
+    ]
+  },
+  "meaning": {
+    "upright": "The card foretells material trouble above all, whether in the form illustrated—that is, destitution—or otherwise. For some cartomancists, it is a card of love and lovers—wife, husband, friend, mistress; also concordance, affinities. These alternatives cannot be harmonized.",
+    "reversed": "Disorder, chaos, ruin, discord, profligacy."
+  },
+  "description": "Two mendicants in a snowstorm pass a lighted casement.",
+  "image": "/tarot/cards/five-of-pentacles.webp",
+  "thumb": "/tarot/cards/thumbs/five-of-pentacles.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, PENTACLES. FIVE."
+  },
+  "content_version": "2026.12.23-1"
+}

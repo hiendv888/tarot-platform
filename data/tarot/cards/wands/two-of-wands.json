@@ -1,0 +1,46 @@
+{
+  "id": "wands_02",
+  "slug": "two-of-wands",
+  "name_en": "Two of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "number": 2,
+  "keywords": {
+    "upright": [
+      "riches",
+      "fortune",
+      "magnificence",
+      "physical suffering",
+      "disease",
+      "chagrin",
+      "sadness",
+      "mortification"
+    ],
+    "reversed": [
+      "surprise",
+      "wonder",
+      "enchantment",
+      "emotion",
+      "trouble",
+      "fear"
+    ]
+  },
+  "meaning": {
+    "upright": "Between the alternative readings there is no marriage possible; on the one hand, riches, fortune, magnificence; on the other, physical suffering, disease, chagrin, sadness, mortification. The design gives one suggestion; here is a lord overlooking his dominion and alternately contemplating a globe; it looks like the malady, the mortification, the sadness of Alexander amidst the grandeur of this world's wealth.",
+    "reversed": "Surprise, wonder, enchantment, emotion, trouble, fear."
+  },
+  "description": "A tall man looks from a battlemented roof over sea and shore; he holds a globe in his right hand, while a staff in his left rests on the battlement; another is fixed in a ring. The Rose and Cross and Lily should be noticed on the left side.",
+  "image": "/tarot/cards/two-of-wands.webp",
+  "thumb": "/tarot/cards/thumbs/two-of-wands.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, WANDS. TWO."
+  },
+  "content_version": "2026.12.23-1"
+}

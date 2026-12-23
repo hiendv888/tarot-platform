@@ -1,0 +1,43 @@
+{
+  "id": "major_09",
+  "slug": "the-hermit",
+  "name_en": "The Hermit",
+  "arcana": "major",
+  "suit": null,
+  "number": 9,
+  "keywords": {
+    "upright": [
+      "prudence",
+      "circumspection",
+      "treason",
+      "dissimulation",
+      "roguery",
+      "corruption"
+    ],
+    "reversed": [
+      "concealment",
+      "disguise",
+      "policy",
+      "fear",
+      "unreasoned caution"
+    ]
+  },
+  "meaning": {
+    "upright": "Prudence, circumspection; also and especially treason, dissimulation, roguery, corruption.",
+    "reversed": "Concealment, disguise, policy, fear, unreasoned caution."
+  },
+  "description": "The variation from the conventional models in this card is only that the lamp is not enveloped partially in the mantle of its bearer, who blends the idea of the Ancient of Days with the Light of the World. It is a star which shines in the lantern. I have said that this is a card of attainment, and to extend this conception the figure is seen holding up his beacon on an eminence. Therefore the Hermit is not, as Court de Gebelin explained, a wise man in search of truth and justice; nor is he, as a later explanation proposes, an especial example of experience. His beacon intimates that \"where I am, you also may be.\"",
+  "image": "/tarot/cards/the-hermit.webp",
+  "thumb": "/tarot/cards/thumbs/the-hermit.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 9. The Hermit; description: Part II §2, NINE. THE HERMIT, ¶1"
+  },
+  "content_version": "2026.12.23-1"
+}

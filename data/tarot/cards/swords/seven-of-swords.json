@@ -1,0 +1,44 @@
+{
+  "id": "swords_07",
+  "slug": "seven-of-swords",
+  "name_en": "Seven of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "number": 7,
+  "keywords": {
+    "upright": [
+      "design",
+      "attempt",
+      "wish",
+      "hope",
+      "confidence",
+      "quarrelling",
+      "annoyance"
+    ],
+    "reversed": [
+      "good advice",
+      "counsel",
+      "instruction",
+      "slander",
+      "babbling"
+    ]
+  },
+  "meaning": {
+    "upright": "Design, attempt, wish, hope, confidence; also quarrelling, a plan that may fail, annoyance. The design is uncertain in its import, because the significations are widely at variance with each other.",
+    "reversed": "Good advice, counsel, instruction, slander, babbling."
+  },
+  "description": "A man in the act of carrying away five swords rapidly; the two others of the card remain stuck in the ground. A camp, is close at hand.",
+  "image": "/tarot/cards/seven-of-swords.webp",
+  "thumb": "/tarot/cards/thumbs/seven-of-swords.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, SWORDS. SEVEN."
+  },
+  "content_version": "2026.12.23-1"
+}

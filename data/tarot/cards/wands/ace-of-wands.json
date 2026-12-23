@@ -1,0 +1,46 @@
+{
+  "id": "wands_01",
+  "slug": "ace-of-wands",
+  "name_en": "Ace of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "number": 1,
+  "keywords": {
+    "upright": [
+      "creation",
+      "invention",
+      "enterprise",
+      "principle",
+      "beginning",
+      "source",
+      "birth",
+      "family"
+    ],
+    "reversed": [
+      "fall",
+      "decadence",
+      "ruin",
+      "perdition",
+      "to perish",
+      "certain clouded joy"
+    ]
+  },
+  "meaning": {
+    "upright": "Creation, invention, enterprise, the powers which result in these; principle, beginning, source; birth, family, origin, and in a sense the virility which is behind them; the starting point of enterprises; according to another account, money, fortune, inheritance.",
+    "reversed": "Fall, decadence, ruin, perdition, to perish; also a certain clouded joy."
+  },
+  "description": "A hand issuing from a cloud grasps a stout wand or club.",
+  "image": "/tarot/cards/ace-of-wands.webp",
+  "thumb": "/tarot/cards/thumbs/ace-of-wands.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, WANDS. ACE."
+  },
+  "content_version": "2026.12.23-1"
+}

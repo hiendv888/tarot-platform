@@ -1,0 +1,39 @@
+{
+  "id": "wands_06",
+  "slug": "six-of-wands",
+  "name_en": "Six of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "number": 6,
+  "keywords": {
+    "upright": [
+      "victor triumphing",
+      "crown of hope"
+    ],
+    "reversed": [
+      "apprehension",
+      "fear",
+      "treachery",
+      "disloyalty",
+      "indefinite delay"
+    ]
+  },
+  "meaning": {
+    "upright": "The card has been so designed that it can cover several significations; on the surface, it is a victor triumphing, but it is also great news, such as might be carried in state by the King's courier; it is expectation crowned with its own desire, the crown of hope, and so forth.",
+    "reversed": "Apprehension, fear, as of a victorious enemy at the gate; treachery, disloyalty, as of gates being opened to the enemy; also indefinite delay."
+  },
+  "description": "A laurelled horseman bears one staff adorned with a laurel crown; footmen with staves are at his side.",
+  "image": "/tarot/cards/six-of-wands.webp",
+  "thumb": "/tarot/cards/thumbs/six-of-wands.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, WANDS. SIX."
+  },
+  "content_version": "2026.12.23-1"
+}

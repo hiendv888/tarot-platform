@@ -1,0 +1,41 @@
+{
+  "id": "cups_02",
+  "slug": "two-of-cups",
+  "name_en": "Two of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "number": 2,
+  "keywords": {
+    "upright": [
+      "love",
+      "passion",
+      "friendship",
+      "affinity",
+      "union",
+      "concord",
+      "sympathy",
+      "inter-relation of the sexes"
+    ],
+    "reversed": [
+      "passion"
+    ]
+  },
+  "meaning": {
+    "upright": "Love, passion, friendship, affinity, union, concord, sympathy, the inter-relation of the sexes, and—as a suggestion apart from all offices of divination—that desire which is not in Nature, but by which Nature is sanctified.",
+    "reversed": "Passion."
+  },
+  "description": "A youth and maiden are pledging one another, and above their cups rises the Caduceus of Hermes, between the great wings of which there appears a lion's head. It is a variant of a sign which is found in a few old examples of this card. Some curious emblematical meanings are attached to it, but they do not concern us in this place.",
+  "image": "/tarot/cards/two-of-cups.webp",
+  "thumb": "/tarot/cards/thumbs/two-of-cups.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, CUPS. TWO.; reversed: Part III §4 Some Additional Meanings, CUPS Two"
+  },
+  "content_version": "2026.12.23-1"
+}

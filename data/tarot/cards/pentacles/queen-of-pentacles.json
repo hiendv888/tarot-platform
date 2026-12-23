@@ -1,0 +1,42 @@
+{
+  "id": "pentacles_13",
+  "slug": "queen-of-pentacles",
+  "name_en": "Queen of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 13,
+  "keywords": {
+    "upright": [
+      "opulence",
+      "generosity",
+      "magnificence",
+      "security",
+      "liberty"
+    ],
+    "reversed": [
+      "evil",
+      "suspicion",
+      "suspense",
+      "fear",
+      "mistrust"
+    ]
+  },
+  "meaning": {
+    "upright": "Opulence, generosity, magnificence, security, liberty.",
+    "reversed": "Evil, suspicion, suspense, fear, mistrust."
+  },
+  "description": "The face suggests that of a dark woman, whose qualities might be summed up in the idea of greatness of soul; she has also the serious cast of intelligence; she contemplates her symbol and may see worlds therein.",
+  "image": "/tarot/cards/queen-of-pentacles.webp",
+  "thumb": "/tarot/cards/thumbs/queen-of-pentacles.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, PENTACLES. QUEEN."
+  },
+  "content_version": "2026.12.23-1"
+}

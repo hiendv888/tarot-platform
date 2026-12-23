@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tarot-platform:deck:card",
+  "title": "Tarot card (Rider–Waite–Smith, text by A. E. Waite)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "slug",
+    "name_en",
+    "arcana",
+    "suit",
+    "number",
+    "keywords",
+    "meaning",
+    "description",
+    "image",
+    "thumb",
+    "image_source",
+    "image_license",
+    "source_reference",
+    "content_version"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(major_(0[0-9]|1[0-9]|2[01])|(wands|cups|swords|pentacles)_(0[1-9]|1[0-4]))$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z]+(-[a-z]+)*$"
+    },
+    "name_en": {
+      "type": "string",
+      "minLength": 1
+    },
+    "arcana": {
+      "enum": [
+        "major",
+        "minor"
+      ]
+    },
+    "suit": {
+      "enum": [
+        null,
+        "wands",
+        "cups",
+        "swords",
+        "pentacles"
+      ]
+    },
+    "number": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 21
+    },
+    "keywords": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "upright",
+        "reversed"
+      ],
+      "properties": {
+        "upright": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[^A-Z]+$"
+          }
+        },
+        "reversed": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[^A-Z]+$"
+          }
+        }
+      }
+    },
+    "meaning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "upright",
+        "reversed"
+      ],
+      "properties": {
+        "upright": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reversed": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "image": {
+      "type": "string",
+      "pattern": "^/tarot/cards/[a-z]+(-[a-z]+)*\\.webp$"
+    },
+    "thumb": {
+      "type": "string",
+      "pattern": "^/tarot/cards/thumbs/[a-z]+(-[a-z]+)*\\.webp$"
+    },
+    "image_source": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "image_license": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "author",
+        "year",
+        "url",
+        "license",
+        "section"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1
+        },
+        "year": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "content_version": {
+      "type": "string",
+      "pattern": "^\\d{4}\\.\\d{2}\\.\\d{2}-\\d+$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "arcana": {
+            "const": "major"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "suit": {
+            "const": null
+          },
+          "id": {
+            "pattern": "^major_"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "suit": {
+            "enum": [
+              "wands",
+              "cups",
+              "swords",
+              "pentacles"
+            ]
+          },
+          "number": {
+            "minimum": 1,
+            "maximum": 14
+          },
+          "id": {
+            "pattern": "^(wands|cups|swords|pentacles)_"
+          }
+        }
+      }
+    }
+  ]
+}

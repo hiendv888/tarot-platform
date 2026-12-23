@@ -1,0 +1,7 @@
+# Implements: FR-DECK-001, FR-DECK-002, FR-DECK-003, FR-DECK-004, FR-DECK-005
+# Crawler chạy local trong venv crawler/.venv (specs/TECHNICAL.md), không chạy trong Vercel build.
+httpx==0.29.0
+beautifulsoup4==4.15.0
+Pillow==13.0.0
+jsonschema==4.26.0
+pytest==9.2.0

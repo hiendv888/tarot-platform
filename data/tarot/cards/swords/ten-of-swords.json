@@ -1,0 +1,42 @@
+{
+  "id": "swords_10",
+  "slug": "ten-of-swords",
+  "name_en": "Ten of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "number": 10,
+  "keywords": {
+    "upright": [
+      "pain",
+      "affliction",
+      "tears",
+      "sadness",
+      "desolation"
+    ],
+    "reversed": [
+      "advantage",
+      "profit",
+      "success",
+      "favor",
+      "power and authority"
+    ]
+  },
+  "meaning": {
+    "upright": "Whatsoever is intimated by the design; also pain, affliction, tears, sadness, desolation. It is not especially a card of violent death.",
+    "reversed": "Advantage, profit, success, favor, but none of these are permanent; also power and authority."
+  },
+  "description": "A prostrate figure, pierced by all the swords belonging to the card.",
+  "image": "/tarot/cards/ten-of-swords.webp",
+  "thumb": "/tarot/cards/thumbs/ten-of-swords.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, SWORDS. TEN."
+  },
+  "content_version": "2026.12.23-1"
+}

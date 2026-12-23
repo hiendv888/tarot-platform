@@ -1,0 +1,44 @@
+{
+  "id": "major_13",
+  "slug": "death",
+  "name_en": "Death",
+  "arcana": "major",
+  "suit": null,
+  "number": 13,
+  "keywords": {
+    "upright": [
+      "end",
+      "mortality",
+      "destruction",
+      "corruption",
+      "loss of a benefactor",
+      "failure of marriage projects"
+    ],
+    "reversed": [
+      "inertia",
+      "sleep",
+      "lethargy",
+      "petrifaction",
+      "somnambulism",
+      "hope destroyed"
+    ]
+  },
+  "meaning": {
+    "upright": "End, mortality, destruction, corruption; also, for a man, the loss of a benefactor; for a woman, many contrarieties; for a maid, failure of marriage projects.",
+    "reversed": "Inertia, sleep, lethargy, petrifaction, somnambulism; hope destroyed."
+  },
+  "description": "The veil or mask of life is perpetuated in change, transformation and passage from lower to higher, and this is more fitly represented in the rectified Tarot by one of the apocalyptic visions than by the crude notion of the reaping skeleton. Behind it lies the whole world of ascent in the spirit. The mysterious horseman moves slowly, bearing a black banner emblazoned with the Mystic Rose, which signifies life. Between two pillars on the verge of the horizon there shines the sun of immortality. The horseman carries no visible weapon, but king and child and maiden fall before him, while a prelate with clasped hands awaits his end.",
+  "image": "/tarot/cards/death.webp",
+  "thumb": "/tarot/cards/thumbs/death.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 13. Death; description: Part II §2, THIRTEEN. DEATH, ¶1"
+  },
+  "content_version": "2026.12.23-1"
+}

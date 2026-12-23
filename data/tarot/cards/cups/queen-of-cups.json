@@ -1,0 +1,45 @@
+{
+  "id": "cups_13",
+  "slug": "queen-of-cups",
+  "name_en": "Queen of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "number": 13,
+  "keywords": {
+    "upright": [
+      "good",
+      "fair woman",
+      "honest",
+      "devoted woman",
+      "loving intelligence",
+      "gift of vision",
+      "success",
+      "happiness"
+    ],
+    "reversed": [
+      "good woman",
+      "perverse woman",
+      "vice",
+      "dishonor",
+      "depravity"
+    ]
+  },
+  "meaning": {
+    "upright": "Good, fair woman; honest, devoted woman, who will do service to the Querent; loving intelligence, and hence the gift of vision; success, happiness, pleasure; also wisdom, virtue; a perfect spouse and a good mother.",
+    "reversed": "The accounts vary; good woman; otherwise, distinguished woman but one not to be trusted; perverse woman; vice, dishonor, depravity."
+  },
+  "description": "Beautiful, fair, dreamy—as one who sees visions in a cup. This is, however, only one of her aspects; she sees, but she also acts, and her activity feeds her dream.",
+  "image": "/tarot/cards/queen-of-cups.webp",
+  "thumb": "/tarot/cards/thumbs/queen-of-cups.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, CUPS. QUEEN."
+  },
+  "content_version": "2026.12.23-1"
+}

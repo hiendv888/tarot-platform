@@ -1,0 +1,44 @@
+{
+  "id": "major_02",
+  "slug": "the-high-priestess",
+  "name_en": "The High Priestess",
+  "arcana": "major",
+  "suit": null,
+  "number": 2,
+  "keywords": {
+    "upright": [
+      "secrets",
+      "mystery",
+      "future as yet unrevealed",
+      "querent herself",
+      "silence",
+      "tenacity",
+      "wisdom",
+      "science"
+    ],
+    "reversed": [
+      "passion",
+      "moral or physical ardor",
+      "conceit",
+      "surface knowledge"
+    ]
+  },
+  "meaning": {
+    "upright": "Secrets, mystery, the future as yet unrevealed; the woman who interests the Querent, if male; the Querent herself, if female; silence, tenacity; mystery, wisdom, science.",
+    "reversed": "Passion, moral or physical ardor, conceit, surface knowledge."
+  },
+  "description": "She has the lunar crescent at her feet, a horned diadem on her head, with a globe in the middle place, and a large solar cross on her breast. The scroll in her hands is inscribed with the word Tora, signifying the Greater Law, the Secret Law and the second sense of the Word. It is partly covered by her mantle, to show that some things are implied and some spoken. She is seated between the white and black pillars—J. and B.—of the mystic Temple and the veil of the Temple is behind her: it is embroidered with palms and pomegranates. The vestments are flowing and gauzy, and the mantle suggests light—a shimmering radiance. She has been called Occult Science on the threshhold of the Sanctuary of Isis, but she is really the Secret Church, the House which is of God (Nature) and man. She represents also the Second Marriage of the Prince who is no longer of this world; she is the spiritual Bride and Mother, the daughter of the stars and the Higher Garden of Eden. She is, in fine, the Queen of the borrowed light, but this is the light of all. She is the Moon nourished by the milk of the Supernal Mother.",
+  "image": "/tarot/cards/the-high-priestess.webp",
+  "thumb": "/tarot/cards/thumbs/the-high-priestess.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 2. The High Priestess; description: Part II §2, TWO. THE HIGH PRIESTESS, ¶1"
+  },
+  "content_version": "2026.12.23-1"
+}

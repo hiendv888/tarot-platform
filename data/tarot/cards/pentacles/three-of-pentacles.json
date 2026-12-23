@@ -1,0 +1,43 @@
+{
+  "id": "pentacles_03",
+  "slug": "three-of-pentacles",
+  "name_en": "Three of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 3,
+  "keywords": {
+    "upright": [
+      "métier",
+      "trade",
+      "skilled labor",
+      "nobility",
+      "aristocracy",
+      "renown",
+      "glory"
+    ],
+    "reversed": [
+      "mediocrity",
+      "puerility",
+      "pettiness",
+      "weakness"
+    ]
+  },
+  "meaning": {
+    "upright": "Métier, trade, skilled labor; usually, however, regarded as a card of nobility, aristocracy, renown, glory.",
+    "reversed": "Mediocrity, in work and otherwise, puerility, pettiness, weakness."
+  },
+  "description": "A sculptor at his work in a monastery. Compare the design which illustrates the Eight of Pentacles. The apprentice or amateur therein has received his reward and is now at work in earnest.",
+  "image": "/tarot/cards/three-of-pentacles.webp",
+  "thumb": "/tarot/cards/thumbs/three-of-pentacles.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, PENTACLES. THREE."
+  },
+  "content_version": "2026.12.23-1"
+}

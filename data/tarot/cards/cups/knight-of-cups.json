@@ -1,0 +1,45 @@
+{
+  "id": "cups_12",
+  "slug": "knight-of-cups",
+  "name_en": "Knight of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "number": 12,
+  "keywords": {
+    "upright": [
+      "arrival",
+      "approach",
+      "advances",
+      "proposition",
+      "demeanor",
+      "invitation",
+      "incitement"
+    ],
+    "reversed": [
+      "trickery",
+      "artifice",
+      "subtlety",
+      "swindling",
+      "duplicity",
+      "fraud"
+    ]
+  },
+  "meaning": {
+    "upright": "Arrival, approach—sometimes that of a messenger; advances, proposition, demeanor, invitation, incitement.",
+    "reversed": "Trickery, artifice, subtlety, swindling, duplicity, fraud."
+  },
+  "description": "Graceful, but not warlike; riding quietly, wearing a winged helmet, referring to those higher graces of the imagination which sometimes characterize this card. He too is a dreamer, but the images of the side of sense haunt him in his vision.",
+  "image": "/tarot/cards/knight-of-cups.webp",
+  "thumb": "/tarot/cards/thumbs/knight-of-cups.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, CUPS. KNIGHT."
+  },
+  "content_version": "2026.12.23-1"
+}

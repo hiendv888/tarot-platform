@@ -1,0 +1,44 @@
+{
+  "id": "pentacles_12",
+  "slug": "knight-of-pentacles",
+  "name_en": "Knight of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 12,
+  "keywords": {
+    "upright": [
+      "utility",
+      "serviceableness",
+      "interest",
+      "responsibility",
+      "rectitude"
+    ],
+    "reversed": [
+      "inertia",
+      "idleness",
+      "repose of that kind",
+      "stagnation",
+      "placidity",
+      "discouragement",
+      "carelessness"
+    ]
+  },
+  "meaning": {
+    "upright": "Utility, serviceableness, interest, responsibility, rectitude—all on the normal and external plane.",
+    "reversed": "Inertia, idleness, repose of that kind, stagnation; also placidity, discouragement, carelessness."
+  },
+  "description": "He rides a slow, enduring, heavy horse, to which his own aspect corresponds. He exhibits his symbol, but does not look therein.",
+  "image": "/tarot/cards/knight-of-pentacles.webp",
+  "thumb": "/tarot/cards/thumbs/knight-of-pentacles.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, PENTACLES. KNIGHT."
+  },
+  "content_version": "2026.12.23-1"
+}

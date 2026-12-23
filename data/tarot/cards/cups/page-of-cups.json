@@ -1,0 +1,45 @@
+{
+  "id": "cups_11",
+  "slug": "page-of-cups",
+  "name_en": "Page of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "number": 11,
+  "keywords": {
+    "upright": [
+      "fair young man",
+      "studious youth",
+      "news",
+      "message",
+      "application",
+      "reflection",
+      "meditation"
+    ],
+    "reversed": [
+      "taste",
+      "inclination",
+      "attachment",
+      "seduction",
+      "deception",
+      "artifice"
+    ]
+  },
+  "meaning": {
+    "upright": "Fair young man, one impelled to render service and with whom the Querent will be connected; a studious youth; news, message; application, reflection, meditation; also these things directed to business.",
+    "reversed": "Taste, inclination, attachment, seduction, deception, artifice."
+  },
+  "description": "A fair, pleasing, somewhat effeminate page, of studious and intent aspect, contemplates a fish rising from a cup to look at him. It is the pictures of the mind taking form.",
+  "image": "/tarot/cards/page-of-cups.webp",
+  "thumb": "/tarot/cards/thumbs/page-of-cups.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, CUPS. PAGE."
+  },
+  "content_version": "2026.12.23-1"
+}

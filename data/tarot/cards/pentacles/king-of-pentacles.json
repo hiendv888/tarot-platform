@@ -1,0 +1,41 @@
+{
+  "id": "pentacles_14",
+  "slug": "king-of-pentacles",
+  "name_en": "King of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 14,
+  "keywords": {
+    "upright": [
+      "valor",
+      "intelligence",
+      "business",
+      "mathematical gifts",
+      "success in these paths"
+    ],
+    "reversed": [
+      "vice",
+      "weakness",
+      "perversity",
+      "peril"
+    ]
+  },
+  "meaning": {
+    "upright": "Valor, intelligence, business, mathematical gifts, and success in these paths.",
+    "reversed": "Vice, weakness, perversity, peril."
+  },
+  "description": "The face of this figure is dark, suggesting courage, and the bull's head should be noted as a recurrent symbol on the throne. The sign of this suit is represented throughout as engraved with the pentigram, typifying the correspondence of the four elements in human nature and that by which they may be governed. In old Tarot packs this suit represented money. The consensus of divinatory meanings is on the side of change, as the cards do not deal especially with questions of money.",
+  "image": "/tarot/cards/king-of-pentacles.webp",
+  "thumb": "/tarot/cards/thumbs/king-of-pentacles.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, PENTACLES. KING."
+  },
+  "content_version": "2026.12.23-1"
+}

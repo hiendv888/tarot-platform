@@ -1,0 +1,43 @@
+{
+  "id": "wands_12",
+  "slug": "knight-of-wands",
+  "name_en": "Knight of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "number": 12,
+  "keywords": {
+    "upright": [
+      "departure",
+      "absence",
+      "flight",
+      "emigration",
+      "dark young man",
+      "friendly",
+      "change of residence"
+    ],
+    "reversed": [
+      "rupture",
+      "division",
+      "interruption",
+      "discord"
+    ]
+  },
+  "meaning": {
+    "upright": "Departure, absence, flight, emigration. A dark young man, friendly. Change of residence.",
+    "reversed": "Rupture, division, interruption, discord."
+  },
+  "description": "He is shown as if upon a journey, armed with a short wand, and although mailed is not on a warlike errand. He is passing mounds or pyramids. The motion of the horse is a key to the character of its rider, and suggests the precipitate mood, or things connected therewith.",
+  "image": "/tarot/cards/knight-of-wands.webp",
+  "thumb": "/tarot/cards/thumbs/knight-of-wands.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, WANDS. KNIGHT."
+  },
+  "content_version": "2026.12.23-1"
+}

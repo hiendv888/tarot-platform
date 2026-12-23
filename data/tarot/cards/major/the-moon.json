@@ -1,0 +1,43 @@
+{
+  "id": "major_18",
+  "slug": "the-moon",
+  "name_en": "The Moon",
+  "arcana": "major",
+  "suit": null,
+  "number": 18,
+  "keywords": {
+    "upright": [
+      "hidden enemies",
+      "danger",
+      "calumny",
+      "darkness",
+      "terror",
+      "deception",
+      "occult forces",
+      "error"
+    ],
+    "reversed": [
+      "instability",
+      "inconstancy",
+      "silence"
+    ]
+  },
+  "meaning": {
+    "upright": "Hidden enemies, danger, calumny, darkness, terror, deception, occult forces, error.",
+    "reversed": "Instability, inconstancy, silence, lesser degrees of deception and error."
+  },
+  "description": "The distinction between this card and some of the conventional types is that the moon is increasing on what is called the side of mercy, to the right of the observer. It has sixteen chief and sixteen secondary rays. The card represents life of the imagination apart from life of the spirit. The path between the towers is the issue into the unknown. The dog and the wolf are the fears of the natural mind in the presence of that place of exit, when there is only reflected light to guide it.",
+  "image": "/tarot/cards/the-moon.webp",
+  "thumb": "/tarot/cards/thumbs/the-moon.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 18. The Moon; description: Part II §2, EIGHTEEN. THE MOON, ¶1"
+  },
+  "content_version": "2026.12.23-1"
+}

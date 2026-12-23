@@ -1,0 +1,40 @@
+{
+  "id": "cups_07",
+  "slug": "seven-of-cups",
+  "name_en": "Seven of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "number": 7,
+  "keywords": {
+    "upright": [
+      "fairy favors",
+      "images of reflection",
+      "sentiment",
+      "imagination"
+    ],
+    "reversed": [
+      "desire",
+      "will",
+      "determination",
+      "project"
+    ]
+  },
+  "meaning": {
+    "upright": "Fairy favors, images of reflection, sentiment, imagination, things seen in the glass of contemplation; some attainment in these degrees, but nothing permanent or substantial is suggested.",
+    "reversed": "Desire, will, determination, project."
+  },
+  "description": "Strange chalices of vision, but the images are more especially those of the fantastic spirit.",
+  "image": "/tarot/cards/seven-of-cups.webp",
+  "thumb": "/tarot/cards/thumbs/seven-of-cups.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, CUPS. SEVEN."
+  },
+  "content_version": "2026.12.23-1"
+}

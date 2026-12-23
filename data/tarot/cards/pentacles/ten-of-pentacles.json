@@ -1,0 +1,46 @@
+{
+  "id": "pentacles_10",
+  "slug": "ten-of-pentacles",
+  "name_en": "Ten of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 10,
+  "keywords": {
+    "upright": [
+      "gain",
+      "riches",
+      "family matters",
+      "archives",
+      "extraction",
+      "abode of a family"
+    ],
+    "reversed": [
+      "chance",
+      "fatality",
+      "loss",
+      "robbery",
+      "games of hazard",
+      "gift",
+      "dowry",
+      "pension"
+    ]
+  },
+  "meaning": {
+    "upright": "Gain, riches; family matters, archives, extraction, the abode of a family.",
+    "reversed": "Chance, fatality, loss, robbery, games of hazard; sometimes gift, dowry, pension."
+  },
+  "description": "A man and woman beneath an archway which gives entrance to a house and domain. They are accompanied by a child, who looks curiously at two dogs accosting an ancient personage seated in the foreground. The child's hand is on one of them.",
+  "image": "/tarot/cards/ten-of-pentacles.webp",
+  "thumb": "/tarot/cards/thumbs/ten-of-pentacles.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, PENTACLES. TEN."
+  },
+  "content_version": "2026.12.23-1"
+}

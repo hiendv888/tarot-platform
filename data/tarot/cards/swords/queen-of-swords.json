@@ -1,0 +1,45 @@
+{
+  "id": "swords_13",
+  "slug": "queen-of-swords",
+  "name_en": "Queen of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "number": 13,
+  "keywords": {
+    "upright": [
+      "widowhood",
+      "female sadness and embarrassment",
+      "absence",
+      "sterility",
+      "mourning",
+      "privation",
+      "separation"
+    ],
+    "reversed": [
+      "malice",
+      "bigotry",
+      "artifice",
+      "prudery",
+      "bale",
+      "deceit"
+    ]
+  },
+  "meaning": {
+    "upright": "Widowhood, female sadness and embarrassment, absence, sterility, mourning, privation, separation.",
+    "reversed": "Malice, bigotry, artifice, prudery, bale, deceit."
+  },
+  "description": "Her right hand raises the weapon vertically and the hilt rests on an arm of her royal chair; the left hand is extended, the arm raised; her countenance is severe but chastened; it suggests familiarity with sorrow. It does not represent mercy, and, her sword notwithstanding, she is scarcely a symbol of power.",
+  "image": "/tarot/cards/queen-of-swords.webp",
+  "thumb": "/tarot/cards/thumbs/queen-of-swords.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, SWORDS. QUEEN."
+  },
+  "content_version": "2026.12.23-1"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "major_05",
+  "slug": "the-hierophant",
+  "name_en": "The Hierophant",
+  "arcana": "major",
+  "suit": null,
+  "number": 5,
+  "keywords": {
+    "upright": [
+      "marriage",
+      "alliance",
+      "captivity",
+      "servitude",
+      "mercy and goodness",
+      "inspiration"
+    ],
+    "reversed": [
+      "society",
+      "good understanding",
+      "concord",
+      "over-kindness",
+      "weakness"
+    ]
+  },
+  "meaning": {
+    "upright": "Marriage, alliance, captivity, servitude; by another account, mercy and goodness; inspiration; the man to whom the Querent has recourse.",
+    "reversed": "Society, good understanding, concord, over-kindness, weakness."
+  },
+  "description": "He wears the triple crown and is seated between two pillars, but they are not those of the Temple which is guarded by the High Priestess. In his left hand he holds a scepter terminating in the triple cross, and with his right hand he gives the well-known ecclesiastical sign which is called that of esotericism, distinguishing between the manifest and concealed part of doctrine. It is noticeable in this connection that the High Priestess makes no sign. At his feet are the crossed keys, and two priestly ministers in albs kneel before him. He has been usually called the Pope, which is a particular application of the more general office that he symbolizes. He is the ruling power of external religion, as the High Priestess is the prevailing genius of the esoteric, withdrawn power. The proper meanings of this card have suffered woeful admixture from nearly all hands. Grand Orient says truly that the Hierophant is the power of the keys, exoteric orthodox doctrine, and the outer side of the life which leads to the doctrine; but he is certainly not the prince of occult doctrine, as another commentator has suggested.",
+  "image": "/tarot/cards/the-hierophant.webp",
+  "thumb": "/tarot/cards/thumbs/the-hierophant.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 5. The Hierophant; description: Part II §2, FIVE. THE HIEROPHANT, ¶1"
+  },
+  "content_version": "2026.12.23-1"
+}

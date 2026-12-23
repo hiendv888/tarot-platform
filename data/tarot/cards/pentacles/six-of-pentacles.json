@@ -1,0 +1,42 @@
+{
+  "id": "pentacles_06",
+  "slug": "six-of-pentacles",
+  "name_en": "Six of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 6,
+  "keywords": {
+    "upright": [
+      "presents",
+      "gifts",
+      "gratification",
+      "vigilance",
+      "present prosperity"
+    ],
+    "reversed": [
+      "desire",
+      "cupidity",
+      "envy",
+      "jealousy",
+      "illusion"
+    ]
+  },
+  "meaning": {
+    "upright": "Presents, gifts, gratification; another account says attention, vigilance; now is the accepted time, present prosperity, etc.",
+    "reversed": "Desire, cupidity, envy, jealousy, illusion."
+  },
+  "description": "A person in the guise of a merchant weighs money in a pair of scales and distributes it to the needy and distressed. It is a testimony to his own success in life, as well as his goodness of heart.",
+  "image": "/tarot/cards/six-of-pentacles.webp",
+  "thumb": "/tarot/cards/thumbs/six-of-pentacles.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, PENTACLES. SIX."
+  },
+  "content_version": "2026.12.23-1"
+}

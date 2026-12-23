@@ -1,0 +1,40 @@
+{
+  "id": "cups_08",
+  "slug": "eight-of-cups",
+  "name_en": "Eight of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "number": 8,
+  "keywords": {
+    "upright": [
+      "joy",
+      "mildness",
+      "timidity",
+      "honor",
+      "modesty"
+    ],
+    "reversed": [
+      "great joy",
+      "happiness",
+      "feasting"
+    ]
+  },
+  "meaning": {
+    "upright": "The card speaks for itself on the surface, but other readings are entirely antithetical—giving joy, mildness, timidity, honor, modesty. In practice, it is usually found that the card shows the decline of a matter, or that a matter which has been thought to be important is really of slight consequence—either for good or evil.",
+    "reversed": "Great joy, happiness, feasting."
+  },
+  "description": "A man of dejected aspect is deserting the cups of his felicity, enterprise, undertaking or previous concern.",
+  "image": "/tarot/cards/eight-of-cups.webp",
+  "thumb": "/tarot/cards/thumbs/eight-of-cups.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, CUPS. EIGHT."
+  },
+  "content_version": "2026.12.23-1"
+}

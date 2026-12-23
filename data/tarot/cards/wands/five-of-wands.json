@@ -1,0 +1,41 @@
+{
+  "id": "wands_05",
+  "slug": "five-of-wands",
+  "name_en": "Five of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "number": 5,
+  "keywords": {
+    "upright": [
+      "imitation",
+      "sham fight",
+      "gold",
+      "gain",
+      "opulence"
+    ],
+    "reversed": [
+      "litigation",
+      "disputes",
+      "trickery",
+      "contradiction"
+    ]
+  },
+  "meaning": {
+    "upright": "Imitation, as, for example, sham fight, but also the strenuous competition and struggle of the search after riches and fortune. In this sense it connects with the battle of life. Hence some attributions say that it is a card of gold, gain, opulence.",
+    "reversed": "Litigation, disputes, trickery, contradiction."
+  },
+  "description": "A posse of youths, who are brandishing staves, as if in sport or strife.",
+  "image": "/tarot/cards/five-of-wands.webp",
+  "thumb": "/tarot/cards/thumbs/five-of-wands.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, WANDS. FIVE."
+  },
+  "content_version": "2026.12.23-1"
+}

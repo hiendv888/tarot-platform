@@ -1,0 +1,43 @@
+{
+  "id": "swords_14",
+  "slug": "king-of-swords",
+  "name_en": "King of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "number": 14,
+  "keywords": {
+    "upright": [
+      "power",
+      "command",
+      "authority",
+      "militant intelligence",
+      "law",
+      "offices of the crown"
+    ],
+    "reversed": [
+      "cruelty",
+      "perversity",
+      "barbarity",
+      "perfidy",
+      "evil intention"
+    ]
+  },
+  "meaning": {
+    "upright": "Whatsoever arises out of the idea of judgment and all its connections—power, command, authority, militant intelligence, law, offices of the crown, and so forth.",
+    "reversed": "Cruelty, perversity, barbarity, perfidy, evil intention."
+  },
+  "description": "He sits in judgment, holding the unsheathed sign of his suit. He recalls, of course, the conventional Symbol of Justice in the Trumps Major, and he may represent this virtue, but he is rather the power of life and death, in virtue of his office.",
+  "image": "/tarot/cards/king-of-swords.webp",
+  "thumb": "/tarot/cards/thumbs/king-of-swords.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, SWORDS. KING."
+  },
+  "content_version": "2026.12.23-1"
+}

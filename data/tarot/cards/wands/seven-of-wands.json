@@ -1,0 +1,44 @@
+{
+  "id": "wands_07",
+  "slug": "seven-of-wands",
+  "name_en": "Seven of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "number": 7,
+  "keywords": {
+    "upright": [
+      "valor",
+      "vantage position",
+      "discussion",
+      "wordy strife",
+      "negotiations",
+      "war of trade",
+      "barter",
+      "competition"
+    ],
+    "reversed": [
+      "perplexity",
+      "embarrassments",
+      "anxiety",
+      "caution against indecision"
+    ]
+  },
+  "meaning": {
+    "upright": "It is a card of valor, for, on the surface, six are attacking one, who has, however, the vantage position. On the intellectual plane, it signifies discussion, wordy strife; in business—negotiations, war of trade, barter, competition. It is further a card of success, for the combatant is on the top and his enemies may be unable to reach him.",
+    "reversed": "Perplexity, embarrassments, anxiety. It is also a caution against indecision."
+  },
+  "description": "A young man on a craggy eminence brandishing a staff; six other staves are raised towards him from below.",
+  "image": "/tarot/cards/seven-of-wands.webp",
+  "thumb": "/tarot/cards/thumbs/seven-of-wands.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, WANDS. SEVEN."
+  },
+  "content_version": "2026.12.23-1"
+}

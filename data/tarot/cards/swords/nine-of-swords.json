@@ -1,0 +1,44 @@
+{
+  "id": "swords_09",
+  "slug": "nine-of-swords",
+  "name_en": "Nine of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "number": 9,
+  "keywords": {
+    "upright": [
+      "death",
+      "failure",
+      "miscarriage",
+      "delay",
+      "deception",
+      "disappointment",
+      "despair"
+    ],
+    "reversed": [
+      "imprisonment",
+      "suspicion",
+      "doubt",
+      "reasonable fear",
+      "shame"
+    ]
+  },
+  "meaning": {
+    "upright": "Death, failure, miscarriage, delay, deception, disappointment, despair.",
+    "reversed": "Imprisonment, suspicion, doubt, reasonable fear, shame."
+  },
+  "description": "One seated on her couch in lamentation, with the swords over her. She is as one who knows no sorrow which is like unto hers. It is a card of utter desolation.",
+  "image": "/tarot/cards/nine-of-swords.webp",
+  "thumb": "/tarot/cards/thumbs/nine-of-swords.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, SWORDS. NINE."
+  },
+  "content_version": "2026.12.23-1"
+}

@@ -1,0 +1,42 @@
+{
+  "id": "wands_03",
+  "slug": "three-of-wands",
+  "name_en": "Three of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "number": 3,
+  "keywords": {
+    "upright": [
+      "established strength",
+      "enterprise",
+      "effort",
+      "trade",
+      "commerce",
+      "discovery",
+      "bearing his merchandise",
+      "able co-operation in business"
+    ],
+    "reversed": [
+      "end of troubles",
+      "toil and disappointment"
+    ]
+  },
+  "meaning": {
+    "upright": "He symbolizes established strength, enterprise, effort, trade, commerce, discovery; those are his ships, bearing his merchandise, which are sailing over the sea. The card also signifies able co-operation in business, as if the successful merchant prince were looking from his side towards yours with a view to help you.",
+    "reversed": "The end of troubles, suspension or cessation of adversity, toil and disappointment."
+  },
+  "description": "A calm, stately personage, with his back turned, looking from a cliff's edge at ships passing over the sea. Three staves are planted in the ground, and he leans slightly on one of them.",
+  "image": "/tarot/cards/three-of-wands.webp",
+  "thumb": "/tarot/cards/thumbs/three-of-wands.webp",
+  "image_source": null,
+  "image_license": null,
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, WANDS. THREE."
+  },
+  "content_version": "2026.12.23-1"
+}
