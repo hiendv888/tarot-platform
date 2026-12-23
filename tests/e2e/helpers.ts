@@ -1,4 +1,4 @@
-// Implements: FR-OPS-001, FR-UI-005, FR-UI-009, FR-HIST-002 — tiện ích dùng chung cho e2e: fixture dọn rate limit,
+// Implements: FR-OPS-001, FR-UI-005, FR-UI-009, FR-HIST-002, FR-UI-014 — tiện ích dùng chung cho e2e: fixture dọn rate limit,
 // đi luồng trải bài qua UI (bỏ qua bước chuẩn bị → câu hỏi → chọn spread → bấm lá úp) và tạo reading qua API của chính
 // context trình duyệt (cookie session thật, R9). Không bao giờ gửi lá bài lên server (R1).
 import { test as base, expect, type APIRequestContext, type Locator, type Page } from "@playwright/test";
@@ -18,7 +18,15 @@ export const test = base.extend<{ freshRateLimits: void }>({
 });
 
 export type Topic = "love" | "career" | "finance" | "family" | "general";
-export type SpreadType = "one_card" | "three_cards";
+export type SpreadType =
+  | "one_card"
+  | "three_cards"
+  | "week_ahead"
+  | "five_cards"
+  | "crossroads"
+  | "untangle"
+  | "relationship"
+  | "celtic_cross";
 
 export const TOPIC_LABEL: Record<Topic, string> = {
   love: "Tình yêu",
@@ -28,10 +36,19 @@ export const TOPIC_LABEL: Record<Topic, string> = {
   general: "Tổng quan",
 };
 
+/** Tên truy cập của radio spread là "<tên> <N> lá" (FR-UI-014). */
 export const SPREAD_LABEL: Record<SpreadType, RegExp> = {
   one_card: /^Một lá/,
   three_cards: /^Ba lá/,
+  week_ahead: /^Nhịp tuần/,
+  five_cards: /^Năm lá/,
+  crossroads: /^Ngã rẽ/,
+  untangle: /^Gỡ rối/,
+  relationship: /^Hai người/,
+  celtic_cross: /^Thập tự Celtic/,
 };
+
+export const CONTINUE_TO_PICK = "Tiếp tục chọn lá";
 
 export const DISCLAIMER_PREFIX = "Kết quả tarot chỉ mang tính tham khảo";
 export const NOT_FOUND_TITLE = "Không tìm thấy trang";
@@ -59,8 +76,10 @@ export async function askQuestion(page: Page, question: string, topic: Topic = "
   await expect(page).toHaveURL(/\/reading\/spread$/);
 }
 
+/** Bước chọn spread là một radiogroup (FR-UI-014): chọn radio rồi bấm "Tiếp tục chọn lá" để tới bộ lá úp. */
 export async function chooseSpread(page: Page, spread: SpreadType): Promise<void> {
-  await page.getByRole("button", { name: SPREAD_LABEL[spread] }).click();
+  await page.getByRole("radio", { name: SPREAD_LABEL[spread] }).check();
+  await page.getByRole("button", { name: CONTINUE_TO_PICK }).click();
   await expect(page.getByRole("list", { name: "Bộ bài úp" })).toBeVisible();
 }
 

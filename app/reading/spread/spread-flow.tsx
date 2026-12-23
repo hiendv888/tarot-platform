@@ -1,7 +1,8 @@
-// Implements: FR-UI-005, FR-UI-006, FR-UI-009, FR-UI-011 — luồng /reading/spread: chọn spread → bộ lá úp → chọn đủ
-// N lá → MỘT request POST /api/v1/readings → lật lần lượt các lá server trả → tự chuyển tới /reading/result/{id} sau
-// một nhịp dừng ngắn ("Xem luận giải" vẫn là link dự phòng).
-// R1: UI chỉ gửi {question, topic, spread_type}; lá thứ k người dùng bấm hiển thị lá display_order k của server.
+// Implements: FR-UI-005, FR-UI-006, FR-UI-009, FR-UI-011, FR-UI-014, FR-UI-015, FR-DRAW-011 — luồng /reading/spread:
+// chọn spread (hai nhóm "Nhanh"/"Chuyên sâu") → bộ lá úp → chọn đủ N lá (bấm từng lá hoặc "Rút ngẫu nhiên tất cả") → MỘT
+// request POST /api/v1/readings → lật lần lượt các lá server trả (spread từ 4 lá bày theo hình của spread) → tự chuyển
+// tới /reading/result/{id} sau một nhịp dừng ngắn ("Xem luận giải" vẫn là link dự phòng).
+// R1: UI chỉ gửi {question, topic, spread_type, context?}; lá thứ k người dùng bấm hiển thị lá display_order k của server.
 // 422 CRISIS_DETECTED ⇒ màn hình hỗ trợ (không lá bài). Câu hỏi chỉ là text, không log, không vào URL (R5).
 "use client";
 
@@ -20,10 +21,10 @@ import {
   type SupportLink,
 } from "@/components/reading/api-client";
 import { browserSessionStorage, clearDraft, type ReadingDraft } from "@/components/reading/draft";
+import { DrawAllButton } from "@/components/reading/draw-all-button";
 import { describeFailure } from "@/components/reading/failure-copy";
 import { scheduleResultRedirect } from "@/components/reading/reveal-redirect";
 import {
-  applyPick,
   createRequestGate,
   initSelection,
   mapPicksToCards,
@@ -31,18 +32,23 @@ import {
   type RequestGate,
   type SelectionState,
 } from "@/components/reading/selection";
+import { cardsByPosition, isDeepSpread, usesSpreadLayout } from "@/components/reading/spread-display";
+import { applyDeckEvent, readingRequestBody, type DeckEvent } from "@/components/reading/spread-flow-state";
+import { SpreadPicker } from "@/components/reading/spread-picker";
 import { SupportScreen } from "@/components/reading/support-screen";
 import { useStoredDraft } from "@/components/reading/use-stored-draft";
 import { CardFlip } from "@/components/tarot/card-flip";
 import { FACE_DOWN_DECK_SIZE, revealSchedule } from "@/components/tarot/deck-layout";
+import { SpreadLayout } from "@/components/tarot/spread-layout";
 import { CardBack, orientationLabel } from "@/components/tarot/tarot-card";
 import { TarotDeck } from "@/components/tarot/tarot-deck";
 import { Alert } from "@/components/ui/alert";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { readingSpreadText as t } from "@/lib/i18n/reading";
+import { spreadPickerText } from "@/lib/i18n/spreads";
 import { vi } from "@/lib/i18n/vi";
-import { SPREAD_CONFIG, SPREAD_TYPES, type SpreadType } from "@/modules/reading/spread-config";
+import { SPREAD_CONFIG, type SpreadType } from "@/modules/reading/spread-config";
 
 export const QUESTION_STEP_PATH = "/reading/new";
 
@@ -60,6 +66,8 @@ export function SpreadFlow() {
   const storedDraft = useStoredDraft();
   const reducedMotion = useReducedMotion();
   const [phase, setPhase] = useState<Phase>({ kind: "choose" });
+  // Spread đang chọn ở bước chọn (radio); giữ lại khi người dùng quay về từ bước chọn lá.
+  const [chosen, setChosen] = useState<SpreadType | null>(null);
   const [selection, setSelection] = useState<SelectionState | null>(null);
   // Nháp đã gửi đi: giữ lại để hiển thị sau khi sessionStorage được xoá.
   const [sentDraft, setSentDraft] = useState<ReadingDraft | null>(null);
@@ -94,16 +102,16 @@ export function SpreadFlow() {
     setPhase({ kind: "choose" });
   }
 
-  function pickCard(index: number) {
+  // Bấm một lá úp hoặc "Rút ngẫu nhiên tất cả": cùng một đường, nên chỉ lần làm bộ chọn khoá mới gửi (và request gate
+  // trong `send` chặn thêm lần thứ hai) — đúng MỘT request tạo reading (FR-UI-015).
+  function handleDeck(event: DeckEvent) {
     const current = selectionRef.current;
     if (!current || phase.kind !== "pick" || !draft) return;
-    const step = applyPick(current, index);
+    const step = applyDeckEvent(current, event);
     if (step.state === current) return;
     selectionRef.current = step.state;
     setSelection(step.state);
-    if (step.shouldSend) {
-      send({ question: draft.question, topic: draft.topic, spread_type: phase.spread, context: draft.context });
-    }
+    if (step.shouldSend) send(readingRequestBody(draft, phase.spread));
   }
 
   function send(body: CreateReadingBody) {
@@ -154,6 +162,7 @@ export function SpreadFlow() {
     return (
       <RevealStep
         key={phase.readingId}
+        spread={phase.spread}
         draft={draft}
         readingId={phase.readingId}
         slots={phase.slots}
@@ -177,7 +186,8 @@ export function SpreadFlow() {
         failure={failure}
         instant={instant}
         focusOnMount={focusSteps}
-        onPick={pickCard}
+        onPick={(index) => handleDeck({ type: "pick", index })}
+        onDrawAll={() => handleDeck({ type: "drawAll" })}
         onRetry={retry}
         onBack={backToChoose}
         onSkip={() => setSkipped(true)}
@@ -185,7 +195,9 @@ export function SpreadFlow() {
     );
   }
 
-  return <ChooseStep draft={draft} focusOnMount={focusSteps} onChoose={chooseSpread} />;
+  return (
+    <ChooseStep draft={draft} chosen={chosen} focusOnMount={focusSteps} onSelect={setChosen} onChoose={chooseSpread} />
+  );
 }
 
 function StepSection({ titleId, children, wide = false }: { titleId: string; children: ReactNode; wide?: boolean }) {
@@ -265,14 +277,19 @@ function NoDraft() {
 
 function ChooseStep({
   draft,
+  chosen,
   focusOnMount,
+  onSelect,
   onChoose,
 }: {
   draft: ReadingDraft;
+  chosen: SpreadType | null;
   focusOnMount: boolean;
+  onSelect: (spread: SpreadType) => void;
   onChoose: (spread: SpreadType) => void;
 }) {
   const titleId = useId();
+  const chosenConfig = chosen ? SPREAD_CONFIG[chosen] : null;
   return (
     <StepSection titleId={titleId}>
       <div className="grid gap-2">
@@ -287,33 +304,16 @@ function ChooseStep({
           {t.summary.edit}
         </Link>
       </div>
-      <ul className="grid gap-4 sm:grid-cols-2">
-        {SPREAD_TYPES.map((type) => {
-          const config = SPREAD_CONFIG[type];
-          return (
-            <li key={type}>
-              <button
-                type="button"
-                onClick={() => onChoose(type)}
-                className="grid h-full w-full gap-3 rounded-2xl border border-line bg-surface p-5 text-left text-text transition-colors hover:border-gold/70 hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gold sm:p-6"
-              >
-                <span className="flex items-baseline justify-between gap-3">
-                  <span className="font-heading text-2xl font-semibold">{vi.spreads[type].name}</span>
-                  <span className="text-sm text-gold">{t.choose.cardCount(config.cardCount)}</span>
-                </span>
-                <span className="text-sm text-text-muted">{vi.spreads[type].description}</span>
-                <span className="flex flex-wrap gap-2">
-                  {config.positions.map((position) => (
-                    <span key={position.key} className="rounded-full border border-line-strong px-3 py-0.5 text-xs text-text">
-                      {position.label}
-                    </span>
-                  ))}
-                </span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
+      {/* Radio: phím mũi tên chỉ đổi lựa chọn; sang bước chọn lá bằng nút "Tiếp tục chọn lá" (FR-UI-009, FR-UI-014). */}
+      <SpreadPicker value={chosen} onChange={onSelect} name="spread_type" />
+      <div className="sticky bottom-0 -mx-4 flex flex-wrap items-center justify-between gap-3 border-t border-line bg-bg/95 px-4 py-3 backdrop-blur-sm">
+        <p className="text-sm text-text-muted">
+          {chosenConfig ? t.choose.selected(chosenConfig.label, chosenConfig.cardCount) : t.choose.none}
+        </p>
+        <Button size="lg" disabled={chosen === null} onClick={() => chosen && onChoose(chosen)}>
+          {t.choose.continue}
+        </Button>
+      </div>
     </StepSection>
   );
 }
@@ -327,10 +327,20 @@ type PickStepProps = {
   instant: boolean;
   focusOnMount: boolean;
   onPick: (index: number) => void;
+  onDrawAll: () => void;
   onRetry: () => void;
   onBack: () => void;
   onSkip: () => void;
 };
+
+/** Ô vị trí trên bước chọn lá: 1–3 lá giữ cỡ cũ; spread nhiều lá dùng ô nhỏ để không đẩy bộ bài xuống quá xa. */
+function pickSlotsClass(count: number): string {
+  if (count === 1) return "max-w-28 grid-cols-1";
+  if (count <= 3) return "max-w-72 grid-cols-3";
+  if (count === 4) return "max-w-sm grid-cols-4";
+  if (count === 6) return "max-w-md grid-cols-3 sm:max-w-xl sm:grid-cols-6";
+  return "max-w-xl grid-cols-5";
+}
 
 function PickStep({
   spread,
@@ -341,12 +351,14 @@ function PickStep({
   instant,
   focusOnMount,
   onPick,
+  onDrawAll,
   onRetry,
   onBack,
   onSkip,
 }: PickStepProps) {
   const titleId = useId();
   const positions = SPREAD_CONFIG[spread].positions;
+  const compactSlots = positions.length > 3;
   const status = requesting ? t.pick.drawing : t.pick.progress(selection.picks.length, selection.required);
   return (
     <StepSection titleId={titleId} wide>
@@ -355,24 +367,33 @@ function PickStep({
           {t.pick.title}
         </StepHeading>
         <p className="text-text-muted">{t.pick.lead(selection.required)}</p>
+        {isDeepSpread(spread) ? <p className="text-sm text-crystal">{spreadPickerText.deepNote}</p> : null}
       </div>
       <QuestionSummary draft={draft} />
 
       <ol
         aria-label={t.pick.slotsLabel}
-        className={`mx-auto grid w-full gap-3 ${positions.length === 1 ? "max-w-28 grid-cols-1" : "max-w-72 grid-cols-3"}`}
+        className={`mx-auto grid w-full ${compactSlots ? "gap-2" : "gap-3"} ${pickSlotsClass(positions.length)}`}
       >
         {positions.map((position, k) => {
           const deckIndex = selection.picks[k];
           return (
-            <li key={position.key} className="grid justify-items-center gap-1 text-center">
-              <span className="text-xs text-text-muted sm:text-sm">{position.label}</span>
+            <li key={position.key} className="grid min-w-0 content-start justify-items-center gap-1 text-center">
+              <span
+                className={
+                  compactSlots
+                    ? "flex min-h-[2lh] items-end justify-center text-[10px] leading-tight text-text-muted [overflow-wrap:anywhere] sm:text-xs"
+                    : "text-xs text-text-muted sm:text-sm"
+                }
+              >
+                {position.label}
+              </span>
               {deckIndex === undefined ? (
                 <span aria-hidden="true" className="block aspect-[7/12] w-full rounded-lg border border-dashed border-line-strong" />
               ) : (
-                <CardBack sizes="96px" />
+                <CardBack sizes={compactSlots ? "64px" : "96px"} />
               )}
-              <span className="text-xs text-text">
+              <span className={compactSlots ? "sr-only" : "text-xs text-text"}>
                 {deckIndex === undefined ? t.pick.empty : t.pick.cardLabel(deckIndex + 1)}
               </span>
             </li>
@@ -387,6 +408,8 @@ function PickStep({
       {failure ? <FailureNotice failure={failure} retrying={requesting} onRetry={onRetry} /> : null}
 
       <div className="flex flex-wrap items-center justify-center gap-2">
+        {/* Chọn hộ các lá úp còn thiếu (trình diễn) — vẫn chỉ một request, lá do server rút (R1, FR-UI-015). */}
+        <DrawAllButton selection={selection} onDrawAll={onDrawAll} />
         {selection.locked ? null : (
           <Button variant="ghost" onClick={onBack}>
             {t.pick.changeSpread}
@@ -440,6 +463,7 @@ function positionText(card: ReadingCard): string {
 }
 
 type RevealStepProps = {
+  spread: SpreadType;
   draft: ReadingDraft;
   readingId: string;
   slots: DrawnSlot[];
@@ -448,7 +472,7 @@ type RevealStepProps = {
   onSkip: () => void;
 };
 
-function RevealStep({ draft, readingId, slots, instant, focusOnMount, onSkip }: RevealStepProps) {
+function RevealStep({ spread, draft, readingId, slots, instant, focusOnMount, onSkip }: RevealStepProps) {
   const titleId = useId();
   const router = useRouter();
   const [flippedCount, setFlippedCount] = useState(0);
@@ -489,40 +513,32 @@ function RevealStep({ draft, readingId, slots, instant, focusOnMount, onSkip }: 
       </div>
       <QuestionSummary draft={draft} />
 
-      <ol
-        className={`mx-auto grid w-full gap-3 sm:gap-6 ${slots.length === 1 ? "max-w-52 grid-cols-1" : "max-w-2xl grid-cols-3"}`}
-      >
-        {slots.map(({ card }, k) => {
-          const position = positionText(card);
-          const revealed = k < shown;
-          return (
-            <li key={card.display_order} className="grid content-start justify-items-center gap-2 text-center">
-              <span className="text-xs font-medium text-text-muted sm:text-sm">{position}</span>
-              <CardFlip
-                card={card}
-                flipped={revealed}
-                instant={instant}
-                positionLabel={position}
-                className="w-full"
-                sizes="(min-width: 640px) 200px, 30vw"
-              />
-              {revealed ? (
-                <span className="grid gap-0.5">
-                  <span className="text-sm font-semibold text-text sm:text-base">{card.name_vi}</span>
-                  {card.name_en !== card.name_vi ? (
-                    <span lang="en" className="text-xs text-text-muted">
-                      {card.name_en}
-                    </span>
-                  ) : null}
-                  <span className={`text-xs font-medium ${card.orientation === "reversed" ? "text-gold" : "text-crystal"}`}>
-                    {orientationLabel(card.orientation)}
-                  </span>
-                </span>
-              ) : null}
-            </li>
-          );
-        })}
-      </ol>
+      {usesSpreadLayout(spread, slots.length) ? (
+        <RevealSpreadLayout spread={spread} slots={slots} shown={shown} instant={instant} />
+      ) : (
+        <ol
+          className={`mx-auto grid w-full gap-3 sm:gap-6 ${slots.length === 1 ? "max-w-52 grid-cols-1" : "max-w-2xl grid-cols-3"}`}
+        >
+          {slots.map(({ card }, k) => {
+            const position = positionText(card);
+            const revealed = k < shown;
+            return (
+              <li key={card.display_order} className="grid content-start justify-items-center gap-2 text-center">
+                <span className="text-xs font-medium text-text-muted sm:text-sm">{position}</span>
+                <CardFlip
+                  card={card}
+                  flipped={revealed}
+                  instant={instant}
+                  positionLabel={position}
+                  className="w-full"
+                  sizes="(min-width: 640px) 200px, 30vw"
+                />
+                {revealed ? <RevealedNames card={card} /> : null}
+              </li>
+            );
+          })}
+        </ol>
+      )}
 
       <p role="status" aria-live="polite" className="text-center text-sm text-text">
         {done ? t.reveal.done : t.reveal.flipping}
@@ -542,5 +558,68 @@ function RevealStep({ draft, readingId, slots, instant, focusOnMount, onSkip }: 
 
       <p className="text-center text-xs text-text-muted">{vi.disclaimer}</p>
     </StepSection>
+  );
+}
+
+function RevealedNames({ card }: { card: ReadingCard }) {
+  return (
+    <span className="grid gap-0.5 text-center">
+      <span className="text-sm font-semibold text-text sm:text-base">{card.name_vi}</span>
+      {card.name_en !== card.name_vi ? (
+        <span lang="en" className="text-xs text-text-muted">
+          {card.name_en}
+        </span>
+      ) : null}
+      <span className={`text-xs font-medium ${card.orientation === "reversed" ? "text-gold" : "text-crystal"}`}>
+        {orientationLabel(card.orientation)}
+      </span>
+    </span>
+  );
+}
+
+/**
+ * Lật bài cho spread từ 4 lá: mỗi lá vào ô vị trí của SpreadLayout (ghép theo position key), lật theo `display_order`
+ * như hàng lá cũ. Thập tự Celtic chỉ hiện lá (tên nằm trong nhãn truy cập) để chữ thập giữ được hình.
+ */
+function RevealSpreadLayout({
+  spread,
+  slots,
+  shown,
+  instant,
+}: {
+  spread: SpreadType;
+  slots: readonly DrawnSlot[];
+  shown: number;
+  instant: boolean;
+}) {
+  const placed = cardsByPosition(
+    spread,
+    slots.map((slot) => slot.card),
+  );
+  const showNames = SPREAD_CONFIG[spread].layout !== "celtic_cross";
+  return (
+    <SpreadLayout
+      spread={spread}
+      renderCard={(position, index) => {
+        const card = placed[index];
+        if (!card) {
+          return <span aria-hidden="true" className="block aspect-[7/12] w-full rounded-lg border border-dashed border-line-strong" />;
+        }
+        const revealed = card.display_order < shown;
+        return (
+          <span className="grid justify-items-center gap-2">
+            <CardFlip
+              card={card}
+              flipped={revealed}
+              instant={instant}
+              positionLabel={position.label}
+              className="w-full"
+              sizes="(min-width: 640px) 160px, 40vw"
+            />
+            {showNames && revealed ? <RevealedNames card={card} /> : null}
+          </span>
+        );
+      }}
+    />
   );
 }

@@ -1,17 +1,22 @@
-// Implements: FR-UI-007, FR-UI-008, FR-READ-012, FR-READ-021, FR-UI-012, FR-SEC-007 — khung trang kết quả, render được ở
-// server (không hook, không state). Thứ tự theo PLAN §10.5: câu hỏi (+ bối cảnh nếu có) → các lá → ý nghĩa từng lá →
-// tổng quan (trả lời thẳng + câu chuyện của trải bài) → cơ hội → thách thức → lời khuyên → câu hỏi suy ngẫm → (ô hỏi
-// tiếp do caller truyền vào). Khối đánh giá 👍/👎 (FR-UI-013) hiện khi luận giải đã sẵn sàng. Lá và ý nghĩa theo bộ bài (snapshot lúc rút) hiện ngay; phần AI hiện skeleton khi đang
-// luận giải. Disclaimer chỉ là câu tham khảo cố định — không hiển thị disclaimer do AI viết, kể cả reading v2 đã lưu.
-// Mọi nội dung câu hỏi/bối cảnh/AI là React text node (R11).
+// Implements: FR-UI-007, FR-UI-008, FR-READ-012, FR-READ-021, FR-UI-012, FR-SEC-007, FR-UI-015, FR-UI-016 — khung trang kết
+// quả, render được ở server (không hook, không state). Thứ tự theo PLAN §10.5: câu hỏi (+ bối cảnh nếu có) → các lá →
+// ý nghĩa từng lá → tổng quan (trả lời thẳng + câu chuyện của trải bài) → cơ hội → thách thức → lời khuyên → câu hỏi suy
+// ngẫm → (ô hỏi tiếp do caller truyền vào). Khối đánh giá 👍/👎 (FR-UI-013) hiện khi luận giải đã sẵn sàng. Lá và ý nghĩa
+// theo bộ bài (snapshot lúc rút) hiện ngay; phần AI hiện skeleton khi đang luận giải. Spread từ 4 lá bố trí theo hình của
+// spread (SpreadLayout, FR-UI-015); spread 1–3 lá giữ hàng lá cũ. Nút "Nghe luận giải" (FR-UI-016) do caller truyền vào,
+// đặt ngay trước phần luận giải. Disclaimer chỉ là câu tham khảo cố định — không hiển thị disclaimer do AI viết, kể cả
+// reading v2 đã lưu. Mọi nội dung câu hỏi/bối cảnh/AI là React text node (R11).
 import type { ReactNode } from "react";
 import { formatReadingDateTime } from "@/components/history/history-format";
 import type { CardAnalysis, Interpretation, ReadingCard, ReadingDetail } from "@/components/reading/api-client";
 import { FeedbackPrompt } from "@/components/reading/feedback-prompt";
+import { cardsByPosition, usesSpreadLayout } from "@/components/reading/spread-display";
+import { SpreadLayout } from "@/components/tarot/spread-layout";
 import { orientationLabel, TarotCard } from "@/components/tarot/tarot-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { resultText as t } from "@/lib/i18n/result";
 import { vi } from "@/lib/i18n/vi";
+import { SPREAD_CONFIG, type SpreadType } from "@/modules/reading/spread-config";
 
 export type AnalysisDisplay =
   | { kind: "ready"; interpretation: Interpretation }
@@ -25,6 +30,8 @@ export type ReadingViewProps = {
   analysis: AnalysisDisplay;
   /** Trạng thái luận giải (thông báo, lỗi + "Thử lại") — đặt ngay dưới các lá. */
   status?: ReactNode;
+  /** "Nghe luận giải" (FR-UI-016) — đặt ngay trước phần luận giải; caller chỉ truyền khi luận giải đã hoàn tất. */
+  readAloud?: ReactNode;
   /** Ô hỏi tiếp — luôn nằm sau mọi phần luận giải và disclaimer. */
   followUp?: ReactNode;
 };
@@ -159,31 +166,71 @@ function QuestionSection({ reading }: { reading: ReadingDetail }) {
   );
 }
 
-function CardsSection({ cards }: { cards: readonly ReadingCard[] }) {
+function CardNames({ card }: { card: ReadingCard }) {
+  return (
+    <span className="grid gap-0.5 text-center">
+      <span className="text-sm font-semibold text-text sm:text-base">{card.name_vi}</span>
+      {card.name_en !== card.name_vi ? (
+        <span lang="en" className="text-xs text-text-muted">
+          {card.name_en}
+        </span>
+      ) : null}
+      <span className={`text-xs font-medium ${card.orientation === "reversed" ? "text-gold" : "text-crystal"}`}>
+        {orientationLabel(card.orientation)}
+      </span>
+    </span>
+  );
+}
+
+/** Hàng lá của spread 1–3 lá — giữ nguyên bố cục trước khi có spread chuyên sâu (reading cũ trông như cũ). */
+function CardRow({ cards }: { cards: readonly ReadingCard[] }) {
+  return (
+    <ol className={`mx-auto grid w-full gap-3 sm:gap-6 ${cards.length === 1 ? "max-w-52 grid-cols-1" : "max-w-2xl grid-cols-3"}`}>
+      {cards.map((card) => {
+        const position = positionText(card);
+        return (
+          <li key={card.display_order} className="grid content-start justify-items-center gap-2 text-center">
+            <span className="text-xs font-medium text-text-muted sm:text-sm">{position}</span>
+            <TarotCard card={card} revealed positionLabel={position} className="w-full" sizes="(min-width: 640px) 200px, 30vw" />
+            <CardNames card={card} />
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/**
+ * Spread từ 4 lá: mỗi lá vào đúng ô vị trí của SpreadLayout (ghép theo position key). Thập tự Celtic chỉ hiện lá — tên
+ * nằm trong nhãn truy cập và phần "Ý nghĩa từng lá" — để chữ thập giữ được hình (lá 2 nằm ngang).
+ */
+function SpreadCards({ spread, cards }: { spread: SpreadType; cards: readonly ReadingCard[] }) {
+  const placed = cardsByPosition(spread, cards);
+  const showNames = SPREAD_CONFIG[spread].layout !== "celtic_cross";
+  return (
+    <SpreadLayout
+      spread={spread}
+      renderCard={(position, index) => {
+        const card = placed[index];
+        if (!card) {
+          return <span aria-hidden="true" className="block aspect-[7/12] w-full rounded-lg border border-dashed border-line-strong" />;
+        }
+        return (
+          <span className="grid justify-items-center gap-2">
+            <TarotCard card={card} revealed positionLabel={position.label} className="w-full" sizes="(min-width: 640px) 160px, 40vw" />
+            {showNames ? <CardNames card={card} /> : null}
+          </span>
+        );
+      }}
+    />
+  );
+}
+
+function CardsSection({ reading }: { reading: ReadingDetail }) {
+  const { spread_type: spread, cards } = reading;
   return (
     <Section id="result-cards" title={t.sections.cards}>
-      <ol className={`mx-auto grid w-full gap-3 sm:gap-6 ${cards.length === 1 ? "max-w-52 grid-cols-1" : "max-w-2xl grid-cols-3"}`}>
-        {cards.map((card) => {
-          const position = positionText(card);
-          return (
-            <li key={card.display_order} className="grid content-start justify-items-center gap-2 text-center">
-              <span className="text-xs font-medium text-text-muted sm:text-sm">{position}</span>
-              <TarotCard card={card} revealed positionLabel={position} className="w-full" sizes="(min-width: 640px) 200px, 30vw" />
-              <span className="grid gap-0.5">
-                <span className="text-sm font-semibold text-text sm:text-base">{card.name_vi}</span>
-                {card.name_en !== card.name_vi ? (
-                  <span lang="en" className="text-xs text-text-muted">
-                    {card.name_en}
-                  </span>
-                ) : null}
-                <span className={`text-xs font-medium ${card.orientation === "reversed" ? "text-gold" : "text-crystal"}`}>
-                  {orientationLabel(card.orientation)}
-                </span>
-              </span>
-            </li>
-          );
-        })}
-      </ol>
+      {usesSpreadLayout(spread, cards.length) ? <SpreadCards spread={spread} cards={cards} /> : <CardRow cards={cards} />}
     </Section>
   );
 }
@@ -242,14 +289,15 @@ function Disclaimer() {
   );
 }
 
-export function ReadingView({ reading, analysis, status, followUp }: ReadingViewProps) {
+export function ReadingView({ reading, analysis, status, readAloud, followUp }: ReadingViewProps) {
   const s = t.sections;
   return (
     <article data-testid="reading-result" className="mx-auto grid w-full max-w-3xl gap-8 px-4 py-8 sm:py-12">
       <h1 className="text-3xl text-text sm:text-4xl">{t.title}</h1>
       <QuestionSection reading={reading} />
-      <CardsSection cards={reading.cards} />
+      <CardsSection reading={reading} />
       {status}
+      {readAloud}
       <CardMeaningsSection cards={reading.cards} analysis={analysis} />
       <AiSection
         id="result-overview"

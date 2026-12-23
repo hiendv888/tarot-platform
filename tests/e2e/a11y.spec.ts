@@ -69,8 +69,12 @@ test.describe("bàn phím", () => {
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/reading\/spread$/);
 
-    await tabTo(page, page.getByRole("button", { name: /^Ba lá/ }));
-    await page.keyboard.press("Space");
+    // Nhóm radio kiểu trải bài (FR-UI-014): Tab vào radio đầu tiên, mũi tên xuống chọn "Ba lá", Tab tới nút tiếp tục.
+    await tabTo(page, page.getByRole("radio", { name: /^Một lá/ }));
+    await page.keyboard.press("ArrowDown");
+    await expect(page.getByRole("radio", { name: /^Ba lá/ })).toBeChecked();
+    await tabTo(page, page.getByRole("button", { name: "Tiếp tục chọn lá" }));
+    await page.keyboard.press("Enter");
     await expect(page.getByRole("list", { name: "Bộ bài úp" })).toBeVisible();
 
     for (const n of [3, 4, 5]) {

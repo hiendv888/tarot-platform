@@ -1,7 +1,8 @@
-// Implements: FR-HIST-007, FR-HIST-009, FR-SEC-005, FR-SEC-007 — danh sách lịch sử (client): trang đầu do server render,
+// Implements: FR-HIST-007, FR-HIST-009, FR-SEC-005, FR-SEC-007, FR-UI-015 — danh sách lịch sử (client): trang đầu do server render,
 // lọc chủ đề + sắp xếp mới/cũ gọi lại API, "Tải thêm" theo cursor, xoá một reading qua hộp thoại xác nhận ("Huỷ" không
 // gửi gì), "Cài đặt hiển thị" (công tắc giảm chuyển động — FR-UI-006) và "Dữ liệu của tôi" — xoá toàn bộ sau khi gõ
-// "XOA". Câu hỏi chỉ hiện dạng text, không vào URL (R5).
+// "XOA". Mục có từ 4 lá (spread chuyên sâu, tới 10 lá) dùng thumbnail nhỏ xuống dòng, không cuộn ngang ở 320 px.
+// Câu hỏi chỉ hiện dạng text, không vào URL (R5).
 "use client";
 
 import Image from "next/image";
@@ -26,6 +27,7 @@ import {
   questionExcerpt,
   removeReading,
   statusLabel,
+  thumbDensity,
 } from "@/components/history/history-format";
 import { orientationLabel } from "@/components/tarot/tarot-card";
 import { Alert } from "@/components/ui/alert";
@@ -279,6 +281,8 @@ function StatusBadge({ status }: { status: ReadingStatus }) {
 
 export function HistoryItemView({ item, onDelete }: { item: ReadingListItem; onDelete: (item: ReadingListItem) => void }) {
   const titleId = `history-item-${item.id}`;
+  const density = thumbDensity(item.cards.length);
+  const compact = density === "compact";
   return (
     <li data-testid="history-item" className="grid gap-3 rounded-2xl border border-line bg-surface p-4 sm:p-5">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
@@ -299,8 +303,12 @@ export function HistoryItemView({ item, onDelete }: { item: ReadingListItem; onD
       >
         {questionExcerpt(item.question)}
       </Link>
-      <div className="flex items-end justify-between gap-3">
-        <ul aria-label={t.item.cards} className="flex flex-wrap gap-2">
+      <div className={`flex items-end justify-between gap-3 ${compact ? "flex-wrap" : ""}`}>
+        <ul
+          aria-label={t.item.cards}
+          data-density={density}
+          className={compact ? "flex min-w-0 flex-wrap gap-1" : "flex flex-wrap gap-2"}
+        >
           {item.cards.map((card) => {
             const reversed = card.orientation === "reversed";
             return (
@@ -311,10 +319,13 @@ export function HistoryItemView({ item, onDelete }: { item: ReadingListItem; onD
                   width={42}
                   height={72}
                   unoptimized
-                  className={`h-auto w-10 rounded border border-gold/40 ${reversed ? "rotate-180" : ""}`}
+                  className={`h-auto rounded border border-gold/40 ${compact ? "w-7" : "w-10"} ${reversed ? "rotate-180" : ""}`}
                 />
                 {reversed ? (
-                  <span aria-hidden="true" className="text-[10px] font-semibold leading-none text-gold">
+                  <span
+                    aria-hidden="true"
+                    className={`font-semibold leading-none text-gold ${compact ? "text-[9px]" : "text-[10px]"}`}
+                  >
                     {orientationLabel(card.orientation)}
                   </span>
                 ) : null}
@@ -322,7 +333,13 @@ export function HistoryItemView({ item, onDelete }: { item: ReadingListItem; onD
             );
           })}
         </ul>
-        <Button variant="ghost" onClick={() => onDelete(item)} aria-describedby={titleId} data-testid="history-delete">
+        <Button
+          variant="ghost"
+          onClick={() => onDelete(item)}
+          aria-describedby={titleId}
+          data-testid="history-delete"
+          className={compact ? "ms-auto" : undefined}
+        >
           {t.item.delete}
         </Button>
       </div>

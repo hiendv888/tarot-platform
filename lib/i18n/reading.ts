@@ -1,4 +1,4 @@
-// Implements: FR-UI-005, FR-UI-009, FR-UI-011, FR-UI-012 — chuỗi giao diện tiếng Việt cho bước chọn trải bài, bốc lá,
+// Implements: FR-UI-005, FR-UI-009, FR-UI-011, FR-UI-012, FR-UI-014 — chuỗi giao diện tiếng Việt cho bước chọn trải bài, bốc lá,
 // lật lá và màn hình hỗ trợ khủng hoảng (chỉ chuỗi, không có domain logic).
 
 export const readingSpreadText = {
@@ -17,8 +17,12 @@ export const readingSpreadText = {
   },
   choose: {
     title: "Chọn kiểu trải bài",
-    lead: "Một lá cho thông điệp ngắn, hoặc ba lá để nhìn vấn đề qua quá khứ, hiện tại và tương lai.",
+    lead: "Trải bài nhanh cho một câu hỏi gọn, hoặc trải bài chuyên sâu khi vấn đề có nhiều lớp cần nhìn kỹ.",
     cardCount: (n: number) => `${n} lá`,
+    /** Thanh tiếp tục dưới danh sách spread (FR-UI-014). */
+    selected: (spread: string, n: number) => `Đã chọn: ${spread} · ${n} lá`,
+    none: "Chọn một kiểu trải bài để tiếp tục.",
+    continue: "Tiếp tục chọn lá",
   },
   pick: {
     title: "Chọn lá bài",
