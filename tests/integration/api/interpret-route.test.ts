@@ -92,7 +92,7 @@ describe("POST /api/v1/readings/{id}/interpret", () => {
       body: { question: "Tình cảm của tôi tháng này?", topic: "love", spread_type: "three_cards" },
     });
     const sid = created.sessionCookie!.value;
-    const { reading } = (await created.json()) as { reading: { id: string } };
+    const reading = (await created.json()) as { id: string };
 
     const r = await interpret(reading.id, sid, { idempotency_key: "ui-key-0001" });
 

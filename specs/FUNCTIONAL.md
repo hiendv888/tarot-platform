@@ -255,7 +255,7 @@ Priority: Must. Nguồn: yêu cầu gốc tr. 1, PLAN §8.4, AC03 [ASSUMED A8]. 
 → khối dữ liệu reading → khối câu hỏi người dùng, trong đó câu hỏi và history nằm trong delimiter
 riêng và được khai báo là dữ liệu, không bao giờ nối vào phần instruction; mỗi reading lưu
 `prompt_version`.
-*Given* prompt version `interpretation@1`, *When* build, *Then* phần instruction giống hệt nhau giữa
+*Given* prompt version `interpretation-v1`, *When* build, *Then* phần instruction giống hệt nhau giữa
 hai reading khác nhau (byte-identical prefix) và câu hỏi chỉ xuất hiện trong khối data.
 Priority: Must. Nguồn: PLAN §8.3, PLAN-1 §5.5, §5.7 prompt caching. Liên quan: R8, R11.
 
@@ -552,7 +552,7 @@ ghi `ai_requests`: reading_id, user_id, request_type (`initial_interpretation`/`
 idempotency_key, attempt, prompt_version, model, input/output/cached tokens, latency_ms, status,
 error_code, created_at — không ghi nội dung prompt hay câu trả lời.
 *Given* interpret thành công, *When* kiểm `ai_requests`, *Then* có 1 dòng `SUCCEEDED` với token > 0 và
-`prompt_version = "interpretation@1"`.
+`prompt_version = "interpretation-v1"`.
 Priority: Must. Nguồn: PLAN §4.2 `ai_requests`, PLAN-1 §11.4, backlog AI-012. Liên quan: R8, R12.
 
 **FR-ANA-002** — *Ubiquitous.* The system SHALL tính chi phí ước tính theo bảng giá từng model trong
