@@ -67,7 +67,7 @@ Thứ tự build theo topological của cột `Depends` (task), không theo số
 | T-015 | PENDING | E4 | P0 | History API: list cursor + topic, detail, delete, messages — owner 404 | T-014 | FR-HIST-001, FR-HIST-002, FR-HIST-003, FR-HIST-005, FR-HIST-006 |
 | T-016 | PENDING | E4 | P1 | POST /api/v1/readings/daily: một lá mỗi ngày theo giờ VN | T-014 | FR-DRAW-008 |
 | T-017 | DONE | E5 | P0 | AIProvider: interface, FakeProvider, OpenAIProvider (Responses API) + retry policy | T-002 | FR-READ-018, FR-READ-010 |
-| T-018 | PENDING | E5 | P0 | Prompt có version, output schema, context builder + ngân sách token, golden interpretation | T-017, T-012 | FR-READ-005, FR-READ-006, FR-READ-007, FR-READ-008, FR-READ-009, FR-READ-012, FR-READ-017 |
+| T-018 | DONE | E5 | P0 | Prompt có version, output schema, context builder + ngân sách token, golden interpretation | T-017, T-012 | FR-READ-005, FR-READ-006, FR-READ-007, FR-READ-008, FR-READ-009, FR-READ-012, FR-READ-017 |
 | T-019 | PENDING | E5 | P0 | Interpretation service + POST interpret: claim, quota, retry, persist, ai_requests | T-015, T-018 | FR-READ-001, FR-READ-003, FR-READ-004, FR-READ-010, FR-READ-011, FR-READ-016, FR-READ-019, FR-HIST-004, FR-ANA-001 |
 | T-020 | PENDING | E5 | P0 | Follow-up service + POST follow-up: context theo reading, idempotency key, giới hạn | T-019 | FR-READ-013, FR-READ-014, FR-READ-015, FR-READ-016 |
 | T-021 | DONE | E6 | P0 | Design system: token Minimal Mystic, font, layout, primitive, trạng thái lỗi/loading, reduced motion | T-001 | FR-UI-001, FR-UI-002, FR-UI-006 |
