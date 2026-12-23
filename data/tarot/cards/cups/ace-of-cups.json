@@ -1,0 +1,43 @@
+{
+  "id": "cups_01",
+  "slug": "ace-of-cups",
+  "name_en": "Ace of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "number": 1,
+  "keywords": {
+    "upright": [
+      "joy",
+      "content",
+      "abode",
+      "nourishment",
+      "abundance",
+      "fertility",
+      "holy table",
+      "felicity hereof"
+    ],
+    "reversed": [
+      "mutation",
+      "instability",
+      "revolution"
+    ]
+  },
+  "meaning": {
+    "upright": "House of the true heart, joy, content, abode, nourishment, abundance, fertility; Holy Table, felicity hereof.",
+    "reversed": "House of the false heart, mutation, instability, revolution."
+  },
+  "description": "The waters are beneath, and thereon are water-lilies; the hand issues from the cloud, holding in its palm the cup, from which four streams are pouring; a dove, bearing in its bill a cross-marked Host, descends to place the Wafer in the Cup; the dew of water is falling on all sides. It is an intimation of that which may lie behind the Lesser Arcana.",
+  "image": "/tarot/cards/ace-of-cups.webp",
+  "thumb": "/tarot/cards/thumbs/ace-of-cups.webp",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Cups01.jpg",
+  "image_license": "Public domain",
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, CUPS. ACE."
+  },
+  "content_version": "2026.12.23-1"
+}

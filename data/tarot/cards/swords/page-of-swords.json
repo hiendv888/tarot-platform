@@ -1,0 +1,40 @@
+{
+  "id": "swords_11",
+  "slug": "page-of-swords",
+  "name_en": "Page of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "number": 11,
+  "keywords": {
+    "upright": [
+      "authority",
+      "overseeing",
+      "secret service",
+      "vigilance",
+      "spying",
+      "examination",
+      "qualities thereto belonging"
+    ],
+    "reversed": [
+      "unprepared state"
+    ]
+  },
+  "meaning": {
+    "upright": "Authority, overseeing, secret service, vigilance, spying, examination, and the qualities thereto belonging.",
+    "reversed": "More evil side of these qualities; what is unforeseen, unprepared state; sickness is also intimated."
+  },
+  "description": "A lithe, active figure holds a sword upright in both hands, while in the act of swift walking. He is passing over rugged land, and about his way the clouds are collocated wildly. He is alert and lithe, looking this way and that, as if an expected enemy might appear at any moment.",
+  "image": "/tarot/cards/page-of-swords.webp",
+  "thumb": "/tarot/cards/thumbs/page-of-swords.webp",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Swords11.jpg",
+  "image_license": "Public domain",
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, SWORDS. PAGE."
+  },
+  "content_version": "2026.12.23-1"
+}

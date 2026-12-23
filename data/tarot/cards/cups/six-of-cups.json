@@ -1,0 +1,41 @@
+{
+  "id": "cups_06",
+  "slug": "six-of-cups",
+  "name_en": "Six of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "number": 6,
+  "keywords": {
+    "upright": [
+      "past and of memories",
+      "looking back",
+      "happiness",
+      "enjoyment",
+      "new relations",
+      "new knowledge",
+      "new environment"
+    ],
+    "reversed": [
+      "future",
+      "renewal"
+    ]
+  },
+  "meaning": {
+    "upright": "A card of the past and of memories, looking back, as—for example—on childhood; happiness, enjoyment, but coming rather from the past; things that have vanished. Another reading reverses this, giving new relations, new knowledge, new environment, and then the children are disporting in an unfamiliar precinct.",
+    "reversed": "The future, renewal, that which will come to pass presently."
+  },
+  "description": "Children in an old garden, their cups filled with flowers.",
+  "image": "/tarot/cards/six-of-cups.webp",
+  "thumb": "/tarot/cards/thumbs/six-of-cups.webp",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Cups06.jpg",
+  "image_license": "Public domain",
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, CUPS. SIX."
+  },
+  "content_version": "2026.12.23-1"
+}

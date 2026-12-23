@@ -1,0 +1,43 @@
+{
+  "id": "pentacles_11",
+  "slug": "page-of-pentacles",
+  "name_en": "Page of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 11,
+  "keywords": {
+    "upright": [
+      "application",
+      "study",
+      "scholarship",
+      "reflection",
+      "rule",
+      "management"
+    ],
+    "reversed": [
+      "prodigality",
+      "dissipation",
+      "liberality",
+      "luxury",
+      "unfavorable news"
+    ]
+  },
+  "meaning": {
+    "upright": "Application, study, scholarship, reflection; another reading says news, messages and the bringer thereof; also rule, management.",
+    "reversed": "Prodigality, dissipation, liberality, luxury, unfavorable news."
+  },
+  "description": "A youthful figure, looking intently at the pentacle which hovers over his raised hands. He moves slowly, insensible of that which is about him.",
+  "image": "/tarot/cards/page-of-pentacles.webp",
+  "thumb": "/tarot/cards/thumbs/page-of-pentacles.webp",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Pents11.jpg",
+  "image_license": "Public domain",
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, PENTACLES. PAGE."
+  },
+  "content_version": "2026.12.23-1"
+}

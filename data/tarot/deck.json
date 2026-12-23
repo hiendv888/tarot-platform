@@ -1,0 +1,3318 @@
+[
+  {
+    "id": "major_00",
+    "slug": "the-fool",
+    "name_en": "The Fool",
+    "arcana": "major",
+    "suit": null,
+    "number": 0,
+    "keywords": {
+      "upright": [
+        "folly",
+        "mania",
+        "extravagance",
+        "intoxication",
+        "delirium",
+        "frenzy",
+        "bewrayment"
+      ],
+      "reversed": [
+        "negligence",
+        "absence",
+        "distribution",
+        "carelessness",
+        "apathy",
+        "nullity",
+        "vanity"
+      ]
+    },
+    "meaning": {
+      "upright": "Folly, mania, extravagance, intoxication, delirium, frenzy, bewrayment.",
+      "reversed": "Negligence, absence, distribution, carelessness, apathy, nullity, vanity."
+    },
+    "description": "With light step, as if earth and its trammels had little power to restrain him, a young man in gorgeous vestments pauses at the brink of a precipice among the great heights of the world; he surveys the blue distance before him—its expanse of sky rather than the prospect below. His act of eager walking is still indicated, though he is stationary at the given moment; his dog is still bounding. The edge which opens on the depth has no terror; it is as if angels were waiting to uphold him, if it came about that he leaped from the height. His countenance is full of intelligence and expectant dream. He has a rose in one hand and in the other a costly wand, from which depends over his right shoulder a wallet curiously embroidered. He is a prince of the other world on his travels through this one—all amidst the morning glory, in the keen air. The sun, which shines behind him, knows whence he came, whither he is going, and how he will return by another path after many days. He is the spirit in search of experience. Many symbols of the Instituted Mysteries are summarized in this card, which reverses, under high warrants, all the confusions that have preceded it.",
+    "image": "/tarot/cards/the-fool.webp",
+    "thumb": "/tarot/cards/thumbs/the-fool.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_00_Fool.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, Zero. The Fool; description: Part II §2, ZERO. THE FOOL, ¶1"
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "major_01",
+    "slug": "the-magician",
+    "name_en": "The Magician",
+    "arcana": "major",
+    "suit": null,
+    "number": 1,
+    "keywords": {
+      "upright": [
+        "skill",
+        "diplomacy",
+        "address",
+        "subtlety",
+        "sickness",
+        "pain",
+        "loss",
+        "disaster"
+      ],
+      "reversed": [
+        "physician",
+        "magus",
+        "mental disease",
+        "disgrace",
+        "disquiet"
+      ]
+    },
+    "meaning": {
+      "upright": "Skill, diplomacy, address, subtlety; sickness, pain, loss, disaster, snares of enemies; self-confidence, will; the Querent, if male.",
+      "reversed": "Physician, Magus, mental disease, disgrace, disquiet."
+    },
+    "description": "A youthful figure in the robe of a magician, having the countenance of divine Apollo, with smile of confidence and shining eyes. Above his head is the mysterious sign of the Holy Spirit, the sign of life, like an endless cord, forming the figure 8 in a horizontal position ∞. About his waist is a serpent-cincture, the serpent appearing to devour its own tail. This is familiar to most as a conventional symbol of eternity, but here it indicates more especially the eternity of attainment in the spirit. In the Magician's right hand is a wand raised towards heaven, while the left hand is pointing to the earth. This dual sign is known in very high grades of the Instituted Mysteries; it shows the descent of grace, virtue and light, drawn from things above and derived to things below. The suggestion throughout is therefore the possession and communication of the Powers and Gifts of the Spirit. On the table in front of the Magician are the symbols of the four Tarot suits, signifying the elements of natural life, which lie like counters before the adept, and he adapts them as he wills. Beneath are roses and lilies, the flos campi and lilium convallium, changed into garden flowers, to show the culture of aspiration. This card signifies the divine motive in man, reflecting God, the will in the liberation of its union with that which is above. It is also the unity of individual being on all planes, and in a very high sense it is thought, in the fixation thereof. With further reference to what I have called the sign of life and its connection with the number 8, it may be remembered that Christian Gnosticism speaks of rebirth in Christ as a change \"unto the Ogdoad.\" The mystic number is termed Jerusalem above, the Land flowing with Milk and Honey, the Holy Spirit and the Land of the Lord. According to Martinism, 8 is the number of Christ.",
+    "image": "/tarot/cards/the-magician.webp",
+    "thumb": "/tarot/cards/thumbs/the-magician.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_01_Magician.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 1. The Magician; description: Part II §2, ONE. THE MAGICIAN, ¶1"
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "major_02",
+    "slug": "the-high-priestess",
+    "name_en": "The High Priestess",
+    "arcana": "major",
+    "suit": null,
+    "number": 2,
+    "keywords": {
+      "upright": [
+        "secrets",
+        "mystery",
+        "future as yet unrevealed",
+        "querent herself",
+        "silence",
+        "tenacity",
+        "wisdom",
+        "science"
+      ],
+      "reversed": [
+        "passion",
+        "moral or physical ardor",
+        "conceit",
+        "surface knowledge"
+      ]
+    },
+    "meaning": {
+      "upright": "Secrets, mystery, the future as yet unrevealed; the woman who interests the Querent, if male; the Querent herself, if female; silence, tenacity; mystery, wisdom, science.",
+      "reversed": "Passion, moral or physical ardor, conceit, surface knowledge."
+    },
+    "description": "She has the lunar crescent at her feet, a horned diadem on her head, with a globe in the middle place, and a large solar cross on her breast. The scroll in her hands is inscribed with the word Tora, signifying the Greater Law, the Secret Law and the second sense of the Word. It is partly covered by her mantle, to show that some things are implied and some spoken. She is seated between the white and black pillars—J. and B.—of the mystic Temple and the veil of the Temple is behind her: it is embroidered with palms and pomegranates. The vestments are flowing and gauzy, and the mantle suggests light—a shimmering radiance. She has been called Occult Science on the threshhold of the Sanctuary of Isis, but she is really the Secret Church, the House which is of God (Nature) and man. She represents also the Second Marriage of the Prince who is no longer of this world; she is the spiritual Bride and Mother, the daughter of the stars and the Higher Garden of Eden. She is, in fine, the Queen of the borrowed light, but this is the light of all. She is the Moon nourished by the milk of the Supernal Mother.",
+    "image": "/tarot/cards/the-high-priestess.webp",
+    "thumb": "/tarot/cards/thumbs/the-high-priestess.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_02_High_Priestess.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 2. The High Priestess; description: Part II §2, TWO. THE HIGH PRIESTESS, ¶1"
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "major_03",
+    "slug": "the-empress",
+    "name_en": "The Empress",
+    "arcana": "major",
+    "suit": null,
+    "number": 3,
+    "keywords": {
+      "upright": [
+        "fruitfulness",
+        "action",
+        "initiative",
+        "length of days",
+        "unknown",
+        "clandestine",
+        "difficulty",
+        "doubt"
+      ],
+      "reversed": [
+        "light",
+        "truth",
+        "unravelling of involved matters",
+        "public rejoicings",
+        "vacillation"
+      ]
+    },
+    "meaning": {
+      "upright": "Fruitfulness, action, initiative, length of days; the unknown, clandestine; also difficulty, doubt, ignorance.",
+      "reversed": "Light, truth, the unravelling of involved matters, public rejoicings; according to another reading, vacillation."
+    },
+    "description": "A stately figure, seated, having rich vestments and royal aspect, as of a daughter of heaven and earth. Her diadem is of twelve stars, gathered in a cluster. The symbol of Venus is on the shield which rests near her. A field of corn is ripening in front of her, and beyond there is a fall of water. The scepter which she bears is surmounted by the globe of this world. She is the inferior Garden of Eden, the Earthly Paradise, all that is symbolized by the visible house of man. She is not Regina coeli, but she is still refugium peccatorum, the fruitful mother of thousands. There are also certain aspects in which she has been correctly described as desire and the wings thereof, as the woman clothed with the sun, as Gloria Mundi and the veil of the Sanctum Sanctorum; but she is not, I may add, the soul that has attained wings, unless all the symbolism is counted up another and unusual way. She is above all things universal fecundity and the outer sense of the Word. This is obvious, because there is no direct message which has been given to man like that which is borne by woman; but she does not herself carry its interpretation.",
+    "image": "/tarot/cards/the-empress.webp",
+    "thumb": "/tarot/cards/thumbs/the-empress.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_03_Empress.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 3. The Empress; description: Part II §2, THREE. THE EMPRESS, ¶1"
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "major_04",
+    "slug": "the-emperor",
+    "name_en": "The Emperor",
+    "arcana": "major",
+    "suit": null,
+    "number": 4,
+    "keywords": {
+      "upright": [
+        "stability",
+        "power",
+        "protection",
+        "realization",
+        "great person",
+        "aid",
+        "reason",
+        "conviction"
+      ],
+      "reversed": [
+        "benevolence",
+        "compassion",
+        "credit",
+        "confusion to enemies",
+        "obstruction",
+        "immaturity"
+      ]
+    },
+    "meaning": {
+      "upright": "Stability, power, protection, realization; a great person; aid, reason, conviction; also authority and will.",
+      "reversed": "Benevolence, compassion, credit; also confusion to enemies, obstruction, immaturity."
+    },
+    "description": "He has a form of the Crux ansata for his scepter and a globe in his left hand. He is crowned monarch—commanding, stately, seated on a throne, the arms of which are fronted by rams' heads. He is executive and realization, the power of this world, here clothed with the highest of its natural attributes. He is occasionally represented as seated on a cubic stone, which, however, confuses some of the issues. He is the virile power, to which the Empress responds, and in this sense is he who seeks to remove the Veil of Isis; yet she remains virgo intacta.",
+    "image": "/tarot/cards/the-emperor.webp",
+    "thumb": "/tarot/cards/thumbs/the-emperor.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_04_Emperor.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 4. The Emperor; description: Part II §2, FOUR. THE EMPEROR, ¶1"
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "major_05",
+    "slug": "the-hierophant",
+    "name_en": "The Hierophant",
+    "arcana": "major",
+    "suit": null,
+    "number": 5,
+    "keywords": {
+      "upright": [
+        "marriage",
+        "alliance",
+        "captivity",
+        "servitude",
+        "mercy and goodness",
+        "inspiration"
+      ],
+      "reversed": [
+        "society",
+        "good understanding",
+        "concord",
+        "over-kindness",
+        "weakness"
+      ]
+    },
+    "meaning": {
+      "upright": "Marriage, alliance, captivity, servitude; by another account, mercy and goodness; inspiration; the man to whom the Querent has recourse.",
+      "reversed": "Society, good understanding, concord, over-kindness, weakness."
+    },
+    "description": "He wears the triple crown and is seated between two pillars, but they are not those of the Temple which is guarded by the High Priestess. In his left hand he holds a scepter terminating in the triple cross, and with his right hand he gives the well-known ecclesiastical sign which is called that of esotericism, distinguishing between the manifest and concealed part of doctrine. It is noticeable in this connection that the High Priestess makes no sign. At his feet are the crossed keys, and two priestly ministers in albs kneel before him. He has been usually called the Pope, which is a particular application of the more general office that he symbolizes. He is the ruling power of external religion, as the High Priestess is the prevailing genius of the esoteric, withdrawn power. The proper meanings of this card have suffered woeful admixture from nearly all hands. Grand Orient says truly that the Hierophant is the power of the keys, exoteric orthodox doctrine, and the outer side of the life which leads to the doctrine; but he is certainly not the prince of occult doctrine, as another commentator has suggested.",
+    "image": "/tarot/cards/the-hierophant.webp",
+    "thumb": "/tarot/cards/thumbs/the-hierophant.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_05_Hierophant.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 5. The Hierophant; description: Part II §2, FIVE. THE HIEROPHANT, ¶1"
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "major_06",
+    "slug": "the-lovers",
+    "name_en": "The Lovers",
+    "arcana": "major",
+    "suit": null,
+    "number": 6,
+    "keywords": {
+      "upright": [
+        "attraction",
+        "love",
+        "beauty",
+        "trials overcome"
+      ],
+      "reversed": [
+        "failure",
+        "foolish designs"
+      ]
+    },
+    "meaning": {
+      "upright": "Attraction, love, beauty, trials overcome.",
+      "reversed": "Failure, foolish designs. Another account speaks of marriage frustrated and contrarieties of all kinds."
+    },
+    "description": "The sun shines in the zenith, and beneath is a great winged figure with arms extended, pouring down influences. In the foreground are two human figures, male and female, unveiled before each other, as if Adam and Eve when they first occupied the paradise of the earthly body. Behind the man is the Tree of Life, bearing twelve fruits, and the Tree of the Knowledge of Good and Evil is behind the woman; the serpent is twining round it. The figures suggest youth, virginity, innocence and love before it is contaminated by gross material desire. This is in all simplicity the card of human love, here exhibited as part of the way, the truth and the life. It replaces, by recourse to first principles, the old card of marriage, which I have described previously, and the later follies which depicted man between vice and virtue. In a very high sense, the card is a mystery of the Covenant and Sabbath.",
+    "image": "/tarot/cards/the-lovers.webp",
+    "thumb": "/tarot/cards/thumbs/the-lovers.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_06_Lovers.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 6. The Lovers; description: Part II §2, SIX. THE LOVERS, ¶1"
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "major_07",
+    "slug": "the-chariot",
+    "name_en": "The Chariot",
+    "arcana": "major",
+    "suit": null,
+    "number": 7,
+    "keywords": {
+      "upright": [
+        "succor",
+        "providence",
+        "war",
+        "triumph",
+        "presumption",
+        "vengeance",
+        "trouble"
+      ],
+      "reversed": [
+        "riot",
+        "quarrel",
+        "dispute",
+        "litigation",
+        "defeat"
+      ]
+    },
+    "meaning": {
+      "upright": "Succor, providence; also war, triumph, presumption, vengeance, trouble.",
+      "reversed": "Riot, quarrel, dispute, litigation, defeat."
+    },
+    "description": "An erect and princely figure carrying a drawn sword and corresponding, broadly speaking, to the traditional description which I have given in the first part. On the shoulders of the victorious hero are supposed to be the Urim and Thummim. He has led captivity captive; he is conquest on all planes—in the mind, in science, in progress, in certain trials of initiation. He has thus replied to the Sphinx, and it is on this account that I have accepted the variation of Eliphas Lévi; two sphinxes thus draw his chariot. He is above all things triumph in the mind.",
+    "image": "/tarot/cards/the-chariot.webp",
+    "thumb": "/tarot/cards/thumbs/the-chariot.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_07_Chariot.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 7. The Chariot; description: Part II §2, SEVEN. THE CHARIOT, ¶1"
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "major_08",
+    "slug": "strength",
+    "name_en": "Strength",
+    "arcana": "major",
+    "suit": null,
+    "number": 8,
+    "keywords": {
+      "upright": [
+        "power",
+        "energy",
+        "action",
+        "courage",
+        "magnanimity",
+        "complete success and honors"
+      ],
+      "reversed": [
+        "despotism",
+        "abuse of power",
+        "weakness",
+        "discord",
+        "disgrace"
+      ]
+    },
+    "meaning": {
+      "upright": "Power, energy, action, courage, magnanimity; also complete success and honors.",
+      "reversed": "Despotism, abuse of power, weakness, discord, sometimes even disgrace."
+    },
+    "description": "A woman, over whose head there broods the same symbol of life which we have seen in the card of the Hierophant, is closing the jaws of a lion. The only point in which this design differs from the conventional presentations is that her beneficent fortitude has already subdued the lion, which is being led by a chain of flowers. For reasons which satisfy myself, this card has been interchanged with that of Justice, which is usually numbered eight. As the variation carries nothing with it which will signify to the reader, there is no cause for explanation. Fortitude, in one of its most exalted aspects, is connected with the Divine Mystery of Union; the virtue, of course, operates in all planes, and hence draws on all in its symbolism. It connects also with innocentia inviolata, and with the strength which resides in contemplation.",
+    "image": "/tarot/cards/strength.webp",
+    "thumb": "/tarot/cards/thumbs/strength.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_08_Strength.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 8. Fortitude; description: Part II §2, EIGHT. STRENGTH, OR FORTITUDE, ¶1"
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "major_09",
+    "slug": "the-hermit",
+    "name_en": "The Hermit",
+    "arcana": "major",
+    "suit": null,
+    "number": 9,
+    "keywords": {
+      "upright": [
+        "prudence",
+        "circumspection",
+        "treason",
+        "dissimulation",
+        "roguery",
+        "corruption"
+      ],
+      "reversed": [
+        "concealment",
+        "disguise",
+        "policy",
+        "fear",
+        "unreasoned caution"
+      ]
+    },
+    "meaning": {
+      "upright": "Prudence, circumspection; also and especially treason, dissimulation, roguery, corruption.",
+      "reversed": "Concealment, disguise, policy, fear, unreasoned caution."
+    },
+    "description": "The variation from the conventional models in this card is only that the lamp is not enveloped partially in the mantle of its bearer, who blends the idea of the Ancient of Days with the Light of the World. It is a star which shines in the lantern. I have said that this is a card of attainment, and to extend this conception the figure is seen holding up his beacon on an eminence. Therefore the Hermit is not, as Court de Gebelin explained, a wise man in search of truth and justice; nor is he, as a later explanation proposes, an especial example of experience. His beacon intimates that \"where I am, you also may be.\"",
+    "image": "/tarot/cards/the-hermit.webp",
+    "thumb": "/tarot/cards/thumbs/the-hermit.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_09_Hermit.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 9. The Hermit; description: Part II §2, NINE. THE HERMIT, ¶1"
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "major_10",
+    "slug": "wheel-of-fortune",
+    "name_en": "Wheel of Fortune",
+    "arcana": "major",
+    "suit": null,
+    "number": 10,
+    "keywords": {
+      "upright": [
+        "destiny",
+        "fortune",
+        "success",
+        "elevation",
+        "luck",
+        "felicity"
+      ],
+      "reversed": [
+        "increase",
+        "abundance",
+        "superfluity"
+      ]
+    },
+    "meaning": {
+      "upright": "Destiny, fortune, success, elevation, luck, felicity.",
+      "reversed": "Increase, abundance, superfluity."
+    },
+    "description": "In this symbol I have again followed the reconstruction of Eliphas Lévi, who has furnished several variants. It is legitimate—as I have intimated—to use Egyptian symbolism when this serves our purpose, provided that no theory of origin is implied therein. I have, however, presented Typhon in his serpent form. The symbolism is, of course, not exclusively Egyptian, as the four Living Creatures of Ezekiel occupy the angles of the card, and the wheel itself follows other indications of Lévi in respect of Ezekiel's vision, as illustrative of the particular Tarot Key. With the French occultist, and in the design itself, the symbolic picture stands for the perpetual motion of a fluidic universe and for the flux of human life. The Sphinx is the equilibrium therein. The transliteration of Taro as Rota is inscribed on the wheel, counterchanged with the letters of the Divine Name—to show that Providence is implied through all. But this is the Divine intention within, and the similar intention without is exemplified by the four Living Creatures. Sometimes the sphinx is represented couchant on a pedestal above, which defrauds the symbolism by stultifying the essential idea of stability amidst movement.",
+    "image": "/tarot/cards/wheel-of-fortune.webp",
+    "thumb": "/tarot/cards/thumbs/wheel-of-fortune.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_10_Wheel_of_Fortune.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 10. Wheel of Fortune; description: Part II §2, TEN. WHEEL OF FORTUNE, ¶1"
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "major_11",
+    "slug": "justice",
+    "name_en": "Justice",
+    "arcana": "major",
+    "suit": null,
+    "number": 11,
+    "keywords": {
+      "upright": [
+        "equity",
+        "rightness",
+        "probity",
+        "executive"
+      ],
+      "reversed": [
+        "legal complications",
+        "bigotry",
+        "bias",
+        "excessive severity"
+      ]
+    },
+    "meaning": {
+      "upright": "Equity, rightness, probity, executive; triumph of the deserving side in law.",
+      "reversed": "Law in all its departments, legal complications, bigotry, bias, excessive severity."
+    },
+    "description": "As this card follows the traditional symbolism and carries above all its obvious meanings, there is little to say regarding it outside the few considerations collected in the first part, to which the reader is referred. It will be seen, however, that the figure is seated between pillars, like the High Priestess, and on this account it seems desirable to indicate that the moral principle which deals unto every man according to his works—while, of course, it is in strict analogy with higher things—differs in its essence from the spiritual justice which is involved in the idea of election. The latter belongs to a mysterious order of Providence, in virtue of which it is possible for certain men to conceive the idea of dedication to the highest things. The operation of this is like the breathing of the Spirit where it wills, and we have no canon of criticism or ground of explanation concerning it. It is analogous to the possession of the fairy gifts and the high gifts and the gracious gifts of the poet: we have them or have not, and their presence is as much a mystery as their absence. The law of Justice is not, however, involved by either alternative. In conclusion, the pillars of Justice open into one world and the pillars of the High Priestess into another.",
+    "image": "/tarot/cards/justice.webp",
+    "thumb": "/tarot/cards/thumbs/justice.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_11_Justice.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 11. Justice; description: Part II §2, ELEVEN. JUSTICE, ¶1–2"
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "major_12",
+    "slug": "the-hanged-man",
+    "name_en": "The Hanged Man",
+    "arcana": "major",
+    "suit": null,
+    "number": 12,
+    "keywords": {
+      "upright": [
+        "wisdom",
+        "circumspection",
+        "discernment",
+        "trials",
+        "sacrifice",
+        "intuition",
+        "divination",
+        "prophecy"
+      ],
+      "reversed": [
+        "selfishness",
+        "crowd",
+        "body politic"
+      ]
+    },
+    "meaning": {
+      "upright": "Wisdom, circumspection, discernment, trials, sacrifice, intuition, divination, prophecy.",
+      "reversed": "Selfishness, the crowd, body politic."
+    },
+    "description": "The gallows from which he is suspended forms a Tau cross, while the figure—from the position of the legs—forms a fylfot cross. There is a nimbus about the head of the seeming martyr. It should be noted (1) that the tree of sacrifice is living wood, with leaves thereon; (2) that the face expresses deep entrancement, not suffering; (3) that the figure, as a whole, suggests life in suspension, but life and not death. It is a card of profound significance, but all the significance is veiled. One of his editors suggests that Eliphas Lévi did not know the meaning, which is unquestionable—nor did the editor himself. It has been called falsely a card of martyrdom, a card of prudence, a card of the Great Work, a card of duty; but we may exhaust all published interpretations and find only vanity. I will say very simply on my own part that it expresses the relation, in one of its aspects, between the Divine and the Universe.",
+    "image": "/tarot/cards/the-hanged-man.webp",
+    "thumb": "/tarot/cards/thumbs/the-hanged-man.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_12_Hanged_Man.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 12. The Hanged Man; description: Part II §2, TWELVE. THE HANGED MAN, ¶1"
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "major_13",
+    "slug": "death",
+    "name_en": "Death",
+    "arcana": "major",
+    "suit": null,
+    "number": 13,
+    "keywords": {
+      "upright": [
+        "end",
+        "mortality",
+        "destruction",
+        "corruption",
+        "loss of a benefactor",
+        "failure of marriage projects"
+      ],
+      "reversed": [
+        "inertia",
+        "sleep",
+        "lethargy",
+        "petrifaction",
+        "somnambulism",
+        "hope destroyed"
+      ]
+    },
+    "meaning": {
+      "upright": "End, mortality, destruction, corruption; also, for a man, the loss of a benefactor; for a woman, many contrarieties; for a maid, failure of marriage projects.",
+      "reversed": "Inertia, sleep, lethargy, petrifaction, somnambulism; hope destroyed."
+    },
+    "description": "The veil or mask of life is perpetuated in change, transformation and passage from lower to higher, and this is more fitly represented in the rectified Tarot by one of the apocalyptic visions than by the crude notion of the reaping skeleton. Behind it lies the whole world of ascent in the spirit. The mysterious horseman moves slowly, bearing a black banner emblazoned with the Mystic Rose, which signifies life. Between two pillars on the verge of the horizon there shines the sun of immortality. The horseman carries no visible weapon, but king and child and maiden fall before him, while a prelate with clasped hands awaits his end.",
+    "image": "/tarot/cards/death.webp",
+    "thumb": "/tarot/cards/thumbs/death.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_13_Death.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 13. Death; description: Part II §2, THIRTEEN. DEATH, ¶1"
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "major_14",
+    "slug": "temperance",
+    "name_en": "Temperance",
+    "arcana": "major",
+    "suit": null,
+    "number": 14,
+    "keywords": {
+      "upright": [
+        "economy",
+        "moderation",
+        "frugality",
+        "management",
+        "accommodation"
+      ],
+      "reversed": [
+        "things connected with churches",
+        "religions",
+        "sects",
+        "priesthood",
+        "disunion",
+        "unfortunate combinations",
+        "competing interests"
+      ]
+    },
+    "meaning": {
+      "upright": "Economy, moderation, frugality, management, accommodation.",
+      "reversed": "Things connected with churches, religions, sects, the priesthood, sometimes even the priest who will marry the Querent; also disunion, unfortunate combinations, competing interests."
+    },
+    "description": "A winged angel, with the sign of the sun upon his forehead and on his breast the square and triangle of the septenary. I speak of him in the masculine sense, but the figure is neither male nor female. It is held to be pouring the essences of life from chalice to chalice. It has one foot upon the earth and one upon waters, thus illustrating the nature of the essences. A direct path goes up to certain heights on the verge of the horizon, and above there is a great light, through which a crown is seen vaguely. Hereof is some part of the Secret of Eternal Life, as it is possible to man in his incarnation. All the conventional emblems are renounced herein.",
+    "image": "/tarot/cards/temperance.webp",
+    "thumb": "/tarot/cards/thumbs/temperance.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_14_Temperance.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 14. Temperance; description: Part II §2, FOURTEEN. TEMPERANCE, ¶1"
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "major_15",
+    "slug": "the-devil",
+    "name_en": "The Devil",
+    "arcana": "major",
+    "suit": null,
+    "number": 15,
+    "keywords": {
+      "upright": [
+        "ravage",
+        "violence",
+        "vehemence",
+        "extraordinary efforts",
+        "force",
+        "fatality"
+      ],
+      "reversed": [
+        "evil fatality",
+        "weakness",
+        "pettiness",
+        "blindness"
+      ]
+    },
+    "meaning": {
+      "upright": "Ravage, violence, vehemence, extraordinary efforts, force, fatality; that which is predestined but is not for this reason evil.",
+      "reversed": "Evil fatality, weakness, pettiness, blindness."
+    },
+    "description": "The design is an accommodation, mean or harmony, between several motives mentioned in the first part. The Horned Goat of Mendes, with wings like those of a bat, is standing on an altar. At the pit of the stomach there is the sign of Mercury. The right hand is upraised and extended, being the reverse of that benediction which is given by the Hierophant in the fifth card. In the left hand there is a great flaming torch, inverted towards the earth. A reversed pentagram is on the forehead. There is a ring in front of the altar, from which two chains are carried to the necks of two figures, male and female. These are analogous with those of the fifth card, as if Adam and Eve after the Fall. Hereof is the chain and fatality of the material life.",
+    "image": "/tarot/cards/the-devil.webp",
+    "thumb": "/tarot/cards/thumbs/the-devil.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_15_Devil.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 15. The Devil; description: Part II §2, FIFTEEN. THE DEVIL, ¶1"
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "major_16",
+    "slug": "the-tower",
+    "name_en": "The Tower",
+    "arcana": "major",
+    "suit": null,
+    "number": 16,
+    "keywords": {
+      "upright": [
+        "misery",
+        "distress",
+        "indigence",
+        "adversity",
+        "calamity",
+        "disgrace",
+        "deception",
+        "ruin"
+      ],
+      "reversed": [
+        "oppression",
+        "imprisonment",
+        "tyranny"
+      ]
+    },
+    "meaning": {
+      "upright": "Misery, distress, indigence, adversity, calamity, disgrace, deception, ruin. It is a card in particular of unforeseen catastrophe.",
+      "reversed": "According to one account, the same in a lesser degree; also oppression, imprisonment, tyranny."
+    },
+    "description": "Occult explanations attached to this card are meager and mostly disconcerting. It is idle to indicate that it depicts ruin in all its aspects, because it bears this evidence on the surface. It is said further that it contains the first allusion to a material building, but I do not conceive that the Tower is more or less material than the pillars which we have met with in three previous cases. I see nothing to warrant Papus in supposing that it is literally the fall of Adam, but there is more in favor of his alternative—that it signifies the materialization of the spiritual word. The bibliographer Christian imagines that it is the downfall of the mind, seeking to penetrate the mystery of God (Nature). I agree rather with Grand Orient that it is the ruin of the House of Life, when evil has prevailed therein, and above all that it is the rending of a House of Doctrine. I understand that the reference is, however, to a House of Falsehood. It illustrates also in the most comprehensive way the old truth that \"except the Lord build the house, they labor in vain that build it.\"",
+    "image": "/tarot/cards/the-tower.webp",
+    "thumb": "/tarot/cards/thumbs/the-tower.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_16_Tower.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 16. The Tower; description: Part II §2, SIXTEEN. THE TOWER, ¶1"
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "major_17",
+    "slug": "the-star",
+    "name_en": "The Star",
+    "arcana": "major",
+    "suit": null,
+    "number": 17,
+    "keywords": {
+      "upright": [
+        "loss",
+        "theft",
+        "privation",
+        "abandonment",
+        "hope and bright prospects"
+      ],
+      "reversed": [
+        "arrogance",
+        "haughtiness",
+        "impotence"
+      ]
+    },
+    "meaning": {
+      "upright": "Loss, theft, privation, abandonment; another reading says—hope and bright prospects.",
+      "reversed": "Arrogance, haughtiness, impotence."
+    },
+    "description": "A great, radiant star of eight rays, surrounded by seven lesser stars—also of eight rays. The female figure in the foreground is entirely naked. Her left knee is on the land and her right foot upon the water. She pours Water of Life from two great ewers, irrigating sea and land. Behind her is rising ground and on the right a shrub or tree, whereon a bird alights. The figure expresses eternal youth and beauty. The star is l'étoile flamboyante, which appears in Masonic symbolism, but has been confused therein. That which the figure communicates to the living scene is the substance of the heavens and the elements. It has been said truly that the mottoes of this card are \"Waters of Life freely\" and \"Gifts of the Spirit.\"",
+    "image": "/tarot/cards/the-star.webp",
+    "thumb": "/tarot/cards/thumbs/the-star.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_17_Star.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 17. The Star; description: Part II §2, SEVENTEEN. THE STAR, ¶1"
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "major_18",
+    "slug": "the-moon",
+    "name_en": "The Moon",
+    "arcana": "major",
+    "suit": null,
+    "number": 18,
+    "keywords": {
+      "upright": [
+        "hidden enemies",
+        "danger",
+        "calumny",
+        "darkness",
+        "terror",
+        "deception",
+        "occult forces",
+        "error"
+      ],
+      "reversed": [
+        "instability",
+        "inconstancy",
+        "silence"
+      ]
+    },
+    "meaning": {
+      "upright": "Hidden enemies, danger, calumny, darkness, terror, deception, occult forces, error.",
+      "reversed": "Instability, inconstancy, silence, lesser degrees of deception and error."
+    },
+    "description": "The distinction between this card and some of the conventional types is that the moon is increasing on what is called the side of mercy, to the right of the observer. It has sixteen chief and sixteen secondary rays. The card represents life of the imagination apart from life of the spirit. The path between the towers is the issue into the unknown. The dog and the wolf are the fears of the natural mind in the presence of that place of exit, when there is only reflected light to guide it.",
+    "image": "/tarot/cards/the-moon.webp",
+    "thumb": "/tarot/cards/thumbs/the-moon.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_18_Moon.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 18. The Moon; description: Part II §2, EIGHTEEN. THE MOON, ¶1"
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "major_19",
+    "slug": "the-sun",
+    "name_en": "The Sun",
+    "arcana": "major",
+    "suit": null,
+    "number": 19,
+    "keywords": {
+      "upright": [
+        "material happiness",
+        "fortunate marriage",
+        "contentment"
+      ],
+      "reversed": [
+        "the same in a lesser sense"
+      ]
+    },
+    "meaning": {
+      "upright": "Material happiness, fortunate marriage, contentment.",
+      "reversed": "The same in a lesser sense."
+    },
+    "description": "The naked child mounted on a white horse and displaying a red standard has been mentioned already as the better symbolism connected with this card. It is the destiny of the Supernatural East and the great and holy light which goes before the endless procession of humanity, coming out from the walled garden of the sensitive life and passing on the journey home. The card signifies, therefore, the transit from the manifest light of this world, represented by the glorious sun of earth, to the light of the world to come, which goes before aspiration and is typified by the heart of a child.",
+    "image": "/tarot/cards/the-sun.webp",
+    "thumb": "/tarot/cards/thumbs/the-sun.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_19_Sun.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 19. The Sun; description: Part II §2, NINETEEN. THE SUN, ¶1"
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "major_20",
+    "slug": "judgement",
+    "name_en": "Judgement",
+    "arcana": "major",
+    "suit": null,
+    "number": 20,
+    "keywords": {
+      "upright": [
+        "change of position",
+        "renewal",
+        "outcome"
+      ],
+      "reversed": [
+        "weakness",
+        "pusillanimity",
+        "simplicity",
+        "deliberation",
+        "decision",
+        "sentence"
+      ]
+    },
+    "meaning": {
+      "upright": "Change of position, renewal, outcome. Another account specifies total loss through lawsuit.",
+      "reversed": "Weakness, pusillanimity, simplicity; also deliberation, decision, sentence."
+    },
+    "description": "I have said that this symbol is essentially invariable in all Tarot sets, or at least the variations do not alter its character. The great angel is here encompassed by clouds, but he blows his bannered trumpet, and the cross as usual is displayed on the banner. The dead are rising from their tombs—a woman on the right, a man on the left hand, and between them their child, whose back is turned. But in this card there are more than three who are restored, and it has been thought worth while to make this variation as illustrating the insufficiency of current explanations. It should be noted that all the figures are as one in the wonder, adoration and ecstasy expressed by their attitudes. It is the card which registers the accomplishment of the great work of transformation in answer to the summons of the Supernal—which summons is heard and answered from within.",
+    "image": "/tarot/cards/judgement.webp",
+    "thumb": "/tarot/cards/thumbs/judgement.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_20_Judgement.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 20. The Last Judgment; description: Part II §2, TWENTY. THE LAST JUDGMENT, ¶1"
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "major_21",
+    "slug": "the-world",
+    "name_en": "The World",
+    "arcana": "major",
+    "suit": null,
+    "number": 21,
+    "keywords": {
+      "upright": [
+        "assured success",
+        "recompense",
+        "voyage",
+        "route",
+        "emigration",
+        "flight",
+        "change of place"
+      ],
+      "reversed": [
+        "inertia",
+        "fixity",
+        "stagnation",
+        "permanence"
+      ]
+    },
+    "meaning": {
+      "upright": "Assured success, recompense, voyage, route, emigration, flight, change of place.",
+      "reversed": "Inertia, fixity, stagnation, permanence."
+    },
+    "description": "The four living creatures of the Apocalypse and Ezekiel's vision, attributed to the evangelists in Christian symbolism, are grouped about an elliptic garland, as if it were a chain of flowers intended to symbolize all sensible things; within this garland there is the figure of a woman, whom the wind has girt about the loins with a light scarf, and this is all her vesture. She is in the act of dancing, and has a wand in either hand. It is eloquent as an image of the swirl of the sensitive life, of joy attained in the body, of the soul's intoxication in the earthly paradise, but still guarded by the Divine Watchers, as if by the powers and the graces of the Holy Name, Tetragammaton,—those four ineffable letters which are sometimes attributed to the mystical beasts. Eliphas Lévi calls the garland a crown, and reports that the figure represents Truth. Dr. Papus connects it with the Absolute and the realization of the Great Work; for yet others it is a symbol of humanity and the eternal reward of a life that has been spent well. It should be noted that in the four quarters of the garland there are four flowers distinctively marked. According to P. Christian, the garland should be formed of roses, and this is the kind of chain which Eliphas Lévi says is less easily broken than a chain of iron. Perhaps by antithesis, but for the same reason, the iron crown of Peter may lie more lightly on the heads of sovereign pontiffs than the crown of gold on kings.",
+    "image": "/tarot/cards/the-world.webp",
+    "thumb": "/tarot/cards/thumbs/the-world.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_21_World.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 21. The World; description: Part I §2 Trumps Major, 22. The World, the Universe, or Time."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "wands_01",
+    "slug": "ace-of-wands",
+    "name_en": "Ace of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 1,
+    "keywords": {
+      "upright": [
+        "creation",
+        "invention",
+        "enterprise",
+        "principle",
+        "beginning",
+        "source",
+        "birth",
+        "family"
+      ],
+      "reversed": [
+        "fall",
+        "decadence",
+        "ruin",
+        "perdition",
+        "to perish",
+        "certain clouded joy"
+      ]
+    },
+    "meaning": {
+      "upright": "Creation, invention, enterprise, the powers which result in these; principle, beginning, source; birth, family, origin, and in a sense the virility which is behind them; the starting point of enterprises; according to another account, money, fortune, inheritance.",
+      "reversed": "Fall, decadence, ruin, perdition, to perish; also a certain clouded joy."
+    },
+    "description": "A hand issuing from a cloud grasps a stout wand or club.",
+    "image": "/tarot/cards/ace-of-wands.webp",
+    "thumb": "/tarot/cards/thumbs/ace-of-wands.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Wands01.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, WANDS. ACE."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "wands_02",
+    "slug": "two-of-wands",
+    "name_en": "Two of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 2,
+    "keywords": {
+      "upright": [
+        "riches",
+        "fortune",
+        "magnificence",
+        "physical suffering",
+        "disease",
+        "chagrin",
+        "sadness",
+        "mortification"
+      ],
+      "reversed": [
+        "surprise",
+        "wonder",
+        "enchantment",
+        "emotion",
+        "trouble",
+        "fear"
+      ]
+    },
+    "meaning": {
+      "upright": "Between the alternative readings there is no marriage possible; on the one hand, riches, fortune, magnificence; on the other, physical suffering, disease, chagrin, sadness, mortification. The design gives one suggestion; here is a lord overlooking his dominion and alternately contemplating a globe; it looks like the malady, the mortification, the sadness of Alexander amidst the grandeur of this world's wealth.",
+      "reversed": "Surprise, wonder, enchantment, emotion, trouble, fear."
+    },
+    "description": "A tall man looks from a battlemented roof over sea and shore; he holds a globe in his right hand, while a staff in his left rests on the battlement; another is fixed in a ring. The Rose and Cross and Lily should be noticed on the left side.",
+    "image": "/tarot/cards/two-of-wands.webp",
+    "thumb": "/tarot/cards/thumbs/two-of-wands.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Wands02.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, WANDS. TWO."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "wands_03",
+    "slug": "three-of-wands",
+    "name_en": "Three of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 3,
+    "keywords": {
+      "upright": [
+        "established strength",
+        "enterprise",
+        "effort",
+        "trade",
+        "commerce",
+        "discovery",
+        "bearing his merchandise",
+        "able co-operation in business"
+      ],
+      "reversed": [
+        "end of troubles",
+        "toil and disappointment"
+      ]
+    },
+    "meaning": {
+      "upright": "He symbolizes established strength, enterprise, effort, trade, commerce, discovery; those are his ships, bearing his merchandise, which are sailing over the sea. The card also signifies able co-operation in business, as if the successful merchant prince were looking from his side towards yours with a view to help you.",
+      "reversed": "The end of troubles, suspension or cessation of adversity, toil and disappointment."
+    },
+    "description": "A calm, stately personage, with his back turned, looking from a cliff's edge at ships passing over the sea. Three staves are planted in the ground, and he leans slightly on one of them.",
+    "image": "/tarot/cards/three-of-wands.webp",
+    "thumb": "/tarot/cards/thumbs/three-of-wands.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Wands03.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, WANDS. THREE."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "wands_04",
+    "slug": "four-of-wands",
+    "name_en": "Four of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 4,
+    "keywords": {
+      "upright": [
+        "country life",
+        "haven of refuge",
+        "species of domestic harvest-home",
+        "repose",
+        "concord",
+        "harmony",
+        "prosperity",
+        "peace"
+      ],
+      "reversed": [
+        "prosperity",
+        "increase",
+        "felicity",
+        "beauty",
+        "embellishment"
+      ]
+    },
+    "meaning": {
+      "upright": "They are for once almost on the surface—country life, haven of refuge, a species of domestic harvest-home, repose, concord, harmony, prosperity, peace, and the perfected work of these.",
+      "reversed": "The meaning remains unaltered; it is prosperity, increase, felicity, beauty, embellishment."
+    },
+    "description": "From the four great staves planted in the foreground there is a great garland suspended; two female figures uplift nosegays; at their side is a bridge over a moat, leading to an old manorial house.",
+    "image": "/tarot/cards/four-of-wands.webp",
+    "thumb": "/tarot/cards/thumbs/four-of-wands.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Wands04.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, WANDS. FOUR."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "wands_05",
+    "slug": "five-of-wands",
+    "name_en": "Five of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 5,
+    "keywords": {
+      "upright": [
+        "imitation",
+        "sham fight",
+        "gold",
+        "gain",
+        "opulence"
+      ],
+      "reversed": [
+        "litigation",
+        "disputes",
+        "trickery",
+        "contradiction"
+      ]
+    },
+    "meaning": {
+      "upright": "Imitation, as, for example, sham fight, but also the strenuous competition and struggle of the search after riches and fortune. In this sense it connects with the battle of life. Hence some attributions say that it is a card of gold, gain, opulence.",
+      "reversed": "Litigation, disputes, trickery, contradiction."
+    },
+    "description": "A posse of youths, who are brandishing staves, as if in sport or strife.",
+    "image": "/tarot/cards/five-of-wands.webp",
+    "thumb": "/tarot/cards/thumbs/five-of-wands.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Wands05.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, WANDS. FIVE."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "wands_06",
+    "slug": "six-of-wands",
+    "name_en": "Six of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 6,
+    "keywords": {
+      "upright": [
+        "victor triumphing",
+        "crown of hope"
+      ],
+      "reversed": [
+        "apprehension",
+        "fear",
+        "treachery",
+        "disloyalty",
+        "indefinite delay"
+      ]
+    },
+    "meaning": {
+      "upright": "The card has been so designed that it can cover several significations; on the surface, it is a victor triumphing, but it is also great news, such as might be carried in state by the King's courier; it is expectation crowned with its own desire, the crown of hope, and so forth.",
+      "reversed": "Apprehension, fear, as of a victorious enemy at the gate; treachery, disloyalty, as of gates being opened to the enemy; also indefinite delay."
+    },
+    "description": "A laurelled horseman bears one staff adorned with a laurel crown; footmen with staves are at his side.",
+    "image": "/tarot/cards/six-of-wands.webp",
+    "thumb": "/tarot/cards/thumbs/six-of-wands.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Wands06.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, WANDS. SIX."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "wands_07",
+    "slug": "seven-of-wands",
+    "name_en": "Seven of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 7,
+    "keywords": {
+      "upright": [
+        "valor",
+        "vantage position",
+        "discussion",
+        "wordy strife",
+        "negotiations",
+        "war of trade",
+        "barter",
+        "competition"
+      ],
+      "reversed": [
+        "perplexity",
+        "embarrassments",
+        "anxiety",
+        "caution against indecision"
+      ]
+    },
+    "meaning": {
+      "upright": "It is a card of valor, for, on the surface, six are attacking one, who has, however, the vantage position. On the intellectual plane, it signifies discussion, wordy strife; in business—negotiations, war of trade, barter, competition. It is further a card of success, for the combatant is on the top and his enemies may be unable to reach him.",
+      "reversed": "Perplexity, embarrassments, anxiety. It is also a caution against indecision."
+    },
+    "description": "A young man on a craggy eminence brandishing a staff; six other staves are raised towards him from below.",
+    "image": "/tarot/cards/seven-of-wands.webp",
+    "thumb": "/tarot/cards/thumbs/seven-of-wands.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Wands07.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, WANDS. SEVEN."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "wands_08",
+    "slug": "eight-of-wands",
+    "name_en": "Eight of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 8,
+    "keywords": {
+      "upright": [
+        "activity in undertakings",
+        "path of such activity",
+        "swiftness",
+        "great haste",
+        "great hope",
+        "arrows of love"
+      ],
+      "reversed": [
+        "arrows of jealousy",
+        "internal dispute",
+        "stingings of conscience",
+        "quarrels"
+      ]
+    },
+    "meaning": {
+      "upright": "Activity in undertakings, the path of such activity, swiftness, as that of an express messenger; great haste, great hope, speed towards an end which promises assured felicity; generally, that which is on the move; also the arrows of love.",
+      "reversed": "Arrows of jealousy, internal dispute, stingings of conscience, quarrels; and domestic disputes for persons who are married."
+    },
+    "description": "The card represents motion through the immovable—a flight of wands through an open country; but they draw to the term of their course. That which they signify is at hand; it may be even on the threshold.",
+    "image": "/tarot/cards/eight-of-wands.webp",
+    "thumb": "/tarot/cards/thumbs/eight-of-wands.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Wands08.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, WANDS. EIGHT."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "wands_09",
+    "slug": "nine-of-wands",
+    "name_en": "Nine of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 9,
+    "keywords": {
+      "upright": [
+        "strength in opposition",
+        "delay",
+        "suspension",
+        "adjournment"
+      ],
+      "reversed": [
+        "obstacles",
+        "adversity",
+        "calamity"
+      ]
+    },
+    "meaning": {
+      "upright": "The card signifies strength in opposition. If attacked, the person will meet an onslaught boldly; and his build shows that he may prove a formidable antagonist. With this main significance there are all its possible adjuncts—delay, suspension, adjournment.",
+      "reversed": "Obstacles, adversity, calamity."
+    },
+    "description": "The figure leans upon his staff and has an expectant look, as if awaiting an enemy. Behind are eight other staves—erect, in orderly disposition, like a palisade.",
+    "image": "/tarot/cards/nine-of-wands.webp",
+    "thumb": "/tarot/cards/thumbs/nine-of-wands.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Wands09.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, WANDS. NINE."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "wands_10",
+    "slug": "ten-of-wands",
+    "name_en": "Ten of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 10,
+    "keywords": {
+      "upright": [
+        "gain",
+        "any kind of success",
+        "false-seeming",
+        "disguise",
+        "perfidy"
+      ],
+      "reversed": [
+        "contrarieties",
+        "difficulties",
+        "intrigues",
+        "analogies"
+      ]
+    },
+    "meaning": {
+      "upright": "A card of many significances, and some of the readings cannot be harmonized. I set aside that which connects it with honor and good faith. The chief meaning is oppression simply, but it is also fortune, gain, any kind of success, and then it is the oppression of these things. It is also a card of false-seeming, disguise, perfidy. The place which the figure is approaching may suffer from the rods that he carries. Success is stultified if the Nine of Swords follows, and if it is a question of a lawsuit, there will be certain loss.",
+      "reversed": "Contrarieties, difficulties, intrigues, and their analogies."
+    },
+    "description": "A man oppressed by the weight of the ten staves which he is carrying.",
+    "image": "/tarot/cards/ten-of-wands.webp",
+    "thumb": "/tarot/cards/thumbs/ten-of-wands.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Wands10.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, WANDS. TEN."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "wands_11",
+    "slug": "page-of-wands",
+    "name_en": "Page of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 11,
+    "keywords": {
+      "upright": [
+        "dark young man",
+        "faithful",
+        "lover",
+        "envoy",
+        "postman",
+        "dangerous rival"
+      ],
+      "reversed": [
+        "anecdotes",
+        "announcements",
+        "evil news"
+      ]
+    },
+    "meaning": {
+      "upright": "Dark young man, faithful, a lover, an envoy, a postman. Beside a man, he will bear favorable testimony concerning him. A dangerous rival, if followed by the Page of Cups. Has the chief qualities of his suit. He may signify family intelligence.",
+      "reversed": "Anecdotes, announcements, evil news. Also indecision and the instability which accompanies it."
+    },
+    "description": "In a scene similar to the former, a young man stands in the act of proclamation. He is unknown but faithful, and his tidings are strange.",
+    "image": "/tarot/cards/page-of-wands.webp",
+    "thumb": "/tarot/cards/thumbs/page-of-wands.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Wands11.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, WANDS. PAGE."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "wands_12",
+    "slug": "knight-of-wands",
+    "name_en": "Knight of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 12,
+    "keywords": {
+      "upright": [
+        "departure",
+        "absence",
+        "flight",
+        "emigration",
+        "dark young man",
+        "friendly",
+        "change of residence"
+      ],
+      "reversed": [
+        "rupture",
+        "division",
+        "interruption",
+        "discord"
+      ]
+    },
+    "meaning": {
+      "upright": "Departure, absence, flight, emigration. A dark young man, friendly. Change of residence.",
+      "reversed": "Rupture, division, interruption, discord."
+    },
+    "description": "He is shown as if upon a journey, armed with a short wand, and although mailed is not on a warlike errand. He is passing mounds or pyramids. The motion of the horse is a key to the character of its rider, and suggests the precipitate mood, or things connected therewith.",
+    "image": "/tarot/cards/knight-of-wands.webp",
+    "thumb": "/tarot/cards/thumbs/knight-of-wands.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Wands12.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, WANDS. KNIGHT."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "wands_13",
+    "slug": "queen-of-wands",
+    "name_en": "Queen of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 13,
+    "keywords": {
+      "upright": [
+        "dark woman",
+        "country-woman",
+        "friendly",
+        "chaste",
+        "loving",
+        "honorable",
+        "love of money",
+        "certain success in business"
+      ],
+      "reversed": [
+        "good",
+        "economical",
+        "obliging",
+        "serviceable",
+        "opposition",
+        "jealousy",
+        "deceit and infidelity"
+      ]
+    },
+    "meaning": {
+      "upright": "A dark woman, country-woman, friendly, chaste, loving, honorable. If the card beside her signifies a man, she is well disposed towards him; if a woman, she is interested in the Querent. Also, love of money, or a certain success in business.",
+      "reversed": "Good, economical, obliging, serviceable. Signifies also—but in certain positions and in the neighborhood of other cards tending in such directions—opposition, jealousy, even deceit and infidelity."
+    },
+    "description": "The Wands throughout this suit are always in leaf, as it is a suit of life and animation. Emotionally and otherwise, the Queen's personality corresponds to that of the King, but is more magnetic.",
+    "image": "/tarot/cards/queen-of-wands.webp",
+    "thumb": "/tarot/cards/thumbs/queen-of-wands.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Wands13.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, WANDS. QUEEN."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "wands_14",
+    "slug": "king-of-wands",
+    "name_en": "King of Wands",
+    "arcana": "minor",
+    "suit": "wands",
+    "number": 14,
+    "keywords": {
+      "upright": [
+        "dark man",
+        "friendly",
+        "countryman",
+        "married",
+        "honest and conscientious"
+      ],
+      "reversed": [
+        "good",
+        "severe",
+        "austere",
+        "tolerant"
+      ]
+    },
+    "meaning": {
+      "upright": "Dark man, friendly, countryman, generally married, honest and conscientious. The card always signifies honesty, and may mean news concerning an unexpected heritage to fall in before very long.",
+      "reversed": "Good, but severe; austere, yet tolerant."
+    },
+    "description": "The physical and emotional nature to which this card is attributed is dark, ardent, lithe, animated, impassioned, noble. The King uplifts a flowering wand, and wears, like his three correspondences in the remaining suits, what is called a cap of maintenance beneath his crown. He connects with the symbol of the lion, which is emblazoned on the back of his throne.",
+    "image": "/tarot/cards/king-of-wands.webp",
+    "thumb": "/tarot/cards/thumbs/king-of-wands.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Wands14.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, WANDS. KING."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "cups_01",
+    "slug": "ace-of-cups",
+    "name_en": "Ace of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 1,
+    "keywords": {
+      "upright": [
+        "joy",
+        "content",
+        "abode",
+        "nourishment",
+        "abundance",
+        "fertility",
+        "holy table",
+        "felicity hereof"
+      ],
+      "reversed": [
+        "mutation",
+        "instability",
+        "revolution"
+      ]
+    },
+    "meaning": {
+      "upright": "House of the true heart, joy, content, abode, nourishment, abundance, fertility; Holy Table, felicity hereof.",
+      "reversed": "House of the false heart, mutation, instability, revolution."
+    },
+    "description": "The waters are beneath, and thereon are water-lilies; the hand issues from the cloud, holding in its palm the cup, from which four streams are pouring; a dove, bearing in its bill a cross-marked Host, descends to place the Wafer in the Cup; the dew of water is falling on all sides. It is an intimation of that which may lie behind the Lesser Arcana.",
+    "image": "/tarot/cards/ace-of-cups.webp",
+    "thumb": "/tarot/cards/thumbs/ace-of-cups.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Cups01.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, CUPS. ACE."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "cups_02",
+    "slug": "two-of-cups",
+    "name_en": "Two of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 2,
+    "keywords": {
+      "upright": [
+        "love",
+        "passion",
+        "friendship",
+        "affinity",
+        "union",
+        "concord",
+        "sympathy",
+        "inter-relation of the sexes"
+      ],
+      "reversed": [
+        "passion"
+      ]
+    },
+    "meaning": {
+      "upright": "Love, passion, friendship, affinity, union, concord, sympathy, the inter-relation of the sexes, and—as a suggestion apart from all offices of divination—that desire which is not in Nature, but by which Nature is sanctified.",
+      "reversed": "Passion."
+    },
+    "description": "A youth and maiden are pledging one another, and above their cups rises the Caduceus of Hermes, between the great wings of which there appears a lion's head. It is a variant of a sign which is found in a few old examples of this card. Some curious emblematical meanings are attached to it, but they do not concern us in this place.",
+    "image": "/tarot/cards/two-of-cups.webp",
+    "thumb": "/tarot/cards/thumbs/two-of-cups.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Cups02.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, CUPS. TWO.; reversed: Part III §4 Some Additional Meanings, CUPS Two"
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "cups_03",
+    "slug": "three-of-cups",
+    "name_en": "Three of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 3,
+    "keywords": {
+      "upright": [
+        "perfection and merriment",
+        "happy issue",
+        "victory",
+        "fulfilment",
+        "solace",
+        "healing"
+      ],
+      "reversed": [
+        "expedition",
+        "dispatch",
+        "achievement",
+        "end",
+        "pleasures of the senses"
+      ]
+    },
+    "meaning": {
+      "upright": "The conclusion of any matter in plenty, perfection and merriment; happy issue, victory, fulfilment, solace, healing.",
+      "reversed": "Expedition, dispatch, achievement, end. It signifies also the side of excess in physical enjoyment, and the pleasures of the senses."
+    },
+    "description": "Maidens in a garden-ground with cups uplifted, as if pledging one another.",
+    "image": "/tarot/cards/three-of-cups.webp",
+    "thumb": "/tarot/cards/thumbs/three-of-cups.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Cups03.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, CUPS. THREE."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "cups_04",
+    "slug": "four-of-cups",
+    "name_en": "Four of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 4,
+    "keywords": {
+      "upright": [
+        "weariness",
+        "disgust",
+        "aversion",
+        "imaginary vexations",
+        "blended pleasure"
+      ],
+      "reversed": [
+        "novelty",
+        "presage",
+        "new instruction",
+        "new relations"
+      ]
+    },
+    "meaning": {
+      "upright": "Weariness, disgust, aversion, imaginary vexations, as if the wine of this world had caused satiety only; another wine, as if a fairy gift, is now offered the wastrel, but he sees no consolation therein. This is also a card of blended pleasure.",
+      "reversed": "Novelty, presage, new instruction, new relations."
+    },
+    "description": "A young man is seated under a tree and contemplates three cups set on the grass before him; an arm issuing from a cloud offers him another cup. His expression notwithstanding is one of discontent with his environment.",
+    "image": "/tarot/cards/four-of-cups.webp",
+    "thumb": "/tarot/cards/thumbs/four-of-cups.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Cups04.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, CUPS. FOUR."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "cups_05",
+    "slug": "five-of-cups",
+    "name_en": "Five of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 5,
+    "keywords": {
+      "upright": [
+        "loss",
+        "inheritance",
+        "patrimony",
+        "transmission",
+        "marriage"
+      ],
+      "reversed": [
+        "news",
+        "alliances",
+        "affinity",
+        "consanguinity",
+        "ancestry",
+        "return",
+        "false projects"
+      ]
+    },
+    "meaning": {
+      "upright": "It is a card of loss, but something remains over; three have been taken, but two are left; it is a card of inheritance, patrimony, transmission, but not corresponding to expectations; with some interpreters it is a card of marriage, but not without bitterness or frustration.",
+      "reversed": "News, alliances, affinity, consanguinity, ancestry, return, false projects."
+    },
+    "description": "A dark, cloaked figure, looking sideways at three prone cups; two others stand upright behind him; a bridge is in the background, leading to a small keep or holding.",
+    "image": "/tarot/cards/five-of-cups.webp",
+    "thumb": "/tarot/cards/thumbs/five-of-cups.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Cups05.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, CUPS. FIVE."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "cups_06",
+    "slug": "six-of-cups",
+    "name_en": "Six of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 6,
+    "keywords": {
+      "upright": [
+        "past and of memories",
+        "looking back",
+        "happiness",
+        "enjoyment",
+        "new relations",
+        "new knowledge",
+        "new environment"
+      ],
+      "reversed": [
+        "future",
+        "renewal"
+      ]
+    },
+    "meaning": {
+      "upright": "A card of the past and of memories, looking back, as—for example—on childhood; happiness, enjoyment, but coming rather from the past; things that have vanished. Another reading reverses this, giving new relations, new knowledge, new environment, and then the children are disporting in an unfamiliar precinct.",
+      "reversed": "The future, renewal, that which will come to pass presently."
+    },
+    "description": "Children in an old garden, their cups filled with flowers.",
+    "image": "/tarot/cards/six-of-cups.webp",
+    "thumb": "/tarot/cards/thumbs/six-of-cups.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Cups06.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, CUPS. SIX."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "cups_07",
+    "slug": "seven-of-cups",
+    "name_en": "Seven of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 7,
+    "keywords": {
+      "upright": [
+        "fairy favors",
+        "images of reflection",
+        "sentiment",
+        "imagination"
+      ],
+      "reversed": [
+        "desire",
+        "will",
+        "determination",
+        "project"
+      ]
+    },
+    "meaning": {
+      "upright": "Fairy favors, images of reflection, sentiment, imagination, things seen in the glass of contemplation; some attainment in these degrees, but nothing permanent or substantial is suggested.",
+      "reversed": "Desire, will, determination, project."
+    },
+    "description": "Strange chalices of vision, but the images are more especially those of the fantastic spirit.",
+    "image": "/tarot/cards/seven-of-cups.webp",
+    "thumb": "/tarot/cards/thumbs/seven-of-cups.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Cups07.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, CUPS. SEVEN."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "cups_08",
+    "slug": "eight-of-cups",
+    "name_en": "Eight of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 8,
+    "keywords": {
+      "upright": [
+        "joy",
+        "mildness",
+        "timidity",
+        "honor",
+        "modesty"
+      ],
+      "reversed": [
+        "great joy",
+        "happiness",
+        "feasting"
+      ]
+    },
+    "meaning": {
+      "upright": "The card speaks for itself on the surface, but other readings are entirely antithetical—giving joy, mildness, timidity, honor, modesty. In practice, it is usually found that the card shows the decline of a matter, or that a matter which has been thought to be important is really of slight consequence—either for good or evil.",
+      "reversed": "Great joy, happiness, feasting."
+    },
+    "description": "A man of dejected aspect is deserting the cups of his felicity, enterprise, undertaking or previous concern.",
+    "image": "/tarot/cards/eight-of-cups.webp",
+    "thumb": "/tarot/cards/thumbs/eight-of-cups.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Cups08.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, CUPS. EIGHT."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "cups_09",
+    "slug": "nine-of-cups",
+    "name_en": "Nine of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 9,
+    "keywords": {
+      "upright": [
+        "concord",
+        "contentment",
+        "physical bien-être",
+        "victory",
+        "success",
+        "advantage"
+      ],
+      "reversed": [
+        "truth",
+        "loyalty",
+        "liberty",
+        "imperfections"
+      ]
+    },
+    "meaning": {
+      "upright": "Concord, contentment, physical bien-être; also victory, success, advantage; satisfaction for the Querent or person for whom the consultation is made.",
+      "reversed": "Truth, loyalty, liberty; but the readings vary and include mistakes, imperfections, etc."
+    },
+    "description": "A goodly personage has feasted to his heart's content, and abundant refreshment of wine is on the arched counter behind him, seeming to indicate that the future is also assured. The picture offers the material side only, but there are other aspects.",
+    "image": "/tarot/cards/nine-of-cups.webp",
+    "thumb": "/tarot/cards/thumbs/nine-of-cups.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Cups09.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, CUPS. NINE."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "cups_10",
+    "slug": "ten-of-cups",
+    "name_en": "Ten of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 10,
+    "keywords": {
+      "upright": [
+        "contentment",
+        "perfection of that state",
+        "town"
+      ],
+      "reversed": [
+        "indignation",
+        "violence"
+      ]
+    },
+    "meaning": {
+      "upright": "Contentment, repose of the entire heart; the perfection of that state; also perfection of human love and friendship; if with several picture-cards, a person who is taking charge of the Querent's interests; also the town, village or country inhabited by the Querent.",
+      "reversed": "Repose of the false heart, indignation, violence."
+    },
+    "description": "Appearance of Cups in a rainbow; it is contemplated in wonder and ecstasy by a man and woman below, evidently husband and wife. His right arm is about her; his left is raised upward; she raises her right arm. The two children dancing near them have not observed the prodigy but are happy after their own manner. There is a home-scene beyond.",
+    "image": "/tarot/cards/ten-of-cups.webp",
+    "thumb": "/tarot/cards/thumbs/ten-of-cups.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Cups10.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, CUPS. TEN."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "cups_11",
+    "slug": "page-of-cups",
+    "name_en": "Page of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 11,
+    "keywords": {
+      "upright": [
+        "fair young man",
+        "studious youth",
+        "news",
+        "message",
+        "application",
+        "reflection",
+        "meditation"
+      ],
+      "reversed": [
+        "taste",
+        "inclination",
+        "attachment",
+        "seduction",
+        "deception",
+        "artifice"
+      ]
+    },
+    "meaning": {
+      "upright": "Fair young man, one impelled to render service and with whom the Querent will be connected; a studious youth; news, message; application, reflection, meditation; also these things directed to business.",
+      "reversed": "Taste, inclination, attachment, seduction, deception, artifice."
+    },
+    "description": "A fair, pleasing, somewhat effeminate page, of studious and intent aspect, contemplates a fish rising from a cup to look at him. It is the pictures of the mind taking form.",
+    "image": "/tarot/cards/page-of-cups.webp",
+    "thumb": "/tarot/cards/thumbs/page-of-cups.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Cups11.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, CUPS. PAGE."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "cups_12",
+    "slug": "knight-of-cups",
+    "name_en": "Knight of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 12,
+    "keywords": {
+      "upright": [
+        "arrival",
+        "approach",
+        "advances",
+        "proposition",
+        "demeanor",
+        "invitation",
+        "incitement"
+      ],
+      "reversed": [
+        "trickery",
+        "artifice",
+        "subtlety",
+        "swindling",
+        "duplicity",
+        "fraud"
+      ]
+    },
+    "meaning": {
+      "upright": "Arrival, approach—sometimes that of a messenger; advances, proposition, demeanor, invitation, incitement.",
+      "reversed": "Trickery, artifice, subtlety, swindling, duplicity, fraud."
+    },
+    "description": "Graceful, but not warlike; riding quietly, wearing a winged helmet, referring to those higher graces of the imagination which sometimes characterize this card. He too is a dreamer, but the images of the side of sense haunt him in his vision.",
+    "image": "/tarot/cards/knight-of-cups.webp",
+    "thumb": "/tarot/cards/thumbs/knight-of-cups.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Cups12.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, CUPS. KNIGHT."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "cups_13",
+    "slug": "queen-of-cups",
+    "name_en": "Queen of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 13,
+    "keywords": {
+      "upright": [
+        "good",
+        "fair woman",
+        "honest",
+        "devoted woman",
+        "loving intelligence",
+        "gift of vision",
+        "success",
+        "happiness"
+      ],
+      "reversed": [
+        "good woman",
+        "perverse woman",
+        "vice",
+        "dishonor",
+        "depravity"
+      ]
+    },
+    "meaning": {
+      "upright": "Good, fair woman; honest, devoted woman, who will do service to the Querent; loving intelligence, and hence the gift of vision; success, happiness, pleasure; also wisdom, virtue; a perfect spouse and a good mother.",
+      "reversed": "The accounts vary; good woman; otherwise, distinguished woman but one not to be trusted; perverse woman; vice, dishonor, depravity."
+    },
+    "description": "Beautiful, fair, dreamy—as one who sees visions in a cup. This is, however, only one of her aspects; she sees, but she also acts, and her activity feeds her dream.",
+    "image": "/tarot/cards/queen-of-cups.webp",
+    "thumb": "/tarot/cards/thumbs/queen-of-cups.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Cups13.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, CUPS. QUEEN."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "cups_14",
+    "slug": "king-of-cups",
+    "name_en": "King of Cups",
+    "arcana": "minor",
+    "suit": "cups",
+    "number": 14,
+    "keywords": {
+      "upright": [
+        "fair man",
+        "man of business",
+        "law",
+        "divinity",
+        "responsible",
+        "equity",
+        "art and science",
+        "law and art"
+      ],
+      "reversed": [
+        "dishonest",
+        "double-dealing man",
+        "roguery",
+        "exaction",
+        "injustice",
+        "vice",
+        "scandal",
+        "pillage"
+      ]
+    },
+    "meaning": {
+      "upright": "Fair man, man of business, law, or divinity; responsible, disposed to oblige the Querent; also equity, art and science, including those who profess science, law and art; creative intelligence.",
+      "reversed": "Dishonest, double-dealing man; roguery, exaction, injustice, vice, scandal, pillage, considerable loss."
+    },
+    "description": "He holds a short scepter in his left hand and a great cup in his right; his throne is set upon the sea; on one side a ship is riding and on the other a dolphin is leaping. The implicit is that the Sign of the Cup naturally refers to water, which appears in all the court cards.",
+    "image": "/tarot/cards/king-of-cups.webp",
+    "thumb": "/tarot/cards/thumbs/king-of-cups.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Cups14.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, CUPS. KING."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "swords_01",
+    "slug": "ace-of-swords",
+    "name_en": "Ace of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 1,
+    "keywords": {
+      "upright": [
+        "triumph",
+        "excessive degree in everything",
+        "conquest",
+        "triumph of force",
+        "great force"
+      ],
+      "reversed": [
+        "conception",
+        "childbirth",
+        "augmentation",
+        "multiplicity"
+      ]
+    },
+    "meaning": {
+      "upright": "Triumph, the excessive degree in everything, conquest, triumph of force. It is a card of great force, in love as well as in hatred. The crown may carry a much higher significance than comes usually within the sphere of fortune-telling.",
+      "reversed": "The same, but the results are disastrous; another account says—conception—childbirth, augmentation, multiplicity."
+    },
+    "description": "A hand issues from a cloud, grasping a sword, the point of which is encircled by a crown.",
+    "image": "/tarot/cards/ace-of-swords.webp",
+    "thumb": "/tarot/cards/thumbs/ace-of-swords.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Swords01.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, SWORDS. ACE."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "swords_02",
+    "slug": "two-of-swords",
+    "name_en": "Two of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 2,
+    "keywords": {
+      "upright": [
+        "courage",
+        "friendship",
+        "affection",
+        "intimacy"
+      ],
+      "reversed": [
+        "imposture",
+        "falsehood",
+        "duplicity",
+        "disloyalty"
+      ]
+    },
+    "meaning": {
+      "upright": "Conformity and the equipoise which it suggests, courage, friendship, concord in a state of arms; another reading gives tenderness, affection, intimacy. The suggestion of harmony and other favorable readings must be considered in a qualified manner, as Swords generally are not symbolical of beneficent forces in human affairs.",
+      "reversed": "Imposture, falsehood, duplicity, disloyalty."
+    },
+    "description": "A hoodwinked female figure balances two swords upon her shoulders.",
+    "image": "/tarot/cards/two-of-swords.webp",
+    "thumb": "/tarot/cards/thumbs/two-of-swords.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Swords02.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, SWORDS. TWO."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "swords_03",
+    "slug": "three-of-swords",
+    "name_en": "Three of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 3,
+    "keywords": {
+      "upright": [
+        "removal",
+        "absence",
+        "delay",
+        "division",
+        "rupture",
+        "dispersion"
+      ],
+      "reversed": [
+        "mental alienation",
+        "error",
+        "loss",
+        "distraction",
+        "disorder",
+        "confusion"
+      ]
+    },
+    "meaning": {
+      "upright": "Removal, absence, delay, division, rupture, dispersion, and all that the design signifies naturally, being too simple and obvious to call for specific enumeration.",
+      "reversed": "Mental alienation, error, loss, distraction, disorder, confusion."
+    },
+    "description": "Three swords piercing a heart; cloud and rain behind.",
+    "image": "/tarot/cards/three-of-swords.webp",
+    "thumb": "/tarot/cards/thumbs/three-of-swords.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Swords03.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, SWORDS. THREE."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "swords_04",
+    "slug": "four-of-swords",
+    "name_en": "Four of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 4,
+    "keywords": {
+      "upright": [
+        "vigilance",
+        "retreat",
+        "solitude",
+        "hermit's repose",
+        "exile",
+        "tomb and coffin"
+      ],
+      "reversed": [
+        "wise administration",
+        "circumspection",
+        "economy",
+        "avarice",
+        "precaution",
+        "testament"
+      ]
+    },
+    "meaning": {
+      "upright": "Vigilance, retreat, solitude, hermit's repose, exile, tomb and coffin. It is these last that have suggested the design.",
+      "reversed": "Wise administration, circumspection, economy, avarice, precaution, testament."
+    },
+    "description": "The effigy of a knight in the attitude of prayer, at full length upon his tomb.",
+    "image": "/tarot/cards/four-of-swords.webp",
+    "thumb": "/tarot/cards/thumbs/four-of-swords.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Swords04.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, SWORDS. FOUR."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "swords_05",
+    "slug": "five-of-swords",
+    "name_en": "Five of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 5,
+    "keywords": {
+      "upright": [
+        "degradation",
+        "destruction",
+        "revocation",
+        "infamy",
+        "dishonor",
+        "loss"
+      ],
+      "reversed": [
+        "burial and obsequies"
+      ]
+    },
+    "meaning": {
+      "upright": "Degradation, destruction, revocation, infamy, dishonor, loss, with the variants and analogues of these.",
+      "reversed": "The same; burial and obsequies."
+    },
+    "description": "A disdainful man looks after two retreating and dejected figures. Their swords lie upon the ground. He carries two others on his left shoulder, and a third sword is in his right hand, point to earth. He is the master in possession of the field.",
+    "image": "/tarot/cards/five-of-swords.webp",
+    "thumb": "/tarot/cards/thumbs/five-of-swords.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Swords05.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, SWORDS. FIVE."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "swords_06",
+    "slug": "six-of-swords",
+    "name_en": "Six of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 6,
+    "keywords": {
+      "upright": [
+        "journey by water",
+        "route",
+        "way",
+        "envoy",
+        "commissionary",
+        "expedient"
+      ],
+      "reversed": [
+        "declaration",
+        "confession",
+        "publicity"
+      ]
+    },
+    "meaning": {
+      "upright": "Journey by water, route, way, envoy, commissionary, expedient.",
+      "reversed": "Declaration, confession, publicity; one account says that it is a proposal of love."
+    },
+    "description": "A ferryman carrying passengers in his punt to the further shore. The course is smooth, and seeing that the freight is light, it may be noted that the work is not beyond his strength.",
+    "image": "/tarot/cards/six-of-swords.webp",
+    "thumb": "/tarot/cards/thumbs/six-of-swords.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Swords06.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, SWORDS. SIX."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "swords_07",
+    "slug": "seven-of-swords",
+    "name_en": "Seven of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 7,
+    "keywords": {
+      "upright": [
+        "design",
+        "attempt",
+        "wish",
+        "hope",
+        "confidence",
+        "quarrelling",
+        "annoyance"
+      ],
+      "reversed": [
+        "good advice",
+        "counsel",
+        "instruction",
+        "slander",
+        "babbling"
+      ]
+    },
+    "meaning": {
+      "upright": "Design, attempt, wish, hope, confidence; also quarrelling, a plan that may fail, annoyance. The design is uncertain in its import, because the significations are widely at variance with each other.",
+      "reversed": "Good advice, counsel, instruction, slander, babbling."
+    },
+    "description": "A man in the act of carrying away five swords rapidly; the two others of the card remain stuck in the ground. A camp, is close at hand.",
+    "image": "/tarot/cards/seven-of-swords.webp",
+    "thumb": "/tarot/cards/thumbs/seven-of-swords.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Swords07.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, SWORDS. SEVEN."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "swords_08",
+    "slug": "eight-of-swords",
+    "name_en": "Eight of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 8,
+    "keywords": {
+      "upright": [
+        "bad news",
+        "violent chagrin",
+        "crisis",
+        "censure",
+        "power in trammels",
+        "conflict",
+        "calumny",
+        "sickness"
+      ],
+      "reversed": [
+        "disquiet",
+        "difficulty",
+        "opposition",
+        "accident",
+        "treachery",
+        "fatality"
+      ]
+    },
+    "meaning": {
+      "upright": "Bad news, violent chagrin, crisis, censure, power in trammels, conflict, calumny; also sickness.",
+      "reversed": "Disquiet, difficulty, opposition, accident, treachery; what is unforeseen; fatality."
+    },
+    "description": "A woman, bound and hoodwinked, with the swords of the card about her. Yet it is rather a card of temporary durance than of irretrievable bondage.",
+    "image": "/tarot/cards/eight-of-swords.webp",
+    "thumb": "/tarot/cards/thumbs/eight-of-swords.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Swords08.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, SWORDS. EIGHT."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "swords_09",
+    "slug": "nine-of-swords",
+    "name_en": "Nine of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 9,
+    "keywords": {
+      "upright": [
+        "death",
+        "failure",
+        "miscarriage",
+        "delay",
+        "deception",
+        "disappointment",
+        "despair"
+      ],
+      "reversed": [
+        "imprisonment",
+        "suspicion",
+        "doubt",
+        "reasonable fear",
+        "shame"
+      ]
+    },
+    "meaning": {
+      "upright": "Death, failure, miscarriage, delay, deception, disappointment, despair.",
+      "reversed": "Imprisonment, suspicion, doubt, reasonable fear, shame."
+    },
+    "description": "One seated on her couch in lamentation, with the swords over her. She is as one who knows no sorrow which is like unto hers. It is a card of utter desolation.",
+    "image": "/tarot/cards/nine-of-swords.webp",
+    "thumb": "/tarot/cards/thumbs/nine-of-swords.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Swords09.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, SWORDS. NINE."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "swords_10",
+    "slug": "ten-of-swords",
+    "name_en": "Ten of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 10,
+    "keywords": {
+      "upright": [
+        "pain",
+        "affliction",
+        "tears",
+        "sadness",
+        "desolation"
+      ],
+      "reversed": [
+        "advantage",
+        "profit",
+        "success",
+        "favor",
+        "power and authority"
+      ]
+    },
+    "meaning": {
+      "upright": "Whatsoever is intimated by the design; also pain, affliction, tears, sadness, desolation. It is not especially a card of violent death.",
+      "reversed": "Advantage, profit, success, favor, but none of these are permanent; also power and authority."
+    },
+    "description": "A prostrate figure, pierced by all the swords belonging to the card.",
+    "image": "/tarot/cards/ten-of-swords.webp",
+    "thumb": "/tarot/cards/thumbs/ten-of-swords.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Swords10.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, SWORDS. TEN."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "swords_11",
+    "slug": "page-of-swords",
+    "name_en": "Page of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 11,
+    "keywords": {
+      "upright": [
+        "authority",
+        "overseeing",
+        "secret service",
+        "vigilance",
+        "spying",
+        "examination",
+        "qualities thereto belonging"
+      ],
+      "reversed": [
+        "unprepared state"
+      ]
+    },
+    "meaning": {
+      "upright": "Authority, overseeing, secret service, vigilance, spying, examination, and the qualities thereto belonging.",
+      "reversed": "More evil side of these qualities; what is unforeseen, unprepared state; sickness is also intimated."
+    },
+    "description": "A lithe, active figure holds a sword upright in both hands, while in the act of swift walking. He is passing over rugged land, and about his way the clouds are collocated wildly. He is alert and lithe, looking this way and that, as if an expected enemy might appear at any moment.",
+    "image": "/tarot/cards/page-of-swords.webp",
+    "thumb": "/tarot/cards/thumbs/page-of-swords.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Swords11.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, SWORDS. PAGE."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "swords_12",
+    "slug": "knight-of-swords",
+    "name_en": "Knight of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 12,
+    "keywords": {
+      "upright": [
+        "skill",
+        "bravery",
+        "capacity",
+        "defense",
+        "address",
+        "enmity",
+        "wrath",
+        "war"
+      ],
+      "reversed": [
+        "imprudence",
+        "incapacity",
+        "extravagance"
+      ]
+    },
+    "meaning": {
+      "upright": "Skill, bravery, capacity, defense, address, enmity, wrath, war, destruction, opposition, resistance, ruin. There is therefore a sense in which the card signifies death, but it carries this meaning only in its proximity to other cards of fatality.",
+      "reversed": "Imprudence, incapacity, extravagance."
+    },
+    "description": "He is riding in full course, as if scattering his enemies. In the design he is really a proto-typical hero of romantic chivalry. He might almost be Galahad, whose sword is swift and sure because he is clean of heart.",
+    "image": "/tarot/cards/knight-of-swords.webp",
+    "thumb": "/tarot/cards/thumbs/knight-of-swords.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Swords12.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, SWORDS. KNIGHT."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "swords_13",
+    "slug": "queen-of-swords",
+    "name_en": "Queen of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 13,
+    "keywords": {
+      "upright": [
+        "widowhood",
+        "female sadness and embarrassment",
+        "absence",
+        "sterility",
+        "mourning",
+        "privation",
+        "separation"
+      ],
+      "reversed": [
+        "malice",
+        "bigotry",
+        "artifice",
+        "prudery",
+        "bale",
+        "deceit"
+      ]
+    },
+    "meaning": {
+      "upright": "Widowhood, female sadness and embarrassment, absence, sterility, mourning, privation, separation.",
+      "reversed": "Malice, bigotry, artifice, prudery, bale, deceit."
+    },
+    "description": "Her right hand raises the weapon vertically and the hilt rests on an arm of her royal chair; the left hand is extended, the arm raised; her countenance is severe but chastened; it suggests familiarity with sorrow. It does not represent mercy, and, her sword notwithstanding, she is scarcely a symbol of power.",
+    "image": "/tarot/cards/queen-of-swords.webp",
+    "thumb": "/tarot/cards/thumbs/queen-of-swords.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Swords13.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, SWORDS. QUEEN."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "swords_14",
+    "slug": "king-of-swords",
+    "name_en": "King of Swords",
+    "arcana": "minor",
+    "suit": "swords",
+    "number": 14,
+    "keywords": {
+      "upright": [
+        "power",
+        "command",
+        "authority",
+        "militant intelligence",
+        "law",
+        "offices of the crown"
+      ],
+      "reversed": [
+        "cruelty",
+        "perversity",
+        "barbarity",
+        "perfidy",
+        "evil intention"
+      ]
+    },
+    "meaning": {
+      "upright": "Whatsoever arises out of the idea of judgment and all its connections—power, command, authority, militant intelligence, law, offices of the crown, and so forth.",
+      "reversed": "Cruelty, perversity, barbarity, perfidy, evil intention."
+    },
+    "description": "He sits in judgment, holding the unsheathed sign of his suit. He recalls, of course, the conventional Symbol of Justice in the Trumps Major, and he may represent this virtue, but he is rather the power of life and death, in virtue of his office.",
+    "image": "/tarot/cards/king-of-swords.webp",
+    "thumb": "/tarot/cards/thumbs/king-of-swords.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Swords14.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, SWORDS. KING."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "pentacles_01",
+    "slug": "ace-of-pentacles",
+    "name_en": "Ace of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 1,
+    "keywords": {
+      "upright": [
+        "perfect contentment",
+        "felicity",
+        "ecstasy",
+        "speedy intelligence",
+        "gold"
+      ],
+      "reversed": [
+        "evil side of wealth",
+        "bad intelligence",
+        "great riches",
+        "comfortable material conditions"
+      ]
+    },
+    "meaning": {
+      "upright": "Perfect contentment, felicity, ecstasy; also speedy intelligence; gold.",
+      "reversed": "The evil side of wealth, bad intelligence; also great riches. In any case it shows prosperity, comfortable material conditions, but whether these are of advantage to the possessor will depend on whether the card is reversed or not."
+    },
+    "description": "A hand—issuing, as usual, from a cloud—holds up a pentacle.",
+    "image": "/tarot/cards/ace-of-pentacles.webp",
+    "thumb": "/tarot/cards/thumbs/ace-of-pentacles.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Pents01.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, PENTACLES. ACE."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "pentacles_02",
+    "slug": "two-of-pentacles",
+    "name_en": "Two of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 2,
+    "keywords": {
+      "upright": [
+        "gaiety",
+        "recreation and its connections",
+        "agitation",
+        "trouble",
+        "embroilment"
+      ],
+      "reversed": [
+        "enforced gaiety",
+        "simulated enjoyment",
+        "literal sense",
+        "handwriting",
+        "composition",
+        "letters of exchange"
+      ]
+    },
+    "meaning": {
+      "upright": "On the one hand it is represented as a card of gaiety, recreation and its connections, which is the subject of the design; but it is read also as news and messages in writing, as obstacles, agitation, trouble, embroilment.",
+      "reversed": "Enforced gaiety, simulated enjoyment, literal sense, handwriting, composition, letters of exchange."
+    },
+    "description": "A young man, in the act of dancing, has a pentacle in either hand, and they are joined by that endless cord which is like the number 8 reversed.",
+    "image": "/tarot/cards/two-of-pentacles.webp",
+    "thumb": "/tarot/cards/thumbs/two-of-pentacles.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Pents02.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, PENTACLES. TWO."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "pentacles_03",
+    "slug": "three-of-pentacles",
+    "name_en": "Three of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 3,
+    "keywords": {
+      "upright": [
+        "métier",
+        "trade",
+        "skilled labor",
+        "nobility",
+        "aristocracy",
+        "renown",
+        "glory"
+      ],
+      "reversed": [
+        "mediocrity",
+        "puerility",
+        "pettiness",
+        "weakness"
+      ]
+    },
+    "meaning": {
+      "upright": "Métier, trade, skilled labor; usually, however, regarded as a card of nobility, aristocracy, renown, glory.",
+      "reversed": "Mediocrity, in work and otherwise, puerility, pettiness, weakness."
+    },
+    "description": "A sculptor at his work in a monastery. Compare the design which illustrates the Eight of Pentacles. The apprentice or amateur therein has received his reward and is now at work in earnest.",
+    "image": "/tarot/cards/three-of-pentacles.webp",
+    "thumb": "/tarot/cards/thumbs/three-of-pentacles.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Pents03.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, PENTACLES. THREE."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "pentacles_04",
+    "slug": "four-of-pentacles",
+    "name_en": "Four of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 4,
+    "keywords": {
+      "upright": [
+        "surety of possessions",
+        "gift",
+        "legacy",
+        "inheritance"
+      ],
+      "reversed": [
+        "suspense",
+        "delay",
+        "opposition"
+      ]
+    },
+    "meaning": {
+      "upright": "The surety of possessions, cleaving to that which one has, gift, legacy, inheritance.",
+      "reversed": "Suspense, delay, opposition"
+    },
+    "description": "A crowned figure, having a pentacle over his crown, clasps another with hands and arms; two pentacles are under his feet. He holds to that which he has.",
+    "image": "/tarot/cards/four-of-pentacles.webp",
+    "thumb": "/tarot/cards/thumbs/four-of-pentacles.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Pents04.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, PENTACLES. FOUR."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "pentacles_05",
+    "slug": "five-of-pentacles",
+    "name_en": "Five of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 5,
+    "keywords": {
+      "upright": [
+        "material trouble above all",
+        "destitution",
+        "love and lovers",
+        "wife",
+        "husband",
+        "friend",
+        "mistress",
+        "concordance"
+      ],
+      "reversed": [
+        "disorder",
+        "chaos",
+        "ruin",
+        "discord",
+        "profligacy"
+      ]
+    },
+    "meaning": {
+      "upright": "The card foretells material trouble above all, whether in the form illustrated—that is, destitution—or otherwise. For some cartomancists, it is a card of love and lovers—wife, husband, friend, mistress; also concordance, affinities. These alternatives cannot be harmonized.",
+      "reversed": "Disorder, chaos, ruin, discord, profligacy."
+    },
+    "description": "Two mendicants in a snowstorm pass a lighted casement.",
+    "image": "/tarot/cards/five-of-pentacles.webp",
+    "thumb": "/tarot/cards/thumbs/five-of-pentacles.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Pents05.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, PENTACLES. FIVE."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "pentacles_06",
+    "slug": "six-of-pentacles",
+    "name_en": "Six of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 6,
+    "keywords": {
+      "upright": [
+        "presents",
+        "gifts",
+        "gratification",
+        "vigilance",
+        "present prosperity"
+      ],
+      "reversed": [
+        "desire",
+        "cupidity",
+        "envy",
+        "jealousy",
+        "illusion"
+      ]
+    },
+    "meaning": {
+      "upright": "Presents, gifts, gratification; another account says attention, vigilance; now is the accepted time, present prosperity, etc.",
+      "reversed": "Desire, cupidity, envy, jealousy, illusion."
+    },
+    "description": "A person in the guise of a merchant weighs money in a pair of scales and distributes it to the needy and distressed. It is a testimony to his own success in life, as well as his goodness of heart.",
+    "image": "/tarot/cards/six-of-pentacles.webp",
+    "thumb": "/tarot/cards/thumbs/six-of-pentacles.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Pents06.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, PENTACLES. SIX."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "pentacles_07",
+    "slug": "seven-of-pentacles",
+    "name_en": "Seven of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 7,
+    "keywords": {
+      "upright": [
+        "money",
+        "business",
+        "barter",
+        "quarrel",
+        "ingenuity",
+        "purgation"
+      ],
+      "reversed": [
+        "cause for anxiety regarding money which it may be proposed to lend"
+      ]
+    },
+    "meaning": {
+      "upright": "These are exceedingly contradictory; in the main, it is a card of money, business, barter; but one reading gives altercation, quarrel—and another innocence, ingenuity, purgation.",
+      "reversed": "Cause for anxiety regarding money which it may be proposed to lend."
+    },
+    "description": "A young man, leaning on his staff, looks intently at seven pentacles attached to a clump of greenery on his right; one would say that these were his treasures and that his heart was there.",
+    "image": "/tarot/cards/seven-of-pentacles.webp",
+    "thumb": "/tarot/cards/thumbs/seven-of-pentacles.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Pents07.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, PENTACLES. SEVEN."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "pentacles_08",
+    "slug": "eight-of-pentacles",
+    "name_en": "Eight of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 8,
+    "keywords": {
+      "upright": [
+        "work",
+        "employment",
+        "commission",
+        "craftsmanship"
+      ],
+      "reversed": [
+        "voided ambition",
+        "vanity",
+        "cupidity",
+        "exaction",
+        "usury"
+      ]
+    },
+    "meaning": {
+      "upright": "Work, employment, commission, craftsmanship, skill in craft and business, perhaps in the preparatory stage.",
+      "reversed": "Voided ambition, vanity, cupidity, exaction, usury. It may also signify the possession of skill, in the sense of the ingenious mind turned to cunning and intrigue."
+    },
+    "description": "An artist in stone at his work, which he exhibits in the form of trophies.",
+    "image": "/tarot/cards/eight-of-pentacles.webp",
+    "thumb": "/tarot/cards/thumbs/eight-of-pentacles.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Pents08.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, PENTACLES. EIGHT."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "pentacles_09",
+    "slug": "nine-of-pentacles",
+    "name_en": "Nine of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 9,
+    "keywords": {
+      "upright": [
+        "prudence",
+        "safety",
+        "success",
+        "accomplishment",
+        "certitude",
+        "discernment"
+      ],
+      "reversed": [
+        "roguery",
+        "deception",
+        "voided project",
+        "bad faith"
+      ]
+    },
+    "meaning": {
+      "upright": "Prudence, safety, success, accomplishment, certitude, discernment.",
+      "reversed": "Roguery, deception, voided project, bad faith."
+    },
+    "description": "A woman, with a bird upon her wrist, stands amidst a great abundance of grape-vines in the garden of a manorial house. It is a wide domain, suggesting plenty in all things. Possibly it is her own possession and testifies to material well-being.",
+    "image": "/tarot/cards/nine-of-pentacles.webp",
+    "thumb": "/tarot/cards/thumbs/nine-of-pentacles.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Pents09.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, PENTACLES. NINE."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "pentacles_10",
+    "slug": "ten-of-pentacles",
+    "name_en": "Ten of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 10,
+    "keywords": {
+      "upright": [
+        "gain",
+        "riches",
+        "family matters",
+        "archives",
+        "extraction",
+        "abode of a family"
+      ],
+      "reversed": [
+        "chance",
+        "fatality",
+        "loss",
+        "robbery",
+        "games of hazard",
+        "gift",
+        "dowry",
+        "pension"
+      ]
+    },
+    "meaning": {
+      "upright": "Gain, riches; family matters, archives, extraction, the abode of a family.",
+      "reversed": "Chance, fatality, loss, robbery, games of hazard; sometimes gift, dowry, pension."
+    },
+    "description": "A man and woman beneath an archway which gives entrance to a house and domain. They are accompanied by a child, who looks curiously at two dogs accosting an ancient personage seated in the foreground. The child's hand is on one of them.",
+    "image": "/tarot/cards/ten-of-pentacles.webp",
+    "thumb": "/tarot/cards/thumbs/ten-of-pentacles.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Pents10.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, PENTACLES. TEN."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "pentacles_11",
+    "slug": "page-of-pentacles",
+    "name_en": "Page of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 11,
+    "keywords": {
+      "upright": [
+        "application",
+        "study",
+        "scholarship",
+        "reflection",
+        "rule",
+        "management"
+      ],
+      "reversed": [
+        "prodigality",
+        "dissipation",
+        "liberality",
+        "luxury",
+        "unfavorable news"
+      ]
+    },
+    "meaning": {
+      "upright": "Application, study, scholarship, reflection; another reading says news, messages and the bringer thereof; also rule, management.",
+      "reversed": "Prodigality, dissipation, liberality, luxury, unfavorable news."
+    },
+    "description": "A youthful figure, looking intently at the pentacle which hovers over his raised hands. He moves slowly, insensible of that which is about him.",
+    "image": "/tarot/cards/page-of-pentacles.webp",
+    "thumb": "/tarot/cards/thumbs/page-of-pentacles.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Pents11.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, PENTACLES. PAGE."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "pentacles_12",
+    "slug": "knight-of-pentacles",
+    "name_en": "Knight of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 12,
+    "keywords": {
+      "upright": [
+        "utility",
+        "serviceableness",
+        "interest",
+        "responsibility",
+        "rectitude"
+      ],
+      "reversed": [
+        "inertia",
+        "idleness",
+        "repose of that kind",
+        "stagnation",
+        "placidity",
+        "discouragement",
+        "carelessness"
+      ]
+    },
+    "meaning": {
+      "upright": "Utility, serviceableness, interest, responsibility, rectitude—all on the normal and external plane.",
+      "reversed": "Inertia, idleness, repose of that kind, stagnation; also placidity, discouragement, carelessness."
+    },
+    "description": "He rides a slow, enduring, heavy horse, to which his own aspect corresponds. He exhibits his symbol, but does not look therein.",
+    "image": "/tarot/cards/knight-of-pentacles.webp",
+    "thumb": "/tarot/cards/thumbs/knight-of-pentacles.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Pents12.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, PENTACLES. KNIGHT."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "pentacles_13",
+    "slug": "queen-of-pentacles",
+    "name_en": "Queen of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 13,
+    "keywords": {
+      "upright": [
+        "opulence",
+        "generosity",
+        "magnificence",
+        "security",
+        "liberty"
+      ],
+      "reversed": [
+        "evil",
+        "suspicion",
+        "suspense",
+        "fear",
+        "mistrust"
+      ]
+    },
+    "meaning": {
+      "upright": "Opulence, generosity, magnificence, security, liberty.",
+      "reversed": "Evil, suspicion, suspense, fear, mistrust."
+    },
+    "description": "The face suggests that of a dark woman, whose qualities might be summed up in the idea of greatness of soul; she has also the serious cast of intelligence; she contemplates her symbol and may see worlds therein.",
+    "image": "/tarot/cards/queen-of-pentacles.webp",
+    "thumb": "/tarot/cards/thumbs/queen-of-pentacles.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Pents13.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, PENTACLES. QUEEN."
+    },
+    "content_version": "2026.12.23-1"
+  },
+  {
+    "id": "pentacles_14",
+    "slug": "king-of-pentacles",
+    "name_en": "King of Pentacles",
+    "arcana": "minor",
+    "suit": "pentacles",
+    "number": 14,
+    "keywords": {
+      "upright": [
+        "valor",
+        "intelligence",
+        "business",
+        "mathematical gifts",
+        "success in these paths"
+      ],
+      "reversed": [
+        "vice",
+        "weakness",
+        "perversity",
+        "peril"
+      ]
+    },
+    "meaning": {
+      "upright": "Valor, intelligence, business, mathematical gifts, and success in these paths.",
+      "reversed": "Vice, weakness, perversity, peril."
+    },
+    "description": "The face of this figure is dark, suggesting courage, and the bull's head should be noted as a recurrent symbol on the throne. The sign of this suit is represented throughout as engraved with the pentigram, typifying the correspondence of the four elements in human nature and that by which they may be governed. In old Tarot packs this suit represented money. The consensus of divinatory meanings is on the side of change, as the cards do not deal especially with questions of money.",
+    "image": "/tarot/cards/king-of-pentacles.webp",
+    "thumb": "/tarot/cards/thumbs/king-of-pentacles.webp",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Pents14.jpg",
+    "image_license": "Public domain",
+    "source_reference": {
+      "title": "The Illustrated Key to the Tarot",
+      "author": "A. E. Waite",
+      "year": 1918,
+      "url": "https://www.gutenberg.org/ebooks/43548",
+      "license": "Public domain",
+      "section": "Part III §2 The Lesser Arcana, PENTACLES. KING."
+    },
+    "content_version": "2026.12.23-1"
+  }
+]

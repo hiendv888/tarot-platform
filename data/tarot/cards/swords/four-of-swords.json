@@ -1,0 +1,44 @@
+{
+  "id": "swords_04",
+  "slug": "four-of-swords",
+  "name_en": "Four of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "number": 4,
+  "keywords": {
+    "upright": [
+      "vigilance",
+      "retreat",
+      "solitude",
+      "hermit's repose",
+      "exile",
+      "tomb and coffin"
+    ],
+    "reversed": [
+      "wise administration",
+      "circumspection",
+      "economy",
+      "avarice",
+      "precaution",
+      "testament"
+    ]
+  },
+  "meaning": {
+    "upright": "Vigilance, retreat, solitude, hermit's repose, exile, tomb and coffin. It is these last that have suggested the design.",
+    "reversed": "Wise administration, circumspection, economy, avarice, precaution, testament."
+  },
+  "description": "The effigy of a knight in the attitude of prayer, at full length upon his tomb.",
+  "image": "/tarot/cards/four-of-swords.webp",
+  "thumb": "/tarot/cards/thumbs/four-of-swords.webp",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Swords04.jpg",
+  "image_license": "Public domain",
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, SWORDS. FOUR."
+  },
+  "content_version": "2026.12.23-1"
+}

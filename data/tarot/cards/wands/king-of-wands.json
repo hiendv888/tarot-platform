@@ -1,0 +1,41 @@
+{
+  "id": "wands_14",
+  "slug": "king-of-wands",
+  "name_en": "King of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "number": 14,
+  "keywords": {
+    "upright": [
+      "dark man",
+      "friendly",
+      "countryman",
+      "married",
+      "honest and conscientious"
+    ],
+    "reversed": [
+      "good",
+      "severe",
+      "austere",
+      "tolerant"
+    ]
+  },
+  "meaning": {
+    "upright": "Dark man, friendly, countryman, generally married, honest and conscientious. The card always signifies honesty, and may mean news concerning an unexpected heritage to fall in before very long.",
+    "reversed": "Good, but severe; austere, yet tolerant."
+  },
+  "description": "The physical and emotional nature to which this card is attributed is dark, ardent, lithe, animated, impassioned, noble. The King uplifts a flowering wand, and wears, like his three correspondences in the remaining suits, what is called a cap of maintenance beneath his crown. He connects with the symbol of the lion, which is emblazoned on the back of his throne.",
+  "image": "/tarot/cards/king-of-wands.webp",
+  "thumb": "/tarot/cards/thumbs/king-of-wands.webp",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Wands14.jpg",
+  "image_license": "Public domain",
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, WANDS. KING."
+  },
+  "content_version": "2026.12.23-1"
+}

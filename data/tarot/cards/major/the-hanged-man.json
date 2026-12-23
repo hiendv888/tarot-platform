@@ -1,0 +1,43 @@
+{
+  "id": "major_12",
+  "slug": "the-hanged-man",
+  "name_en": "The Hanged Man",
+  "arcana": "major",
+  "suit": null,
+  "number": 12,
+  "keywords": {
+    "upright": [
+      "wisdom",
+      "circumspection",
+      "discernment",
+      "trials",
+      "sacrifice",
+      "intuition",
+      "divination",
+      "prophecy"
+    ],
+    "reversed": [
+      "selfishness",
+      "crowd",
+      "body politic"
+    ]
+  },
+  "meaning": {
+    "upright": "Wisdom, circumspection, discernment, trials, sacrifice, intuition, divination, prophecy.",
+    "reversed": "Selfishness, the crowd, body politic."
+  },
+  "description": "The gallows from which he is suspended forms a Tau cross, while the figure—from the position of the legs—forms a fylfot cross. There is a nimbus about the head of the seeming martyr. It should be noted (1) that the tree of sacrifice is living wood, with leaves thereon; (2) that the face expresses deep entrancement, not suffering; (3) that the figure, as a whole, suggests life in suspension, but life and not death. It is a card of profound significance, but all the significance is veiled. One of his editors suggests that Eliphas Lévi did not know the meaning, which is unquestionable—nor did the editor himself. It has been called falsely a card of martyrdom, a card of prudence, a card of the Great Work, a card of duty; but we may exhaust all published interpretations and find only vanity. I will say very simply on my own part that it expresses the relation, in one of its aspects, between the Divine and the Universe.",
+  "image": "/tarot/cards/the-hanged-man.webp",
+  "thumb": "/tarot/cards/thumbs/the-hanged-man.webp",
+  "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_12_Hanged_Man.jpg",
+  "image_license": "Public domain",
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 12. The Hanged Man; description: Part II §2, TWELVE. THE HANGED MAN, ¶1"
+  },
+  "content_version": "2026.12.23-1"
+}

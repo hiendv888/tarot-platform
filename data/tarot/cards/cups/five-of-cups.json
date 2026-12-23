@@ -1,0 +1,44 @@
+{
+  "id": "cups_05",
+  "slug": "five-of-cups",
+  "name_en": "Five of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "number": 5,
+  "keywords": {
+    "upright": [
+      "loss",
+      "inheritance",
+      "patrimony",
+      "transmission",
+      "marriage"
+    ],
+    "reversed": [
+      "news",
+      "alliances",
+      "affinity",
+      "consanguinity",
+      "ancestry",
+      "return",
+      "false projects"
+    ]
+  },
+  "meaning": {
+    "upright": "It is a card of loss, but something remains over; three have been taken, but two are left; it is a card of inheritance, patrimony, transmission, but not corresponding to expectations; with some interpreters it is a card of marriage, but not without bitterness or frustration.",
+    "reversed": "News, alliances, affinity, consanguinity, ancestry, return, false projects."
+  },
+  "description": "A dark, cloaked figure, looking sideways at three prone cups; two others stand upright behind him; a bridge is in the background, leading to a small keep or holding.",
+  "image": "/tarot/cards/five-of-cups.webp",
+  "thumb": "/tarot/cards/thumbs/five-of-cups.webp",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Cups05.jpg",
+  "image_license": "Public domain",
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, CUPS. FIVE."
+  },
+  "content_version": "2026.12.23-1"
+}

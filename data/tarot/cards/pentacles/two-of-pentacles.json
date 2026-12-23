@@ -1,0 +1,43 @@
+{
+  "id": "pentacles_02",
+  "slug": "two-of-pentacles",
+  "name_en": "Two of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 2,
+  "keywords": {
+    "upright": [
+      "gaiety",
+      "recreation and its connections",
+      "agitation",
+      "trouble",
+      "embroilment"
+    ],
+    "reversed": [
+      "enforced gaiety",
+      "simulated enjoyment",
+      "literal sense",
+      "handwriting",
+      "composition",
+      "letters of exchange"
+    ]
+  },
+  "meaning": {
+    "upright": "On the one hand it is represented as a card of gaiety, recreation and its connections, which is the subject of the design; but it is read also as news and messages in writing, as obstacles, agitation, trouble, embroilment.",
+    "reversed": "Enforced gaiety, simulated enjoyment, literal sense, handwriting, composition, letters of exchange."
+  },
+  "description": "A young man, in the act of dancing, has a pentacle in either hand, and they are joined by that endless cord which is like the number 8 reversed.",
+  "image": "/tarot/cards/two-of-pentacles.webp",
+  "thumb": "/tarot/cards/thumbs/two-of-pentacles.webp",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Pents02.jpg",
+  "image_license": "Public domain",
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, PENTACLES. TWO."
+  },
+  "content_version": "2026.12.23-1"
+}

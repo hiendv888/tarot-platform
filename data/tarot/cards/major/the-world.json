@@ -1,0 +1,43 @@
+{
+  "id": "major_21",
+  "slug": "the-world",
+  "name_en": "The World",
+  "arcana": "major",
+  "suit": null,
+  "number": 21,
+  "keywords": {
+    "upright": [
+      "assured success",
+      "recompense",
+      "voyage",
+      "route",
+      "emigration",
+      "flight",
+      "change of place"
+    ],
+    "reversed": [
+      "inertia",
+      "fixity",
+      "stagnation",
+      "permanence"
+    ]
+  },
+  "meaning": {
+    "upright": "Assured success, recompense, voyage, route, emigration, flight, change of place.",
+    "reversed": "Inertia, fixity, stagnation, permanence."
+  },
+  "description": "The four living creatures of the Apocalypse and Ezekiel's vision, attributed to the evangelists in Christian symbolism, are grouped about an elliptic garland, as if it were a chain of flowers intended to symbolize all sensible things; within this garland there is the figure of a woman, whom the wind has girt about the loins with a light scarf, and this is all her vesture. She is in the act of dancing, and has a wand in either hand. It is eloquent as an image of the swirl of the sensitive life, of joy attained in the body, of the soul's intoxication in the earthly paradise, but still guarded by the Divine Watchers, as if by the powers and the graces of the Holy Name, Tetragammaton,—those four ineffable letters which are sometimes attributed to the mystical beasts. Eliphas Lévi calls the garland a crown, and reports that the figure represents Truth. Dr. Papus connects it with the Absolute and the realization of the Great Work; for yet others it is a symbol of humanity and the eternal reward of a life that has been spent well. It should be noted that in the four quarters of the garland there are four flowers distinctively marked. According to P. Christian, the garland should be formed of roses, and this is the kind of chain which Eliphas Lévi says is less easily broken than a chain of iron. Perhaps by antithesis, but for the same reason, the iron crown of Peter may lie more lightly on the heads of sovereign pontiffs than the crown of gold on kings.",
+  "image": "/tarot/cards/the-world.webp",
+  "thumb": "/tarot/cards/thumbs/the-world.webp",
+  "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_21_World.jpg",
+  "image_license": "Public domain",
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 21. The World; description: Part I §2 Trumps Major, 22. The World, the Universe, or Time."
+  },
+  "content_version": "2026.12.23-1"
+}

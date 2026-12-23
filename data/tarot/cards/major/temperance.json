@@ -1,0 +1,44 @@
+{
+  "id": "major_14",
+  "slug": "temperance",
+  "name_en": "Temperance",
+  "arcana": "major",
+  "suit": null,
+  "number": 14,
+  "keywords": {
+    "upright": [
+      "economy",
+      "moderation",
+      "frugality",
+      "management",
+      "accommodation"
+    ],
+    "reversed": [
+      "things connected with churches",
+      "religions",
+      "sects",
+      "priesthood",
+      "disunion",
+      "unfortunate combinations",
+      "competing interests"
+    ]
+  },
+  "meaning": {
+    "upright": "Economy, moderation, frugality, management, accommodation.",
+    "reversed": "Things connected with churches, religions, sects, the priesthood, sometimes even the priest who will marry the Querent; also disunion, unfortunate combinations, competing interests."
+  },
+  "description": "A winged angel, with the sign of the sun upon his forehead and on his breast the square and triangle of the septenary. I speak of him in the masculine sense, but the figure is neither male nor female. It is held to be pouring the essences of life from chalice to chalice. It has one foot upon the earth and one upon waters, thus illustrating the nature of the essences. A direct path goes up to certain heights on the verge of the horizon, and above there is a great light, through which a crown is seen vaguely. Hereof is some part of the Secret of Eternal Life, as it is possible to man in his incarnation. All the conventional emblems are renounced herein.",
+  "image": "/tarot/cards/temperance.webp",
+  "thumb": "/tarot/cards/thumbs/temperance.webp",
+  "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_14_Temperance.jpg",
+  "image_license": "Public domain",
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 14. Temperance; description: Part II §2, FOURTEEN. TEMPERANCE, ¶1"
+  },
+  "content_version": "2026.12.23-1"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "cups_10",
+  "slug": "ten-of-cups",
+  "name_en": "Ten of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "number": 10,
+  "keywords": {
+    "upright": [
+      "contentment",
+      "perfection of that state",
+      "town"
+    ],
+    "reversed": [
+      "indignation",
+      "violence"
+    ]
+  },
+  "meaning": {
+    "upright": "Contentment, repose of the entire heart; the perfection of that state; also perfection of human love and friendship; if with several picture-cards, a person who is taking charge of the Querent's interests; also the town, village or country inhabited by the Querent.",
+    "reversed": "Repose of the false heart, indignation, violence."
+  },
+  "description": "Appearance of Cups in a rainbow; it is contemplated in wonder and ecstasy by a man and woman below, evidently husband and wife. His right arm is about her; his left is raised upward; she raises her right arm. The two children dancing near them have not observed the prodigy but are happy after their own manner. There is a home-scene beyond.",
+  "image": "/tarot/cards/ten-of-cups.webp",
+  "thumb": "/tarot/cards/thumbs/ten-of-cups.webp",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Cups10.jpg",
+  "image_license": "Public domain",
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, CUPS. TEN."
+  },
+  "content_version": "2026.12.23-1"
+}

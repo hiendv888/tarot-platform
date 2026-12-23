@@ -1,0 +1,6 @@
+# Implements: FR-DECK-001 — môi trường và cache tải nguồn của crawler không vào git
+.venv/
+.cache/
+__pycache__/
+.pytest_cache/
+*.pyc

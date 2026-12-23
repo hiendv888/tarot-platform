@@ -1,0 +1,1841 @@
+{
+  "content_version": "2026.12.23-1",
+  "review_status": "draft",
+  "translator": "machine-assisted",
+  "cards": {
+    "the-fool": {
+      "name_vi": "Chàng Khờ",
+      "keywords_vi": {
+        "upright": [
+          "dại dột",
+          "cuồng loạn",
+          "ngông cuồng",
+          "say sưa",
+          "mê sảng",
+          "điên cuồng",
+          "để lộ bí mật"
+        ],
+        "reversed": [
+          "lơ là",
+          "vắng mặt",
+          "phân tán",
+          "cẩu thả",
+          "thờ ơ",
+          "vô nghĩa",
+          "phù phiếm"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Dại dột, cuồng loạn, ngông cuồng, say sưa, mê sảng, điên cuồng, để lộ bí mật.",
+        "reversed": "Lơ là, vắng mặt, phân tán, cẩu thả, thờ ơ, vô nghĩa, phù phiếm."
+      }
+    },
+    "the-magician": {
+      "name_vi": "Nhà Ảo Thuật",
+      "keywords_vi": {
+        "upright": [
+          "kỹ năng",
+          "ngoại giao",
+          "khéo léo",
+          "tinh tế",
+          "bệnh tật",
+          "đau đớn",
+          "mất mát",
+          "tai họa"
+        ],
+        "reversed": [
+          "thầy thuốc",
+          "pháp sư",
+          "bệnh tâm trí",
+          "ô nhục",
+          "bất an"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Kỹ năng, ngoại giao, khéo léo, tinh tế; bệnh tật, đau đớn, mất mát, tai họa, cạm bẫy của kẻ thù; tự tin, ý chí; người hỏi bài, nếu là nam.",
+        "reversed": "Thầy thuốc, pháp sư, bệnh tâm trí, ô nhục, bất an."
+      }
+    },
+    "the-high-priestess": {
+      "name_vi": "Nữ Tư Tế",
+      "keywords_vi": {
+        "upright": [
+          "bí mật",
+          "huyền bí",
+          "tương lai chưa hé lộ",
+          "chính người hỏi bài",
+          "im lặng",
+          "bền bỉ",
+          "minh triết",
+          "khoa học"
+        ],
+        "reversed": [
+          "đam mê",
+          "nhiệt huyết tinh thần hoặc thể xác",
+          "tự phụ",
+          "hiểu biết hời hợt"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Bí mật, huyền bí, tương lai chưa hé lộ; người phụ nữ khiến người hỏi bài quan tâm, nếu là nam; chính người hỏi bài, nếu là nữ; im lặng, bền bỉ; huyền bí, minh triết, khoa học.",
+        "reversed": "Đam mê, nhiệt huyết tinh thần hoặc thể xác, tự phụ, hiểu biết hời hợt."
+      }
+    },
+    "the-empress": {
+      "name_vi": "Hoàng Hậu",
+      "keywords_vi": {
+        "upright": [
+          "sinh sôi",
+          "hành động",
+          "chủ động",
+          "sống lâu",
+          "điều chưa biết",
+          "lén lút",
+          "khó khăn",
+          "hoài nghi"
+        ],
+        "reversed": [
+          "ánh sáng",
+          "sự thật",
+          "gỡ rối việc phức tạp",
+          "niềm vui chung",
+          "dao động"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Sinh sôi, hành động, chủ động, sống lâu; điều chưa biết, lén lút; cũng là khó khăn, hoài nghi, thiếu hiểu biết.",
+        "reversed": "Ánh sáng, sự thật, gỡ rối những việc phức tạp, niềm vui chung của công chúng; theo một cách đọc khác, sự dao động."
+      }
+    },
+    "the-emperor": {
+      "name_vi": "Hoàng Đế",
+      "keywords_vi": {
+        "upright": [
+          "ổn định",
+          "quyền lực",
+          "che chở",
+          "hiện thực hóa",
+          "nhân vật lớn",
+          "trợ giúp",
+          "lý trí",
+          "niềm tin vững chắc"
+        ],
+        "reversed": [
+          "nhân từ",
+          "trắc ẩn",
+          "tín nhiệm",
+          "kẻ thù bối rối",
+          "cản trở",
+          "non nớt"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Ổn định, quyền lực, che chở, hiện thực hóa; một nhân vật lớn; trợ giúp, lý trí, niềm tin vững chắc; cũng là uy quyền và ý chí.",
+        "reversed": "Nhân từ, trắc ẩn, tín nhiệm; cũng là làm kẻ thù bối rối, cản trở, non nớt."
+      }
+    },
+    "the-hierophant": {
+      "name_vi": "Giáo Hoàng",
+      "keywords_vi": {
+        "upright": [
+          "hôn nhân",
+          "liên minh",
+          "giam cầm",
+          "phục tùng",
+          "thương xót và tốt lành",
+          "cảm hứng"
+        ],
+        "reversed": [
+          "xã hội",
+          "thấu hiểu nhau",
+          "hòa hợp",
+          "tốt bụng quá mức",
+          "yếu đuối"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Hôn nhân, liên minh, giam cầm, phục tùng; theo một cách giải khác, lòng thương xót và sự tốt lành; cảm hứng; người mà người hỏi bài tìm đến nương tựa.",
+        "reversed": "Xã hội, thấu hiểu nhau, hòa hợp, tốt bụng quá mức, yếu đuối."
+      }
+    },
+    "the-lovers": {
+      "name_vi": "Người Tình",
+      "keywords_vi": {
+        "upright": [
+          "sức hút",
+          "tình yêu",
+          "cái đẹp",
+          "vượt qua thử thách"
+        ],
+        "reversed": [
+          "thất bại",
+          "toan tính dại dột"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Sức hút, tình yêu, cái đẹp, thử thách được vượt qua.",
+        "reversed": "Thất bại, toan tính dại dột. Một cách giải khác nói về hôn nhân dang dở và đủ loại trắc trở."
+      }
+    },
+    "the-chariot": {
+      "name_vi": "Cỗ Xe",
+      "keywords_vi": {
+        "upright": [
+          "cứu trợ",
+          "quan phòng",
+          "chiến tranh",
+          "chiến thắng",
+          "tự phụ",
+          "báo thù",
+          "rắc rối"
+        ],
+        "reversed": [
+          "náo loạn",
+          "cãi vã",
+          "tranh chấp",
+          "kiện tụng",
+          "thất bại"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Cứu trợ, sự quan phòng; cũng là chiến tranh, chiến thắng, tự phụ, báo thù, rắc rối.",
+        "reversed": "Náo loạn, cãi vã, tranh chấp, kiện tụng, thất bại."
+      }
+    },
+    "strength": {
+      "name_vi": "Sức Mạnh",
+      "keywords_vi": {
+        "upright": [
+          "sức mạnh",
+          "năng lượng",
+          "hành động",
+          "can đảm",
+          "độ lượng",
+          "thành công trọn vẹn và vinh dự"
+        ],
+        "reversed": [
+          "chuyên quyền",
+          "lạm quyền",
+          "yếu đuối",
+          "bất hòa",
+          "ô nhục"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Sức mạnh, năng lượng, hành động, can đảm, độ lượng; cũng là thành công trọn vẹn và vinh dự.",
+        "reversed": "Chuyên quyền, lạm quyền, yếu đuối, bất hòa, đôi khi cả ô nhục."
+      }
+    },
+    "the-hermit": {
+      "name_vi": "Ẩn Sĩ",
+      "keywords_vi": {
+        "upright": [
+          "thận trọng",
+          "dè dặt",
+          "phản bội",
+          "che giấu",
+          "gian xảo",
+          "đồi bại"
+        ],
+        "reversed": [
+          "che đậy",
+          "ngụy trang",
+          "mưu lược",
+          "sợ hãi",
+          "thận trọng vô lý"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Thận trọng, dè dặt; cũng và nhất là phản bội, che giấu, gian xảo, đồi bại.",
+        "reversed": "Che đậy, ngụy trang, mưu lược, sợ hãi, thận trọng vô lý."
+      }
+    },
+    "wheel-of-fortune": {
+      "name_vi": "Vòng Quay May Mắn",
+      "keywords_vi": {
+        "upright": [
+          "định mệnh",
+          "vận may",
+          "thành công",
+          "thăng tiến",
+          "may mắn",
+          "hạnh phúc"
+        ],
+        "reversed": [
+          "gia tăng",
+          "dồi dào",
+          "thừa thãi"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Định mệnh, vận may, thành công, thăng tiến, may mắn, hạnh phúc.",
+        "reversed": "Gia tăng, dồi dào, thừa thãi."
+      }
+    },
+    "justice": {
+      "name_vi": "Công Lý",
+      "keywords_vi": {
+        "upright": [
+          "công bằng",
+          "lẽ phải",
+          "chính trực",
+          "quyền thi hành"
+        ],
+        "reversed": [
+          "rắc rối pháp lý",
+          "cố chấp",
+          "thiên vị",
+          "nghiêm khắc quá mức"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Công bằng, lẽ phải, chính trực, quyền thi hành; phần thắng thuộc về bên xứng đáng trước pháp luật.",
+        "reversed": "Luật pháp ở mọi phương diện, rắc rối pháp lý, cố chấp, thiên vị, nghiêm khắc quá mức."
+      }
+    },
+    "the-hanged-man": {
+      "name_vi": "Người Treo Ngược",
+      "keywords_vi": {
+        "upright": [
+          "minh triết",
+          "dè dặt",
+          "sáng suốt",
+          "thử thách",
+          "hy sinh",
+          "trực giác",
+          "bói toán",
+          "tiên tri"
+        ],
+        "reversed": [
+          "ích kỷ",
+          "đám đông",
+          "cộng đồng chính trị"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Minh triết, dè dặt, sáng suốt, thử thách, hy sinh, trực giác, bói toán, tiên tri.",
+        "reversed": "Ích kỷ, đám đông, cộng đồng chính trị."
+      }
+    },
+    "death": {
+      "name_vi": "Cái Chết",
+      "keywords_vi": {
+        "upright": [
+          "kết thúc",
+          "sự hữu tử",
+          "hủy diệt",
+          "mục nát",
+          "mất đi ân nhân",
+          "dự định hôn nhân thất bại"
+        ],
+        "reversed": [
+          "trì trệ",
+          "giấc ngủ",
+          "uể oải",
+          "hóa đá",
+          "mộng du",
+          "hy vọng tan vỡ"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Kết thúc, sự hữu tử, hủy diệt, mục nát; với đàn ông, cũng là mất đi một ân nhân; với phụ nữ, nhiều trắc trở; với thiếu nữ, dự định hôn nhân thất bại.",
+        "reversed": "Trì trệ, giấc ngủ, uể oải, hóa đá, mộng du; hy vọng tan vỡ."
+      }
+    },
+    "temperance": {
+      "name_vi": "Tiết Chế",
+      "keywords_vi": {
+        "upright": [
+          "tiết kiệm",
+          "điều độ",
+          "thanh đạm",
+          "quản lý",
+          "dung hòa"
+        ],
+        "reversed": [
+          "việc liên quan nhà thờ",
+          "tôn giáo",
+          "giáo phái",
+          "giới tu sĩ",
+          "chia rẽ",
+          "kết hợp không may",
+          "quyền lợi xung đột"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Tiết kiệm, điều độ, thanh đạm, quản lý, dung hòa.",
+        "reversed": "Những việc liên quan đến nhà thờ, tôn giáo, giáo phái, giới tu sĩ, đôi khi cả vị linh mục sẽ làm lễ cưới cho người hỏi bài; cũng là chia rẽ, kết hợp không may, quyền lợi xung đột."
+      }
+    },
+    "the-devil": {
+      "name_vi": "Ác Quỷ",
+      "keywords_vi": {
+        "upright": [
+          "tàn phá",
+          "bạo lực",
+          "mãnh liệt",
+          "nỗ lực phi thường",
+          "sức ép",
+          "định mệnh"
+        ],
+        "reversed": [
+          "định mệnh xấu",
+          "yếu đuối",
+          "nhỏ nhen",
+          "mù quáng"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Tàn phá, bạo lực, mãnh liệt, nỗ lực phi thường, sức ép, định mệnh; điều đã được định sẵn nhưng không vì thế mà xấu xa.",
+        "reversed": "Định mệnh xấu, yếu đuối, nhỏ nhen, mù quáng."
+      }
+    },
+    "the-tower": {
+      "name_vi": "Tòa Tháp",
+      "keywords_vi": {
+        "upright": [
+          "khốn khổ",
+          "đau khổ",
+          "nghèo túng",
+          "nghịch cảnh",
+          "tai ương",
+          "ô nhục",
+          "lừa dối",
+          "đổ nát"
+        ],
+        "reversed": [
+          "áp bức",
+          "tù đày",
+          "chuyên chế"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Khốn khổ, đau khổ, nghèo túng, nghịch cảnh, tai ương, ô nhục, lừa dối, đổ nát. Đặc biệt là lá của thảm họa bất ngờ.",
+        "reversed": "Theo một cách giải, như trên nhưng ở mức nhẹ hơn; cũng là áp bức, tù đày, chuyên chế."
+      }
+    },
+    "the-star": {
+      "name_vi": "Ngôi Sao",
+      "keywords_vi": {
+        "upright": [
+          "mất mát",
+          "trộm cắp",
+          "thiếu thốn",
+          "bị bỏ rơi",
+          "hy vọng và triển vọng tươi sáng"
+        ],
+        "reversed": [
+          "ngạo mạn",
+          "kiêu căng",
+          "bất lực"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Mất mát, trộm cắp, thiếu thốn, bị bỏ rơi; một cách đọc khác nói—hy vọng và triển vọng tươi sáng.",
+        "reversed": "Ngạo mạn, kiêu căng, bất lực."
+      }
+    },
+    "the-moon": {
+      "name_vi": "Mặt Trăng",
+      "keywords_vi": {
+        "upright": [
+          "kẻ thù giấu mặt",
+          "nguy hiểm",
+          "vu khống",
+          "bóng tối",
+          "kinh hãi",
+          "lừa dối",
+          "thế lực huyền bí",
+          "sai lầm"
+        ],
+        "reversed": [
+          "bất ổn",
+          "thất thường",
+          "im lặng"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Kẻ thù giấu mặt, nguy hiểm, vu khống, bóng tối, kinh hãi, lừa dối, thế lực huyền bí, sai lầm.",
+        "reversed": "Bất ổn, thất thường, im lặng, lừa dối và sai lầm ở mức nhẹ hơn."
+      }
+    },
+    "the-sun": {
+      "name_vi": "Mặt Trời",
+      "keywords_vi": {
+        "upright": [
+          "hạnh phúc vật chất",
+          "hôn nhân may mắn",
+          "mãn nguyện"
+        ],
+        "reversed": [
+          "như trên ở mức nhẹ hơn"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Hạnh phúc vật chất, hôn nhân may mắn, mãn nguyện.",
+        "reversed": "Như trên nhưng ở mức nhẹ hơn."
+      }
+    },
+    "judgement": {
+      "name_vi": "Phán Xét",
+      "keywords_vi": {
+        "upright": [
+          "thay đổi vị thế",
+          "đổi mới",
+          "kết cục"
+        ],
+        "reversed": [
+          "yếu đuối",
+          "nhút nhát",
+          "khờ khạo",
+          "cân nhắc",
+          "quyết định",
+          "phán quyết"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Thay đổi vị thế, đổi mới, kết cục. Một cách giải khác chỉ rõ mất trắng do kiện tụng.",
+        "reversed": "Yếu đuối, nhút nhát, khờ khạo; cũng là cân nhắc, quyết định, phán quyết."
+      }
+    },
+    "the-world": {
+      "name_vi": "Thế Giới",
+      "keywords_vi": {
+        "upright": [
+          "thành công chắc chắn",
+          "phần thưởng",
+          "chuyến đi xa",
+          "lộ trình",
+          "di cư",
+          "ra đi",
+          "đổi chỗ ở"
+        ],
+        "reversed": [
+          "trì trệ",
+          "cố định",
+          "đình trệ",
+          "bất biến"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Thành công chắc chắn, phần thưởng, chuyến đi xa, lộ trình, di cư, ra đi, đổi chỗ ở.",
+        "reversed": "Trì trệ, cố định, đình trệ, bất biến."
+      }
+    },
+    "ace-of-wands": {
+      "name_vi": "Át Gậy",
+      "keywords_vi": {
+        "upright": [
+          "sáng tạo",
+          "phát minh",
+          "công cuộc",
+          "nguyên lý",
+          "khởi đầu",
+          "cội nguồn",
+          "sự ra đời",
+          "gia đình"
+        ],
+        "reversed": [
+          "sa sút",
+          "suy đồi",
+          "đổ nát",
+          "diệt vong",
+          "tiêu vong",
+          "niềm vui u ám"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Sáng tạo, phát minh, công cuộc, những năng lực dẫn tới các điều ấy; nguyên lý, khởi đầu, cội nguồn; sự ra đời, gia đình, nguồn gốc, và theo một nghĩa nào đó là sức mạnh nam tính đứng sau chúng; điểm xuất phát của các công cuộc; theo một cách giải khác, tiền bạc, vận may, thừa kế.",
+        "reversed": "Sa sút, suy đồi, đổ nát, diệt vong, tiêu vong; cũng là một niềm vui có phần u ám."
+      }
+    },
+    "two-of-wands": {
+      "name_vi": "Hai Gậy",
+      "keywords_vi": {
+        "upright": [
+          "giàu có",
+          "vận may",
+          "huy hoàng",
+          "đau đớn thể xác",
+          "bệnh tật",
+          "phiền muộn",
+          "buồn bã",
+          "tủi nhục"
+        ],
+        "reversed": [
+          "ngạc nhiên",
+          "kinh ngạc",
+          "say mê",
+          "xúc động",
+          "rắc rối",
+          "sợ hãi"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Các cách đọc khác nhau không thể dung hòa; một mặt là giàu có, vận may, huy hoàng; mặt khác là đau đớn thể xác, bệnh tật, phiền muộn, buồn bã, tủi nhục. Hình vẽ gợi một ý: một lãnh chúa nhìn xuống lãnh địa của mình rồi lại ngắm quả địa cầu; giống như cơn bệnh, nỗi tủi nhục, nỗi buồn của Alexander giữa sự huy hoàng của của cải trần gian.",
+        "reversed": "Ngạc nhiên, kinh ngạc, say mê, xúc động, rắc rối, sợ hãi."
+      }
+    },
+    "three-of-wands": {
+      "name_vi": "Ba Gậy",
+      "keywords_vi": {
+        "upright": [
+          "sức mạnh đã vững",
+          "công cuộc",
+          "nỗ lực",
+          "buôn bán",
+          "thương mại",
+          "khám phá",
+          "chở hàng hóa",
+          "hợp tác đắc lực"
+        ],
+        "reversed": [
+          "hết rắc rối",
+          "vất vả và thất vọng"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Người trong tranh tượng trưng cho sức mạnh đã vững, công cuộc, nỗ lực, buôn bán, thương mại, khám phá; đó là những con tàu của ông chở hàng hóa đang vượt biển. Lá bài cũng chỉ sự hợp tác đắc lực trong kinh doanh, như thể vị thương gia thành đạt đang nhìn từ phía mình sang phía bạn để giúp bạn.",
+        "reversed": "Rắc rối kết thúc; nghịch cảnh, vất vả và thất vọng tạm ngưng hoặc chấm dứt."
+      }
+    },
+    "four-of-wands": {
+      "name_vi": "Bốn Gậy",
+      "keywords_vi": {
+        "upright": [
+          "đời sống thôn quê",
+          "chốn nương náu",
+          "lễ mừng mùa trong nhà",
+          "nghỉ ngơi",
+          "hòa hợp",
+          "êm ấm",
+          "thịnh vượng",
+          "bình yên"
+        ],
+        "reversed": [
+          "thịnh vượng",
+          "gia tăng",
+          "hạnh phúc",
+          "cái đẹp",
+          "tô điểm"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Lần này ý nghĩa gần như hiện ngay trên bề mặt—đời sống thôn quê, chốn nương náu, một kiểu lễ mừng mùa trong nhà, nghỉ ngơi, hòa hợp, êm ấm, thịnh vượng, bình yên, và thành quả trọn vẹn của những điều ấy.",
+        "reversed": "Ý nghĩa không đổi; đó là thịnh vượng, gia tăng, hạnh phúc, cái đẹp, sự tô điểm."
+      }
+    },
+    "five-of-wands": {
+      "name_vi": "Năm Gậy",
+      "keywords_vi": {
+        "upright": [
+          "mô phỏng",
+          "trận đánh giả",
+          "vàng bạc",
+          "lợi lộc",
+          "giàu sang"
+        ],
+        "reversed": [
+          "kiện tụng",
+          "tranh chấp",
+          "mánh khóe",
+          "mâu thuẫn"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Sự mô phỏng, chẳng hạn trận đánh giả, nhưng cũng là cạnh tranh gắt gao và vật lộn để tìm kiếm của cải và vận may. Theo nghĩa này nó gắn với cuộc chiến mưu sinh. Vì vậy có cách giải cho đây là lá của vàng bạc, lợi lộc, giàu sang.",
+        "reversed": "Kiện tụng, tranh chấp, mánh khóe, mâu thuẫn."
+      }
+    },
+    "six-of-wands": {
+      "name_vi": "Sáu Gậy",
+      "keywords_vi": {
+        "upright": [
+          "người chiến thắng khải hoàn",
+          "vương miện của hy vọng"
+        ],
+        "reversed": [
+          "lo âu",
+          "sợ hãi",
+          "phản trắc",
+          "bất trung",
+          "trì hoãn vô thời hạn"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Lá bài được vẽ để bao hàm nhiều nghĩa; bề ngoài là người chiến thắng khải hoàn, nhưng cũng là tin lớn, như tin được sứ giả của nhà vua long trọng mang tới; là sự mong đợi được đền đáp bằng chính điều mình mong, vương miện của hy vọng, v.v.",
+        "reversed": "Lo âu, sợ hãi, như có kẻ thù thắng thế trước cổng; phản trắc, bất trung, như cổng thành bị mở cho quân địch; cũng là trì hoãn vô thời hạn."
+      }
+    },
+    "seven-of-wands": {
+      "name_vi": "Bảy Gậy",
+      "keywords_vi": {
+        "upright": [
+          "dũng cảm",
+          "thế có lợi",
+          "tranh luận",
+          "đấu khẩu",
+          "đàm phán",
+          "chiến tranh thương mại",
+          "đổi chác",
+          "cạnh tranh"
+        ],
+        "reversed": [
+          "bối rối",
+          "lúng túng",
+          "lo âu",
+          "cảnh báo sự do dự"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Đây là lá của lòng dũng cảm, vì bề ngoài sáu người tấn công một, nhưng người này đứng ở thế có lợi. Trên bình diện trí tuệ, nó chỉ tranh luận, đấu khẩu; trong kinh doanh—đàm phán, chiến tranh thương mại, đổi chác, cạnh tranh. Đây còn là lá của thành công, vì người chiến đấu đứng trên cao và kẻ thù có thể không với tới.",
+        "reversed": "Bối rối, lúng túng, lo âu. Đây cũng là lời cảnh báo về sự do dự."
+      }
+    },
+    "eight-of-wands": {
+      "name_vi": "Tám Gậy",
+      "keywords_vi": {
+        "upright": [
+          "hoạt động trong công việc",
+          "con đường hoạt động",
+          "nhanh chóng",
+          "rất vội vã",
+          "rất hy vọng",
+          "mũi tên tình yêu"
+        ],
+        "reversed": [
+          "mũi tên ghen tuông",
+          "tranh chấp nội bộ",
+          "lương tâm cắn rứt",
+          "cãi vã"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Hoạt động trong các công việc, con đường của hoạt động ấy, sự nhanh chóng như người đưa tin hỏa tốc; rất vội vã, rất hy vọng, lao nhanh tới đích hứa hẹn hạnh phúc chắc chắn; nói chung là những gì đang chuyển động; cũng là mũi tên tình yêu.",
+        "reversed": "Mũi tên ghen tuông, tranh chấp nội bộ, lương tâm cắn rứt, cãi vã; và bất hòa gia đình với người đã kết hôn."
+      }
+    },
+    "nine-of-wands": {
+      "name_vi": "Chín Gậy",
+      "keywords_vi": {
+        "upright": [
+          "sức mạnh khi đối đầu",
+          "trì hoãn",
+          "tạm ngưng",
+          "dời lại"
+        ],
+        "reversed": [
+          "trở ngại",
+          "nghịch cảnh",
+          "tai ương"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Lá bài chỉ sức mạnh khi đối đầu. Nếu bị tấn công, người này sẽ dũng cảm đón nhận; và vóc dáng cho thấy anh ta có thể là đối thủ đáng gờm. Đi kèm nghĩa chính này là mọi nghĩa phụ có thể có—trì hoãn, tạm ngưng, dời lại.",
+        "reversed": "Trở ngại, nghịch cảnh, tai ương."
+      }
+    },
+    "ten-of-wands": {
+      "name_vi": "Mười Gậy",
+      "keywords_vi": {
+        "upright": [
+          "lợi lộc",
+          "mọi loại thành công",
+          "vẻ giả dối",
+          "ngụy trang",
+          "phản bội"
+        ],
+        "reversed": [
+          "trắc trở",
+          "khó khăn",
+          "mưu mô",
+          "điều tương tự"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Lá có nhiều nghĩa, và vài cách đọc không thể dung hòa. Tôi gạt bỏ nghĩa gắn nó với danh dự và thiện chí. Nghĩa chính đơn giản là áp bức, nhưng cũng là vận may, lợi lộc, mọi loại thành công, và rồi là sức đè nén của chính những điều ấy. Đây cũng là lá của vẻ giả dối, ngụy trang, phản bội. Nơi người trong tranh đang tiến tới có thể chịu thiệt vì những cây gậy anh mang. Thành công bị vô hiệu nếu Chín Kiếm theo sau, và nếu là chuyện kiện tụng thì chắc chắn sẽ thua thiệt.",
+        "reversed": "Trắc trở, khó khăn, mưu mô, và những điều tương tự."
+      }
+    },
+    "page-of-wands": {
+      "name_vi": "Tiểu Đồng Gậy",
+      "keywords_vi": {
+        "upright": [
+          "chàng trai trẻ ngăm",
+          "trung thành",
+          "người tình",
+          "sứ giả",
+          "người đưa thư",
+          "đối thủ nguy hiểm"
+        ],
+        "reversed": [
+          "giai thoại",
+          "thông báo",
+          "tin xấu"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Chàng trai trẻ ngăm, trung thành, một người tình, một sứ giả, một người đưa thư. Cạnh một người đàn ông, cậu sẽ làm chứng có lợi cho người ấy. Là đối thủ nguy hiểm nếu Tiểu Đồng Cốc theo sau. Mang phẩm chất chính của bộ mình. Có thể chỉ tin tức gia đình.",
+        "reversed": "Giai thoại, thông báo, tin xấu. Cũng là sự do dự và bất ổn đi kèm."
+      }
+    },
+    "knight-of-wands": {
+      "name_vi": "Hiệp Sĩ Gậy",
+      "keywords_vi": {
+        "upright": [
+          "khởi hành",
+          "vắng mặt",
+          "ra đi",
+          "di cư",
+          "chàng trai trẻ ngăm",
+          "thân thiện",
+          "đổi chỗ ở"
+        ],
+        "reversed": [
+          "đổ vỡ",
+          "chia rẽ",
+          "gián đoạn",
+          "bất hòa"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Khởi hành, vắng mặt, ra đi, di cư. Một chàng trai trẻ ngăm, thân thiện. Đổi chỗ ở.",
+        "reversed": "Đổ vỡ, chia rẽ, gián đoạn, bất hòa."
+      }
+    },
+    "queen-of-wands": {
+      "name_vi": "Hoàng Hậu Gậy",
+      "keywords_vi": {
+        "upright": [
+          "người phụ nữ ngăm",
+          "phụ nữ thôn quê",
+          "thân thiện",
+          "đoan chính",
+          "giàu tình cảm",
+          "đáng kính",
+          "ham tiền",
+          "thành công trong kinh doanh"
+        ],
+        "reversed": [
+          "tốt bụng",
+          "tiết kiệm",
+          "sẵn lòng giúp",
+          "hữu ích",
+          "chống đối",
+          "ghen tuông",
+          "lừa dối và không chung thủy"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Người phụ nữ ngăm, gốc thôn quê, thân thiện, đoan chính, giàu tình cảm, đáng kính. Nếu lá bên cạnh chỉ một người đàn ông, bà có thiện cảm với ông ta; nếu là phụ nữ, bà quan tâm đến người hỏi bài. Cũng là lòng ham tiền, hoặc một thành công nhất định trong kinh doanh.",
+        "reversed": "Tốt bụng, tiết kiệm, sẵn lòng giúp, hữu ích. Cũng chỉ—nhưng ở một số vị trí và khi gần các lá khác cùng chiều hướng—sự chống đối, ghen tuông, thậm chí lừa dối và không chung thủy."
+      }
+    },
+    "king-of-wands": {
+      "name_vi": "Vua Gậy",
+      "keywords_vi": {
+        "upright": [
+          "người đàn ông ngăm",
+          "thân thiện",
+          "người thôn quê",
+          "đã có gia đình",
+          "trung thực và tận tâm"
+        ],
+        "reversed": [
+          "tốt",
+          "nghiêm khắc",
+          "khắt khe",
+          "bao dung"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Người đàn ông ngăm, thân thiện, người thôn quê, thường đã có gia đình, trung thực và tận tâm. Lá bài luôn chỉ sự trung thực, và có thể báo tin về một khoản thừa kế bất ngờ sắp đến.",
+        "reversed": "Tốt, nhưng nghiêm khắc; khắt khe, nhưng bao dung."
+      }
+    },
+    "ace-of-cups": {
+      "name_vi": "Át Cốc",
+      "keywords_vi": {
+        "upright": [
+          "niềm vui",
+          "mãn nguyện",
+          "chốn ở",
+          "nuôi dưỡng",
+          "dồi dào",
+          "sinh sôi",
+          "bàn thánh",
+          "hạnh phúc từ đó"
+        ],
+        "reversed": [
+          "biến đổi",
+          "bất ổn",
+          "đảo lộn"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Ngôi nhà của trái tim chân thật, niềm vui, mãn nguyện, chốn ở, nuôi dưỡng, dồi dào, sinh sôi; Bàn Thánh, và hạnh phúc từ đó.",
+        "reversed": "Ngôi nhà của trái tim giả dối, biến đổi, bất ổn, đảo lộn."
+      }
+    },
+    "two-of-cups": {
+      "name_vi": "Hai Cốc",
+      "keywords_vi": {
+        "upright": [
+          "tình yêu",
+          "đam mê",
+          "tình bạn",
+          "tâm đầu ý hợp",
+          "kết hợp",
+          "hòa hợp",
+          "đồng cảm",
+          "tương quan giữa hai giới"
+        ],
+        "reversed": [
+          "đam mê"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Tình yêu, đam mê, tình bạn, tâm đầu ý hợp, kết hợp, hòa hợp, đồng cảm, mối tương quan giữa hai giới, và—như một gợi ý nằm ngoài chức năng bói toán—khát vọng không thuộc về Tự nhiên nhưng nhờ nó Tự nhiên được thánh hóa.",
+        "reversed": "Đam mê."
+      }
+    },
+    "three-of-cups": {
+      "name_vi": "Ba Cốc",
+      "keywords_vi": {
+        "upright": [
+          "trọn vẹn và vui vẻ",
+          "kết cục tốt đẹp",
+          "chiến thắng",
+          "viên mãn",
+          "an ủi",
+          "chữa lành"
+        ],
+        "reversed": [
+          "nhanh gọn",
+          "khẩn trương",
+          "thành tựu",
+          "kết thúc",
+          "khoái lạc giác quan"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Mọi việc kết thúc trong sung túc, trọn vẹn và vui vẻ; kết cục tốt đẹp, chiến thắng, viên mãn, an ủi, chữa lành.",
+        "reversed": "Nhanh gọn, khẩn trương, thành tựu, kết thúc. Nó cũng chỉ mặt thái quá của hưởng thụ thể xác, và khoái lạc giác quan."
+      }
+    },
+    "four-of-cups": {
+      "name_vi": "Bốn Cốc",
+      "keywords_vi": {
+        "upright": [
+          "mệt mỏi",
+          "chán ghét",
+          "ác cảm",
+          "phiền muộn tưởng tượng",
+          "niềm vui lẫn lộn"
+        ],
+        "reversed": [
+          "điều mới mẻ",
+          "điềm báo",
+          "chỉ dẫn mới",
+          "quan hệ mới"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Mệt mỏi, chán ghét, ác cảm, phiền muộn tưởng tượng, như thể rượu của cõi đời chỉ gây ngán ngấy; giờ một thứ rượu khác, như quà của tiên, được mời kẻ lêu lổng, nhưng anh ta chẳng thấy an ủi gì trong đó. Đây cũng là lá của niềm vui lẫn lộn.",
+        "reversed": "Điều mới mẻ, điềm báo, chỉ dẫn mới, mối quan hệ mới."
+      }
+    },
+    "five-of-cups": {
+      "name_vi": "Năm Cốc",
+      "keywords_vi": {
+        "upright": [
+          "mất mát",
+          "thừa kế",
+          "gia sản",
+          "truyền lại",
+          "hôn nhân"
+        ],
+        "reversed": [
+          "tin tức",
+          "liên minh",
+          "tâm đầu ý hợp",
+          "huyết thống",
+          "tổ tiên",
+          "trở về",
+          "dự định sai lầm"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Đây là lá của mất mát, nhưng vẫn còn lại điều gì đó; ba đã mất, nhưng hai vẫn còn; là lá của thừa kế, gia sản, truyền lại, nhưng không như mong đợi; với vài người giải bài, đây là lá của hôn nhân, nhưng không thiếu cay đắng hay thất vọng.",
+        "reversed": "Tin tức, liên minh, tâm đầu ý hợp, quan hệ huyết thống, tổ tiên, trở về, dự định sai lầm."
+      }
+    },
+    "six-of-cups": {
+      "name_vi": "Sáu Cốc",
+      "keywords_vi": {
+        "upright": [
+          "quá khứ và ký ức",
+          "nhìn lại",
+          "hạnh phúc",
+          "niềm vui",
+          "quan hệ mới",
+          "hiểu biết mới",
+          "môi trường mới"
+        ],
+        "reversed": [
+          "tương lai",
+          "đổi mới"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Lá của quá khứ và ký ức, nhìn lại, chẳng hạn—về tuổi thơ; hạnh phúc, niềm vui, nhưng đến từ quá khứ nhiều hơn; những điều đã tan biến. Một cách đọc khác đảo ngược điều này, cho mối quan hệ mới, hiểu biết mới, môi trường mới, và khi ấy lũ trẻ đang nô đùa ở một chốn lạ.",
+        "reversed": "Tương lai, đổi mới, điều sắp xảy ra."
+      }
+    },
+    "seven-of-cups": {
+      "name_vi": "Bảy Cốc",
+      "keywords_vi": {
+        "upright": [
+          "ân huệ của tiên",
+          "hình ảnh suy tưởng",
+          "tình cảm",
+          "trí tưởng tượng"
+        ],
+        "reversed": [
+          "khát khao",
+          "ý chí",
+          "quyết tâm",
+          "dự định"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Ân huệ của tiên, hình ảnh suy tưởng, tình cảm, trí tưởng tượng, những gì thấy trong tấm gương chiêm nghiệm; có chút thành tựu ở mức ấy, nhưng không gợi điều gì lâu bền hay thực chất.",
+        "reversed": "Khát khao, ý chí, quyết tâm, dự định."
+      }
+    },
+    "eight-of-cups": {
+      "name_vi": "Tám Cốc",
+      "keywords_vi": {
+        "upright": [
+          "niềm vui",
+          "hiền hòa",
+          "rụt rè",
+          "danh dự",
+          "khiêm tốn"
+        ],
+        "reversed": [
+          "niềm vui lớn",
+          "hạnh phúc",
+          "tiệc tùng"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Bề ngoài lá bài tự nói lên ý nghĩa, nhưng các cách đọc khác hoàn toàn trái ngược—cho niềm vui, hiền hòa, rụt rè, danh dự, khiêm tốn. Trong thực tế, lá bài thường cho thấy một việc đang suy tàn, hoặc một việc tưởng quan trọng thật ra ít hệ quả—dù tốt hay xấu.",
+        "reversed": "Niềm vui lớn, hạnh phúc, tiệc tùng."
+      }
+    },
+    "nine-of-cups": {
+      "name_vi": "Chín Cốc",
+      "keywords_vi": {
+        "upright": [
+          "hòa hợp",
+          "mãn nguyện",
+          "khỏe khoắn thể chất",
+          "chiến thắng",
+          "thành công",
+          "lợi thế"
+        ],
+        "reversed": [
+          "sự thật",
+          "trung thành",
+          "tự do",
+          "khiếm khuyết"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Hòa hợp, mãn nguyện, khỏe khoắn thể chất; cũng là chiến thắng, thành công, lợi thế; sự hài lòng cho người hỏi bài hoặc người được xem bài.",
+        "reversed": "Sự thật, trung thành, tự do; nhưng các cách đọc khác nhau, gồm cả lỗi lầm, khiếm khuyết, v.v."
+      }
+    },
+    "ten-of-cups": {
+      "name_vi": "Mười Cốc",
+      "keywords_vi": {
+        "upright": [
+          "mãn nguyện",
+          "trạng thái trọn vẹn",
+          "thị trấn"
+        ],
+        "reversed": [
+          "phẫn nộ",
+          "bạo lực"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Mãn nguyện, cả trái tim được yên nghỉ; sự trọn vẹn của trạng thái ấy; cũng là sự trọn vẹn của tình yêu và tình bạn; nếu đi cùng vài lá hình người, đó là người đang lo liệu quyền lợi cho người hỏi bài; cũng là thị trấn, làng hay xứ sở nơi người hỏi bài sinh sống.",
+        "reversed": "Sự yên nghỉ của trái tim giả dối, phẫn nộ, bạo lực."
+      }
+    },
+    "page-of-cups": {
+      "name_vi": "Tiểu Đồng Cốc",
+      "keywords_vi": {
+        "upright": [
+          "chàng trai trẻ da sáng",
+          "thanh niên chăm học",
+          "tin tức",
+          "lời nhắn",
+          "chuyên cần",
+          "suy ngẫm",
+          "chiêm nghiệm"
+        ],
+        "reversed": [
+          "sở thích",
+          "khuynh hướng",
+          "gắn bó",
+          "quyến rũ",
+          "lừa dối",
+          "xảo trá"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Chàng trai trẻ da sáng, người sẵn lòng phục vụ và sẽ có liên hệ với người hỏi bài; một thanh niên chăm học; tin tức, lời nhắn; chuyên cần, suy ngẫm, chiêm nghiệm; cũng là những điều ấy hướng vào việc làm ăn.",
+        "reversed": "Sở thích, khuynh hướng, gắn bó, quyến rũ, lừa dối, xảo trá."
+      }
+    },
+    "knight-of-cups": {
+      "name_vi": "Hiệp Sĩ Cốc",
+      "keywords_vi": {
+        "upright": [
+          "đến nơi",
+          "tiếp cận",
+          "lời ngỏ",
+          "lời đề xuất",
+          "phong thái",
+          "lời mời",
+          "khích lệ"
+        ],
+        "reversed": [
+          "mánh khóe",
+          "xảo trá",
+          "quỷ quyệt",
+          "lừa đảo",
+          "hai mặt",
+          "gian lận"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Đến nơi, tiếp cận—đôi khi là của một sứ giả; lời ngỏ, lời đề xuất, phong thái, lời mời, sự khích lệ.",
+        "reversed": "Mánh khóe, xảo trá, quỷ quyệt, lừa đảo, hai mặt, gian lận."
+      }
+    },
+    "queen-of-cups": {
+      "name_vi": "Hoàng Hậu Cốc",
+      "keywords_vi": {
+        "upright": [
+          "tốt",
+          "phụ nữ da sáng",
+          "trung thực",
+          "phụ nữ tận tụy",
+          "trí tuệ giàu yêu thương",
+          "năng khiếu thấu thị",
+          "thành công",
+          "hạnh phúc"
+        ],
+        "reversed": [
+          "phụ nữ tốt",
+          "phụ nữ hư hỏng",
+          "thói xấu",
+          "ô danh",
+          "sa đọa"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Người phụ nữ tốt, da sáng; người phụ nữ trung thực, tận tụy, sẽ giúp đỡ người hỏi bài; trí tuệ giàu yêu thương, do đó có năng khiếu thấu thị; thành công, hạnh phúc, niềm vui; cũng là minh triết, đức hạnh; người vợ hoàn hảo và người mẹ hiền.",
+        "reversed": "Các cách giải khác nhau; người phụ nữ tốt; hoặc người phụ nữ nổi bật nhưng không đáng tin; người phụ nữ hư hỏng; thói xấu, ô danh, sa đọa."
+      }
+    },
+    "king-of-cups": {
+      "name_vi": "Vua Cốc",
+      "keywords_vi": {
+        "upright": [
+          "người đàn ông da sáng",
+          "người làm kinh doanh",
+          "luật pháp",
+          "thần học",
+          "có trách nhiệm",
+          "công bằng",
+          "nghệ thuật và khoa học",
+          "luật và nghệ thuật"
+        ],
+        "reversed": [
+          "bất lương",
+          "người hai mặt",
+          "gian xảo",
+          "bóc lột",
+          "bất công",
+          "thói xấu",
+          "bê bối",
+          "cướp bóc"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Người đàn ông da sáng, người làm kinh doanh, luật hay thần học; có trách nhiệm, sẵn lòng giúp người hỏi bài; cũng là công bằng, nghệ thuật và khoa học, gồm cả những người hành nghề khoa học, luật và nghệ thuật; trí tuệ sáng tạo.",
+        "reversed": "Người đàn ông bất lương, hai mặt; gian xảo, bóc lột, bất công, thói xấu, bê bối, cướp bóc, tổn thất lớn."
+      }
+    },
+    "ace-of-swords": {
+      "name_vi": "Át Kiếm",
+      "keywords_vi": {
+        "upright": [
+          "chiến thắng",
+          "thái quá trong mọi việc",
+          "chinh phục",
+          "chiến thắng của sức mạnh",
+          "sức mạnh lớn"
+        ],
+        "reversed": [
+          "thụ thai",
+          "sinh nở",
+          "gia tăng",
+          "nhân lên"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Chiến thắng, mức thái quá trong mọi việc, chinh phục, chiến thắng của sức mạnh. Đây là lá của sức mạnh lớn, trong tình yêu cũng như hận thù. Vương miện có thể mang ý nghĩa cao hơn nhiều so với phạm vi bói toán thông thường.",
+        "reversed": "Như trên, nhưng kết quả tai hại; một cách giải khác nói—thụ thai—sinh nở, gia tăng, nhân lên."
+      }
+    },
+    "two-of-swords": {
+      "name_vi": "Hai Kiếm",
+      "keywords_vi": {
+        "upright": [
+          "can đảm",
+          "tình bạn",
+          "trìu mến",
+          "thân mật"
+        ],
+        "reversed": [
+          "mạo danh",
+          "dối trá",
+          "hai mặt",
+          "bất trung"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Sự thuận theo và thế cân bằng mà nó gợi ra, can đảm, tình bạn, hòa hợp trong thế giáp binh; một cách đọc khác cho dịu dàng, trìu mến, thân mật. Gợi ý về hòa hợp và các cách đọc thuận lợi khác cần được hiểu có giới hạn, vì bộ Kiếm nói chung không tượng trưng cho những lực lượng tốt lành trong việc đời.",
+        "reversed": "Mạo danh, dối trá, hai mặt, bất trung."
+      }
+    },
+    "three-of-swords": {
+      "name_vi": "Ba Kiếm",
+      "keywords_vi": {
+        "upright": [
+          "rời đi",
+          "vắng mặt",
+          "trì hoãn",
+          "chia cắt",
+          "đổ vỡ",
+          "ly tán"
+        ],
+        "reversed": [
+          "rối loạn tâm trí",
+          "sai lầm",
+          "mất mát",
+          "xao lãng",
+          "hỗn loạn",
+          "bối rối"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Rời đi, vắng mặt, trì hoãn, chia cắt, đổ vỡ, ly tán, và mọi điều mà hình vẽ tự nhiên biểu thị, vốn quá đơn giản và rõ ràng nên không cần kể ra.",
+        "reversed": "Rối loạn tâm trí, sai lầm, mất mát, xao lãng, hỗn loạn, bối rối."
+      }
+    },
+    "four-of-swords": {
+      "name_vi": "Bốn Kiếm",
+      "keywords_vi": {
+        "upright": [
+          "cảnh giác",
+          "ẩn lui",
+          "cô độc",
+          "nghỉ ngơi của ẩn sĩ",
+          "lưu đày",
+          "mộ phần và quan tài"
+        ],
+        "reversed": [
+          "quản lý khôn ngoan",
+          "dè dặt",
+          "tiết kiệm",
+          "keo kiệt",
+          "đề phòng",
+          "di chúc"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Cảnh giác, ẩn lui, cô độc, sự nghỉ ngơi của ẩn sĩ, lưu đày, mộ phần và quan tài. Chính những điều sau cùng đã gợi ra hình vẽ.",
+        "reversed": "Quản lý khôn ngoan, dè dặt, tiết kiệm, keo kiệt, đề phòng, di chúc."
+      }
+    },
+    "five-of-swords": {
+      "name_vi": "Năm Kiếm",
+      "keywords_vi": {
+        "upright": [
+          "sa sút",
+          "hủy hoại",
+          "thu hồi",
+          "ô nhục",
+          "mất danh dự",
+          "mất mát"
+        ],
+        "reversed": [
+          "mai táng và tang lễ"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Sa sút, hủy hoại, thu hồi, ô nhục, mất danh dự, mất mát, cùng các biến thể và điều tương tự.",
+        "reversed": "Như trên; mai táng và tang lễ."
+      }
+    },
+    "six-of-swords": {
+      "name_vi": "Sáu Kiếm",
+      "keywords_vi": {
+        "upright": [
+          "hành trình đường thủy",
+          "lộ trình",
+          "đường đi",
+          "sứ giả",
+          "người được ủy thác",
+          "phương kế"
+        ],
+        "reversed": [
+          "tuyên bố",
+          "thú nhận",
+          "công khai"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Hành trình đường thủy, lộ trình, đường đi, sứ giả, người được ủy thác, phương kế.",
+        "reversed": "Tuyên bố, thú nhận, công khai; một cách giải nói đó là lời tỏ tình."
+      }
+    },
+    "seven-of-swords": {
+      "name_vi": "Bảy Kiếm",
+      "keywords_vi": {
+        "upright": [
+          "dự tính",
+          "nỗ lực",
+          "ước muốn",
+          "hy vọng",
+          "tin tưởng",
+          "cãi cọ",
+          "bực bội"
+        ],
+        "reversed": [
+          "lời khuyên tốt",
+          "tham vấn",
+          "chỉ dẫn",
+          "vu khống",
+          "ba hoa"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Dự tính, nỗ lực, ước muốn, hy vọng, tin tưởng; cũng là cãi cọ, kế hoạch có thể thất bại, bực bội. Hình vẽ không rõ hàm ý, vì các nghĩa rất mâu thuẫn nhau.",
+        "reversed": "Lời khuyên tốt, tham vấn, chỉ dẫn, vu khống, ba hoa."
+      }
+    },
+    "eight-of-swords": {
+      "name_vi": "Tám Kiếm",
+      "keywords_vi": {
+        "upright": [
+          "tin xấu",
+          "phiền muộn dữ dội",
+          "khủng hoảng",
+          "chỉ trích",
+          "quyền lực bị trói buộc",
+          "xung đột",
+          "vu khống",
+          "bệnh tật"
+        ],
+        "reversed": [
+          "bất an",
+          "khó khăn",
+          "chống đối",
+          "tai nạn",
+          "phản trắc",
+          "định mệnh"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Tin xấu, phiền muộn dữ dội, khủng hoảng, chỉ trích, quyền lực bị trói buộc, xung đột, vu khống; cũng là bệnh tật.",
+        "reversed": "Bất an, khó khăn, chống đối, tai nạn, phản trắc; điều không lường trước; định mệnh."
+      }
+    },
+    "nine-of-swords": {
+      "name_vi": "Chín Kiếm",
+      "keywords_vi": {
+        "upright": [
+          "cái chết",
+          "thất bại",
+          "hỏng việc",
+          "trì hoãn",
+          "lừa dối",
+          "thất vọng",
+          "tuyệt vọng"
+        ],
+        "reversed": [
+          "tù đày",
+          "nghi ngờ",
+          "hoài nghi",
+          "nỗi sợ có cơ sở",
+          "xấu hổ"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Cái chết, thất bại, hỏng việc, trì hoãn, lừa dối, thất vọng, tuyệt vọng.",
+        "reversed": "Tù đày, nghi ngờ, hoài nghi, nỗi sợ có cơ sở, xấu hổ."
+      }
+    },
+    "ten-of-swords": {
+      "name_vi": "Mười Kiếm",
+      "keywords_vi": {
+        "upright": [
+          "đau đớn",
+          "khổ sở",
+          "nước mắt",
+          "buồn bã",
+          "hoang tàn"
+        ],
+        "reversed": [
+          "lợi thế",
+          "lợi nhuận",
+          "thành công",
+          "ân huệ",
+          "quyền lực và uy thế"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Mọi điều hình vẽ gợi ra; cũng là đau đớn, khổ sở, nước mắt, buồn bã, hoang tàn. Đây không hẳn là lá của cái chết bạo lực.",
+        "reversed": "Lợi thế, lợi nhuận, thành công, ân huệ, nhưng không điều nào bền lâu; cũng là quyền lực và uy thế."
+      }
+    },
+    "page-of-swords": {
+      "name_vi": "Tiểu Đồng Kiếm",
+      "keywords_vi": {
+        "upright": [
+          "quyền hạn",
+          "giám sát",
+          "công việc bí mật",
+          "cảnh giác",
+          "dò thám",
+          "xem xét",
+          "phẩm chất đi kèm"
+        ],
+        "reversed": [
+          "thiếu chuẩn bị"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Quyền hạn, giám sát, công việc bí mật, cảnh giác, dò thám, xem xét, và các phẩm chất đi kèm.",
+        "reversed": "Mặt xấu hơn của các phẩm chất ấy; điều không lường trước, tình trạng thiếu chuẩn bị; cũng ám chỉ bệnh tật."
+      }
+    },
+    "knight-of-swords": {
+      "name_vi": "Hiệp Sĩ Kiếm",
+      "keywords_vi": {
+        "upright": [
+          "kỹ năng",
+          "dũng cảm",
+          "năng lực",
+          "phòng thủ",
+          "khéo léo",
+          "thù địch",
+          "phẫn nộ",
+          "chiến tranh"
+        ],
+        "reversed": [
+          "thiếu thận trọng",
+          "bất tài",
+          "ngông cuồng"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Kỹ năng, dũng cảm, năng lực, phòng thủ, khéo léo, thù địch, phẫn nộ, chiến tranh, hủy diệt, chống đối, kháng cự, đổ nát. Vì thế có một nghĩa trong đó lá bài chỉ cái chết, nhưng chỉ khi nó nằm gần các lá định mệnh khác.",
+        "reversed": "Thiếu thận trọng, bất tài, ngông cuồng."
+      }
+    },
+    "queen-of-swords": {
+      "name_vi": "Hoàng Hậu Kiếm",
+      "keywords_vi": {
+        "upright": [
+          "góa bụa",
+          "nỗi buồn và bối rối của phụ nữ",
+          "vắng mặt",
+          "hiếm muộn",
+          "tang tóc",
+          "thiếu thốn",
+          "chia ly"
+        ],
+        "reversed": [
+          "ác ý",
+          "cố chấp",
+          "xảo trá",
+          "đoan trang giả tạo",
+          "tai họa",
+          "lừa dối"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Góa bụa, nỗi buồn và bối rối của người phụ nữ, vắng mặt, hiếm muộn, tang tóc, thiếu thốn, chia ly.",
+        "reversed": "Ác ý, cố chấp, xảo trá, đoan trang giả tạo, tai họa, lừa dối."
+      }
+    },
+    "king-of-swords": {
+      "name_vi": "Vua Kiếm",
+      "keywords_vi": {
+        "upright": [
+          "quyền lực",
+          "chỉ huy",
+          "uy quyền",
+          "trí tuệ chiến đấu",
+          "luật pháp",
+          "chức vụ triều đình"
+        ],
+        "reversed": [
+          "tàn nhẫn",
+          "ngang ngược",
+          "dã man",
+          "phản bội",
+          "ý đồ xấu"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Mọi điều nảy sinh từ ý niệm phán xét và những gì liên quan—quyền lực, chỉ huy, uy quyền, trí tuệ chiến đấu, luật pháp, chức vụ của triều đình, v.v.",
+        "reversed": "Tàn nhẫn, ngang ngược, dã man, phản bội, ý đồ xấu."
+      }
+    },
+    "ace-of-pentacles": {
+      "name_vi": "Át Tiền",
+      "keywords_vi": {
+        "upright": [
+          "mãn nguyện trọn vẹn",
+          "hạnh phúc",
+          "ngây ngất",
+          "tin tức nhanh",
+          "vàng"
+        ],
+        "reversed": [
+          "mặt xấu của của cải",
+          "tin xấu",
+          "giàu có lớn",
+          "vật chất sung túc"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Mãn nguyện trọn vẹn, hạnh phúc, ngây ngất; cũng là tin tức nhanh chóng; vàng.",
+        "reversed": "Mặt xấu của của cải, tin xấu; cũng là giàu có lớn. Dù sao lá bài cũng cho thấy thịnh vượng, điều kiện vật chất sung túc, nhưng điều đó có lợi cho người sở hữu hay không tùy vào lá bài có bị ngược hay không."
+      }
+    },
+    "two-of-pentacles": {
+      "name_vi": "Hai Tiền",
+      "keywords_vi": {
+        "upright": [
+          "vui vẻ",
+          "giải trí",
+          "xáo động",
+          "rắc rối",
+          "vướng mắc"
+        ],
+        "reversed": [
+          "vui vẻ gượng ép",
+          "niềm vui giả vờ",
+          "nghĩa đen",
+          "chữ viết tay",
+          "văn bản",
+          "hối phiếu"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Một mặt nó được xem là lá của vui vẻ, giải trí và những gì liên quan, đúng như chủ đề hình vẽ; nhưng nó cũng được đọc là tin tức và thư từ, là trở ngại, xáo động, rắc rối, vướng mắc.",
+        "reversed": "Vui vẻ gượng ép, niềm vui giả vờ, nghĩa đen, chữ viết tay, văn bản, hối phiếu."
+      }
+    },
+    "three-of-pentacles": {
+      "name_vi": "Ba Tiền",
+      "keywords_vi": {
+        "upright": [
+          "nghề nghiệp",
+          "nghề thủ công",
+          "lao động lành nghề",
+          "quý tộc",
+          "giới thượng lưu",
+          "danh tiếng",
+          "vinh quang"
+        ],
+        "reversed": [
+          "tầm thường",
+          "trẻ con",
+          "nhỏ nhen",
+          "yếu kém"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Nghề nghiệp, nghề thủ công, lao động lành nghề; tuy vậy thường được xem là lá của quý tộc, giới thượng lưu, danh tiếng, vinh quang.",
+        "reversed": "Tầm thường, trong công việc và mọi mặt khác, trẻ con, nhỏ nhen, yếu kém."
+      }
+    },
+    "four-of-pentacles": {
+      "name_vi": "Bốn Tiền",
+      "keywords_vi": {
+        "upright": [
+          "tài sản vững chắc",
+          "quà tặng",
+          "di sản",
+          "thừa kế"
+        ],
+        "reversed": [
+          "chờ đợi bất định",
+          "trì hoãn",
+          "chống đối"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Sự chắc chắn của tài sản, bám giữ những gì mình có, quà tặng, di sản, thừa kế.",
+        "reversed": "Chờ đợi bất định, trì hoãn, chống đối"
+      }
+    },
+    "five-of-pentacles": {
+      "name_vi": "Năm Tiền",
+      "keywords_vi": {
+        "upright": [
+          "khó khăn vật chất",
+          "túng quẫn",
+          "tình yêu và người yêu",
+          "vợ",
+          "chồng",
+          "bạn",
+          "người tình",
+          "hòa hợp"
+        ],
+        "reversed": [
+          "rối loạn",
+          "hỗn mang",
+          "đổ nát",
+          "bất hòa",
+          "trụy lạc"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Lá bài trước hết báo trước khó khăn vật chất, dù dưới dạng được vẽ—tức là cảnh túng quẫn—hay dạng khác. Với một số người bói bài, đây là lá của tình yêu và những người yêu nhau—vợ, chồng, bạn, người tình; cũng là sự hòa hợp, tương đắc. Các cách hiểu này không thể dung hòa.",
+        "reversed": "Rối loạn, hỗn mang, đổ nát, bất hòa, trụy lạc."
+      }
+    },
+    "six-of-pentacles": {
+      "name_vi": "Sáu Tiền",
+      "keywords_vi": {
+        "upright": [
+          "quà biếu",
+          "quà tặng",
+          "hài lòng",
+          "cảnh giác",
+          "thịnh vượng hiện tại"
+        ],
+        "reversed": [
+          "ham muốn",
+          "tham lam",
+          "đố kỵ",
+          "ghen tuông",
+          "ảo tưởng"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Quà biếu, quà tặng, sự hài lòng; một cách giải khác nói chú tâm, cảnh giác; nay là thời điểm thuận lợi, thịnh vượng hiện tại, v.v.",
+        "reversed": "Ham muốn, tham lam, đố kỵ, ghen tuông, ảo tưởng."
+      }
+    },
+    "seven-of-pentacles": {
+      "name_vi": "Bảy Tiền",
+      "keywords_vi": {
+        "upright": [
+          "tiền bạc",
+          "kinh doanh",
+          "trao đổi",
+          "xích mích",
+          "khéo léo",
+          "thanh lọc"
+        ],
+        "reversed": [
+          "lo lắng về khoản tiền cho vay"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Các nghĩa rất mâu thuẫn; nhìn chung đây là lá của tiền bạc, kinh doanh, trao đổi; nhưng một cách đọc cho cãi cọ, xích mích—và cách khác cho ngây thơ, khéo léo, thanh lọc.",
+        "reversed": "Lý do lo lắng về khoản tiền có thể được đề nghị cho vay."
+      }
+    },
+    "eight-of-pentacles": {
+      "name_vi": "Tám Tiền",
+      "keywords_vi": {
+        "upright": [
+          "công việc",
+          "việc làm",
+          "đơn đặt hàng",
+          "tay nghề"
+        ],
+        "reversed": [
+          "tham vọng tiêu tan",
+          "phù phiếm",
+          "tham lam",
+          "bóc lột",
+          "cho vay nặng lãi"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Công việc, việc làm, đơn đặt hàng, tay nghề, khéo léo trong nghề và kinh doanh, có lẽ ở giai đoạn chuẩn bị.",
+        "reversed": "Tham vọng tiêu tan, phù phiếm, tham lam, bóc lột, cho vay nặng lãi. Nó cũng có thể chỉ việc có tay nghề, theo nghĩa đầu óc khéo léo bị dùng vào mưu mẹo và thủ đoạn."
+      }
+    },
+    "nine-of-pentacles": {
+      "name_vi": "Chín Tiền",
+      "keywords_vi": {
+        "upright": [
+          "thận trọng",
+          "an toàn",
+          "thành công",
+          "thành tựu",
+          "chắc chắn",
+          "sáng suốt"
+        ],
+        "reversed": [
+          "gian xảo",
+          "lừa dối",
+          "dự định đổ bể",
+          "bất tín"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Thận trọng, an toàn, thành công, thành tựu, chắc chắn, sáng suốt.",
+        "reversed": "Gian xảo, lừa dối, dự định đổ bể, bất tín."
+      }
+    },
+    "ten-of-pentacles": {
+      "name_vi": "Mười Tiền",
+      "keywords_vi": {
+        "upright": [
+          "lợi lộc",
+          "giàu có",
+          "việc gia đình",
+          "văn khố",
+          "dòng dõi",
+          "nơi ở của gia đình"
+        ],
+        "reversed": [
+          "may rủi",
+          "định mệnh",
+          "mất mát",
+          "trộm cướp",
+          "trò cờ bạc",
+          "quà tặng",
+          "của hồi môn",
+          "lương hưu"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Lợi lộc, giàu có; việc gia đình, văn khố, dòng dõi, nơi ở của một gia đình.",
+        "reversed": "May rủi, định mệnh, mất mát, trộm cướp, trò cờ bạc; đôi khi là quà tặng, của hồi môn, lương hưu."
+      }
+    },
+    "page-of-pentacles": {
+      "name_vi": "Tiểu Đồng Tiền",
+      "keywords_vi": {
+        "upright": [
+          "chuyên cần",
+          "học tập",
+          "học vấn",
+          "suy ngẫm",
+          "quy củ",
+          "quản lý"
+        ],
+        "reversed": [
+          "hoang phí",
+          "phóng đãng",
+          "rộng rãi",
+          "xa hoa",
+          "tin không hay"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Chuyên cần, học tập, học vấn, suy ngẫm; một cách đọc khác nói tin tức, thư từ và người mang chúng; cũng là quy củ, quản lý.",
+        "reversed": "Hoang phí, phóng đãng, rộng rãi, xa hoa, tin không hay."
+      }
+    },
+    "knight-of-pentacles": {
+      "name_vi": "Hiệp Sĩ Tiền",
+      "keywords_vi": {
+        "upright": [
+          "hữu dụng",
+          "tận tụy phục vụ",
+          "lợi ích",
+          "trách nhiệm",
+          "ngay thẳng"
+        ],
+        "reversed": [
+          "trì trệ",
+          "nhàn rỗi",
+          "kiểu nghỉ ngơi ấy",
+          "đình trệ",
+          "điềm tĩnh",
+          "nản lòng",
+          "cẩu thả"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Hữu dụng, tận tụy phục vụ, lợi ích, trách nhiệm, ngay thẳng—tất cả trên bình diện thông thường và bên ngoài.",
+        "reversed": "Trì trệ, nhàn rỗi, kiểu nghỉ ngơi như thế, đình trệ; cũng là điềm tĩnh, nản lòng, cẩu thả."
+      }
+    },
+    "queen-of-pentacles": {
+      "name_vi": "Hoàng Hậu Tiền",
+      "keywords_vi": {
+        "upright": [
+          "giàu sang",
+          "hào phóng",
+          "huy hoàng",
+          "an toàn",
+          "tự do"
+        ],
+        "reversed": [
+          "điều xấu",
+          "nghi ngờ",
+          "chờ đợi bất định",
+          "sợ hãi",
+          "ngờ vực"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Giàu sang, hào phóng, huy hoàng, an toàn, tự do.",
+        "reversed": "Điều xấu, nghi ngờ, chờ đợi bất định, sợ hãi, ngờ vực."
+      }
+    },
+    "king-of-pentacles": {
+      "name_vi": "Vua Tiền",
+      "keywords_vi": {
+        "upright": [
+          "dũng cảm",
+          "thông minh",
+          "kinh doanh",
+          "năng khiếu toán học",
+          "thành công trên những con đường ấy"
+        ],
+        "reversed": [
+          "thói xấu",
+          "yếu đuối",
+          "ngang ngược",
+          "hiểm nguy"
+        ]
+      },
+      "meaning_vi": {
+        "upright": "Dũng cảm, thông minh, kinh doanh, năng khiếu toán học, và thành công trên những con đường ấy.",
+        "reversed": "Thói xấu, yếu đuối, ngang ngược, hiểm nguy."
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "pentacles_08",
+  "slug": "eight-of-pentacles",
+  "name_en": "Eight of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "number": 8,
+  "keywords": {
+    "upright": [
+      "work",
+      "employment",
+      "commission",
+      "craftsmanship"
+    ],
+    "reversed": [
+      "voided ambition",
+      "vanity",
+      "cupidity",
+      "exaction",
+      "usury"
+    ]
+  },
+  "meaning": {
+    "upright": "Work, employment, commission, craftsmanship, skill in craft and business, perhaps in the preparatory stage.",
+    "reversed": "Voided ambition, vanity, cupidity, exaction, usury. It may also signify the possession of skill, in the sense of the ingenious mind turned to cunning and intrigue."
+  },
+  "description": "An artist in stone at his work, which he exhibits in the form of trophies.",
+  "image": "/tarot/cards/eight-of-pentacles.webp",
+  "thumb": "/tarot/cards/thumbs/eight-of-pentacles.webp",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Pents08.jpg",
+  "image_license": "Public domain",
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, PENTACLES. EIGHT."
+  },
+  "content_version": "2026.12.23-1"
+}

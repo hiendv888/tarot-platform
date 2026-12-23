@@ -1,0 +1,39 @@
+{
+  "id": "swords_05",
+  "slug": "five-of-swords",
+  "name_en": "Five of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "number": 5,
+  "keywords": {
+    "upright": [
+      "degradation",
+      "destruction",
+      "revocation",
+      "infamy",
+      "dishonor",
+      "loss"
+    ],
+    "reversed": [
+      "burial and obsequies"
+    ]
+  },
+  "meaning": {
+    "upright": "Degradation, destruction, revocation, infamy, dishonor, loss, with the variants and analogues of these.",
+    "reversed": "The same; burial and obsequies."
+  },
+  "description": "A disdainful man looks after two retreating and dejected figures. Their swords lie upon the ground. He carries two others on his left shoulder, and a third sword is in his right hand, point to earth. He is the master in possession of the field.",
+  "image": "/tarot/cards/five-of-swords.webp",
+  "thumb": "/tarot/cards/thumbs/five-of-swords.webp",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Swords05.jpg",
+  "image_license": "Public domain",
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, SWORDS. FIVE."
+  },
+  "content_version": "2026.12.23-1"
+}

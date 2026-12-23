@@ -1,0 +1,45 @@
+{
+  "id": "wands_04",
+  "slug": "four-of-wands",
+  "name_en": "Four of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "number": 4,
+  "keywords": {
+    "upright": [
+      "country life",
+      "haven of refuge",
+      "species of domestic harvest-home",
+      "repose",
+      "concord",
+      "harmony",
+      "prosperity",
+      "peace"
+    ],
+    "reversed": [
+      "prosperity",
+      "increase",
+      "felicity",
+      "beauty",
+      "embellishment"
+    ]
+  },
+  "meaning": {
+    "upright": "They are for once almost on the surface—country life, haven of refuge, a species of domestic harvest-home, repose, concord, harmony, prosperity, peace, and the perfected work of these.",
+    "reversed": "The meaning remains unaltered; it is prosperity, increase, felicity, beauty, embellishment."
+  },
+  "description": "From the four great staves planted in the foreground there is a great garland suspended; two female figures uplift nosegays; at their side is a bridge over a moat, leading to an old manorial house.",
+  "image": "/tarot/cards/four-of-wands.webp",
+  "thumb": "/tarot/cards/thumbs/four-of-wands.webp",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Wands04.jpg",
+  "image_license": "Public domain",
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, WANDS. FOUR."
+  },
+  "content_version": "2026.12.23-1"
+}

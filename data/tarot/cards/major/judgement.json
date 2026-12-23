@@ -1,0 +1,41 @@
+{
+  "id": "major_20",
+  "slug": "judgement",
+  "name_en": "Judgement",
+  "arcana": "major",
+  "suit": null,
+  "number": 20,
+  "keywords": {
+    "upright": [
+      "change of position",
+      "renewal",
+      "outcome"
+    ],
+    "reversed": [
+      "weakness",
+      "pusillanimity",
+      "simplicity",
+      "deliberation",
+      "decision",
+      "sentence"
+    ]
+  },
+  "meaning": {
+    "upright": "Change of position, renewal, outcome. Another account specifies total loss through lawsuit.",
+    "reversed": "Weakness, pusillanimity, simplicity; also deliberation, decision, sentence."
+  },
+  "description": "I have said that this symbol is essentially invariable in all Tarot sets, or at least the variations do not alter its character. The great angel is here encompassed by clouds, but he blows his bannered trumpet, and the cross as usual is displayed on the banner. The dead are rising from their tombs—a woman on the right, a man on the left hand, and between them their child, whose back is turned. But in this card there are more than three who are restored, and it has been thought worth while to make this variation as illustrating the insufficiency of current explanations. It should be noted that all the figures are as one in the wonder, adoration and ecstasy expressed by their attitudes. It is the card which registers the accomplishment of the great work of transformation in answer to the summons of the Supernal—which summons is heard and answered from within.",
+  "image": "/tarot/cards/judgement.webp",
+  "thumb": "/tarot/cards/thumbs/judgement.webp",
+  "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_20_Judgement.jpg",
+  "image_license": "Public domain",
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 20. The Last Judgment; description: Part II §2, TWENTY. THE LAST JUDGMENT, ¶1"
+  },
+  "content_version": "2026.12.23-1"
+}

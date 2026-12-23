@@ -1,0 +1,43 @@
+{
+  "id": "cups_03",
+  "slug": "three-of-cups",
+  "name_en": "Three of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "number": 3,
+  "keywords": {
+    "upright": [
+      "perfection and merriment",
+      "happy issue",
+      "victory",
+      "fulfilment",
+      "solace",
+      "healing"
+    ],
+    "reversed": [
+      "expedition",
+      "dispatch",
+      "achievement",
+      "end",
+      "pleasures of the senses"
+    ]
+  },
+  "meaning": {
+    "upright": "The conclusion of any matter in plenty, perfection and merriment; happy issue, victory, fulfilment, solace, healing.",
+    "reversed": "Expedition, dispatch, achievement, end. It signifies also the side of excess in physical enjoyment, and the pleasures of the senses."
+  },
+  "description": "Maidens in a garden-ground with cups uplifted, as if pledging one another.",
+  "image": "/tarot/cards/three-of-cups.webp",
+  "thumb": "/tarot/cards/thumbs/three-of-cups.webp",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Cups03.jpg",
+  "image_license": "Public domain",
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, CUPS. THREE."
+  },
+  "content_version": "2026.12.23-1"
+}

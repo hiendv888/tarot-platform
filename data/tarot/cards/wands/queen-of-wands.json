@@ -1,0 +1,47 @@
+{
+  "id": "wands_13",
+  "slug": "queen-of-wands",
+  "name_en": "Queen of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "number": 13,
+  "keywords": {
+    "upright": [
+      "dark woman",
+      "country-woman",
+      "friendly",
+      "chaste",
+      "loving",
+      "honorable",
+      "love of money",
+      "certain success in business"
+    ],
+    "reversed": [
+      "good",
+      "economical",
+      "obliging",
+      "serviceable",
+      "opposition",
+      "jealousy",
+      "deceit and infidelity"
+    ]
+  },
+  "meaning": {
+    "upright": "A dark woman, country-woman, friendly, chaste, loving, honorable. If the card beside her signifies a man, she is well disposed towards him; if a woman, she is interested in the Querent. Also, love of money, or a certain success in business.",
+    "reversed": "Good, economical, obliging, serviceable. Signifies also—but in certain positions and in the neighborhood of other cards tending in such directions—opposition, jealousy, even deceit and infidelity."
+  },
+  "description": "The Wands throughout this suit are always in leaf, as it is a suit of life and animation. Emotionally and otherwise, the Queen's personality corresponds to that of the King, but is more magnetic.",
+  "image": "/tarot/cards/queen-of-wands.webp",
+  "thumb": "/tarot/cards/thumbs/queen-of-wands.webp",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Wands13.jpg",
+  "image_license": "Public domain",
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, WANDS. QUEEN."
+  },
+  "content_version": "2026.12.23-1"
+}

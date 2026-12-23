@@ -1,0 +1,42 @@
+{
+  "id": "major_15",
+  "slug": "the-devil",
+  "name_en": "The Devil",
+  "arcana": "major",
+  "suit": null,
+  "number": 15,
+  "keywords": {
+    "upright": [
+      "ravage",
+      "violence",
+      "vehemence",
+      "extraordinary efforts",
+      "force",
+      "fatality"
+    ],
+    "reversed": [
+      "evil fatality",
+      "weakness",
+      "pettiness",
+      "blindness"
+    ]
+  },
+  "meaning": {
+    "upright": "Ravage, violence, vehemence, extraordinary efforts, force, fatality; that which is predestined but is not for this reason evil.",
+    "reversed": "Evil fatality, weakness, pettiness, blindness."
+  },
+  "description": "The design is an accommodation, mean or harmony, between several motives mentioned in the first part. The Horned Goat of Mendes, with wings like those of a bat, is standing on an altar. At the pit of the stomach there is the sign of Mercury. The right hand is upraised and extended, being the reverse of that benediction which is given by the Hierophant in the fifth card. In the left hand there is a great flaming torch, inverted towards the earth. A reversed pentagram is on the forehead. There is a ring in front of the altar, from which two chains are carried to the necks of two figures, male and female. These are analogous with those of the fifth card, as if Adam and Eve after the Fall. Hereof is the chain and fatality of the material life.",
+  "image": "/tarot/cards/the-devil.webp",
+  "thumb": "/tarot/cards/thumbs/the-devil.webp",
+  "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_15_Devil.jpg",
+  "image_license": "Public domain",
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 15. The Devil; description: Part II §2, FIFTEEN. THE DEVIL, ¶1"
+  },
+  "content_version": "2026.12.23-1"
+}

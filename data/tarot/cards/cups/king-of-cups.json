@@ -1,0 +1,48 @@
+{
+  "id": "cups_14",
+  "slug": "king-of-cups",
+  "name_en": "King of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "number": 14,
+  "keywords": {
+    "upright": [
+      "fair man",
+      "man of business",
+      "law",
+      "divinity",
+      "responsible",
+      "equity",
+      "art and science",
+      "law and art"
+    ],
+    "reversed": [
+      "dishonest",
+      "double-dealing man",
+      "roguery",
+      "exaction",
+      "injustice",
+      "vice",
+      "scandal",
+      "pillage"
+    ]
+  },
+  "meaning": {
+    "upright": "Fair man, man of business, law, or divinity; responsible, disposed to oblige the Querent; also equity, art and science, including those who profess science, law and art; creative intelligence.",
+    "reversed": "Dishonest, double-dealing man; roguery, exaction, injustice, vice, scandal, pillage, considerable loss."
+  },
+  "description": "He holds a short scepter in his left hand and a great cup in his right; his throne is set upon the sea; on one side a ship is riding and on the other a dolphin is leaping. The implicit is that the Sign of the Cup naturally refers to water, which appears in all the court cards.",
+  "image": "/tarot/cards/king-of-cups.webp",
+  "thumb": "/tarot/cards/thumbs/king-of-cups.webp",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Cups14.jpg",
+  "image_license": "Public domain",
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, CUPS. KING."
+  },
+  "content_version": "2026.12.23-1"
+}

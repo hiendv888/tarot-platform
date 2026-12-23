@@ -1,0 +1,42 @@
+{
+  "id": "wands_08",
+  "slug": "eight-of-wands",
+  "name_en": "Eight of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "number": 8,
+  "keywords": {
+    "upright": [
+      "activity in undertakings",
+      "path of such activity",
+      "swiftness",
+      "great haste",
+      "great hope",
+      "arrows of love"
+    ],
+    "reversed": [
+      "arrows of jealousy",
+      "internal dispute",
+      "stingings of conscience",
+      "quarrels"
+    ]
+  },
+  "meaning": {
+    "upright": "Activity in undertakings, the path of such activity, swiftness, as that of an express messenger; great haste, great hope, speed towards an end which promises assured felicity; generally, that which is on the move; also the arrows of love.",
+    "reversed": "Arrows of jealousy, internal dispute, stingings of conscience, quarrels; and domestic disputes for persons who are married."
+  },
+  "description": "The card represents motion through the immovable—a flight of wands through an open country; but they draw to the term of their course. That which they signify is at hand; it may be even on the threshold.",
+  "image": "/tarot/cards/eight-of-wands.webp",
+  "thumb": "/tarot/cards/thumbs/eight-of-wands.webp",
+  "image_source": "https://commons.wikimedia.org/wiki/File:Wands08.jpg",
+  "image_license": "Public domain",
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §2 The Lesser Arcana, WANDS. EIGHT."
+  },
+  "content_version": "2026.12.23-1"
+}

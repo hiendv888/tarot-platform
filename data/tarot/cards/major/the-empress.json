@@ -1,0 +1,45 @@
+{
+  "id": "major_03",
+  "slug": "the-empress",
+  "name_en": "The Empress",
+  "arcana": "major",
+  "suit": null,
+  "number": 3,
+  "keywords": {
+    "upright": [
+      "fruitfulness",
+      "action",
+      "initiative",
+      "length of days",
+      "unknown",
+      "clandestine",
+      "difficulty",
+      "doubt"
+    ],
+    "reversed": [
+      "light",
+      "truth",
+      "unravelling of involved matters",
+      "public rejoicings",
+      "vacillation"
+    ]
+  },
+  "meaning": {
+    "upright": "Fruitfulness, action, initiative, length of days; the unknown, clandestine; also difficulty, doubt, ignorance.",
+    "reversed": "Light, truth, the unravelling of involved matters, public rejoicings; according to another reading, vacillation."
+  },
+  "description": "A stately figure, seated, having rich vestments and royal aspect, as of a daughter of heaven and earth. Her diadem is of twelve stars, gathered in a cluster. The symbol of Venus is on the shield which rests near her. A field of corn is ripening in front of her, and beyond there is a fall of water. The scepter which she bears is surmounted by the globe of this world. She is the inferior Garden of Eden, the Earthly Paradise, all that is symbolized by the visible house of man. She is not Regina coeli, but she is still refugium peccatorum, the fruitful mother of thousands. There are also certain aspects in which she has been correctly described as desire and the wings thereof, as the woman clothed with the sun, as Gloria Mundi and the veil of the Sanctum Sanctorum; but she is not, I may add, the soul that has attained wings, unless all the symbolism is counted up another and unusual way. She is above all things universal fecundity and the outer sense of the Word. This is obvious, because there is no direct message which has been given to man like that which is borne by woman; but she does not herself carry its interpretation.",
+  "image": "/tarot/cards/the-empress.webp",
+  "thumb": "/tarot/cards/thumbs/the-empress.webp",
+  "image_source": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_03_Empress.jpg",
+  "image_license": "Public domain",
+  "source_reference": {
+    "title": "The Illustrated Key to the Tarot",
+    "author": "A. E. Waite",
+    "year": 1918,
+    "url": "https://www.gutenberg.org/ebooks/43548",
+    "license": "Public domain",
+    "section": "Part III §3 The Greater Arcana and their Divinatory Meanings, 3. The Empress; description: Part II §2, THREE. THE EMPRESS, ¶1"
+  },
+  "content_version": "2026.12.23-1"
+}
