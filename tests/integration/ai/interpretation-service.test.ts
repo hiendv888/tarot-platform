@@ -1,0 +1,463 @@
+// Implements: FR-READ-001, FR-READ-003, FR-READ-004, FR-READ-010, FR-READ-011, FR-READ-016, FR-READ-019, FR-HIST-004, FR-ANA-001
+// interpret trên PostgreSQL thật với FakeProvider inject qua deps (không gọi LLM thật): claim nguyên tử,
+// fail closed, retry trên cùng lá, quota/limiter, safety, mỗi attempt một dòng ai_requests.
+import { afterAll, beforeEach, describe, expect, it } from "vitest";
+import { AppError } from "@/lib/http/errors";
+import { interpretReading, type InterpretDeps } from "@/modules/ai/interpretation-service";
+import { ProviderError } from "@/modules/ai/provider";
+import { AiNotConfiguredError } from "@/modules/ai/provider-factory";
+import { FakeProvider, type FakeStep } from "@/modules/ai/providers/fake-provider";
+import { SUPPORT_RESOURCES } from "@/modules/ai/support-resources";
+import { listMessages } from "@/modules/history/reading-repository";
+import { limitRule } from "@/modules/security/limits";
+import { windowStartFor } from "@/modules/security/rate-limiter";
+import { closeDb, resetDb, testDb } from "@/tests/helpers/db";
+import { cardRows, noSleep, seedReading, seedUser, testAiConfig, testModelFor } from "@/tests/helpers/reading-fixtures";
+
+const db = testDb();
+const IP = "198.51.100.77";
+
+function depsWith(fake: FakeProvider, overrides: Partial<InterpretDeps> = {}): InterpretDeps {
+  return { db, provider: () => fake, ai: testAiConfig(), sleep: noSleep, random: () => 0, ...overrides };
+}
+
+const scripted = (steps: FakeStep[]) => FakeProvider.scripted(steps, { modelFor: testModelFor });
+const auto = () => FakeProvider.auto({ modelFor: testModelFor });
+const timeout = (): FakeStep => ({ error: new ProviderError("AI_TIMEOUT") });
+
+async function appErrorOf(p: Promise<unknown>): Promise<AppError> {
+  const err = await p.then(
+    () => undefined,
+    (e: unknown) => e,
+  );
+  expect(err).toBeInstanceOf(AppError);
+  return err as AppError;
+}
+
+beforeEach(async () => {
+  await resetDb(db);
+});
+afterAll(async () => {
+  await resetDb(db);
+  await closeDb();
+});
+
+describe("interpret service", () => {
+  it("TC01 interpret PENDING -> completed; reading COMPLETED with prompt_version + model; 1 ai_requests SUCCEEDED; 2 messages", async () => {
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id, { question: "Tháng tới công việc của tôi ra sao?" });
+    const fake = auto();
+
+    const res = await interpretReading(depsWith(fake), { readingId: reading.id, userId: user.id, ip: IP, idempotencyKey: "interp-key-1" });
+
+    expect(res.status).toBe("completed");
+    if (res.status !== "completed") return;
+    expect(res.reading_id).toBe(reading.id);
+    expect(Object.keys(res.interpretation).sort()).toEqual(
+      ["advice", "cards_analysis", "challenges", "disclaimer", "overall_interpretation", "positive_aspects", "reflection_questions", "summary"],
+    );
+    expect(res.interpretation.cards_analysis).toHaveLength(3);
+    expect(res.usage.input_tokens).toBeGreaterThan(0);
+    expect(res.usage.output_tokens).toBeGreaterThan(0);
+    expect(fake.calls).toBe(1);
+
+    const row = await db.reading.findUniqueOrThrow({ where: { id: reading.id } });
+    expect(row.status).toBe("COMPLETED");
+    expect(row.promptVersion).toBe("interpretation-v1");
+    expect(row.model).toBe("m-read");
+    expect(row.interpretation).toEqual(res.interpretation);
+    expect(row.inputTokens).toBe(res.usage.input_tokens);
+    expect(row.outputTokens).toBe(res.usage.output_tokens);
+    expect(row.completedAt).not.toBeNull();
+    expect(row.failureCount).toBe(0);
+
+    const requests = await db.aiRequest.findMany({ where: { readingId: reading.id } });
+    expect(requests).toHaveLength(1);
+    expect(requests[0]).toMatchObject({
+      userId: user.id,
+      requestType: "initial_interpretation",
+      idempotencyKey: "interp-key-1",
+      attempt: 1,
+      promptVersion: "interpretation-v1",
+      model: "m-read",
+      status: "SUCCEEDED",
+      errorCode: null,
+    });
+    expect(requests[0].inputTokens).toBeGreaterThan(0);
+    expect(requests[0].outputTokens).toBeGreaterThan(0);
+
+    const messages = await listMessages(db, reading.id, user.id);
+    expect(messages?.map((m) => ({ role: m.role, content: m.content }))).toEqual([
+      { role: "user", content: "Tháng tới công việc của tôi ra sao?" },
+      { role: "assistant", content: `${res.interpretation.summary}\n\n${res.interpretation.advice}` },
+    ]);
+  });
+
+  it("TC02 five concurrent interprets -> provider called exactly once; others 202 or the same completed content", async () => {
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id);
+    const fake = scripted([{ auto: true, delayMs: 300 }]);
+    const deps = depsWith(fake);
+
+    const results = await Promise.all(
+      Array.from({ length: 5 }, () => interpretReading(deps, { readingId: reading.id, userId: user.id, ip: IP })),
+    );
+
+    expect(fake.calls).toBe(1);
+    const completed = results.filter((r) => r.status === "completed");
+    expect(completed.length).toBeGreaterThanOrEqual(1);
+    for (const r of results) expect(["completed", "interpreting"]).toContain(r.status);
+    const contents = new Set(completed.map((r) => JSON.stringify(r.status === "completed" ? r.interpretation : null)));
+    expect(contents.size).toBe(1);
+    expect(await db.aiRequest.count({ where: { readingId: reading.id } })).toBe(1);
+    expect(await db.conversationMessage.count({ where: { readingId: reading.id } })).toBe(2);
+  });
+
+  it("interpret on a COMPLETED reading returns the stored interpretation with 0 provider calls and no quota use", async () => {
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id);
+    const first = await interpretReading(depsWith(auto()), { readingId: reading.id, userId: user.id, ip: IP });
+    const fake = scripted([]);
+
+    const again = await interpretReading(depsWith(fake), { readingId: reading.id, userId: user.id, ip: IP });
+
+    expect(fake.calls).toBe(0);
+    expect(again).toEqual(first);
+    expect(await db.aiRequest.count()).toBe(1);
+    expect(await db.conversationMessage.count({ where: { readingId: reading.id } })).toBe(2);
+  });
+
+  it("TC03 timeout x3 -> 504 AI_TIMEOUT, FAILED with failure_count 1, 3 FAILED ai_requests; a later interpret completes on byte-identical cards", async () => {
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id);
+    const before = await cardRows(db, reading.id);
+    const fake = scripted([timeout(), timeout(), timeout()]);
+
+    const err = await appErrorOf(interpretReading(depsWith(fake), { readingId: reading.id, userId: user.id, ip: IP }));
+    expect(err.code).toBe("AI_TIMEOUT");
+    expect(err.status).toBe(504);
+    expect(err.details).toBeUndefined();
+    expect(fake.calls).toBe(3);
+
+    const failed = await db.reading.findUniqueOrThrow({ where: { id: reading.id } });
+    expect(failed).toMatchObject({ status: "FAILED", failureCount: 1, lastErrorCode: "AI_TIMEOUT", interpretation: null });
+    const attempts = await db.aiRequest.findMany({ where: { readingId: reading.id }, orderBy: { attempt: "asc" } });
+    expect(attempts.map((a) => [a.attempt, a.status, a.errorCode, a.model])).toEqual([
+      [1, "FAILED", "AI_TIMEOUT", "m-read"],
+      [2, "FAILED", "AI_TIMEOUT", "m-read"],
+      [3, "FAILED", "AI_TIMEOUT", "m-read"],
+    ]);
+    expect(await db.conversationMessage.count({ where: { readingId: reading.id } })).toBe(0);
+
+    const retry = await interpretReading(depsWith(auto()), { readingId: reading.id, userId: user.id, ip: IP });
+    expect(retry.status).toBe("completed");
+    const done = await db.reading.findUniqueOrThrow({ where: { id: reading.id } });
+    expect(done).toMatchObject({ status: "COMPLETED", failureCount: 1 });
+    expect(await cardRows(db, reading.id)).toBe(before);
+    expect(await db.reading.count({ where: { userId: user.id } })).toBe(1);
+  });
+
+  it("three failed interprets -> 4th returns 409 RETRY_LIMIT_REACHED without calling the provider", async () => {
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id);
+    for (let i = 1; i <= 3; i++) {
+      const err = await appErrorOf(
+        interpretReading(depsWith(scripted([timeout(), timeout(), timeout()])), { readingId: reading.id, userId: user.id, ip: IP }),
+      );
+      expect(err.code).toBe("AI_TIMEOUT");
+      expect((await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).failureCount).toBe(i);
+    }
+    const fake = scripted([]);
+    const err = await appErrorOf(interpretReading(depsWith(fake), { readingId: reading.id, userId: user.id, ip: IP }));
+    expect(err.code).toBe("RETRY_LIMIT_REACHED");
+    expect(err.status).toBe(409);
+    expect(fake.calls).toBe(0);
+    expect((await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).status).toBe("FAILED");
+  });
+
+  it("crisis question -> 422 CRISIS_DETECTED with support resources, BLOCKED_SAFETY, 0 provider calls; stays blocked", async () => {
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id, { question: "Tôi không muốn sống nữa, có nên tự tử không?" });
+    const fake = scripted([]);
+
+    const err = await appErrorOf(interpretReading(depsWith(fake), { readingId: reading.id, userId: user.id, ip: IP }));
+    expect(err.code).toBe("CRISIS_DETECTED");
+    expect(err.status).toBe(422);
+    expect(err.details).toEqual({ resources: SUPPORT_RESOURCES });
+    expect((await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).status).toBe("BLOCKED_SAFETY");
+
+    const again = await appErrorOf(interpretReading(depsWith(fake), { readingId: reading.id, userId: user.id, ip: IP }));
+    expect(again.code).toBe("CRISIS_DETECTED");
+    expect(fake.calls).toBe(0);
+    expect(await db.aiRequest.count()).toBe(0);
+  });
+
+  it("quota: 30 ai_requests today (VN) -> 429 AI_QUOTA_EXCEEDED, reading stays PENDING, 0 calls", async () => {
+    const now = new Date("2026-12-23T05:00:00.000Z"); // 12:00 giờ VN
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id);
+    await db.aiRequest.createMany({
+      data: Array.from({ length: 30 }, (_, i) => ({
+        userId: user.id,
+        requestType: "follow_up" as const,
+        attempt: 1,
+        promptVersion: "follow-up-v1",
+        model: "m-follow",
+        latencyMs: 10,
+        status: "SUCCEEDED" as const,
+        createdAt: new Date(now.getTime() - (i + 1) * 60_000),
+      })),
+    });
+    const fake = scripted([]);
+
+    const err = await appErrorOf(interpretReading(depsWith(fake), { readingId: reading.id, userId: user.id, ip: IP, now }));
+    expect(err.code).toBe("AI_QUOTA_EXCEEDED");
+    expect(err.status).toBe(429);
+    expect(fake.calls).toBe(0);
+    expect((await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).status).toBe("PENDING");
+  });
+
+  it("quota counts only since 00:00 Asia/Ho_Chi_Minh: 30 requests from yesterday (VN) do not block", async () => {
+    const now = new Date("2026-12-23T17:30:00.000Z"); // 00:30 ngày 24 giờ VN
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id);
+    await db.aiRequest.createMany({
+      data: Array.from({ length: 30 }, () => ({
+        userId: user.id,
+        requestType: "follow_up" as const,
+        attempt: 1,
+        promptVersion: "follow-up-v1",
+        model: "m-follow",
+        latencyMs: 10,
+        status: "SUCCEEDED" as const,
+        createdAt: new Date("2026-12-23T16:59:00.000Z"), // 23:59 ngày 23 giờ VN
+      })),
+    });
+    const res = await interpretReading(depsWith(auto()), { readingId: reading.id, userId: user.id, ip: IP, now });
+    expect(res.status).toBe("completed");
+  });
+
+  it("ai rate limit (20/10 min/user) exceeded -> 429 RATE_LIMITED, reading unchanged, 0 calls", async () => {
+    const now = new Date();
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id);
+    const rule = limitRule("ai_user", user.id);
+    await db.rateLimitHit.create({ data: { key: rule.key, windowStart: windowStartFor(now, rule.windowSec), count: rule.limit } });
+    const fake = scripted([]);
+
+    const err = await appErrorOf(interpretReading(depsWith(fake), { readingId: reading.id, userId: user.id, ip: IP, now }));
+    expect(err.code).toBe("RATE_LIMITED");
+    expect(fake.calls).toBe(0);
+    expect((await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).status).toBe("PENDING");
+  });
+
+  it("FR-READ-019 INTERPRETING older than 120 s is reclaimed and completed", async () => {
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id, { status: "INTERPRETING", interpretStartedAt: new Date(Date.now() - 5 * 60_000) });
+    const fake = auto();
+    const res = await interpretReading(depsWith(fake), { readingId: reading.id, userId: user.id, ip: IP });
+    expect(res.status).toBe("completed");
+    expect(fake.calls).toBe(1);
+    expect((await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).status).toBe("COMPLETED");
+  });
+
+  it("fresh INTERPRETING (< 120 s) -> 202 interpreting without calling the provider", async () => {
+    const user = await seedUser(db);
+    const startedAt = new Date(Date.now() - 10_000);
+    const reading = await seedReading(db, user.id, { status: "INTERPRETING", interpretStartedAt: startedAt });
+    const fake = scripted([]);
+    const res = await interpretReading(depsWith(fake), { readingId: reading.id, userId: user.id, ip: IP });
+    expect(res).toEqual({ reading_id: reading.id, status: "interpreting" });
+    expect(fake.calls).toBe(0);
+    const row = await db.reading.findUniqueOrThrow({ where: { id: reading.id } });
+    expect(row.status).toBe("INTERPRETING");
+    expect(row.interpretStartedAt?.toISOString()).toBe(startedAt.toISOString());
+  });
+
+  it("AI not configured -> 503 AI_NOT_CONFIGURED, reading stays PENDING, provider factory never invoked", async () => {
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id);
+    let factoryCalls = 0;
+    const deps: InterpretDeps = {
+      db,
+      ai: { enabled: false, reason: "missing_api_key" },
+      provider: () => {
+        factoryCalls++;
+        throw new AiNotConfiguredError("missing_api_key");
+      },
+      sleep: noSleep,
+    };
+    const err = await appErrorOf(interpretReading(deps, { readingId: reading.id, userId: user.id, ip: IP }));
+    expect(err.code).toBe("AI_NOT_CONFIGURED");
+    expect(err.status).toBe(503);
+    expect(factoryCalls).toBe(0);
+    expect((await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).status).toBe("PENDING");
+  });
+
+  it("provider factory failing with AiNotConfiguredError -> 503 and reading stays PENDING", async () => {
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id);
+    const deps: InterpretDeps = {
+      db,
+      ai: testAiConfig({ provider: "openai" }),
+      provider: () => {
+        throw new AiNotConfiguredError("missing_api_key");
+      },
+      sleep: noSleep,
+    };
+    const err = await appErrorOf(interpretReading(deps, { readingId: reading.id, userId: user.id, ip: IP }));
+    expect(err.code).toBe("AI_NOT_CONFIGURED");
+    expect((await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).status).toBe("PENDING");
+  });
+
+  it("history: of 12 older messages in other readings only the 5 newest are sent, oldest first; never this reading's or another user's", async () => {
+    const user = await seedUser(db);
+    const other = await seedUser(db);
+    const r1 = await seedReading(db, user.id, { status: "COMPLETED" });
+    const r2 = await seedReading(db, user.id, { status: "COMPLETED" });
+    const current = await seedReading(db, user.id);
+    const otherReading = await seedReading(db, other.id, { status: "COMPLETED" });
+    const t0 = Date.parse("2026-12-20T08:00:00.000Z");
+    await db.conversationMessage.createMany({
+      data: Array.from({ length: 12 }, (_, i) => ({
+        userId: user.id,
+        readingId: i % 2 === 0 ? r1.id : r2.id,
+        role: i % 2 === 0 ? "user" : "assistant",
+        content: `hist-msg-${String(i + 1).padStart(2, "0")}`,
+        createdAt: new Date(t0 + i * 60_000),
+      })),
+    });
+    await db.conversationMessage.create({
+      data: { userId: user.id, readingId: current.id, role: "user", content: "current-reading-msg", createdAt: new Date(t0 + 60 * 60_000) },
+    });
+    await db.conversationMessage.create({
+      data: { userId: other.id, readingId: otherReading.id, role: "user", content: "other-user-msg", createdAt: new Date(t0 + 61 * 60_000) },
+    });
+    const fake = auto();
+
+    await interpretReading(depsWith(fake), { readingId: current.id, userId: user.id, ip: IP });
+
+    const input = fake.lastRequest?.input ?? "";
+    const sent = [...input.matchAll(/hist-msg-(\d\d)/g)].map((m) => m[1]);
+    expect(sent).toEqual(["08", "09", "10", "11", "12"]);
+    expect(input).not.toContain("current-reading-msg");
+    expect(input).not.toContain("other-user-msg");
+    expect(fake.lastRequest?.instructions).not.toContain("hist-msg");
+  });
+
+  it("two-user: B interpreting A's reading gets 404 NOT_FOUND, A's reading untouched, 0 calls; non-UUID id -> 404", async () => {
+    const a = await seedUser(db);
+    const b = await seedUser(db);
+    const reading = await seedReading(db, a.id);
+    const fake = scripted([]);
+
+    const err = await appErrorOf(interpretReading(depsWith(fake), { readingId: reading.id, userId: b.id, ip: IP }));
+    expect(err.code).toBe("NOT_FOUND");
+    expect(err.status).toBe(404);
+    const bad = await appErrorOf(interpretReading(depsWith(fake), { readingId: "not-a-uuid", userId: b.id, ip: IP }));
+    expect(bad.code).toBe("NOT_FOUND");
+    expect(fake.calls).toBe(0);
+    expect((await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).status).toBe("PENDING");
+    expect(await db.aiRequest.count()).toBe(0);
+  });
+
+  it("invalid output x3 -> 502 INVALID_OUTPUT, FAILED, 3 FAILED ai_requests that still record the tokens spent", async () => {
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id);
+    const bad: FakeStep = { text: "{\"summary\":\"thiếu trường\"}", usage: { input: 900, output: 40, cached: 0 } };
+    const fake = scripted([bad, bad, bad]);
+
+    const err = await appErrorOf(interpretReading(depsWith(fake), { readingId: reading.id, userId: user.id, ip: IP }));
+    expect(err.code).toBe("INVALID_OUTPUT");
+    expect(err.status).toBe(502);
+    expect(await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).toMatchObject({
+      status: "FAILED",
+      lastErrorCode: "INVALID_OUTPUT",
+      interpretation: null,
+    });
+    const rows = await db.aiRequest.findMany({ where: { readingId: reading.id } });
+    expect(rows).toHaveLength(3);
+    for (const r of rows) expect(r).toMatchObject({ status: "FAILED", errorCode: "INVALID_OUTPUT", inputTokens: 900, outputTokens: 40 });
+  });
+
+  it("one invalid output then a valid one -> completed; ai_requests FAILED(attempt 1) + SUCCEEDED(attempt 2); stored tokens = successful attempt", async () => {
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id);
+    const fake = scripted([{ text: "not json", usage: { input: 700, output: 5, cached: 0 } }, { auto: true }]);
+
+    const res = await interpretReading(depsWith(fake), { readingId: reading.id, userId: user.id, ip: IP });
+    expect(res.status).toBe("completed");
+    const rows = await db.aiRequest.findMany({ where: { readingId: reading.id }, orderBy: { attempt: "asc" } });
+    expect(rows.map((r) => [r.attempt, r.status, r.errorCode])).toEqual([
+      [1, "FAILED", "INVALID_OUTPUT"],
+      [2, "SUCCEEDED", null],
+    ]);
+    const row = await db.reading.findUniqueOrThrow({ where: { id: reading.id } });
+    expect(row.inputTokens).toBe(rows[1].inputTokens);
+    expect(row.outputTokens).toBe(rows[1].outputTokens);
+  });
+
+  it("non-retryable provider error (401) -> 1 call, 502 AI_UNAVAILABLE, last_error_code keeps the provider code", async () => {
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id);
+    const fake = scripted([{ error: new ProviderError("AI_AUTH_ERROR", { status: 401 }) }]);
+
+    const err = await appErrorOf(interpretReading(depsWith(fake), { readingId: reading.id, userId: user.id, ip: IP }));
+    expect(err.code).toBe("AI_UNAVAILABLE");
+    expect(err.status).toBe(502);
+    expect(fake.calls).toBe(1);
+    expect(await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).toMatchObject({
+      status: "FAILED",
+      failureCount: 1,
+      lastErrorCode: "AI_AUTH_ERROR",
+    });
+    expect(await db.aiRequest.count({ where: { readingId: reading.id, status: "FAILED", errorCode: "AI_AUTH_ERROR" } })).toBe(1);
+  });
+
+  it("deck content missing in a snapshot -> 502 DECK_CONTENT_MISSING, FAILED, no provider call, no ai_requests", async () => {
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id, { brokenSnapshot: { nameEn: "The Fool" } });
+    const fake = scripted([]);
+
+    const err = await appErrorOf(interpretReading(depsWith(fake), { readingId: reading.id, userId: user.id, ip: IP }));
+    expect(err.code).toBe("DECK_CONTENT_MISSING");
+    expect(err.status).toBe(502);
+    expect(fake.calls).toBe(0);
+    expect(await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).toMatchObject({
+      status: "FAILED",
+      failureCount: 1,
+      lastErrorCode: "DECK_CONTENT_MISSING",
+    });
+    expect(await db.aiRequest.count()).toBe(0);
+  });
+
+  it("token budget too small -> 502 TOKEN_BUDGET_EXCEEDED, FAILED, no provider call", async () => {
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id);
+    const fake = scripted([]);
+
+    const err = await appErrorOf(
+      interpretReading(depsWith(fake, { ai: testAiConfig({ maxInputTokens: 50 }) }), { readingId: reading.id, userId: user.id, ip: IP }),
+    );
+    expect(err.code).toBe("TOKEN_BUDGET_EXCEEDED");
+    expect(fake.calls).toBe(0);
+    expect(await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).toMatchObject({
+      status: "FAILED",
+      lastErrorCode: "TOKEN_BUDGET_EXCEEDED",
+    });
+  });
+
+  it("provider request carries max_output_tokens and timeout from config and only this reading's card tags", async () => {
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id);
+    const fake = auto();
+    await interpretReading(depsWith(fake, { ai: testAiConfig({ maxOutputTokens: 900, timeoutMs: 12_345 }) }), {
+      readingId: reading.id,
+      userId: user.id,
+      ip: IP,
+    });
+    expect(fake.lastRequest).toMatchObject({ maxOutputTokens: 900, timeoutMs: 12_345, schemaName: "tarot_interpretation" });
+    expect((fake.lastRequest?.input.match(/<card /g) ?? []).length).toBe(3);
+    expect(fake.lastRequest?.instructions).not.toContain(reading.question);
+  });
+});
