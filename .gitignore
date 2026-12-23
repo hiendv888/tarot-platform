@@ -11,10 +11,15 @@ __pycache__/
 *.log
 .env
 .env.*
-!.env.example
 .DS_Store
 .idea/
 *.iml
 .vscode/
 *.tsbuildinfo
 pipeline-status.md
+.vercel
+next-env.d.ts
+*.pem
+npm-debug.log*
+.env*
+!.env.example
