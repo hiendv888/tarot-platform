@@ -249,8 +249,9 @@ flowchart LR
 - **Trần chi phí:** quota user/ngày (`AI_MAX_REQUESTS_PER_USER`, mặc định 30 attempt), trần toàn hệ thống/ngày (`AI_MAX_REQUESTS_PER_DAY`, mặc định 2000 → 503 `AI_DAILY_CAP_REACHED`); mỗi attempt ghi `ai_requests` `STARTED` trước khi gọi provider rồi mới đếm (giữ chỗ nguyên tử, bản ghi không mất khi reading/user bị xoá giữa chừng — FK SET NULL); rate limit
   20/10 phút/user + 60/10 phút/IP, ≤ 5 follow-up/reading, ≤ 3 interpret thất bại/reading, output ≤
   `OPENAI_MAX_OUTPUT_TOKENS`. Chạm trần ⇒ 429/409, reading giữ trạng thái để thử lại sau.
-- **Route handler** interpret/follow-up đặt `maxDuration = 120`. Follow-up: 3 × 30 s + backoff. Luận giải: số attempt
-  suy ra từ `OPENAI_TIMEOUT_MS_READING` sao cho tổng ≤ 115 s (mặc định 2 × 55 s; xem §10).
+- **Route handler** interpret/follow-up đặt `maxDuration = 120`. Follow-up: 3 × 30 s + backoff. Luận giải: trần theo số lá
+  (`readingBudget`), attempt theo deadline của ngân sách provider 115 s (mặc định 1–6 lá: 2 × 55 s; 7–10 lá: 110 s + attempt
+  thứ hai khi còn đủ thời gian; xem "Ngân sách theo spread" bên dưới và §10).
 
 Schema output (PLAN §8.3):
 `{ summary, cards_analysis: [{ card_name, position, orientation, interpretation }], overall_interpretation,
@@ -258,12 +259,39 @@ positive_aspects: string[], challenges: string[], advice, reflection_questions: 
 có thêm `disclaimer` và vẫn đọc được (§10).
 Follow-up: `{ answer }`.
 
-### Ngân sách theo spread (FR-READ-022, làm trên interpretation-v3)
+### Ngân sách theo spread (FR-READ-022, prompt interpretation-v4)
 
-Hàm thuần `budgetFor(cardCount)` → `{ maxInputTokens, maxOutputTokens, timeoutMs, maxAttempts, sentencesPerCard }`,
-bậc: 1–3 lá (giữ cấu hình v3 hiện hành), 4–6 lá, 10 lá. Ràng buộc: `maxAttempts × timeoutMs + backoff ≤ maxDuration`
-của route interpret; nếu cần > 120 s phải tăng `maxDuration` trong giới hạn gói Vercel (kiểm lúc deploy). Prompt đưa
-mô tả vị trí từ `SPREAD_CONFIG` vào khối data (FR-READ-023), bỏ nhãn spread viết cứng. Golden thêm case 5 lá và 10 lá.
+Hàm thuần `readingBudget(cardCount, base, providerBudgetMs)` (`modules/ai/reading-budget.ts`) →
+`{ maxInputTokens, maxOutputTokens, timeoutMs, maxAttempts, cardLength }`. `base` là giá trị env (`AI_MAX_INPUT_TOKENS`,
+`OPENAI_MAX_OUTPUT_TOKENS_READING`, `OPENAI_TIMEOUT_MS_READING`) — núm duy nhất; mỗi bậc nhân hệ số, `Math.round`, không có
+sàn tối thiểu (hạ env khi có sự cố chi phí là hạ mọi bậc). `cardLengthFor(cardCount)` dùng cùng bảng bậc; context builder
+tự suy ra `cardLength` theo số lá khi caller không truyền, nên interpretation-service, golden runner và eval harness
+(`scripts/eval/cases.ts`) dựng cùng một prompt.
+
+| Số lá | Input | Output | Timeout | `cardLength` | Mặc định (input / output / timeout) |
+|---|---|---|---|---|---|
+| 1–3 | ×1 | ×1 | ×1 | 4–6 câu | 4500 / 2500 / 55 s |
+| 4–6 | ×1.6 | ×1 | ×1 | 3–4 câu | 7200 / 2500 / 55 s |
+| 7–10 | ×2.2 | ×1.6 | ×2, ≤ `providerBudgetMs` | 2–3 câu | 9900 / 4000 / 110 s |
+
+- **Vì sao các hệ số này:** trần output phải khớp timeout theo throughput đo thật ~45 token/s (Preview gpt-6.2-sol
+  2026-12-23: Thập tự Celtic 2017 token / 46 s, Ngã rẽ 1416 / 30 s) — 4000 ≤ 110 s × 45. Trần input bậc 7–10 đủ cho worst
+  case thật (10 lá có khối grounding dài nhất + câu hỏi 500 + bối cảnh 500 + 5 tin history ≈ 8650 token ước tính, golden
+  `celtic-cross-worst-case`).
+- **Attempt theo deadline** (`modules/ai/attempt-deadline.ts`): deadline = lúc bắt đầu gọi provider +
+  `INTERPRET_PROVIDER_BUDGET_MS` (115 s). Timeout mỗi attempt = min(`timeoutMs` của bậc, thời gian còn lại), tính lúc attempt
+  bắt đầu (sau backoff). `tracked-call` nhận `canRetry(failedAttempt)`: chỉ thử lại lỗi retryable khi còn ≥
+  `MIN_RETRY_ATTEMPT_MS` (30 s) sau backoff tệ nhất. `maxAttempts = max(2, attemptsWithin(115 s, timeoutMs))`. Kết quả: 1–6 lá
+  giữ 2 × 55 s như v3; 10 lá bị validator từ chối ở giây 46 được thử lại với ≈ 115 − 46 − backoff giây; attempt đầu timeout
+  ở giây 110 thì không thử lại. Tổng attempts × timeout + backoff không bao giờ vượt 115 s; `maxDuration` giữ 120.
+  Clock inject được qua `InterpretDeps.clock` (mặc định `performance.now`).
+- **Prompt (FR-READ-023):** dòng `Kiểu trải bài: <label> (<key>, nhóm chuyên sâu|nhóm nhanh), N lá — <purpose>` và
+  "Vai trò vị trí" lấy từ `SPREAD_CONFIG`. Test ghim sha256 của JSON `{key, group, label, purpose, positions[{key, label,
+  hint}]}` kèm `INTERPRETATION_PROMPT_VERSION`: đổi text đi vào prompt ⇒ bump version + cập nhật hash.
+- **Follow-up:** `overall_interpretation` không có maxLength; context follow-up cắt nó còn ≤
+  `FOLLOW_UP_OVERALL_MAX_CHARS` (2500) ký tự ở ranh giới từ, thêm "…" (như history cắt 600 ký tự), để hỏi tiếp trên reading
+  10 lá vừa `AI_MAX_INPUT_TOKENS`. Chỉ cắt dữ liệu — `follow-up-v2` giữ nguyên.
+- Golden: `crossroads-five-cards`, `celtic-cross-ten-cards`, `celtic-cross-worst-case`.
 
 ## 6. Billing và entitlement
 
