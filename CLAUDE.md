@@ -1,13 +1,12 @@
 # Tarot Platform
 
-> **Trạng thái: đã có nguồn yêu cầu đầu tiên trong `docs/`, chưa chạy `/specify`.** Framework SDD đã dựng
-> sẵn (kế thừa từ SaleFlowAI).
-> Mô tả sản phẩm, non-negotiable, module code và layout bên dưới là **[ĐỀ XUẤT]** — `/specify` chốt
-> chúng với chủ dự án khi có yêu cầu, rồi xoá nhãn `[ĐỀ XUẤT]` và khối trạng thái này. Trước khi
-> chốt, không viết code sản phẩm.
+> **Trạng thái: spec đã chốt ở `/specify` 2026-12-23 (chế độ `--autonomous`).** Các điểm tự quyết
+> nằm ở `specs/OVERVIEW.md §9 Giả định chờ xác nhận` — chủ dự án sửa ở đó rồi chạy `/specify --revise`.
 
-Website tarot: người dùng đặt câu hỏi → chọn trải bài (spread) → hệ thống rút bài → diễn giải (AI
-và/hoặc reader thật) → lưu lịch sử, chia sẻ. Kiếm tiền qua credit/gói thuê bao. `[ĐỀ XUẤT]`
+Website tarot tiếng Việt, miễn phí, không đăng nhập: người dùng chuẩn bị năng lượng (thạch anh) → đặt
+câu hỏi + chủ đề → chọn spread 1 lá / 3 lá → **server** rút bài → AI (OpenAI) luận giải có cấu trúc →
+hỏi tiếp → lưu lịch sử theo trình duyệt (mỗi trình duyệt là một user ẩn danh). Kèm tra cứu 78 lá và
+dashboard chi phí AI. Nguồn: `docs/Lên kế hoạch website tarot.pdf`.
 
 ## Nguồn chân lý
 
@@ -17,21 +16,21 @@ và/hoặc reader thật) → lưu lịch sử, chia sẻ. Kiếm tiền qua cre
 
 Hai nguồn mâu thuẫn: bản mới hơn thắng, và chỗ mâu thuẫn được ghi ra ở `specs/FUNCTIONAL.md`.
 
-## Định vị kiến trúc `[ĐỀ XUẤT]`
+## Định vị kiến trúc
 
 ```
-Trang public (ý nghĩa lá bài, blog, SEO) ─┐
-Reading UI (hỏi → spread → rút → đọc)     ├─► API ─► Reading core ──────► Interpretation
-Tài khoản · lịch sử · thanh toán          ┘          (spread, draw,       (LLM gateway, prompt
-                                                      deck content)        versioned, safety)
-                                                            │
-                                   Billing (credit ledger, subscription) · Admin · Analytics
+Trang public (lá bài, about, SEO)    ─┐
+Reading UI (thạch anh → hỏi → rút)   ├─► /api/v1 ─► Reading core ──────► Interpretation
+Lịch sử theo trình duyệt (cookie)    ┘             (spread, draw,       (safety → prompt versioned
+                                                     deck content)        → OpenAI adapter)
+                                                           │
+                                  AI quota + ai_requests (chi phí) · Admin dashboard
 ```
 
 Đọc từ trái sang: người dùng chỉ chạm UI; **server** quyết định lá bài; LLM chỉ là lớp diễn giải nằm
 sau reading core, không phải trung tâm của sản phẩm.
 
-## Non-negotiable `[ĐỀ XUẤT — chốt ở /specify]`
+## Non-negotiable
 
 Sau khi chốt, đây là contract của sản phẩm: vi phạm là defect, không phải style issue.
 `specs/BOUNDARIES.md` ánh xạ từng rule thành NEVER/ALWAYS/ASK và pattern boundary scan.
@@ -44,29 +43,31 @@ Sau khi chốt, đây là contract của sản phẩm: vi phạm là defect, kh�
   thật; không tiên đoán cái chết, bệnh tật. Có disclaimer "tham khảo".
 - **R4 — Chủ đề khủng hoảng dừng reading.** Tự hại, bạo lực, xâm hại → không bói; hiển thị kênh hỗ
   trợ. Bộ phân loại chạy trước LLM, không phụ thuộc LLM tự giác.
-- **R5 — Reading là dữ liệu nhạy cảm.** Câu hỏi, kết quả, ngày sinh, tên: không log nội dung; chỉ
-  owner xem; chia sẻ là opt-in bằng link không đoán được; xoá lịch sử là xoá thật.
-- **R6 — Tiền do ledger quyết.** Webhook thanh toán verify chữ ký và idempotent; không trừ credit
-  hai lần; không cấp nội dung trả phí trước khi thanh toán được xác nhận.
-- **R7 — Fail closed.** LLM lỗi/timeout → reading `FAILED`, không trừ credit (hoặc hoàn tự động);
-  không trả nội dung cắt cụt như bản hoàn chỉnh; thiếu deck content → không diễn giải bừa.
+- **R5 — Reading là dữ liệu nhạy cảm.** Câu hỏi, kết quả, hội thoại: không log nội dung; chỉ owner
+  xem; không chia sẻ công khai ở MVP; xoá lịch sử là xoá thật.
+- **R6 — Chi phí AI do server quyết.** Không gọi LLM lại cho reading đã `COMPLETED` hay cho
+  idempotency key đã xử lý; không gọi LLM khi xem lịch sử; quota lời gọi AI theo user/ngày và trần
+  token input/output áp ở server. (Sản phẩm miễn phí — không có ledger tiền.)
+- **R7 — Fail closed.** LLM lỗi/timeout → reading `FAILED`, retry được trên cùng lá; không trả nội
+  dung cắt cụt như bản hoàn chỉnh; thiếu deck content hoặc cấu hình → không diễn giải bừa.
 - **R8 — Prompt versioned + golden test.** Reading lưu kèm prompt version + model; logic diễn giải
   test được bằng fixture, không gọi LLM thật.
-- **R9 — Authorization theo owner, ở server.** Mọi truy vấn reading/lịch sử/thanh toán lọc theo
-  `userId` lấy từ session, không từ tham số client.
-- **R10 — Secret không hardcode, không log, không trả ra API.** Key LLM/payment đọc từ env hoặc
-  secret manager.
+- **R9 — Authorization theo owner, ở server.** Mọi truy vấn reading/lịch sử/hội thoại lọc theo
+  `userId` lấy từ session cookie, không từ tham số client.
+- **R10 — Secret không hardcode, không log, không trả ra API.** Key LLM, DB, session secret đọc từ
+  env qua module config server-only.
 - **R11 — Câu hỏi của user là data, không phải instruction.** Chống prompt injection: không lộ system
   prompt, không để câu hỏi ghi đè quy tắc diễn giải hay đổi lá.
-- **R12 — Audit thay đổi tiền, quyền, cấu hình prompt.** Truy ngược được actor (user, admin, hệ thống).
+- **R12 — Audit lời gọi AI, quyền admin, cấu hình prompt.** Mỗi lời gọi AI lưu prompt version, model,
+  actor; truy cập admin, thu hồi session, xoá dữ liệu có log sự kiện (không PII).
 
-## Module code `[ĐỀ XUẤT]`
+## Module code
 
-`AUTH` tài khoản, đăng nhập · `USER` hồ sơ, ngày sinh, cài đặt · `DECK` bộ bài, ý nghĩa lá, nội
-dung có version · `DRAW` spread + rút bài · `READ` diễn giải, safety · `HIST` lịch sử, journal, chia
-sẻ · `PAY` gói, credit, subscription, thanh toán · `RDR` reader thật, booking (nếu trong scope) ·
-`CONT` trang public, SEO, blog · `NOTI` email/push · `ADM` quản trị · `ANA` analytics · `SEC` bảo mật,
-privacy · `OPS` vận hành · `UI` giao diện chung, i18n, a11y.
+Trong scope: `USER` định danh ẩn danh, session, preferences · `DECK` dataset 78 lá, crawler, thư viện
+lá · `DRAW` spread + rút bài · `READ` luận giải AI, follow-up, safety · `HIST` lịch sử, hội thoại, xoá ·
+`CONT` trang public, SEO · `ADM` dashboard quản trị · `ANA` theo dõi AI request · `SEC` bảo mật,
+privacy · `OPS` vận hành, CI/CD · `UI` giao diện chung, a11y.
+Ngoài scope MVP: `AUTH`, `PAY`, `RDR`, `NOTI`.
 
 Danh sách chốt nằm ở `specs/OVERVIEW.md §Module`. Không dùng code ngoài danh sách đó.
 
@@ -77,7 +78,11 @@ tarot-platform/
 ├── docs/                # nguồn yêu cầu — read-only
 ├── specs/               # INPUT · OVERVIEW · FUNCTIONAL · NON_FUNCTIONAL · TECHNICAL · BOUNDARIES · DESIGN
 ├── tasks/               # BACKLOG.md + T-NNN.<slug>.md + reports/
-├── <thư mục ứng dụng>   # chốt ở specs/TECHNICAL.md — chưa có
+├── app/ components/     # Next.js 16 App Router: routes, route handler mỏng, UI
+├── modules/             # domain: user · tarot · reading · history · ai · analytics · security
+├── lib/ prisma/         # config, db, http, log · schema + migrations + seed
+├── data/tarot/ public/tarot/ crawler/   # dataset 78 lá · ảnh WebP · crawler Python
+├── tests/               # unit · integration · golden · e2e
 └── .claude/             # skills · hooks · agents · workflows
 ```
 
