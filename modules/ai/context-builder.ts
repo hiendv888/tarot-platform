@@ -1,6 +1,7 @@
-// Implements: FR-READ-005, FR-READ-006, FR-READ-007, FR-READ-009, FR-READ-014, FR-READ-020
+// Implements: FR-READ-005, FR-READ-006, FR-READ-007, FR-READ-009, FR-READ-014, FR-READ-020, FR-READ-022
 // Dựng context tất định cho provider: grounding chỉ bằng snapshot lá đã rút (R2), history ≤ 5 tin mới nhất
-// đã che tên lá của reading khác (FR-READ-005) rồi cắt 600 ký tự, ngân sách token ước tính ceil(chars/3)
+// đã che tên lá của reading khác (FR-READ-005) rồi cắt 600 ký tự; follow-up cắt overall_interpretation gốc ở
+// FOLLOW_UP_OVERALL_MAX_CHARS (ranh giới từ + "…"); ngân sách token ước tính ceil(chars/3)
 // trên instructions + input (gồm cả câu hỏi và bối cảnh — hai phần này không bao giờ bị cắt, FR-READ-020);
 // vượt thì bỏ tin cũ nhất,
 // hết history mà vẫn vượt ⇒ TokenBudgetError. Thiếu ý nghĩa lá ⇒ DeckContentMissingError. Cả hai lỗi
@@ -25,9 +26,16 @@ import {
 import type { FollowUpCard, PromptCard, PromptMessage, ReadingTopic, SpreadKind } from "@/modules/ai/types";
 import { getCatalog } from "@/modules/tarot";
 import { createHistoryRedactor } from "./history-redaction";
+import { cardLengthFor } from "./reading-budget";
 
 export const HISTORY_LIMIT = 5;
 export const HISTORY_MESSAGE_MAX_CHARS = 600;
+/**
+ * `overall_interpretation` gốc trong context follow-up bị cắt ở mức này (FR-READ-014, review MINOR-2): output không có
+ * maxLength, và luận giải tổng quan của spread 10 lá dài tới vài nghìn ký tự sẽ đẩy mọi câu hỏi tiếp vào TOKEN_BUDGET_EXCEEDED.
+ */
+export const FOLLOW_UP_OVERALL_MAX_CHARS = 2500;
+const ELLIPSIS = "…";
 
 export class DeckContentMissingError extends AppError {
   constructor() {
@@ -66,7 +74,10 @@ export type InterpretationContextParams = {
   /** Message cũ của user ở các reading khác (caller loại reading hiện tại), thứ tự bất kỳ. */
   history: PromptMessage[];
   maxInputTokens: number;
-  /** Độ dài phân tích mỗi lá theo ngân sách số lá (FR-READ-022); mặc định như v3: "4–6 câu". */
+  /**
+   * Độ dài phân tích mỗi lá theo ngân sách số lá (FR-READ-022) — caller truyền `readingBudget(...).cardLength`; không truyền
+   * thì suy ra từ cùng bảng bậc theo số lá (`cardLengthFor`), không có giá trị mặc định cố định.
+   */
   cardLength?: string;
   /**
    * Che tên lá trong nội dung history trước khi cắt độ dài. Mặc định: thay mọi tên lá của deck 78 lá
@@ -105,6 +116,19 @@ export function selectHistory(history: PromptMessage[], redact: (content: string
     .map((m) => ({ ...m, content: Array.from(redact(m.content)).slice(0, HISTORY_MESSAGE_MAX_CHARS).join("") }));
 }
 
+/**
+ * Cắt `text` còn tối đa `maxChars` code point, ở ranh giới từ cuối cùng, kèm "…" (tính trong giới hạn). Một từ dài hơn
+ * giới hạn thì cắt cứng.
+ */
+export function truncateAtWord(text: string, maxChars: number): string {
+  const chars = Array.from(text);
+  if (chars.length <= maxChars) return text;
+  const head = chars.slice(0, maxChars - 1);
+  const lastSpace = chars[maxChars - 1].trim() === "" ? head.length : head.findLastIndex((c) => c.trim() === "");
+  const kept = (lastSpace > 0 ? head.slice(0, lastSpace) : head).join("").trimEnd();
+  return `${kept || head.join("")}${ELLIPSIS}`;
+}
+
 function fitBudget(
   instructions: string,
   history: PromptMessage[],
@@ -135,7 +159,7 @@ export function buildInterpretationContext(params: InterpretationContextParams):
       topic: params.topic,
       spreadType: params.spreadType,
       cards,
-      cardLength: params.cardLength ?? "4–6 câu",
+      cardLength: params.cardLength ?? cardLengthFor(cards.length),
       history,
     }),
   );
@@ -160,7 +184,7 @@ export function buildFollowUpContext(params: FollowUpContextParams): PromptConte
       originalContext: params.originalContext ?? null,
       cards,
       summary: params.summary,
-      overallInterpretation: params.overallInterpretation,
+      overallInterpretation: truncateAtWord(params.overallInterpretation, FOLLOW_UP_OVERALL_MAX_CHARS),
       history,
       question: params.question,
     }),

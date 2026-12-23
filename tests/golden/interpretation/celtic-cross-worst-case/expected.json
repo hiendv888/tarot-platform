@@ -1,0 +1,36 @@
+{
+  "status": "COMPLETED",
+  "error_code": null,
+  "provider_calls": 1,
+  "max_output_tokens": 4000,
+  "card_blocks": 10,
+  "history_used": 5,
+  "max_estimated_tokens": 9900,
+  "question_only_in_user_question_block": true,
+  "context_only_in_user_context_block": true,
+  "closing_user_question_tags": 1,
+  "closing_user_context_tags": 1,
+  "no_foreign_card_names": true,
+  "input_must_contain": [
+    "<reading_data>",
+    "(celtic_cross, nhóm chuyên sâu), 10 lá",
+    "Độ dài phân tích mỗi lá: 2–3 câu",
+    "Vai trò vị trí: Không khí và ảnh hưởng đang bao trùm vấn đề.",
+    "Vai trò vị trí: Hướng mọi thứ có thể đi tới, tổng hợp từ các lá trên.",
+    "</reading_data>",
+    "<previous_context>",
+    "<user_question>",
+    "<user_context>"
+  ],
+  "input_ordered": [
+    "<reading_data>",
+    "position=\"present\"",
+    "position=\"outcome\"",
+    "</reading_data>",
+    "<previous_context>",
+    "<user_question>",
+    "</user_question>",
+    "<user_context>",
+    "</user_context>"
+  ]
+}

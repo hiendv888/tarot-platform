@@ -7,5 +7,5 @@
     "FR-READ-005",
     "FR-READ-008"
   ],
-  "description": "Spread chuyên sâu celtic_cross 10 lá với dữ liệu lá thật (core + imagery + chủ đề): input trong trần của bậc 10 lá, trần output 5000, mỗi vị trí có vai trò, không lá lạ."
+  "description": "Spread chuyên sâu celtic_cross 10 lá với dữ liệu lá thật (core + imagery + chủ đề): input trong trần của bậc 10 lá, trần output 4000 (env × 1.6), mỗi vị trí có vai trò, không lá lạ."
 }

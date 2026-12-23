@@ -1,27 +1,47 @@
 // Implements: FR-READ-022 — ngân sách luận giải lần đầu theo số lá (trải bài chuyên sâu, INPUT 2026-12-23).
-// 1–3 lá giữ nguyên cấu hình v3; 4–6 lá tăng trần input/output, mỗi lá ngắn lại; 7–10 lá (Thập tự Celtic) một attempt
-// dài với trần lớn nhất. Số attempt luôn suy ra sao cho attempts × timeout + backoff ≤ ngân sách provider của route.
+// Env (AI_MAX_INPUT_TOKENS, OPENAI_MAX_OUTPUT_TOKENS_READING, OPENAI_TIMEOUT_MS_READING) là núm DUY NHẤT: mỗi bậc nhân
+// hệ số trên base, nên hạ env khi có sự cố chi phí là hạ mọi bậc (không có sàn tối thiểu theo bậc).
+//   1–3 lá  : ×1 tất cả (y hệt v3), mỗi lá 4–6 câu.
+//   4–6 lá  : input ×1.6, output ×1, timeout ×1, mỗi lá 3–4 câu.
+//   7–10 lá : input ×2.2, output ×1.6, timeout ×2 (không quá ngân sách provider), mỗi lá 2–3 câu.
+// Trần output phải khớp timeout theo throughput đo thật ~45 token/s (Preview gpt-6.2-sol 2026-12-23: Thập tự Celtic
+// 2017 token / 46 s, Ngã rẽ 1416 / 30 s): mặc định 7–10 lá 4000 token ≤ 110 s × 45. Attempt thứ hai (kể cả 7–10 lá)
+// chỉ chạy khi còn đủ thời gian trước deadline của ngân sách provider (attempt-deadline.ts).
 import { attemptsWithin } from "./retry";
 
 export type BudgetBase = { maxInputTokens: number; maxOutputTokens: number; timeoutMs: number };
 export type ReadingBudget = BudgetBase & { maxAttempts: number; cardLength: string };
 
-type Tier = { maxCards: number; minInput: number; minOutput: number; minTimeoutMs: number; cardLength: string };
+type Tier = { maxCards: number; input: number; output: number; timeout: number; cardLength: string };
 
 const TIERS: readonly Tier[] = [
-  { maxCards: 3, minInput: 0, minOutput: 0, minTimeoutMs: 0, cardLength: "4–6 câu" },
-  { maxCards: 6, minInput: 7000, minOutput: 3500, minTimeoutMs: 0, cardLength: "3–4 câu" },
-  { maxCards: Infinity, minInput: 10_000, minOutput: 5000, minTimeoutMs: 110_000, cardLength: "2–3 câu" },
+  { maxCards: 3, input: 1, output: 1, timeout: 1, cardLength: "4–6 câu" },
+  { maxCards: 6, input: 1.6, output: 1, timeout: 1, cardLength: "3–4 câu" },
+  { maxCards: Infinity, input: 2.2, output: 1.6, timeout: 2, cardLength: "2–3 câu" },
 ];
 
+/**
+ * Trần số attempt luôn cho phép một lần thử lại; attempt đó chỉ chạy khi deadline còn đủ (FR-READ-022 review fix:
+ * 10 lá từng chỉ có 1 attempt nên bị validator từ chối ở giây 46 là FAILED luôn). Khi attempt đủ dài vừa ngân sách
+ * nhiều hơn (timeout ngắn), giữ số attempt tĩnh như cũ.
+ */
+const MIN_INTERPRET_ATTEMPTS = 2;
+
+const tierFor = (cardCount: number): Tier => TIERS.find((t) => cardCount <= t.maxCards) ?? TIERS[TIERS.length - 1];
+
+/** Độ dài phân tích mỗi lá theo số lá — cùng bảng bậc với `readingBudget`. */
+export function cardLengthFor(cardCount: number): string {
+  return tierFor(cardCount).cardLength;
+}
+
 export function readingBudget(cardCount: number, base: BudgetBase, providerBudgetMs: number): ReadingBudget {
-  const tier = TIERS.find((t) => cardCount <= t.maxCards) ?? TIERS[TIERS.length - 1];
-  const timeoutMs = Math.min(Math.max(base.timeoutMs, tier.minTimeoutMs), providerBudgetMs);
+  const tier = tierFor(cardCount);
+  const timeoutMs = Math.min(Math.round(base.timeoutMs * tier.timeout), providerBudgetMs);
   return {
-    maxInputTokens: Math.max(base.maxInputTokens, tier.minInput),
-    maxOutputTokens: Math.max(base.maxOutputTokens, tier.minOutput),
+    maxInputTokens: Math.round(base.maxInputTokens * tier.input),
+    maxOutputTokens: Math.round(base.maxOutputTokens * tier.output),
     timeoutMs,
-    maxAttempts: attemptsWithin(providerBudgetMs, timeoutMs),
+    maxAttempts: Math.max(MIN_INTERPRET_ATTEMPTS, attemptsWithin(providerBudgetMs, timeoutMs)),
     cardLength: tier.cardLength,
   };
 }

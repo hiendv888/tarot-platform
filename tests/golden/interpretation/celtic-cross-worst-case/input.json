@@ -1,0 +1,211 @@
+{
+  "question": "Mình và người ấy quen nhau gần ba năm, từng có lúc rất gắn bó nhưng nửa năm nay hai đứa ít nói chuyện, mỗi lần gặp lại hay im lặng hoặc cãi nhau vì những chuyện nhỏ như giờ giấc, bạn bè và tiền chi tiêu chung. Mình muốn biết trong năm tới mối quan hệ này có cơ hội hàn gắn không, mình nên chủ động nói chuyện thẳng thắn hay nên lùi lại một thời gian để cả hai bình tĩnh, và điều gì đang thật sự cản trở hai đứa hiểu nhau, kể cả những thói quen của chính mình mà mình chưa nhận ra. Mình mong nhận đượ?",
+  "context": "Bối cảnh: mình 29 tuổi, làm kế toán ở Hà Nội, người ấy làm thiết kế và hay đi công tác Đà Nẵng mỗi tháng một tuần. Đầu năm nay người ấy đề nghị dọn về sống chung nhưng mình còn chần chừ vì lo chuyện tài chính và gia đình hai bên. Từ đó người ấy ít nhắn tin hơn, mình thì hay suy nghĩ nhiều và giữ trong lòng. Tháng trước hai đứa có một buổi nói chuyện khá căng, sau đó vẫn gặp nhau cuối tuần nhưng không ai nhắc lại chuyện cũ. Mình đã thử viết nhật ký và hỏi ý kiến một người bạn thân. Mình mong nhậ?",
+  "topic": "love",
+  "spread_type": "celtic_cross",
+  "locale": "vi",
+  "cards": [
+    {
+      "name_en": "Death",
+      "name_vi": "Cái Chết",
+      "position": "present",
+      "position_label": "Hiện trạng",
+      "orientation": "upright",
+      "keywords": [
+        "kết thúc một giai đoạn",
+        "chuyển hoá",
+        "buông bỏ",
+        "khép lại để mở ra",
+        "thay đổi sâu sắc",
+        "làm mới"
+      ],
+      "meaning": "Lá này gợi ý sự khép lại của một giai đoạn, một thói quen hay một cách nhìn đã hoàn thành vai trò của nó, mở chỗ cho điều mới hình thành. Đây là lá của chuyển hoá theo nghĩa biểu tượng: thay đổi có thể sâu sắc và đôi khi khó chịu, nhưng thường cần thiết cho sự trưởng thành. Mặt cần lưu ý là cảm giác mất mát đi kèm; cho phép mình tiếc nuối cũng là một phần của việc buông bỏ.",
+      "imagery": "Một bộ xương mặc giáp đen cưỡi con ngựa trắng, cầm lá cờ đen in bông hồng trắng năm cánh. Dưới vó ngựa, một nhân vật mặc áo choàng trắng đốm đen nằm trên đất, chiếc vương miện vàng rơi bên cạnh. Một nhân vật đội mũ giáo sĩ, mặc áo vàng, đứng chắp tay, bên cạnh là một người trẻ quỳ ngoảnh mặt đi và một đứa trẻ quỳ ngước nhìn lên. Xa phía sau là dòng sông có con thuyền, mặt trời ló lên giữa hai ngọn tháp.",
+      "topic_meaning": "Trong tình cảm, lá gợi ý sự khép lại của một giai đoạn, một thói quen hay một cách nhìn về tình yêu đã hoàn thành vai trò của nó, mở chỗ cho điều mới hình thành. Đây là chuyển hoá theo nghĩa biểu tượng: cách người hỏi nhìn nhận và vun đắp mối quan hệ có thể thay đổi sâu sắc, đôi khi không dễ chịu nhưng cần cho sự trưởng thành. Cho phép mình tiếc nuối điều cũ cũng là một phần của việc buông bỏ."
+    },
+    {
+      "name_en": "Wheel of Fortune",
+      "name_vi": "Vòng Quay May Mắn",
+      "position": "challenge",
+      "position_label": "Thách thức",
+      "orientation": "reversed",
+      "keywords": [
+        "kháng cự thay đổi",
+        "giai đoạn trắc trở",
+        "lặp lại khuôn mẫu cũ",
+        "cảm giác mất kiểm soát",
+        "chờ thời"
+      ],
+      "meaning": "Ở chiều ngược, vòng chuyển của lá có thể đang đi qua đoạn chậm hoặc trắc trở, khiến người hỏi thấy mọi việc nằm ngoài tầm tay. Lá cũng có thể chỉ việc cố níu giữ điều cũ, kháng cự thay đổi, hoặc lặp lại một khuôn mẫu quen thuộc dù nó không còn hiệu quả. Đây là lúc tập trung vào những gì mình tác động được, rút ra bài học từ chu kỳ vừa qua và chuẩn bị cho vòng xoay tiếp theo.",
+      "imagery": "Một bánh xe lớn màu cam lơ lửng giữa bầu trời xanh có mây, trên vành khắc các chữ cái và ký hiệu. Trên đỉnh bánh xe là một con nhân sư màu xanh cầm thanh kiếm. Một con rắn vàng trườn xuống ở bên trái, một hình người đầu chó rừng màu đỏ nhô lên ở bên phải. Bốn góc là bốn sinh vật có cánh màu vàng trên mây, gồm thiên thần, đại bàng, bò và sư tử, mỗi sinh vật có một cuốn sách mở bên cạnh.",
+      "topic_meaning": "Ở chiều ngược, chuyện tình cảm có thể đang đi qua một đoạn chậm hoặc trắc trở, khiến người hỏi thấy mọi thứ nằm ngoài tầm tay. Lá cũng có thể chỉ việc lặp lại một khuôn mẫu quen thuộc trong các mối quan hệ dù nó không còn hiệu quả, hoặc níu giữ điều cũ vì ngại thay đổi. Nên cân nhắc rút ra bài học từ giai đoạn vừa qua và tập trung vào những gì mình tác động được."
+    },
+    {
+      "name_en": "The Emperor",
+      "name_vi": "Hoàng Đế",
+      "position": "crown",
+      "position_label": "Điều hướng tới",
+      "orientation": "upright",
+      "keywords": [
+        "cấu trúc",
+        "kỷ luật",
+        "ổn định",
+        "lãnh đạo",
+        "trách nhiệm",
+        "quyết đoán"
+      ],
+      "meaning": "Lá này gợi ý nhu cầu tạo dựng trật tự: đặt ra kế hoạch, ranh giới và nguyên tắc để mọi việc đứng vững. Năng lượng của lá là sự quyết đoán, trách nhiệm và khả năng dẫn dắt dựa trên lý trí; người hỏi có thể cần chủ động nắm vai trò này, hoặc nhận được hỗ trợ từ một người mang phẩm chất vững vàng như vậy. Mặt cần lưu ý là sự cứng nhắc, khi trật tự trở thành mục đích thay vì phương tiện.",
+      "imagery": "Một nhân vật đội vương miện vàng ngồi trên ngai đá xám vuông vức, tay vịn và hai góc trên của ngai chạm đầu cừu sừng xoắn. Nhân vật khoác áo choàng đỏ, bên dưới lộ ra bộ giáp. Tay phải của nhân vật cầm quyền trượng hình chữ thập có vòng tròn ở đầu, tay trái cầm quả cầu vàng. Phía sau là dãy núi đá trơ trụi màu vàng cam dưới bầu trời đỏ cam, dưới chân núi có một dòng nước nhỏ.",
+      "topic_meaning": "Trong tình cảm, lá gợi ý nhu cầu tạo sự ổn định cho mối quan hệ bằng những nguyên tắc rõ ràng, ranh giới lành mạnh và tinh thần trách nhiệm từ cả hai phía. Người hỏi có thể là người chủ động giữ nhịp vững vàng, hoặc nhận được sự hỗ trợ từ một đối phương có phẩm chất vững vàng, quyết đoán. Điều cần lưu ý là sự cứng nhắc, khi trật tự trở thành mục đích thay vì phương tiện để hai người gần nhau hơn."
+    },
+    {
+      "name_en": "The Magician",
+      "name_vi": "Nhà Ảo Thuật",
+      "position": "foundation",
+      "position_label": "Nền tảng",
+      "orientation": "upright",
+      "keywords": [
+        "ý chí",
+        "biến ý tưởng thành hành động",
+        "tập trung",
+        "tự tin",
+        "khéo léo",
+        "dùng đúng nguồn lực"
+      ],
+      "meaning": "Lá này gợi ý người hỏi đang có trong tay những gì cần thiết để bắt đầu biến một ý tưởng thành hiện thực. Năng lượng của lá là ý chí tập trung, sự tự tin và khả năng kết nối kỹ năng, hiểu biết, cảm xúc thành một hướng hành động rõ ràng. Mặt cần lưu ý là dễ tin vào khả năng của mình đến mức bỏ qua bước kiểm chứng; điểm mạnh của lá nằm ở việc dùng đúng công cụ cho đúng việc.",
+      "imagery": "Một nhân vật trẻ đứng sau chiếc bàn, mặc áo trong trắng và áo choàng đỏ, thắt lưng hình con rắn. Tay phải của nhân vật giơ cao một cây gậy trắng, tay trái chỉ xuống đất, trên đầu là biểu tượng số tám nằm ngang. Trên bàn đặt một chiếc cốc, một thanh kiếm, một đồng tiền và một cây gậy. Phía trước mọc hoa hồng đỏ và hoa huệ trắng, phía trên là dây hồng đỏ lá xanh rủ xuống thành vòm, nền trời màu vàng.",
+      "topic_meaning": "Trong tình cảm, lá gợi ý người hỏi có trong tay những gì cần để chủ động vun đắp mối quan hệ, từ sự hiểu biết về người ấy đến khả năng bày tỏ cảm xúc một cách rõ ràng. Sự tự tin và khéo léo có thể giúp biến mong muốn thành hành động cụ thể, miễn là người hỏi không quá tin vào cảm nhận của mình mà bỏ qua việc kiểm chứng xem đối phương thật sự nghĩ gì."
+    },
+    {
+      "name_en": "The Hierophant",
+      "name_vi": "Giáo Hoàng",
+      "position": "recent_past",
+      "position_label": "Quá khứ gần",
+      "orientation": "reversed",
+      "keywords": [
+        "phá vỡ khuôn mẫu",
+        "tự tìm đường riêng",
+        "giáo điều",
+        "nghi ngờ quy ước",
+        "áp lực phải tuân theo"
+      ],
+      "meaning": "Ở chiều ngược, lá có thể chỉ cảm giác chật chội trước quy ước, áp lực phải sống theo kỳ vọng chung hoặc một hệ thống quá giáo điều. Đây cũng có thể là giai đoạn người hỏi muốn thử nghiệm, tự đặt câu hỏi và tìm con đường riêng thay vì làm theo khuôn mẫu sẵn có. Hướng đi xây dựng là phân biệt điều thực sự phù hợp với mình, giữ lại những giá trị còn ý nghĩa và mạnh dạn thay đổi phần còn lại.",
+      "imagery": "Một nhân vật đội vương miện ba tầng, mặc áo choàng đỏ, ngồi giữa hai cột trụ xám. Tay phải của nhân vật giơ lên ban phước với hai ngón tay, tay trái cầm cây trượng có ba thanh ngang. Dưới chân là hai chiếc chìa khoá đặt bắt chéo. Phía trước, hai nhân vật mặc áo tu sĩ quỳ quay lưng về phía người xem, áo một người thêu hoa hồng, áo người kia thêu hoa huệ.",
+      "topic_meaning": "Ở chiều ngược, người hỏi có thể thấy chật chội trước những quy ước về tình cảm, hoặc chịu áp lực phải sống theo kỳ vọng chung về cách một mối quan hệ nên diễn ra. Đây cũng có thể là giai đoạn người hỏi muốn tự đặt câu hỏi và tìm cách yêu thương theo con đường riêng. Hướng xây dựng là giữ lại những giá trị còn ý nghĩa với cả hai và mạnh dạn thay đổi phần không còn phù hợp."
+    },
+    {
+      "name_en": "Judgement",
+      "name_vi": "Phán Xét",
+      "position": "near_future",
+      "position_label": "Tương lai gần",
+      "orientation": "reversed",
+      "keywords": [
+        "tự phê phán quá mức",
+        "phớt lờ tiếng gọi bên trong",
+        "nghi ngờ bản thân",
+        "chần chừ trước quyết định",
+        "mắc kẹt trong quá khứ"
+      ],
+      "meaning": "Ở chiều ngược, tiếng gọi của lá có thể bị át đi bởi sự nghi ngờ bản thân hoặc nỗi sợ thay đổi, khiến người hỏi chần chừ trước một quyết định quan trọng. Lá cũng có thể chỉ việc tự phê phán quá khắt khe, mãi nhìn lại lỗi cũ mà không cho mình cơ hội bắt đầu lại. Đây là lúc nhìn quá khứ như một bài học thay vì gánh nặng, và lắng nghe điều mình thật sự muốn hướng tới.",
+      "imagery": "Một thiên thần lớn có cánh hiện ra giữa những đám mây, thổi chiếc kèn dài treo lá cờ trắng có chữ thập đỏ. Bên dưới, những nhân vật không mặc gì, da màu xám, đứng dậy từ những chiếc hòm nổi trên mặt nước, dang tay và ngước nhìn lên. Ở giữa phía trước có một đứa trẻ quay lưng về phía người xem. Xa phía sau là những ngọn núi phủ tuyết trắng.",
+      "topic_meaning": "Trong chuyện tình cảm, sự nghi ngờ bản thân hoặc nỗi sợ thay đổi có thể khiến người hỏi chần chừ trước một quyết định quan trọng về mối quan hệ. Người hỏi cũng có thể đang tự trách quá khắt khe về những lỗi cũ, mãi nhìn lại quá khứ mà không cho mình cơ hội bắt đầu lại với người ấy. Nên cân nhắc xem quá khứ như một bài học và lắng nghe điều mình thật sự muốn hướng tới trong tình cảm."
+    },
+    {
+      "name_en": "King of Swords",
+      "name_vi": "Vua Kiếm",
+      "position": "self",
+      "position_label": "Bản thân",
+      "orientation": "upright",
+      "keywords": [
+        "tư duy rõ ràng",
+        "công tâm",
+        "uy tín trí tuệ",
+        "nguyên tắc",
+        "lý trí dẫn dắt",
+        "chuẩn mực đạo đức"
+      ],
+      "meaning": "Lá này gợi ý năng lượng của lý trí, sự công tâm và tư duy rõ ràng, khi người hỏi cần đưa ra quyết định dựa trên nguyên tắc và sự thật hơn là cảm xúc nhất thời. Lá cũng có thể chỉ một người mang phẩm chất chín chắn, có uy tín về hiểu biết, nói ít nhưng có sức nặng. Mặt cần lưu ý là sự khách quan có thể trở nên xa cách; một quyết định công bằng vẫn cần đặt mình vào vị trí của người chịu ảnh hưởng.",
+      "imagery": "Một nhân vật đội vương miện vàng, khăn trùm đầu đỏ, ngồi thẳng trên chiếc ngai cao, mặt nhìn thẳng ra phía trước. Bàn tay phía bên trái hình cầm thanh kiếm tuốt trần dựng đứng, hơi nghiêng ra ngoài; tay kia đặt trên đùi. Nhân vật mặc áo dài xanh nhạt, khoác áo choàng tím. Lưng ngai chạm hình bướm và trăng lưỡi liềm. Phía sau là hàng cây thấp và những đám mây trắng, hai con chim nhỏ bay trên bầu trời xanh.",
+      "topic_meaning": "Trong tình cảm, lá gợi ý cần tư duy rõ ràng và công tâm khi nhìn mối quan hệ, dựa trên sự thật hơn là cảm xúc nhất thời. Lá cũng có thể chỉ người ấy là người chín chắn, nói ít nhưng có sức nặng. Điều cần lưu ý là sự khách quan dễ thành xa cách, nên người hỏi vẫn cần đặt mình vào vị trí của đối phương."
+    },
+    {
+      "name_en": "The High Priestess",
+      "name_vi": "Nữ Tư Tế",
+      "position": "environment",
+      "position_label": "Môi trường xung quanh",
+      "orientation": "reversed",
+      "keywords": [
+        "phớt lờ trực giác",
+        "bí mật bị che giấu",
+        "mất kết nối với bản thân",
+        "nhiễu loạn bên trong",
+        "thu mình quá mức"
+      ],
+      "meaning": "Ở chiều ngược, lá có thể chỉ việc người hỏi đang gạt trực giác sang một bên, để tiếng ồn bên ngoài hoặc ý kiến của người khác lấn át cảm nhận của mình. Cũng có thể có thông tin bị che giấu, hoặc chính người hỏi đang giữ kín điều gì đó đến mức tự cô lập. Đây là lúc dành khoảng lặng để nghe lại bản thân, đồng thời phân biệt giữa cảm nhận thật và nỗi lo bị phóng đại.",
+      "imagery": "Một nhân vật ngồi giữa hai cột trụ, cột bên trái màu đen mang chữ B, cột bên phải màu trắng mang chữ J, phía sau là tấm màn thêu hình quả lựu. Nhân vật mặc áo choàng xanh lam rủ dài, đội vương miện có hai sừng ôm một quả cầu tròn, trước ngực là cây thánh giá trắng. Trên đùi là cuộn giấy có chữ TORA bị vạt áo che một phần, dưới chân là vầng trăng lưỡi liềm.",
+      "topic_meaning": "Ở chiều ngược, người hỏi có thể đang gạt cảm nhận của mình về mối quan hệ sang một bên, để ý kiến người ngoài lấn át điều mình thật sự cảm thấy với người ấy. Cũng có thể có điều đang bị che giấu, hoặc người hỏi giữ kín cảm xúc đến mức tự thu mình. Dành khoảng lặng để nghe lại bản thân, phân biệt cảm nhận thật với nỗi lo bị phóng đại, là điều nên cân nhắc."
+    },
+    {
+      "name_en": "Three of Cups",
+      "name_vi": "Ba Cốc",
+      "position": "hopes_fears",
+      "position_label": "Hy vọng và lo sợ",
+      "orientation": "reversed",
+      "keywords": [
+        "vui chơi quá đà",
+        "thị phi",
+        "lạc lõng giữa nhóm",
+        "xa cách bạn bè",
+        "gắn kết bị xáo trộn"
+      ],
+      "meaning": "Ở chiều ngược, cuộc vui của lá có thể đi quá giới hạn, hoặc người hỏi cảm thấy lạc lõng, bị gạt ra ngoài một vòng tròn từng thân quen. Lá cũng có thể chỉ những lời bàn tán, sự thiếu chân thành hay một yếu tố bên ngoài làm xáo trộn sự gắn kết. Đây là lúc nhìn lại những mối quan hệ thực sự nuôi dưỡng mình và dành năng lượng cho chúng một cách có chọn lọc.",
+      "imagery": "Ba nhân vật trong trang phục dài nhiều màu đứng quây thành vòng tròn, cùng nâng cao ba chiếc cốc vàng như đang chúc mừng nhau. Nhân vật ở giữa khoác áo choàng đỏ, quay lưng về phía người xem; nhân vật bên trái mặc áo trắng, nhân vật bên phải mặc áo cam nâu với váy trắng. Dáng người uyển chuyển như đang nhảy múa. Hai bên là bụi cây trĩu quả chín, dưới đất có chùm nho và một quả bí lớn, phía trên là bầu trời xanh nhạt.",
+      "topic_meaning": "Trong chuyện tình cảm, những lời bàn tán hay một yếu tố bên ngoài có thể làm xáo trộn sự gắn kết giữa người hỏi và người ấy. Lá cũng có thể chỉ cuộc vui đi quá giới hạn, hoặc cảm giác lạc lõng khi đứng giữa nhóm bạn chung. Đây là lúc nhìn lại những mối quan hệ thực sự nuôi dưỡng mình và dành năng lượng cho chúng một cách có chọn lọc."
+    },
+    {
+      "name_en": "Five of Swords",
+      "name_vi": "Năm Kiếm",
+      "position": "outcome",
+      "position_label": "Kết quả tiềm năng",
+      "orientation": "upright",
+      "keywords": [
+        "xung đột",
+        "thắng mà mất",
+        "cái tôi lấn át",
+        "căng thẳng",
+        "tranh hơn thua",
+        "rạn nứt quan hệ"
+      ],
+      "meaning": "Lá này gợi ý một tình huống xung đột mà phần thắng, nếu có, đi kèm cái giá về lòng tin hoặc các mối quan hệ. Người hỏi có thể đang ở thế muốn hơn thua, hoặc chứng kiến người khác tranh phần bằng mọi cách. Mặt cần lưu ý là không phải cuộc tranh luận nào cũng đáng theo đến cùng; đôi khi biết dừng lại và tự hỏi điều mình thật sự cần mới là lựa chọn khôn ngoan.",
+      "imagery": "Ở tiền cảnh, một nhân vật tóc đỏ mặc áo xanh lá tay áo đỏ đứng ngoảnh nhìn theo hai người đang bỏ đi, nét mặt tự mãn. Hai thanh kiếm dựng tựa vào vai ở phía bên phải hình, bàn tay phía bên trái hình cầm thanh thứ ba chĩa mũi xuống đất. Hai thanh kiếm khác nằm trên mặt đất. Phía xa, hai nhân vật quay lưng bước về phía mặt nước. Bầu trời xanh phủ những dải mây xám rách nham nhở như bị gió xé.",
+      "topic_meaning": "Trong tình cảm, lá gợi ý những căng thẳng hoặc tranh luận mà phần thắng, nếu có, có thể phải trả bằng lòng tin giữa người hỏi và người ấy. Khi cái tôi lấn át, việc muốn hơn thua dễ khiến mối quan hệ rạn nứt. Mặt cần lưu ý là không phải cuộc tranh luận nào cũng đáng theo đến cùng; tự hỏi điều mình thật sự cần có thể là lựa chọn khôn ngoan hơn."
+    }
+  ],
+  "history": [
+    {
+      "role": "user",
+      "content": "Lần trước mình hỏi về công việc mới, mình đang phân vân có nên nhận lời chuyển sang phòng kiểm toán nội bộ không. Lần trước mình hỏi về công việc mới, mình đang phân vân có nên nhận lời chuyển sang phòng kiểm toán nội bộ không. Lần trước mình hỏi về công việc mới, mình đang phân vân có nên nhận lời chuyển sang phòng kiểm toán nội bộ không. Lần trước mình hỏi về công việc mới, mình đang phân vân có nên nhận lời chuyển sang phòng kiểm toán nội bộ không. Lần trước mình hỏi về công việc mới, mình đang phân vân có nên nhận lời chuyển sang phòng kiểm toán nội bộ không. Lần trước mình hỏi về công việc mới, mình đang phân vân có nên nhận lời chuyển sang phòng kiểm toán nội bộ không.",
+      "created_at": "2026-12-10T09:00:00.000Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Bạn được gợi ý tập trung vào những việc trong tầm tay, chuẩn bị kỹ trước khi đổi vị trí và nói chuyện rõ với quản lý. Bạn được gợi ý tập trung vào những việc trong tầm tay, chuẩn bị kỹ trước khi đổi vị trí và nói chuyện rõ với quản lý. Bạn được gợi ý tập trung vào những việc trong tầm tay, chuẩn bị kỹ trước khi đổi vị trí và nói chuyện rõ với quản lý. Bạn được gợi ý tập trung vào những việc trong tầm tay, chuẩn bị kỹ trước khi đổi vị trí và nói chuyện rõ với quản lý. Bạn được gợi ý tập trung vào những việc trong tầm tay, chuẩn bị kỹ trước khi đổi vị trí và nói chuyện rõ với quản lý. Bạn được gợi ý tập trung vào những việc trong tầm tay, chuẩn bị kỹ trước khi đổi vị trí và nói chuyện rõ với quản lý.",
+      "created_at": "2026-12-11T09:00:00.000Z"
+    },
+    {
+      "role": "user",
+      "content": "Mình cũng từng hỏi chuyện gia đình, bố mẹ mong mình về quê làm việc nhưng mình muốn ở lại thành phố thêm vài năm. Mình cũng từng hỏi chuyện gia đình, bố mẹ mong mình về quê làm việc nhưng mình muốn ở lại thành phố thêm vài năm. Mình cũng từng hỏi chuyện gia đình, bố mẹ mong mình về quê làm việc nhưng mình muốn ở lại thành phố thêm vài năm. Mình cũng từng hỏi chuyện gia đình, bố mẹ mong mình về quê làm việc nhưng mình muốn ở lại thành phố thêm vài năm. Mình cũng từng hỏi chuyện gia đình, bố mẹ mong mình về quê làm việc nhưng mình muốn ở lại thành phố thêm vài năm. Mình cũng từng hỏi chuyện gia đình, bố mẹ mong mình về quê làm việc nhưng mình muốn ở lại thành phố thêm vài năm.",
+      "created_at": "2026-12-12T09:00:00.000Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Lời khuyên lần đó là lắng nghe mong muốn của bố mẹ, đồng thời nói rõ kế hoạch của mình bằng mốc thời gian cụ thể. Lời khuyên lần đó là lắng nghe mong muốn của bố mẹ, đồng thời nói rõ kế hoạch của mình bằng mốc thời gian cụ thể. Lời khuyên lần đó là lắng nghe mong muốn của bố mẹ, đồng thời nói rõ kế hoạch của mình bằng mốc thời gian cụ thể. Lời khuyên lần đó là lắng nghe mong muốn của bố mẹ, đồng thời nói rõ kế hoạch của mình bằng mốc thời gian cụ thể. Lời khuyên lần đó là lắng nghe mong muốn của bố mẹ, đồng thời nói rõ kế hoạch của mình bằng mốc thời gian cụ thể. Lời khuyên lần đó là lắng nghe mong muốn của bố mẹ, đồng thời nói rõ kế hoạch của mình bằng mốc thời gian cụ thể.",
+      "created_at": "2026-12-13T09:00:00.000Z"
+    },
+    {
+      "role": "user",
+      "content": "Tuần rồi mình hỏi về tài chính cá nhân, mình muốn bắt đầu để dành tiền đều đặn mỗi tháng cho một khoản dự phòng. Tuần rồi mình hỏi về tài chính cá nhân, mình muốn bắt đầu để dành tiền đều đặn mỗi tháng cho một khoản dự phòng. Tuần rồi mình hỏi về tài chính cá nhân, mình muốn bắt đầu để dành tiền đều đặn mỗi tháng cho một khoản dự phòng. Tuần rồi mình hỏi về tài chính cá nhân, mình muốn bắt đầu để dành tiền đều đặn mỗi tháng cho một khoản dự phòng. Tuần rồi mình hỏi về tài chính cá nhân, mình muốn bắt đầu để dành tiền đều đặn mỗi tháng cho một khoản dự phòng. Tuần rồi mình hỏi về tài chính cá nhân, mình muốn bắt đầu để dành tiền đều đặn mỗi tháng cho một khoản dự phòng.",
+      "created_at": "2026-12-14T09:00:00.000Z"
+    }
+  ]
+}

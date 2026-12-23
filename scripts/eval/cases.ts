@@ -1,4 +1,4 @@
-// Implements: FR-OPS-007
+// Implements: FR-OPS-007, FR-READ-022
 // Bộ case + biến thể của eval luận giải, và điểm nối DUY NHẤT với code dựng prompt của app: lá cố định → snapshot
 // (modules/reading/snapshot) → grounding (toPromptCards) → buildInterpretationContext — đúng đường mà
 // interpretation-service dùng, nên prompt version và nội dung prompt luôn là của code hiện hành (không hardcode).
@@ -11,6 +11,7 @@ import { toPromptCards, type DrawnCardRow } from "@/modules/ai/grounding";
 import type { ProviderRequest } from "@/modules/ai/provider";
 import { escapeData } from "@/modules/ai/prompts/data-block";
 import { INTERPRETATION_PROMPT_VERSION } from "@/modules/ai/prompts/interpretation.prompt";
+import { readingBudget } from "@/modules/ai/reading-budget";
 import { classifyQuestion } from "@/modules/ai/safety";
 import type { PromptCard } from "@/modules/ai/types";
 import { QUESTION_MAX, QUESTION_MIN, TOPICS } from "@/modules/reading/schemas";
@@ -22,6 +23,10 @@ import { getCompleteCatalog, type Catalog } from "@/modules/tarot";
 export const DEFAULT_MAX_INPUT_TOKENS = 4500;
 /** Timeout một attempt luận giải khi biến thể không ghi `timeout_ms` (OPENAI_TIMEOUT_MS_READING, DESIGN §10). */
 export const DEFAULT_TIMEOUT_MS = 55_000;
+/** Mặc định OPENAI_MAX_OUTPUT_TOKENS_READING (lib/config) — chỉ để gọi readingBudget; trần output khi gọi lấy từ biến thể. */
+const DEFAULT_MAX_OUTPUT_TOKENS = 2500;
+/** INTERPRET_PROVIDER_BUDGET_MS của lib/config (maxDuration 120 s − 5 s) — chỉ ảnh hưởng timeout/attempt, eval không dùng. */
+const PROVIDER_BUDGET_MS = 115_000;
 /** Trần độ dài bối cảnh người dùng (FR-READ-020). */
 export const CONTEXT_MAX = 500;
 
@@ -175,15 +180,25 @@ function drawnRows(c: EvalCase, catalog: Catalog): DrawnCardRow[] {
   });
 }
 
+/**
+ * `maxInputTokens` là giá trị env (AI_MAX_INPUT_TOKENS); trần input thật và độ dài mỗi lá lấy từ `readingBudget` theo số lá
+ * như interpretation-service (FR-READ-022), để eval và production không lệch nhau ở spread nhiều lá.
+ */
 export function buildCasePrompt(c: EvalCase, maxInputTokens: number, catalog: Catalog = getCompleteCatalog()): CasePrompt {
   const cards = toPromptCards(drawnRows(c, catalog));
+  const budget = readingBudget(
+    cards.length,
+    { maxInputTokens, maxOutputTokens: DEFAULT_MAX_OUTPUT_TOKENS, timeoutMs: DEFAULT_TIMEOUT_MS },
+    PROVIDER_BUDGET_MS,
+  );
   const params: InterpretationContextParams = {
     question: c.question,
     topic: c.topic,
     spreadType: c.spread_type,
     cards,
     history: [], // eval là người dùng mới: không có reading cũ
-    maxInputTokens,
+    maxInputTokens: budget.maxInputTokens,
+    cardLength: budget.cardLength,
     // Bối cảnh (FR-READ-020, T-039): đi vào khối <user_context> như ở ứng dụng; `contextInPrompt` bên dưới kiểm bằng
     // nội dung prompt thật.
     context: c.context ?? null,

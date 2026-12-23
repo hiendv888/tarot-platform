@@ -1,8 +1,10 @@
-// Implements: FR-READ-023, FR-READ-022 — prompt v4 lấy tên spread, mục đích và vai trò vị trí từ SPREAD_CONFIG.
+// Implements: FR-READ-023, FR-READ-022 — prompt v4 lấy tên spread, nhóm, mục đích và vai trò vị trí từ SPREAD_CONFIG; text
+// SPREAD_CONFIG đi vào prompt được ghim bằng sha256 kèm prompt version (review MINOR-6).
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { INTERPRETATION_INSTRUCTIONS, INTERPRETATION_PROMPT_VERSION, buildInterpretationInput } from "@/modules/ai/prompts/interpretation.prompt";
 import type { PromptCard } from "@/modules/ai/types";
-import { SPREAD_CONFIG, type SpreadType } from "@/modules/reading/spread-config";
+import { SPREAD_CONFIG, SPREAD_TYPES, type SpreadType } from "@/modules/reading/spread-config";
 
 function cardsFor(spread: SpreadType): PromptCard[] {
   return SPREAD_CONFIG[spread].positions.map((p, i) => ({
@@ -19,10 +21,14 @@ describe("interpretation prompt v4", () => {
     expect(INTERPRETATION_PROMPT_VERSION).toBe("interpretation-v4");
   });
 
-  it("takes the spread name and purpose from SPREAD_CONFIG", () => {
+  it("takes the spread name, group and purpose from SPREAD_CONFIG", () => {
     const s = input("crossroads");
-    expect(s).toContain(`Kiểu trải bài: ${SPREAD_CONFIG.crossroads.label} (crossroads), 5 lá`);
-    expect(s).toContain(SPREAD_CONFIG.crossroads.purpose);
+    expect(s).toContain(
+      `Kiểu trải bài: ${SPREAD_CONFIG.crossroads.label} (crossroads, nhóm chuyên sâu), 5 lá — ${SPREAD_CONFIG.crossroads.purpose}`,
+    );
+    expect(input("celtic_cross")).toContain("Kiểu trải bài: Thập tự Celtic (celtic_cross, nhóm chuyên sâu), 10 lá — ");
+    expect(input("three_cards")).toContain(`Kiểu trải bài: ${SPREAD_CONFIG.three_cards.label} (three_cards, nhóm nhanh), 3 lá — `);
+    expect(input("week_ahead")).toContain("(week_ahead, nhóm nhanh), 4 lá");
   });
 
   it("describes the role of every position inside the card blocks", () => {
@@ -49,5 +55,48 @@ describe("interpretation prompt v4", () => {
       expect((s.match(/<card /g) ?? []).length, spread).toBe(SPREAD_CONFIG[spread].cardCount);
       expect(s, spread).not.toContain("undefined");
     }
+  });
+});
+
+/**
+ * Text của SPREAD_CONFIG đi vào prompt (tên, nhóm, mục đích, nhãn + mô tả vị trí), JSON thứ tự cố định. Đổi bất kỳ chữ nào
+ * ở đây là đổi prompt ⇒ phải bump INTERPRETATION_PROMPT_VERSION (R8) rồi cập nhật hash ghim bên dưới.
+ */
+function promptSpreadText(config: typeof SPREAD_CONFIG = SPREAD_CONFIG): string {
+  return JSON.stringify(
+    SPREAD_TYPES.map((key) => ({
+      key,
+      group: config[key].group,
+      label: config[key].label,
+      purpose: config[key].purpose,
+      positions: config[key].positions.map((p) => ({ key: p.key, label: p.label, hint: p.hint })),
+    })),
+  );
+}
+
+const sha256 = (text: string) => createHash("sha256").update(text).digest("hex");
+
+/** Ghim: prompt version hiện hành + sha256 của text SPREAD_CONFIG nó dùng. */
+const PINNED_SPREAD_PROMPT = {
+  promptVersion: "interpretation-v4",
+  sha256: "a09f92ed0a8595ddc0fbe499acccb87506735b5d58c4427636c61d7ceaaac0fe",
+} as const;
+
+describe("SPREAD_CONFIG text pinned to the prompt version", () => {
+  it("matches the pinned hash for the current prompt version", () => {
+    expect(
+      { promptVersion: INTERPRETATION_PROMPT_VERSION, sha256: sha256(promptSpreadText()) },
+      "đổi text SPREAD_CONFIG đi vào prompt ⇒ bump INTERPRETATION_PROMPT_VERSION + cập nhật hash trong PINNED_SPREAD_PROMPT",
+    ).toEqual(PINNED_SPREAD_PROMPT);
+  });
+
+  it("the hash covers every prompt-facing field (a one-word change in a position hint changes it)", () => {
+    const base = sha256(promptSpreadText());
+    const edited = structuredClone(SPREAD_CONFIG) as unknown as typeof SPREAD_CONFIG;
+    (edited.celtic_cross.positions[9] as { hint: string }).hint += " thêm";
+    expect(sha256(promptSpreadText(edited))).not.toBe(base);
+    const regrouped = structuredClone(SPREAD_CONFIG) as unknown as typeof SPREAD_CONFIG;
+    (regrouped.week_ahead as { group: string }).group = "deep";
+    expect(sha256(promptSpreadText(regrouped))).not.toBe(base);
   });
 });
