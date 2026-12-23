@@ -1,4 +1,4 @@
-// Implements: FR-UI-014, FR-UI-015, FR-UI-016, FR-DRAW-010, FR-DRAW-011 — trải bài chuyên sâu trên trình duyệt thật với
+// Implements: FR-UI-014, FR-UI-015, FR-UI-016, FR-DRAW-010, FR-DRAW-011, FR-UI-017 — trải bài chuyên sâu trên trình duyệt thật với
 // fake LLM (AI_PROVIDER=fake): chọn spread trong nhóm "Chuyên sâu", "Rút ngẫu nhiên tất cả" gửi đúng MỘT request với body
 // chỉ có question/topic/spread_type (R1), 10 lá lật theo hình Thập tự Celtic, trang kết quả có đủ 10 nhãn vị trí và mọi
 // phần luận giải, không cuộn ngang ở 360 px và 320 px; lịch sử hiện đủ 10 thumbnail ở 320 px; Ngã rẽ (5 lá) chọn tay.
@@ -40,12 +40,14 @@ const CROSSROADS_LABELS = [
 ];
 const SECTION_ORDER = [
   "result-question",
+  "result-overview",
   "result-cards",
   "result-card-meanings",
-  "result-overview",
+  "result-advice",
+  "result-more",
+  "result-story",
   "result-opportunities",
   "result-challenges",
-  "result-advice",
   "result-reflection",
   "result-disclaimer",
   "follow-up-chat",
@@ -152,12 +154,18 @@ test("Thập tự Celtic: 'Rút ngẫu nhiên tất cả' → 1 POST, 10 lá, k�
   for (const label of CELTIC_LABELS) await expect(cards.getByText(label, { exact: true })).toBeVisible();
   await expect(cards.getByRole("img", { name: FLIPPED_CARD })).toHaveCount(10);
 
-  // Luận giải đủ phần (fake provider), mỗi lá có phần luận giải riêng, đúng thứ tự PLAN §10.5.
+  // Luận giải đủ phần (fake provider), mỗi lá có phần luận giải riêng (ý chính mở sẵn, phần còn lại sau "Đọc thêm"),
+  // đúng thứ tự FR-UI-017: câu chuyện/cơ hội/thách thức/suy ngẫm nằm trong "Xem thêm" đóng sẵn.
   await expect(result.getByTestId("result-overview")).toBeVisible({ timeout: 30_000 });
-  for (const id of ["result-opportunities", "result-challenges", "result-advice", "result-reflection"]) {
+  await expect(result.getByTestId("result-advice")).toBeVisible();
+  const more = result.getByTestId("result-more");
+  await expect(more).not.toHaveAttribute("open");
+  await more.locator("summary").click();
+  for (const id of ["result-story", "result-opportunities", "result-challenges", "result-reflection"]) {
     await expect(result.getByTestId(id)).toBeVisible();
   }
   await expect(result.getByTestId("result-card-meanings").getByText(AI_CARD_HEADING, { exact: true })).toHaveCount(10);
+  await expect(result.getByTestId("card-analysis-more")).toHaveCount(10);
   await expect(result.getByTestId("result-disclaimer")).toContainText(DISCLAIMER_PREFIX);
   await expect(page.getByTestId("follow-up-chat")).toBeVisible();
   const order = await result.evaluate((root) =>

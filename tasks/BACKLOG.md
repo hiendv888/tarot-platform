@@ -99,4 +99,4 @@ Thứ tự build theo topological của cột `Depends` (task), không theo số
 | T-041 | DONE | E7 | P1 | Đánh giá luận giải 👍/👎: API, UI trang kết quả, metric admin | T-038, T-039 | FR-ANA-003, FR-UI-013, FR-ADM-005 |
 | T-042 | DONE | E8 | P1 | Bộ eval luận giải với model thật: case lá cố định, judge theo rubric, báo cáo | T-018 | FR-OPS-007 |
 | T-048 | PENDING | E5 | P0 | Prompt interpretation-v5 gọn (~450 từ/3 lá) + rubric eval v2 có tiêu chí súc tích | T-039, T-042, T-046 | FR-READ-024, FR-OPS-007 |
-| T-049 | PENDING | E6 | P0 | Trang kết quả thu gọn: mở sẵn thông điệp chính, ý chính từng lá, lời khuyên | T-039, T-041 | FR-UI-017 |
+| T-049 | DONE | E6 | P0 | Trang kết quả thu gọn: mở sẵn thông điệp chính, ý chính từng lá, lời khuyên | T-039, T-041 | FR-UI-017 |
