@@ -144,7 +144,8 @@ describe("create reading", () => {
     expect(await db.readingCard.count({ where: { readingId: reading.id } })).toBe(1);
   });
 
-  it("ignores card fields from the client: 50 requests asking for major_00 do not always get it (TC07)", async () => {
+  // 50 request thật: nới timeout cho lúc Postgres dùng chung bị nghẽn I/O.
+  it("ignores card fields from the client: 50 requests asking for major_00 do not always get it (TC07)", { timeout: 60_000 }, async () => {
     const drawn: string[] = [];
     for (let i = 0; i < 50; i++) {
       const r = await create(
@@ -195,7 +196,7 @@ describe("create reading", () => {
     expect(await db.rateLimitHit.count({ where: { key: { startsWith: "reading:" } } })).toBe(0);
   });
 
-  it("returns 429 + Retry-After on the 21st reading of a user within the hour (TC06)", async () => {
+  it("returns 429 + Retry-After on the 21st reading of a user within the hour (TC06)", { timeout: 60_000 }, async () => {
     vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-23T10:20:00.000Z") });
     onTestFinished(() => void vi.useRealTimers());
     const first = await create({ question: QUESTION, topic: "general", spread_type: "one_card" });

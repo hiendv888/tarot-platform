@@ -10,6 +10,7 @@ import { SUPPORT_RESOURCES } from "@/modules/ai/support-resources";
 import { limitRule } from "@/modules/security/limits";
 import { enforce } from "@/modules/security/rate-limiter";
 import { DeckUnavailableError, getCompleteCatalog, type Catalog } from "@/modules/tarot";
+import { toDbDate } from "./calendar";
 import { drawCards } from "./draw-engine";
 import { toReadingDto, type ReadingDto } from "./dto";
 import { cryptoRandomSource } from "./random";
@@ -42,12 +43,6 @@ function loadCompleteCatalog(): Catalog {
     }
     throw err;
   }
-}
-
-/** `YYYY-MM-DD` → Date UTC nửa đêm, đúng giá trị cho cột `@db.Date`. */
-export function toDbDate(day: string): Date {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new RangeError("dailyDate must be YYYY-MM-DD");
-  return new Date(`${day}T00:00:00.000Z`);
 }
 
 export async function createReading(db: PrismaClient, args: CreateReadingInput): Promise<ReadingDto> {
