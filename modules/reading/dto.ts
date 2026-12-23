@@ -1,8 +1,8 @@
-// Implements: FR-DRAW-004, FR-HIST-003
+// Implements: FR-DRAW-004, FR-HIST-001, FR-HIST-003, FR-HIST-005
 // Hình dạng reading trả ra API (snake_case), dùng chung cho POST /readings, /readings/daily,
 // GET /readings/{id} và trang kết quả. Vị trí/chiều/thứ tự lấy từ cột `reading_cards` (nguồn sự thật);
 // tên, ảnh, ý nghĩa lấy từ snapshot lúc rút — không tra lại dataset hiện tại.
-import type { Reading, ReadingCard } from "@/generated/prisma/client";
+import type { ConversationMessage, Reading, ReadingCard } from "@/generated/prisma/client";
 import { parseSnapshot } from "./snapshot";
 
 export type ReadingStatusDto = "pending" | "interpreting" | "completed" | "failed" | "blocked_safety";
@@ -92,4 +92,58 @@ export function toReadingDto(reading: ReadingRecord): ReadingDto {
     interpretation: reading.interpretation ?? null,
     failure_count: reading.failureCount,
   };
+}
+
+// --- Danh sách lịch sử (FR-HIST-001): phần tử nhẹ, không ý nghĩa lá, không interpretation. ---
+
+export const LIST_QUESTION_MAX = 120;
+
+export type ReadingListRecord = Omit<ReadingRecord, "interpretation" | "failureCount">;
+
+export type ReadingListCardDto = Pick<
+  ReadingCardDto,
+  "card_id" | "slug" | "name_en" | "name_vi" | "position" | "position_label" | "orientation" | "thumb" | "display_order"
+>;
+
+export type ReadingListItemDto = Omit<ReadingDto, "cards" | "interpretation" | "failure_count"> & { cards: ReadingListCardDto[] };
+
+/** Trích đoạn tối đa `max` ký tự (đếm theo code point, kể cả dấu "…" khi bị cắt). */
+export function excerpt(text: string, max: number = LIST_QUESTION_MAX): string {
+  const chars = Array.from(text);
+  return chars.length <= max ? text : `${chars.slice(0, max - 1).join("")}…`;
+}
+
+export function toReadingListItemDto(reading: ReadingListRecord): ReadingListItemDto {
+  return {
+    id: reading.id,
+    status: toStatusDto(reading.status),
+    topic: reading.topic,
+    spread_type: reading.spreadType,
+    question: excerpt(reading.question),
+    is_daily: reading.isDaily,
+    created_at: reading.createdAt.toISOString(),
+    cards: byDisplayOrder(reading.cards).map((row) => {
+      const c = toCardDto(row);
+      return {
+        card_id: c.card_id,
+        slug: c.slug,
+        name_en: c.name_en,
+        name_vi: c.name_vi,
+        position: c.position,
+        position_label: c.position_label,
+        orientation: c.orientation,
+        thumb: c.thumb,
+        display_order: c.display_order,
+      };
+    }),
+  };
+}
+
+// --- Hội thoại (FR-HIST-005). ---
+
+export type MessageRecord = Pick<ConversationMessage, "id" | "role" | "content" | "createdAt">;
+export type MessageDto = { id: string; role: string; content: string; created_at: string };
+
+export function toMessageDto(m: MessageRecord): MessageDto {
+  return { id: m.id, role: m.role, content: m.content, created_at: m.createdAt.toISOString() };
 }
