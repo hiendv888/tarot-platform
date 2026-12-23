@@ -42,4 +42,58 @@ export const vi = {
     lead: "Đặt một câu hỏi, chọn trải bài một lá hoặc ba lá, rồi đọc luận giải dựa trên ý nghĩa của từng lá.",
     cta: "Bắt đầu hành trình Tarot",
   },
+  /** Nhãn chủ đề — khoá trùng mã `topic` của API (FR-DRAW-005). */
+  topics: {
+    love: "Tình yêu",
+    career: "Công việc",
+    finance: "Tài chính",
+    family: "Gia đình",
+    general: "Tổng quan",
+  },
+  /** Nhãn spread và vị trí — khoá trùng mã `spread_type`/`position` (FR-DRAW-001). */
+  spreads: {
+    one_card: { name: "Một lá", description: "Một thông điệp ngắn, tập trung cho câu hỏi của bạn." },
+    three_cards: { name: "Ba lá", description: "Quá khứ, hiện tại và tương lai của vấn đề." },
+  },
+  positions: {
+    message: "Thông điệp",
+    past: "Quá khứ",
+    present: "Hiện tại",
+    future: "Tương lai",
+  },
+  readingNew: {
+    metaTitle: "Bắt đầu trải bài",
+    prepare: {
+      title: "Chuẩn bị năng lượng",
+      lead: "Dành vài nhịp thở để lắng lại. Khi đã sẵn sàng, bạn có thể đặt câu hỏi ngay.",
+      ready: "Tôi đã sẵn sàng",
+      skip: "Bỏ qua",
+    },
+    breathing: {
+      instructions: "Hít vào 4 giây, giữ 4 giây, thở ra 6 giây. Trong lúc thở, hãy nghĩ về điều bạn muốn hỏi.",
+      inhale: "Hít vào",
+      hold: "Giữ hơi",
+      exhale: "Thở ra",
+      focus: "Nghĩ về điều bạn muốn hỏi",
+    },
+    form: {
+      title: "Bạn muốn hỏi điều gì?",
+      lead: "Một câu hỏi rõ ràng, hướng về điều bạn có thể hiểu hoặc thay đổi, sẽ cho luận giải hữu ích hơn.",
+      questionLabel: "Câu hỏi của bạn",
+      questionHint: "Ví dụ: Mình nên chú ý điều gì trong công việc tháng này?",
+      topicLegend: "Chủ đề",
+      notice:
+        "Câu hỏi và kết quả được lưu trên trình duyệt này và gửi tới OpenAI để luận giải. Bạn có thể xoá bất cứ lúc nào.",
+      privacyLink: "Chính sách quyền riêng tư",
+      submit: "Tiếp tục chọn trải bài",
+      errors: {
+        empty: "Hãy nhập câu hỏi của bạn.",
+        too_short: "Câu hỏi cần ít nhất 3 ký tự.",
+        too_long: "Câu hỏi tối đa 500 ký tự. Hãy rút gọn một chút.",
+        topic: "Hãy chọn một chủ đề.",
+        storage:
+          "Trình duyệt đang chặn lưu tạm dữ liệu nên chưa thể tiếp tục. Hãy cho phép lưu trữ cho trang này (hoặc thoát chế độ riêng tư) rồi thử lại.",
+      },
+    },
+  },
 } as const;
