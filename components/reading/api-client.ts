@@ -1,5 +1,5 @@
 // Implements: FR-UI-005, FR-UI-011, FR-DRAW-003, FR-DRAW-004, FR-DRAW-008, FR-UI-007, FR-UI-008, FR-UI-010,
-// FR-HIST-007, FR-HIST-008, FR-HIST-009, FR-SEC-005, FR-USER-007 — client gọi API reading từ trình duyệt.
+// FR-HIST-007, FR-HIST-008, FR-HIST-009, FR-SEC-005, FR-USER-007, FR-READ-021, FR-UI-012 — client gọi API reading từ trình duyệt.
 // R1: chỉ gửi {question, topic, spread_type}; lá bài luôn lấy từ response của server. Mọi response được parse
 // có kiểu; 201 sai hình dạng ⇒ INVALID_RESPONSE (fail closed, không hiển thị lá đoán mò — R7).
 // Lỗi được trả thành union có kiểu, hàm không bao giờ ném. Không log nội dung câu hỏi/kết quả (R5).
@@ -285,17 +285,21 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 // --- Trang kết quả (FR-UI-007, FR-UI-008, FR-HIST-008): đọc reading và gọi luận giải. ---
 
 /**
- * Server có thể thử lại provider tới 3 lần, mỗi lần ≤ `OPENAI_TIMEOUT_MS` (30 s) — chờ đủ lâu để không bỏ dở
- * một lời gọi sắp thành công. Hết giờ ⇒ TIMEOUT, người dùng "Thử lại" (server trả 202 nếu vẫn đang chạy).
+ * Server chọn số attempt × `OPENAI_TIMEOUT_MS_READING` (mặc định 2 × 55 s) + backoff sao cho vừa `maxDuration`
+ * 120 s của route interpret (FR-READ-021) — client chờ lâu hơn hẳn mốc đó để không bỏ dở một lời gọi sắp thành
+ * công. Hết giờ ⇒ TIMEOUT, người dùng "Thử lại" (server trả 202 nếu vẫn đang chạy).
  */
-export const INTERPRET_TIMEOUT_MS = 100_000;
+export const INTERPRET_TIMEOUT_MS = 125_000;
 
 export const READING_STATUSES = ["pending", "interpreting", "completed", "failed", "blocked_safety"] as const;
 export type ReadingStatus = (typeof READING_STATUSES)[number];
 
 export type CardAnalysis = { card_name: string; position: string; orientation: Orientation; interpretation: string };
 
-/** Output luận giải đã lưu (khớp `InterpretationSchema` ở server). Mọi trường chỉ được render dạng text (R11). */
+/**
+ * Output luận giải đã lưu (khớp `InterpretationSchema` v3 ở server). Mọi trường chỉ được render dạng text (R11).
+ * Reading v2 đã lưu có thêm `disclaimer` do AI sinh: parser bỏ qua — UI chỉ hiển thị câu tham khảo cố định (FR-READ-021).
+ */
 export type Interpretation = {
   summary: string;
   cards_analysis: CardAnalysis[];
@@ -304,13 +308,13 @@ export type Interpretation = {
   challenges: string[];
   advice: string;
   reflection_questions: string[];
-  /** Có thể rỗng — UI luôn hiển thị disclaimer cố định độc lập với trường này (FR-READ-012). */
-  disclaimer: string;
 };
 
 /** ReadingDto phẳng của `GET /api/v1/readings/{id}` (và `POST /readings/daily`). */
 export type ReadingDetail = Omit<CreatedReading, "status"> & {
   status: ReadingStatus;
+  /** Bối cảnh người dùng nhập khi tạo reading (FR-READ-020); `null` khi không có. Chỉ render dạng text. */
+  context: string | null;
   /** Khác `null` khi và chỉ khi `status = "completed"`. */
   interpretation: Interpretation | null;
 };
@@ -343,10 +347,13 @@ export async function interpretReading(
   );
 }
 
-/** `null` khi body không đúng hình dạng (fail closed — không hiển thị nội dung dở dang, R7). */
+/**
+ * `null` khi body không đúng hình dạng (fail closed — không hiển thị nội dung dở dang, R7). Đọc được cả v3 lẫn v2
+ * đã lưu; trường `disclaimer` của v2 không được giữ lại.
+ */
 export function parseInterpretation(json: unknown): Interpretation | null {
   if (!isRecord(json)) return null;
-  const { summary, overall_interpretation, advice, disclaimer } = json;
+  const { summary, overall_interpretation, advice } = json;
   if (!isNonEmptyString(summary) || !isNonEmptyString(overall_interpretation) || !isNonEmptyString(advice)) return null;
   const positive = stringArray(json.positive_aspects);
   const challenges = stringArray(json.challenges);
@@ -362,7 +369,6 @@ export function parseInterpretation(json: unknown): Interpretation | null {
     challenges,
     advice,
     reflection_questions: reflection,
-    disclaimer: typeof disclaimer === "string" ? disclaimer : "",
   };
 }
 
@@ -371,9 +377,10 @@ export function parseReadingDetail(json: unknown): ReadingDetail | null {
   if (!base || !isRecord(json)) return null;
   const status = READING_STATUSES.find((s) => s === json.status);
   if (!status) return null;
-  if (status !== "completed") return { ...base, status, interpretation: null };
+  const context = isNonEmptyString(json.context) ? json.context : null;
+  if (status !== "completed") return { ...base, status, context, interpretation: null };
   const interpretation = parseInterpretation(json.interpretation);
-  return interpretation ? { ...base, status, interpretation } : null;
+  return interpretation ? { ...base, status, context, interpretation } : null;
 }
 
 function parseInterpretOutcome(json: unknown, id: string): InterpretOutcome | null {
@@ -395,8 +402,8 @@ export type ReadingListCard = Pick<
   ReadingCard,
   "card_id" | "slug" | "name_en" | "name_vi" | "position" | "position_label" | "orientation" | "thumb" | "display_order"
 >;
-/** Mục lịch sử: không có ý nghĩa lá, không có interpretation; `question` đã bị server cắt ≤ 120 ký tự. */
-export type ReadingListItem = Omit<ReadingDetail, "cards" | "interpretation" | "failure_count"> & { cards: ReadingListCard[] };
+/** Mục lịch sử: không có ý nghĩa lá, không có interpretation, không có bối cảnh; `question` đã bị server cắt ≤ 120 ký tự. */
+export type ReadingListItem = Omit<ReadingDetail, "cards" | "interpretation" | "failure_count" | "context"> & { cards: ReadingListCard[] };
 export type ReadingListPage = { readings: ReadingListItem[]; next_cursor: string | null };
 
 /** Query của `GET /api/v1/readings`: chỉ giới hạn, thứ tự, chủ đề, cursor — không bao giờ có câu hỏi (R5). */

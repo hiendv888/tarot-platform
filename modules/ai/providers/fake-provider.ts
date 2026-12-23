@@ -1,7 +1,8 @@
-// Implements: FR-READ-018, FR-READ-010
+// Implements: FR-READ-018, FR-READ-010, FR-READ-021
 // FakeProvider cho test, e2e và dev không có key (AI_PROVIDER=fake). Không gọi mạng, không log.
-//   - auto: sinh JSON hợp lệ tất định từ request — đọc các thẻ <card name_en position orientation> trong
-//     khối dữ liệu để cards_analysis khớp đúng tập lá đã rút. Thẻ đã escape (‹card›) không được tính.
+//   - auto: sinh JSON hợp lệ tất định từ request — đọc các thẻ <card name_en name_vi position orientation> trong
+//     khối dữ liệu để cards_analysis khớp đúng tập lá đã rút. Thẻ đã escape (‹card›) không được tính. Luận giải
+//     theo hình dạng output v3 (không disclaimer; thuận lợi/thách thức 2–3 ý, mỗi ý nêu tên tiếng Việt một lá).
 //   - scripted: hàng đợi kết quả/lỗi, đếm lời gọi, giữ request cuối để test assert.
 import type { AiCallKind } from "@/lib/config";
 import type { AIProvider, ProviderRequest, ProviderResult, ProviderUsage } from "@/modules/ai/provider";
@@ -17,7 +18,13 @@ export type FakeStep =
 
 export type FakeProviderOptions = { modelFor?: (kind: AiCallKind) => string };
 
-export type ParsedCardTag = { name_en: string; position: string; orientation: string; position_label?: string };
+export type ParsedCardTag = {
+  name_en: string;
+  position: string;
+  orientation: string;
+  position_label?: string;
+  name_vi?: string;
+};
 
 const CARD_TAG = /<card\b([^>]*)>/g;
 const ATTR = /([a-z_]+)="([^"]*)"/g;
@@ -34,32 +41,37 @@ export function parseCardTags(input: string): ParsedCardTag[] {
         position: attrs.position,
         orientation: attrs.orientation,
         position_label: attrs.position_label,
+        name_vi: attrs.name_vi,
       });
     }
   }
   return cards;
 }
 
-const DISCLAIMER = "Kết quả tarot chỉ mang tính tham khảo, không thay thế tư vấn y tế, pháp lý hay tài chính.";
+/** 2–3 ý mẫu, mỗi ý gắn với một lá theo vòng (trải bài một lá thì cả hai ý cùng nói về lá đó). */
+function perCard(cards: ParsedCardTag[], text: (name: string, k: number) => string): string[] {
+  const names = cards.length > 0 ? cards.map((c) => c.name_vi || c.name_en) : ["Lá bài"];
+  return Array.from({ length: Math.min(3, Math.max(2, names.length)) }, (_, k) => text(names[k % names.length], k + 1));
+}
 
 function autoInterpretation(input: string): string {
   const cards = parseCardTags(input);
   return JSON.stringify({
-    summary: "Đây là bản luận giải mẫu do FakeProvider sinh ra để kiểm thử.",
+    summary:
+      "Đây là bản luận giải mẫu do FakeProvider sinh ra để kiểm thử. Trải bài nghiêng về một bước đi bình tĩnh, có chuẩn bị.",
     cards_analysis: cards.map((c) => ({
       card_name: c.name_en,
       position: c.position,
       orientation: c.orientation,
       interpretation: `Lá ${c.name_en} (${c.orientation === "reversed" ? "ngược" : "xuôi"}) ở vị trí ${
         c.position_label ?? c.position
-      } gợi ý một góc nhìn để bạn suy ngẫm.`,
+      } mở ra một góc nhìn để bạn suy ngẫm. Áp vào tình huống của bạn, đây là lúc nhìn lại điều bạn đã nêu. Dấu hiệu nên để ý: một thay đổi nhỏ trong tuần tới.`,
     })),
-    overall_interpretation: "Các lá bài gợi ý bạn nhìn lại tình huống một cách bình tĩnh và cân bằng.",
-    positive_aspects: ["Bạn có khả năng tự nhìn nhận và điều chỉnh."],
-    challenges: ["Cần kiên nhẫn với bản thân trong giai đoạn này."],
-    advice: "Hãy dành thời gian lắng nghe cảm xúc của mình trước khi quyết định.",
-    reflection_questions: ["Điều gì thực sự quan trọng với bạn lúc này?"],
-    disclaimer: DISCLAIMER,
+    overall_interpretation: "Các lá nối với nhau thành một câu chuyện mẫu: từ nhìn lại, qua cân nhắc, tới một bước đi có chuẩn bị.",
+    positive_aspects: perCard(cards, (name, k) => `${name}: điểm thuận lợi mẫu thứ ${k}.`),
+    challenges: perCard(cards, (name, k) => `${name}: thách thức mẫu thứ ${k}.`),
+    advice: "1. Dành mười phút ghi lại điều bạn đang băn khoăn.\n2. Chọn một việc nhỏ làm được trong tuần này.",
+    reflection_questions: ["Điều gì thực sự quan trọng với bạn lúc này?", "Bước nhỏ nào bạn có thể làm trong tuần này?"],
   });
 }
 

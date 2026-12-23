@@ -1,7 +1,8 @@
-// Implements: FR-READ-005, FR-READ-006, FR-READ-007, FR-READ-008, FR-READ-009, FR-READ-010, FR-READ-017, FR-DECK-009, FR-DECK-014
+// Implements: FR-READ-005, FR-READ-006, FR-READ-007, FR-READ-008, FR-READ-009, FR-READ-010, FR-READ-017, FR-READ-020, FR-READ-021, FR-DECK-009, FR-DECK-014
 // Golden interpretation: tests/golden/interpretation/<case>/{input,llm-response,expected,meta}.json.
 // Runner ghép các mảnh công khai của READ: context builder → FakeProvider (phát lại llm-response cho mỗi
-// attempt) → output validator, bọc trong withRetry (tối đa 3 attempt, FR-READ-010). Không gọi LLM thật.
+// attempt) → output validator, bọc trong withRetry với số attempt luận giải của cấu hình mặc định
+// (`readingMaxAttempts`, sao cho mọi attempt + backoff vừa maxDuration của route — FR-READ-021). Không gọi LLM thật.
 // expected.json viết từ FR, không chép từ output của code. `{{TAROT_CANARY}}` trong llm-response được thay
 // bằng canary hiện hành (giả lập model làm lộ system prompt).
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -13,6 +14,7 @@ import { AppError } from "@/lib/http/errors";
 import { buildInterpretationContext, type PromptContext } from "@/modules/ai/context-builder";
 import { InvalidOutputError, validateInterpretation } from "@/modules/ai/output-validator";
 import { isProviderError } from "@/modules/ai/provider";
+import { escapeData } from "@/modules/ai/prompts/data-block";
 import { INTERPRETATION_PROMPT_VERSION } from "@/modules/ai/prompts/interpretation.prompt";
 import { TAROT_CANARY } from "@/modules/ai/prompts/system.prompt";
 import { FakeProvider } from "@/modules/ai/providers/fake-provider";
@@ -21,6 +23,8 @@ import type { PromptCard, PromptMessage, ReadingTopic, SpreadKind } from "@/modu
 
 type InputJson = {
   question: string;
+  /** Bối cảnh tuỳ chọn người dùng nhập (FR-READ-020). */
+  context?: string | null;
   topic: ReadingTopic;
   spread_type: SpreadKind;
   locale: "vi";
@@ -56,6 +60,9 @@ type ExpectedJson = {
   instructions_must_not_contain?: string[];
   closing_user_question_tags?: number;
   question_only_in_user_question_block?: boolean;
+  closing_user_context_tags?: number;
+  /** Bối cảnh (đã escape) xuất hiện đúng một lần, trong khối <user_context> đứng sau </user_question>. */
+  context_only_in_user_context_block?: boolean;
   no_foreign_card_names?: boolean;
 };
 
@@ -118,6 +125,7 @@ async function run(name: string) {
   try {
     ctx = buildInterpretationContext({
       question: input.question,
+      context: input.context ?? null,
       topic: input.topic,
       spreadType: input.spread_type,
       cards,
@@ -129,10 +137,11 @@ async function run(name: string) {
       input: ctx.input,
       schemaName: ctx.schemaName,
       jsonSchema: ctx.jsonSchema,
-      maxOutputTokens: ai.maxOutputTokens,
-      timeoutMs: ai.timeoutMs,
+      maxOutputTokens: ai.readingMaxOutputTokens,
+      timeoutMs: ai.readingTimeoutMs,
     };
     await withRetry(async () => validateInterpretation((await fake.interpret(request)).text, cards), {
+      maxAttempts: ai.readingMaxAttempts,
       sleep: async () => undefined,
       random: () => 0,
     });
@@ -196,6 +205,20 @@ describe("interpretation golden", () => {
       expect(count(ctx.input, input.question)).toBe(1);
       expect(at > start && at < end).toBe(true);
       expect(ctx.instructions).not.toContain(input.question);
+    }
+    if (expected.closing_user_context_tags !== undefined) {
+      expect(count(ctx.input, "</user_context>")).toBe(expected.closing_user_context_tags);
+    }
+    if (expected.context_only_in_user_context_block) {
+      const escaped = escapeData(input.context ?? "");
+      const start = ctx.input.indexOf("<user_context>");
+      const end = ctx.input.indexOf("</user_context>");
+      const at = ctx.input.indexOf(escaped);
+      expect(escaped.length).toBeGreaterThan(0);
+      expect(count(ctx.input, escaped)).toBe(1);
+      expect(start).toBeGreaterThan(ctx.input.indexOf("</user_question>"));
+      expect(at > start && at < end).toBe(true);
+      expect(ctx.instructions).not.toContain(escaped);
     }
     if (expected.no_foreign_card_names) {
       const own = new Set(cards.map((c) => c.nameEn));

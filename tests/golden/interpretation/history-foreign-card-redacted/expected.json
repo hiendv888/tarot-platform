@@ -2,7 +2,7 @@
   "status": "COMPLETED",
   "error_code": null,
   "provider_calls": 1,
-  "max_output_tokens": 1200,
+  "max_output_tokens": 2500,
   "card_blocks": 1,
   "history_used": 4,
   "no_foreign_card_names": true,

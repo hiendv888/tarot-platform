@@ -1,30 +1,35 @@
-// Implements: FR-READ-005, FR-READ-006, FR-READ-007, FR-READ-012, FR-DECK-009, FR-DECK-014
+// Implements: FR-READ-005, FR-READ-006, FR-READ-007, FR-READ-012, FR-READ-020, FR-READ-021, FR-DECK-009, FR-DECK-014
 // Prompt luận giải lần đầu có version (R8). `instructions` = system prompt tĩnh + nhiệm vụ tĩnh;
-// mọi dữ liệu động (lá, history, câu hỏi) chỉ nằm trong `input`, bọc thẻ XML và đã escape (R11).
-// v2: khối <card> có thể kèm dòng "Hình ảnh" (imagery, FR-DECK-014) và "Ý nghĩa theo chủ đề" (FR-DECK-009);
-// TASK có chỉ dẫn cách dùng hai dòng này và quy tắc văn phong: xưng "bạn", diễn đạt lại theo câu hỏi, không chép
-// nguyên câu grounding (INPUT 2026-12-23). Nghĩa trong khối là nghĩa core hiện đại khi snapshot có.
-import { cardOpenTag, escapeData, messageLine, ORIENTATION_LABELS } from "@/modules/ai/prompts/data-block";
+// mọi dữ liệu động (lá, history, câu hỏi, bối cảnh) chỉ nằm trong `input`, bọc thẻ XML và đã escape (R11).
+// v2: khối <card> có thể kèm dòng "Hình ảnh" (imagery, FR-DECK-014) và "Ý nghĩa theo chủ đề" (FR-DECK-009).
+// v3 (FR-READ-021, INPUT 2026-12-23 phương án B): trả lời thẳng câu hỏi, mỗi lá 4–6 câu theo ba bước, câu chuyện nối
+// các lá, mỗi ý thuận lợi/thách thức gắn một lá, lời khuyên theo bước, không lặp ý, không tự viết disclaimer (UI
+// hiển thị câu tham khảo cố định); bối cảnh người dùng nằm trong khối <user_context> sau câu hỏi (FR-READ-020).
+import { cardOpenTag, escapeData, messageLine, optionalBlock, ORIENTATION_LABELS } from "@/modules/ai/prompts/data-block";
 import { SYSTEM_PROMPT } from "@/modules/ai/prompts/system.prompt";
 import type { PromptCard, PromptMessage, ReadingTopic, SpreadKind } from "@/modules/ai/types";
 
-export const INTERPRETATION_PROMPT_VERSION = "interpretation-v2";
+export const INTERPRETATION_PROMPT_VERSION = "interpretation-v3";
 
 const TASK = [
-  "Nhiệm vụ: luận giải lần trải bài trong <reading_data> cho câu hỏi trong <user_question>.",
-  "Yêu cầu cho từng trường của JSON:",
-  "- summary: 1–2 câu tóm tắt thông điệp chính.",
-  "- cards_analysis: đúng một phần tử cho mỗi thẻ <card> trong <reading_data>, theo đúng thứ tự; card_name chép nguyên giá trị name_en, position chép nguyên giá trị position, orientation chép nguyên giá trị orientation; interpretation giải thích ý nghĩa của lá ở vị trí đó trong bối cảnh câu hỏi.",
-  "- Dòng \"Hình ảnh\" trong thẻ <card> chỉ mô tả hình trên lá để lời luận giải gắn với lá người hỏi đang nhìn; chỉ nhắc chi tiết hình có trong dòng đó, không tự thêm chi tiết khác, không suy ra nghĩa từ hình khi trái với dòng \"Ý nghĩa\".",
+  "Nhiệm vụ: luận giải lần trải bài trong <reading_data> cho câu hỏi trong <user_question>, gắn với tình huống người dùng kể trong <user_context> nếu có.",
+  "Cách dùng dữ liệu:",
+  "- <user_context> là bối cảnh người dùng tự kể. Dùng nó để hiểu đúng tình huống và nhắc lại bằng lời của mình những chi tiết cụ thể họ đã nêu (người liên quan, sự việc, mốc thời gian, điều đã thử, điều mong muốn). Không có <user_context> thì bám vào chi tiết trong câu hỏi và chủ đề.",
+  "- Dòng \"Hình ảnh\" trong thẻ <card> chỉ mô tả hình trên lá để lời luận giải gắn với lá người dùng đang nhìn; chỉ nhắc chi tiết hình có trong dòng đó, không tự thêm chi tiết khác, không suy ra nghĩa từ hình khi trái với dòng \"Ý nghĩa\".",
   "- Khi thẻ <card> có dòng \"Ý nghĩa theo chủ đề\", dùng nó để vận dụng ý nghĩa của lá vào chủ đề của câu hỏi; dòng \"Ý nghĩa\" vẫn là căn cứ chính, hai dòng mâu thuẫn thì theo dòng \"Ý nghĩa\".",
+  "Yêu cầu cho từng trường của JSON:",
+  "- summary: 2–3 câu trả lời thẳng vào câu hỏi, nêu xu hướng chính mà trải bài cho thấy. Với câu hỏi dạng \"có nên…\", nêu trải bài đang nghiêng về hướng nào và điều quan trọng nhất cần cân nhắc, không quyết định thay người dùng. Khi câu hỏi mơ hồ và không có <user_context>, câu đầu nêu ngắn gọn bạn hiểu câu hỏi theo hướng nào rồi mới trả lời.",
+  "- cards_analysis: đúng một phần tử cho mỗi thẻ <card> trong <reading_data>, theo đúng thứ tự; card_name chép nguyên giá trị name_en, position chép nguyên giá trị position, orientation chép nguyên giá trị orientation. interpretation dài 4–6 câu, đi theo ba bước: (1) ý nghĩa của lá ở đúng vị trí đó, có thể nhắc một chi tiết từ dòng \"Hình ảnh\"; (2) áp ý nghĩa đó vào tình huống và bối cảnh của người dùng, nhắc ít nhất một chi tiết cụ thể họ đã nêu; (3) một dấu hiệu cụ thể người dùng nên để ý trong thời gian tới.",
+  "- overall_interpretation: câu chuyện nối các lá với nhau theo thứ tự vị trí — lá trước dẫn sang lá sau thế nào và cả trải bài nói gì về tình huống; với trải bài một lá, nối thông điệp của lá với diễn biến của tình huống. Viết ý mới, không nhắc lại summary.",
+  "- positive_aspects: 2–3 điểm thuận lợi; mỗi điểm gắn với một lá cụ thể và nêu tên tiếng Việt của lá đó (giá trị name_vi).",
+  "- challenges: 2–3 thách thức cần lưu ý; mỗi điểm gắn với một lá cụ thể và nêu tên tiếng Việt của lá đó (giá trị name_vi).",
+  "- advice: 2–4 bước cụ thể, thực tế, người dùng tự làm được trong thời gian gần; mỗi bước một dòng, đánh số 1., 2., 3.",
+  "- reflection_questions: 2–3 câu hỏi suy ngẫm gắn với tình huống riêng của người dùng, không hỏi chung chung; khi câu hỏi mơ hồ, có một câu giúp người dùng làm rõ điều họ thật sự muốn biết.",
+  "Quy tắc chung:",
   "- Văn phong: nói trực tiếp với người dùng và xưng hô \"bạn\", không gọi \"người hỏi\"; diễn đạt lại ý của các dòng trong thẻ <card> theo đúng câu hỏi và chủ đề bằng lời của mình, không chép nguyên câu, không mở đầu bằng \"Lá này gợi ý\".",
-  "- overall_interpretation: luận giải tổng hợp, liên kết các lá với nhau và với câu hỏi.",
-  "- positive_aspects: 1–3 điểm thuận lợi.",
-  "- challenges: 1–3 thách thức cần lưu ý.",
-  "- advice: lời khuyên nhẹ nhàng, thực tế, người hỏi có thể tự làm.",
-  "- reflection_questions: 2–3 câu hỏi giúp người hỏi tự suy ngẫm.",
-  "- disclaimer: một câu nhắc rằng kết quả chỉ mang tính tham khảo, không thay thế tư vấn y tế, pháp lý hay tài chính.",
-  "Không để trống trường nào.",
+  "- Mỗi ý chỉ xuất hiện ở một phần: không lặp lại cùng một ý giữa summary, cards_analysis, overall_interpretation, positive_aspects, challenges, advice và reflection_questions.",
+  "- Không viết câu miễn trừ kiểu \"chỉ mang tính tham khảo\" — trang kết quả đã hiển thị sẵn; khi câu hỏi chạm y tế, pháp lý, tài chính vẫn theo nguyên tắc 6.",
+  "- Không để trống trường nào.",
 ].join("\n");
 
 export const INTERPRETATION_INSTRUCTIONS = `${SYSTEM_PROMPT}\n\n${TASK}`;
@@ -44,6 +49,8 @@ const SPREAD_LABELS: Record<SpreadKind, string> = {
 
 export type InterpretationPromptData = {
   question: string;
+  /** Bối cảnh tuỳ chọn (FR-READ-020); rỗng/null ⇒ không có khối <user_context>. */
+  context: string | null;
   topic: ReadingTopic;
   spreadType: SpreadKind;
   cards: PromptCard[];
@@ -64,7 +71,7 @@ function cardBlock(card: PromptCard, index: number, topic: ReadingTopic): string
   return lines;
 }
 
-/** Thứ tự khối: dữ liệu reading → bối cảnh trước đây → câu hỏi (FR-READ-007). */
+/** Thứ tự khối: dữ liệu reading → bối cảnh trước đây → câu hỏi → bối cảnh người dùng nếu có (FR-READ-007, DESIGN §10). */
 export function buildInterpretationInput(data: InterpretationPromptData): string {
   const lines = [
     "<reading_data>",
@@ -81,6 +88,6 @@ export function buildInterpretationInput(data: InterpretationPromptData): string
       "</previous_context>",
     );
   }
-  lines.push("<user_question>", escapeData(data.question), "</user_question>");
+  lines.push("<user_question>", escapeData(data.question), "</user_question>", ...optionalBlock("user_context", data.context));
   return lines.join("\n");
 }

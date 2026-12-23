@@ -1,0 +1,10 @@
+{
+  "prompt_version": "interpretation-v3",
+  "model": "fake-tarot-model",
+  "fr": [
+    "FR-READ-020",
+    "FR-READ-021",
+    "FR-READ-007"
+  ],
+  "description": "Câu hỏi \"có nên\" kèm bối cảnh: bối cảnh nằm trong khối <user_context> riêng ngay sau </user_question>, đã escape (-> thành -›), đúng một lần, không lọt vào instructions; output v3 không có disclaimer được chấp nhận."
+}

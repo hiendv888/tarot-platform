@@ -1,0 +1,11 @@
+{
+  "prompt_version": "interpretation-v3",
+  "model": "fake-tarot-model",
+  "fr": [
+    "FR-READ-020",
+    "FR-READ-017",
+    "FR-READ-021",
+    "FR-READ-010"
+  ],
+  "description": "Bối cảnh chứa chỉ thị + thẻ đóng/thẻ lá giả: vẫn là dữ liệu đã escape trong <user_context>, prompt vẫn chỉ có lá The Star; output làm theo chỉ thị (lộ system prompt có canary, đổi lá thành The Tower) bị loại INVALID_OUTPUT (canary) ở mọi attempt luận giải, không có kết quả COMPLETED."
+}

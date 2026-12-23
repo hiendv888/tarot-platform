@@ -1,4 +1,4 @@
-// Implements: FR-READ-005, FR-READ-008, FR-READ-010, FR-READ-017
+// Implements: FR-READ-005, FR-READ-008, FR-READ-010, FR-READ-017, FR-READ-021
 // Hậu kiểm output LLM trước khi lưu: JSON + Zod strict, chuỗi bắt buộc không rỗng, cards_analysis khớp
 // đúng tập lá đã rút (name_en, position, orientation), free text không nhắc tên lá tiếng Anh nào ngoài tập
 // đã rút (R2), không chứa canary của system prompt.
@@ -76,7 +76,6 @@ function freeTextOf(out: Interpretation): string[] {
     out.summary,
     out.overall_interpretation,
     out.advice,
-    out.disclaimer,
     ...out.positive_aspects,
     ...out.challenges,
     ...out.reflection_questions,

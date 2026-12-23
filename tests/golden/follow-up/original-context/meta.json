@@ -1,0 +1,10 @@
+{
+  "prompt_version": "follow-up-v2",
+  "model": "fake-tarot-model",
+  "fr": [
+    "FR-READ-020",
+    "FR-READ-014",
+    "FR-READ-017"
+  ],
+  "description": "Reading có bối cảnh: follow-up thấy bối cảnh gốc trong khối <original_context> ngay sau câu hỏi gốc, bên trong <reading_data>, đã escape (thẻ đóng/thẻ lá giả không thành thẻ thật, tập lá không đổi); trần output follow-up giữ OPENAI_MAX_OUTPUT_TOKENS (1200)."
+}

@@ -1,4 +1,4 @@
-// Implements: FR-UI-007, FR-UI-008, FR-READ-012, FR-SEC-007 — trang kết quả render tới string (react-dom/server):
+// Implements: FR-UI-007, FR-UI-008, FR-READ-012, FR-READ-021, FR-UI-012, FR-SEC-007 — trang kết quả render tới string (react-dom/server):
 // thứ tự section, ghép cards_analysis với lá, disclaimer cố định, lá hiện ngay khi AI chưa xong, nội dung AI là text.
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -120,20 +120,45 @@ describe("interpretation render", () => {
     expect(html).toContain("&lt;img src=x onerror=alert(1)&gt;");
   });
 
-  it("always shows the fixed disclaimer, even when the AI disclaimer is empty (FR-READ-012)", () => {
-    const html = renderToStaticMarkup(
-      <ReadingView reading={completed} analysis={{ kind: "ready", interpretation: interpretation({ disclaimer: "" }) }} />,
-    );
-    expect(html).toContain(vi.disclaimer);
-    expect(html).not.toContain(resultText.aiDisclaimerLabel);
+  it("always shows the fixed disclaimer for a v3 interpretation, which has none of its own (FR-READ-012, FR-READ-021)", () => {
+    const html = renderToStaticMarkup(<ReadingView reading={completed} analysis={{ kind: "ready", interpretation: interpretation() }} />);
+    const aside = html.match(/<aside[^>]*result-disclaimer[^>]*>[\s\S]*?<\/aside>/)?.[0] ?? "";
+    expect(aside).toContain(vi.disclaimer);
+    expect(aside.match(/<p\b/g)).toHaveLength(1);
   });
 
-  it("adds the AI disclaimer next to the fixed one when present", () => {
-    const html = renderToStaticMarkup(
-      <ReadingView reading={completed} analysis={{ kind: "ready", interpretation: interpretation({ disclaimer: "Chỉ để tham khảo." }) }} />,
-    );
+  it("never shows the AI-written disclaimer of a stored v2 reading, only the fixed one (FR-READ-021)", () => {
+    const v2 = detail(completedReadingDto({ interpretation: interpretationFixture({ disclaimer: "Lưu ý riêng do AI viết." }) }));
+    expect(v2.interpretation).not.toBeNull();
+    const html = renderToStaticMarkup(<ReadingView reading={v2} analysis={{ kind: "ready", interpretation: v2.interpretation! }} />);
     expect(html).toContain(vi.disclaimer);
-    expect(html).toContain("Chỉ để tham khảo.");
+    expect(html).not.toContain("Lưu ý riêng do AI viết.");
+    expect(headings(html, "h2")).toHaveLength(8);
+    expect(resultText).not.toHaveProperty("aiDisclaimerLabel");
+  });
+
+  it("titles the overall interpretation as the story of the spread, after the direct answer (FR-READ-021)", () => {
+    const html = renderToStaticMarkup(<ReadingView reading={completed} analysis={{ kind: "ready", interpretation: interpretation() }} />);
+    const overview = html.slice(html.indexOf('data-testid="result-overview"'), html.indexOf('data-testid="result-opportunities"'));
+    expect(headings(overview, "h3")).toEqual([resultText.story]);
+    expect(overview.indexOf("Tóm tắt luận giải.")).toBeLessThan(overview.indexOf(resultText.story));
+    expect(overview.indexOf(resultText.story)).toBeLessThan(overview.indexOf("Luận giải tổng thể."));
+  });
+
+  // FR-UI-012 / FR-READ-020: bối cảnh người dùng đã nhập hiển thị lại ở phần câu hỏi (trang kết quả và lịch sử).
+  it("shows the user's context under the question, as text", () => {
+    const context = "Tôi vừa chuyển nhóm <b>hai tháng</b>, sếp mới khá khó tính.";
+    const html = renderToString(<ReadingView reading={detail(completedReadingDto({ context }))} analysis={{ kind: "loading" }} />);
+    const question = html.slice(html.indexOf('data-testid="result-question"'), html.indexOf('data-testid="result-cards"'));
+    expect(question).toContain(resultText.contextLabel);
+    expect(question).toContain("Tôi vừa chuyển nhóm &lt;b&gt;hai tháng&lt;/b&gt;, sếp mới khá khó tính.");
+    expect(question).not.toContain("<b>");
+    expect(question.indexOf(completed.question)).toBeLessThan(question.indexOf(resultText.contextLabel));
+  });
+
+  it("shows no context block when the reading has no context", () => {
+    const html = renderToStaticMarkup(<ReadingView reading={completed} analysis={{ kind: "ready", interpretation: interpretation() }} />);
+    expect(html).not.toContain(resultText.contextLabel);
   });
 
   it("shows the cards and deck meanings immediately while interpreting, with skeletons for AI parts (FR-UI-008)", () => {

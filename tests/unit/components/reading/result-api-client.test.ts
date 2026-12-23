@@ -1,6 +1,7 @@
-// Implements: FR-UI-007, FR-UI-008, FR-HIST-008 — client cho trang kết quả: GET /readings/{id} (ReadingDto phẳng),
+// Implements: FR-UI-007, FR-UI-008, FR-HIST-008, FR-READ-021, FR-UI-012 — client cho trang kết quả: GET /readings/{id} (ReadingDto phẳng),
 // POST /readings/{id}/interpret (200 completed, 202 interpreting, lỗi có mã). Fetch giả, không gọi mạng/LLM thật.
 import { describe, expect, it } from "vitest";
+import { INTERPRET_MAX_DURATION_S } from "@/lib/config";
 import {
   INTERPRET_TIMEOUT_MS,
   getReading,
@@ -32,6 +33,17 @@ describe("result api client: GET reading", () => {
     expect(result.data.cards.map((c) => c.display_order)).toEqual([0, 1, 2]);
   });
 
+  // FR-READ-020 / FR-UI-012: bối cảnh người dùng nhập được đọc để hiển thị lại ở trang kết quả và lịch sử.
+  it("reads the user's context, or null when absent or blank", () => {
+    expect(parseReadingDetail(readingDto({ context: "Tôi vừa đổi nhóm." }))?.context).toBe("Tôi vừa đổi nhóm.");
+    expect(parseReadingDetail(readingDto({ context: null }))?.context).toBeNull();
+    expect(parseReadingDetail(readingDto({ context: "   " }))?.context).toBeNull();
+    expect(parseReadingDetail(readingDto({ context: 42 }))?.context).toBeNull();
+    const { context: _omitted, ...withoutContext } = readingDto();
+    void _omitted;
+    expect(parseReadingDetail(withoutContext)?.context).toBeNull();
+  });
+
   it("keeps interpretation null for a pending reading", () => {
     const parsed = parseReadingDetail(readingDto());
     expect(parsed).not.toBeNull();
@@ -55,13 +67,23 @@ describe("result api client: GET reading", () => {
 });
 
 describe("result api client: interpretation parser", () => {
-  it("accepts the documented shape", () => {
-    expect(parseInterpretation(interpretationFixture())).toMatchObject({
+  it("accepts the documented v3 shape (no disclaimer)", () => {
+    const parsed = parseInterpretation(interpretationFixture());
+    expect(parsed).toMatchObject({
       summary: "Tóm tắt luận giải.",
       advice: "Lời khuyên cụ thể.",
       positive_aspects: ["Cơ hội một", "Cơ hội hai"],
-      disclaimer: "",
     });
+    expect(parsed).not.toHaveProperty("disclaimer");
+  });
+
+  // FR-READ-021: reading v2 đã lưu (có disclaimer do AI sinh) vẫn đọc được; disclaimer AI bị bỏ qua, không hiển thị.
+  it("accepts a stored v2 interpretation and drops its AI disclaimer", () => {
+    const parsed = parseInterpretation(interpretationFixture({ disclaimer: "Kết quả chỉ mang tính tham khảo." }));
+    expect(parsed).not.toBeNull();
+    expect(parsed).not.toHaveProperty("disclaimer");
+    expect(parsed?.reflection_questions).toEqual(["Câu hỏi suy ngẫm một?", "Câu hỏi suy ngẫm hai?"]);
+    expect(parseReadingDetail(completedReadingDto({ interpretation: interpretationFixture({ disclaimer: "" }) }))?.status).toBe("completed");
   });
 
   it.each([
@@ -127,7 +149,7 @@ describe("result api client: POST interpret", () => {
     expect(result).toMatchObject({ ok: false, status, code });
   });
 
-  it("waits longer than the default timeout (the server may retry the provider)", () => {
-    expect(INTERPRET_TIMEOUT_MS).toBeGreaterThanOrEqual(90_000);
+  it("waits longer than the interpret route may run (every attempt + backoff fits its maxDuration)", () => {
+    expect(INTERPRET_TIMEOUT_MS).toBeGreaterThan(INTERPRET_MAX_DURATION_S * 1000);
   });
 });

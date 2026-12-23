@@ -1,4 +1,4 @@
-// Implements: FR-READ-008, FR-READ-012, FR-READ-017
+// Implements: FR-READ-008, FR-READ-012, FR-READ-017, FR-READ-021
 import { describe, expect, it } from "vitest";
 import { isRetryable } from "@/modules/ai/retry";
 import { InvalidOutputError, validateFollowUp, validateInterpretation } from "@/modules/ai/output-validator";
@@ -27,7 +27,6 @@ const valid = () => ({
   challenges: ["Thách thức."],
   advice: "Lời khuyên.",
   reflection_questions: ["Bạn cần gì?"],
-  disclaimer: "Chỉ mang tính tham khảo.",
 });
 
 function reasonOf(fn: () => unknown): string {
@@ -60,8 +59,10 @@ describe("output validator (interpretation)", () => {
     expect(() => validateInterpretation(JSON.stringify(v), drawn)).not.toThrow();
   });
 
-  it("allows an empty AI disclaimer (fixed disclaimer is rendered by the UI)", () => {
-    expect(() => validateInterpretation(JSON.stringify({ ...valid(), disclaimer: "" }), drawn)).not.toThrow();
+  // FR-READ-021: output v3 không có disclaimer (UI hiển thị câu tham khảo cố định); schema strict loại field thừa.
+  it("v3 output has no disclaimer field: a disclaimer key is rejected like any extra field", () => {
+    expect(Object.keys(InterpretationSchema.shape)).not.toContain("disclaimer");
+    expect(reasonOf(() => validateInterpretation(JSON.stringify({ ...valid(), disclaimer: "Tham khảo." }), drawn))).toBe("schema");
   });
 
   it("rejects non-JSON text", () => {
@@ -127,7 +128,6 @@ describe("output validator (interpretation)", () => {
       ["challenges", (v) => void (v.challenges = ["Như Death xuôi."])],
       ["reflection_questions", (v) => void (v.reflection_questions = ["Bạn nghĩ gì về The Moon?"])],
       ["cards_analysis.interpretation", (v) => void (v.cards_analysis[0].interpretation = "Khác với The Sun, lá này…")],
-      ["disclaimer", (v) => void (v.disclaimer = "Tham khảo như Judgement.")],
     ];
     for (const [field, mutate] of cases) {
       const v = valid();

@@ -21,7 +21,12 @@ export function testAiConfig(overrides: Partial<EnabledAiConfig> = {}): EnabledA
     modelFor: testModelFor,
     timeoutMs: 30_000,
     maxOutputTokens: 1200,
-    maxInputTokens: 3000,
+    // Luận giải lần đầu (FR-READ-021). Fixture giữ 3 attempt để test cơ chế retry; cấu hình mặc định (55 s) cho 2.
+    readingTimeoutMs: 30_000,
+    readingMaxOutputTokens: 2500,
+    readingMaxAttempts: 3,
+    // Mặc định production (A4): prompt interpretation-v3 + grounding core/imagery/chủ đề thật vượt 3000.
+    maxInputTokens: 4500,
     maxRequestsPerUser: 30,
     maxRequestsPerDay: 2000,
     ...overrides,

@@ -1,4 +1,4 @@
-// Implements: FR-READ-010
+// Implements: FR-READ-010, FR-READ-021
 // Retry policy cho lời gọi LLM: tối đa 3 attempt (1 + 2 lần thử lại), backoff 500ms · 2^n + jitter 0–250ms,
 // chỉ thử lại lỗi đánh dấu `retryable` (timeout, 429, 5xx, mạng, output không hợp lệ). Lỗi xác thực,
 // request sai, refusal, incomplete ném ngay. `onAttempt` được await sau từng attempt để caller ghi
@@ -34,6 +34,24 @@ export function isRetryable(error: unknown): boolean {
 /** Độ trễ trước lần thử lại thứ `retryIndex` (0-based): base · 2^n + jitter. */
 export function backoffDelay(retryIndex: number, baseMs: number, jitterMs: number, random: () => number): number {
   return baseMs * 2 ** retryIndex + Math.round(random() * jitterMs);
+}
+
+/**
+ * Số attempt lớn nhất (1..`RETRY_DEFAULTS.maxAttempts`) mà mọi attempt chạy hết `timeoutMs` cộng backoff tệ nhất
+ * (jitter tối đa) giữa chúng vẫn ≤ `budgetMs` (FR-READ-021: tổng thời gian chờ không vượt maxDuration của route).
+ * Luôn ≥ 1 — caller phải bảo đảm một attempt đã vừa ngân sách (config chặn timeout lớn hơn ngân sách).
+ */
+export function attemptsWithin(budgetMs: number, timeoutMs: number): number {
+  const { maxAttempts, baseMs, jitterMs } = RETRY_DEFAULTS;
+  let attempts = 1;
+  let worstCaseMs = timeoutMs;
+  while (attempts < maxAttempts) {
+    const next = worstCaseMs + backoffDelay(attempts - 1, baseMs, jitterMs, () => 1) + timeoutMs;
+    if (next > budgetMs) break;
+    worstCaseMs = next;
+    attempts += 1;
+  }
+  return attempts;
 }
 
 export async function withRetry<T>(fn: (attempt: number) => Promise<T>, options: RetryOptions<T> = {}): Promise<T> {

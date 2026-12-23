@@ -1,4 +1,4 @@
-// Implements: FR-READ-001, FR-READ-003, FR-READ-004, FR-READ-010, FR-READ-011, FR-READ-016, FR-READ-019, FR-HIST-004, FR-ANA-001, FR-READ-020
+// Implements: FR-READ-001, FR-READ-003, FR-READ-004, FR-READ-010, FR-READ-011, FR-READ-016, FR-READ-019, FR-HIST-004, FR-ANA-001, FR-READ-020, FR-READ-021
 // interpret trên PostgreSQL thật với FakeProvider inject qua deps (không gọi LLM thật): claim nguyên tử,
 // fail closed, retry trên cùng lá, quota/limiter, safety, mỗi attempt một dòng ai_requests.
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -9,6 +9,7 @@ import { interpretReading, type InterpretDeps } from "@/modules/ai/interpretatio
 import { ProviderError } from "@/modules/ai/provider";
 import { AiNotConfiguredError } from "@/modules/ai/provider-factory";
 import { FakeProvider, type FakeStep } from "@/modules/ai/providers/fake-provider";
+import { INTERPRETATION_PROMPT_VERSION } from "@/modules/ai/prompts/interpretation.prompt";
 import { SUPPORT_RESOURCES } from "@/modules/ai/support-resources";
 import { deleteReading } from "@/modules/history/history-service";
 import { listMessages } from "@/modules/history/reading-repository";
@@ -71,7 +72,7 @@ describe("interpret service", () => {
     if (res.status !== "completed") return;
     expect(res.reading_id).toBe(reading.id);
     expect(Object.keys(res.interpretation).sort()).toEqual(
-      ["advice", "cards_analysis", "challenges", "disclaimer", "overall_interpretation", "positive_aspects", "reflection_questions", "summary"],
+      ["advice", "cards_analysis", "challenges", "overall_interpretation", "positive_aspects", "reflection_questions", "summary"],
     );
     expect(res.interpretation.cards_analysis).toHaveLength(3);
     expect(res.usage.input_tokens).toBeGreaterThan(0);
@@ -80,7 +81,8 @@ describe("interpret service", () => {
 
     const row = await db.reading.findUniqueOrThrow({ where: { id: reading.id } });
     expect(row.status).toBe("COMPLETED");
-    expect(row.promptVersion).toBe("interpretation-v2");
+    expect(row.promptVersion).toBe(INTERPRETATION_PROMPT_VERSION);
+    expect(INTERPRETATION_PROMPT_VERSION).toBe("interpretation-v3");
     expect(row.model).toBe("m-read");
     expect(row.interpretation).toEqual(res.interpretation);
     expect(row.inputTokens).toBe(res.usage.input_tokens);
@@ -95,7 +97,7 @@ describe("interpret service", () => {
       requestType: "initial_interpretation",
       idempotencyKey: "interp-key-1",
       attempt: 1,
-      promptVersion: "interpretation-v2",
+      promptVersion: INTERPRETATION_PROMPT_VERSION,
       model: "m-read",
       status: "SUCCEEDED",
       errorCode: null,
@@ -253,6 +255,33 @@ describe("interpret service", () => {
     const messages = await listMessages(db, reading.id, user.id);
     expect(messages?.filter((m) => m.role === "user").map((m) => m.content)).toEqual(["Tháng tới công việc của tôi ra sao?"]);
     expect((await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).context).toBe("Tôi vừa chuyển sang nhóm mới, sếp mới khá khó tính.");
+    // FR-READ-020/021: bối cảnh vào prompt trong khối <user_context> riêng, sau câu hỏi, không vào instructions.
+    const input = fake.lastRequest?.input ?? "";
+    expect(input).toMatch(/<\/user_question>\n<user_context>\nTôi vừa chuyển sang nhóm mới, sếp mới khá khó tính\.\n<\/user_context>$/);
+    expect(fake.lastRequest?.instructions).not.toContain("sếp mới khá khó tính");
+  });
+
+  it("FR-READ-021 default 55 s attempts (2 per interpret) -> timeout x2 -> 504 AI_TIMEOUT, FAILED, 2 FAILED ai_requests, no 3rd call", async () => {
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id);
+    const fake = scripted([timeout(), timeout(), { auto: true }]);
+
+    const err = await appErrorOf(
+      interpretReading(depsWith(fake, { ai: testAiConfig({ readingTimeoutMs: 55_000, readingMaxAttempts: 2 }) }), {
+        readingId: reading.id,
+        userId: user.id,
+        ip: IP,
+      }),
+    );
+    expect(err.code).toBe("AI_TIMEOUT");
+    expect(fake.calls).toBe(2);
+    for (const r of fake.requests) expect(r.request.timeoutMs).toBe(55_000);
+    expect(await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).toMatchObject({ status: "FAILED", failureCount: 1 });
+    const rows = await db.aiRequest.findMany({ where: { readingId: reading.id }, orderBy: { attempt: "asc" } });
+    expect(rows.map((r) => [r.attempt, r.status, r.errorCode])).toEqual([
+      [1, "FAILED", "AI_TIMEOUT"],
+      [2, "FAILED", "AI_TIMEOUT"],
+    ]);
   });
 
   it("quota: 30 ai_requests today (VN) -> 429 AI_QUOTA_EXCEEDED, reading stays PENDING, 0 calls", async () => {
@@ -510,16 +539,17 @@ describe("interpret service", () => {
     });
   });
 
-  it("provider request carries max_output_tokens and timeout from config and only this reading's card tags", async () => {
+  it("provider request carries the interpretation output cap and timeout (not the follow-up ones) and only this reading's card tags", async () => {
     const user = await seedUser(db);
     const reading = await seedReading(db, user.id);
     const fake = auto();
-    await interpretReading(depsWith(fake, { ai: testAiConfig({ maxOutputTokens: 900, timeoutMs: 12_345 }) }), {
+    const ai = testAiConfig({ maxOutputTokens: 900, timeoutMs: 12_345, readingMaxOutputTokens: 2600, readingTimeoutMs: 54_321 });
+    await interpretReading(depsWith(fake, { ai }), {
       readingId: reading.id,
       userId: user.id,
       ip: IP,
     });
-    expect(fake.lastRequest).toMatchObject({ maxOutputTokens: 900, timeoutMs: 12_345, schemaName: "tarot_interpretation" });
+    expect(fake.lastRequest).toMatchObject({ maxOutputTokens: 2600, timeoutMs: 54_321, schemaName: "tarot_interpretation" });
     expect((fake.lastRequest?.input.match(/<card /g) ?? []).length).toBe(3);
     expect(fake.lastRequest?.instructions).not.toContain(reading.question);
   });
@@ -570,7 +600,7 @@ describe("interpret service — ai_requests lifecycle and cost caps (R6, R12)", 
       attempt: 1,
       requestType: "initial_interpretation",
       idempotencyKey: "k-started",
-      promptVersion: "interpretation-v2",
+      promptVersion: INTERPRETATION_PROMPT_VERSION,
       model: "m-read",
       inputTokens: 0,
       outputTokens: 0,

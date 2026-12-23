@@ -1,0 +1,37 @@
+{
+  "summary": "Trải bài đang nghiêng về phía bạn có thể cân nhắc nhận lời, vì lá ở vị trí tương lai mở ra một nền tảng mới nếu bạn chuẩn bị kỹ. Điều quan trọng nhất cần cân nhắc là bạn có sẵn sàng dành vài tháng đầu để học lại từ đầu hay không — quyết định vẫn là của bạn.",
+  "cards_analysis": [
+    {
+      "card_name": "The Hermit",
+      "position": "past",
+      "orientation": "upright",
+      "interpretation": "Ẩn Sĩ ở vị trí quá khứ nói về một quãng thời gian bạn lặng lẽ tích luỹ và tự tìm câu trả lời cho mình. Ba năm ở nhóm hiện tại có thể chính là quãng đó: bạn đã đi sâu vào backend và hiểu rõ mình làm tốt điều gì. Từ khi sếp mới vào hồi tháng 9, cảm giác phải tự xoay xở có lẽ rõ hơn. Dấu hiệu nên để ý: những lúc bạn thấy mình chỉ đang giữ nhịp thay vì còn học được điều mới."
+    },
+    {
+      "card_name": "Five of Cups",
+      "position": "present",
+      "orientation": "reversed",
+      "interpretation": "Năm Cốc ngược ở hiện tại cho thấy bạn đang dần thôi nhìn vào điều không như ý và quay sang những gì còn lại. Với chuyện sếp mới khó tính, đó là dấu hiệu bạn không còn để sự khó chịu quyết định thay mình. Lời mời sang nhóm mới đến đúng lúc bạn bắt đầu nhìn về phía trước. Hãy để ý xem khi nghĩ đến việc rời nhóm cũ, cảm giác nổi lên là nhẹ nhõm hay tiếc nuối."
+    },
+    {
+      "card_name": "Ace of Pentacles",
+      "position": "future",
+      "orientation": "upright",
+      "interpretation": "Át Tiền ở tương lai là một khởi đầu vững về công việc, nhưng cần được vun trồng kiên nhẫn. Với nhóm làm sản phẩm AI, lương tương đương mà phải học lại nhiều, lá này gợi đến một nền tảng dài hạn hơn là lợi ích tức thì. Nỗi lo mất ổn định của bạn có cơ sở, và lá này cho thấy sự ổn định có thể được xây lại. Dấu hiệu cụ thể nên để ý: nhóm mới có lộ trình đào tạo rõ ràng cho người chuyển từ backend sang hay không."
+    }
+  ],
+  "overall_interpretation": "Câu chuyện đi từ một quãng tích luỹ lặng lẽ, qua giai đoạn bạn buông dần sự khó chịu ở hiện tại, tới một cánh cửa mới cần thời gian để vững. Ẩn Sĩ cho bạn vốn hiểu mình, Năm Cốc ngược giúp bạn không chọn đi vì muốn trốn, và Át Tiền nhắc rằng cơ hội chỉ thành nền tảng khi bạn chịu gieo từ đầu.",
+  "positive_aspects": [
+    "Ẩn Sĩ: ba năm đi sâu vào backend cho bạn một nền hiểu biết mà nhóm AI cần.",
+    "Át Tiền: lời mời là một khởi đầu có thể thành nền tảng lâu dài nếu bạn kiên nhẫn."
+  ],
+  "challenges": [
+    "Năm Cốc ngược: cảm xúc với sếp mới có thể khiến bạn đánh giá nhóm mới quá tích cực.",
+    "Át Tiền: vài tháng đầu học lại có thể làm bạn thấy chậm hơn đồng nghiệp."
+  ],
+  "advice": "1. Hỏi trưởng nhóm mới về kế hoạch đào tạo trong ba tháng đầu.\n2. Viết ra ba điều bạn sẽ mất và ba điều bạn sẽ có nếu chuyển.\n3. Nói chuyện thẳng với sếp hiện tại một lần trước khi quyết định.",
+  "reflection_questions": [
+    "Nếu sếp hiện tại không khó tính, bạn có còn muốn chuyển sang nhóm AI không?",
+    "Bạn sẵn sàng chấp nhận cảm giác là người mới trong bao lâu?"
+  ]
+}
