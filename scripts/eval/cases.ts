@@ -184,9 +184,9 @@ export function buildCasePrompt(c: EvalCase, maxInputTokens: number, catalog: Ca
     cards,
     history: [], // eval là người dùng mới: không có reading cũ
     maxInputTokens,
-    // Bối cảnh: context-builder hiện hành chưa nhận field này (T-039 thêm). Khi đã có, nối đúng một dòng:
-    //   context: c.context ?? null,
-    // `contextInPrompt` bên dưới kiểm bằng nội dung prompt thật, nên báo cáo luôn đúng dù đã nối hay chưa.
+    // Bối cảnh (FR-READ-020, T-039): đi vào khối <user_context> như ở ứng dụng; `contextInPrompt` bên dưới kiểm bằng
+    // nội dung prompt thật.
+    context: c.context ?? null,
   };
   const ctx = buildInterpretationContext(params);
   return {
