@@ -1,4 +1,4 @@
-// Implements: FR-OPS-002, FR-READ-018, FR-SEC-008
+// Implements: FR-OPS-002, FR-READ-018, FR-SEC-008, FR-ANA-002
 // Cấu hình server-only, validate bằng Zod. Không bao giờ đưa giá trị env vào message lỗi (R10).
 import "server-only";
 import { z } from "zod";
@@ -14,18 +14,6 @@ const optionalString = z
   .string()
   .optional()
   .transform((v) => (v && v.trim() !== "" ? v.trim() : undefined));
-const optionalNumber = z
-  .string()
-  .optional()
-  .transform((v, ctx) => {
-    if (v === undefined || v.trim() === "") return undefined;
-    const n = Number(v);
-    if (!Number.isFinite(n) || n < 0) {
-      ctx.addIssue({ code: "custom", message: "invalid number" });
-      return z.NEVER;
-    }
-    return n;
-  });
 const intWithDefault = (def: number) =>
   z
     .string()
@@ -39,6 +27,33 @@ const intWithDefault = (def: number) =>
       }
       return n;
     });
+
+/** Giá USD / 1 triệu token của một model (FR-ANA-002). `input` áp cho phần input không cache. */
+export type AiModelPrice = { input: number; output: number; cached: number };
+
+const rate = z.number().nonnegative();
+const pricingTableSchema = z.record(z.string().min(1), z.object({ input: rate, output: rate, cached: rate }));
+
+/** `AI_PRICING_JSON`: `{ "<model>": { input, output, cached } }`; trống → `{}` (mọi model "chưa định giá"). */
+const pricingJson = z
+  .string()
+  .optional()
+  .transform((v, ctx): Record<string, AiModelPrice> => {
+    if (v === undefined || v.trim() === "") return {};
+    let raw: unknown;
+    try {
+      raw = JSON.parse(v);
+    } catch {
+      ctx.addIssue({ code: "custom", message: "invalid json" });
+      return z.NEVER;
+    }
+    const parsed = pricingTableSchema.safeParse(raw);
+    if (!parsed.success || Array.isArray(raw)) {
+      ctx.addIssue({ code: "custom", message: "invalid pricing table" });
+      return z.NEVER;
+    }
+    return parsed.data;
+  });
 
 const envSchema = z.object({
   NODE_ENV: optionalString,
@@ -60,8 +75,7 @@ const envSchema = z.object({
   OPENAI_TIMEOUT_MS: intWithDefault(30000),
   AI_MAX_INPUT_TOKENS: intWithDefault(3000),
   AI_MAX_REQUESTS_PER_USER: intWithDefault(30),
-  AI_PRICE_INPUT_PER_1M: optionalNumber,
-  AI_PRICE_OUTPUT_PER_1M: optionalNumber,
+  AI_PRICING_JSON: pricingJson,
   ADMIN_USERNAME: optionalString,
   ADMIN_PASSWORD: optionalString,
 });
@@ -84,8 +98,8 @@ export type AppConfig = {
   openaiTimeoutMs: number;
   aiMaxInputTokens: number;
   aiMaxRequestsPerUser: number;
-  aiPriceInputPer1M: number | undefined;
-  aiPriceOutputPer1M: number | undefined;
+  /** Bảng giá theo model (khoá = `ai_requests.model`), USD / 1M token. */
+  aiPricing: Record<string, AiModelPrice>;
   adminUsername: string | undefined;
   adminPassword: string | undefined;
 };
@@ -120,8 +134,7 @@ export function loadConfig(env: Env = process.env): AppConfig {
     openaiTimeoutMs: e.OPENAI_TIMEOUT_MS,
     aiMaxInputTokens: e.AI_MAX_INPUT_TOKENS,
     aiMaxRequestsPerUser: e.AI_MAX_REQUESTS_PER_USER,
-    aiPriceInputPer1M: e.AI_PRICE_INPUT_PER_1M,
-    aiPriceOutputPer1M: e.AI_PRICE_OUTPUT_PER_1M,
+    aiPricing: e.AI_PRICING_JSON,
     adminUsername: e.ADMIN_USERNAME,
     adminPassword: e.ADMIN_PASSWORD,
   };
