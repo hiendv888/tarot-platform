@@ -174,7 +174,7 @@ describe("interpretation prompt v3 (FR-READ-021)", () => {
   const I = INTERPRETATION_INSTRUCTIONS;
 
   it("bumps both prompt versions together (system prompt changed)", () => {
-    expect(INTERPRETATION_PROMPT_VERSION).toBe("interpretation-v3");
+    expect(INTERPRETATION_PROMPT_VERSION).toBe("interpretation-v4"); // v4: trải bài chuyên sâu (FR-READ-022/023)
     expect(FOLLOW_UP_PROMPT_VERSION).toBe("follow-up-v2");
   });
 
@@ -183,7 +183,8 @@ describe("interpretation prompt v3 (FR-READ-021)", () => {
   });
 
   it("asks for 4–6 sentences per card in three steps: meaning at the position, applied to the user's situation and context, one concrete sign", () => {
-    expect(I).toContain("4–6 câu");
+    // v4: độ dài mỗi lá do dòng "Độ dài phân tích mỗi lá" trong <reading_data> quyết định (1–3 lá: 4–6 câu — FR-READ-022).
+    expect(I).toContain("Độ dài phân tích mỗi lá");
     expect(I).toContain("ba bước");
     expect(I).toContain("ý nghĩa của lá ở đúng vị trí đó");
     expect(I).toContain("chi tiết cụ thể");

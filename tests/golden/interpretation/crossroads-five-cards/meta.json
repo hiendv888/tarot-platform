@@ -1,0 +1,11 @@
+{
+  "prompt_version": "interpretation-v4",
+  "model": "fake-tarot-model",
+  "fr": [
+    "FR-READ-022",
+    "FR-READ-023",
+    "FR-READ-005",
+    "FR-READ-008"
+  ],
+  "description": "Spread chuyên sâu crossroads 5 lá với dữ liệu lá thật (core + imagery + chủ đề): input trong trần của bậc 5 lá, trần output 3500, mỗi vị trí có vai trò, không lá lạ."
+}

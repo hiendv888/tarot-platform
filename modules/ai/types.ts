@@ -2,7 +2,7 @@
 // Kiểu dữ liệu đưa vào prompt. Lá bài lấy từ snapshot `reading_cards` (R1, R2) — không bao giờ từ client.
 
 export type ReadingTopic = "love" | "career" | "finance" | "family" | "general";
-export type SpreadKind = "one_card" | "three_cards";
+export type { SpreadType as SpreadKind } from "@/modules/reading/spread-config";
 export type CardOrientation = "upright" | "reversed";
 
 /** Snapshot một lá đã rút: tên, vị trí, chiều và ý nghĩa THEO CHIỀU đó từ deck content có version. */

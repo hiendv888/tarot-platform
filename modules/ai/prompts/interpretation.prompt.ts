@@ -6,12 +6,15 @@
 // các lá, mỗi ý thuận lợi/thách thức gắn một lá, lời khuyên theo bước, không lặp ý, không tự viết disclaimer (UI
 // hiển thị câu tham khảo cố định); bối cảnh người dùng nằm trong khối <user_context> sau câu hỏi (FR-READ-020).
 // Review fix 2026-12-23 (R2): thêm quy tắc chỉ nhắc tên lá trong <reading_data>, kể cả khi câu hỏi/bối cảnh nhắc lá
-// khác. Giữ `interpretation-v3`: v3 chưa phát hành production, chưa có reading nào lưu prompt_version v3.
+// khác.
+// v4 (FR-READ-022/023, INPUT 2026-12-23 trải bài chuyên sâu): tên + mục đích spread và vai trò từng vị trí lấy từ
+// SPREAD_CONFIG (bỏ nhãn viết cứng); độ dài phân tích mỗi lá theo dòng dữ liệu do ngân sách số lá quyết định.
 import { cardOpenTag, escapeData, messageLine, optionalBlock, ORIENTATION_LABELS } from "@/modules/ai/prompts/data-block";
 import { SYSTEM_PROMPT } from "@/modules/ai/prompts/system.prompt";
 import type { PromptCard, PromptMessage, ReadingTopic, SpreadKind } from "@/modules/ai/types";
+import { SPREAD_CONFIG, positionHint } from "@/modules/reading/spread-config";
 
-export const INTERPRETATION_PROMPT_VERSION = "interpretation-v3";
+export const INTERPRETATION_PROMPT_VERSION = "interpretation-v4";
 
 const TASK = [
   "Nhiệm vụ: luận giải lần trải bài trong <reading_data> cho câu hỏi trong <user_question>, gắn với tình huống người dùng kể trong <user_context> nếu có.",
@@ -21,8 +24,8 @@ const TASK = [
   "- Khi thẻ <card> có dòng \"Ý nghĩa theo chủ đề\", dùng nó để vận dụng ý nghĩa của lá vào chủ đề của câu hỏi; dòng \"Ý nghĩa\" vẫn là căn cứ chính, hai dòng mâu thuẫn thì theo dòng \"Ý nghĩa\".",
   "Yêu cầu cho từng trường của JSON:",
   "- summary: 2–3 câu trả lời thẳng vào câu hỏi, nêu xu hướng chính mà trải bài cho thấy. Với câu hỏi dạng \"có nên…\", nêu trải bài đang nghiêng về hướng nào và điều quan trọng nhất cần cân nhắc, không quyết định thay người dùng. Khi câu hỏi mơ hồ và không có <user_context>, câu đầu nêu ngắn gọn bạn hiểu câu hỏi theo hướng nào rồi mới trả lời.",
-  "- cards_analysis: đúng một phần tử cho mỗi thẻ <card> trong <reading_data>, theo đúng thứ tự; card_name chép nguyên giá trị name_en, position chép nguyên giá trị position, orientation chép nguyên giá trị orientation. interpretation dài 4–6 câu, đi theo ba bước: (1) ý nghĩa của lá ở đúng vị trí đó, có thể nhắc một chi tiết từ dòng \"Hình ảnh\"; (2) áp ý nghĩa đó vào tình huống và bối cảnh của người dùng, nhắc ít nhất một chi tiết cụ thể họ đã nêu; (3) một dấu hiệu cụ thể người dùng nên để ý trong thời gian tới.",
-  "- overall_interpretation: câu chuyện nối các lá với nhau theo thứ tự vị trí — lá trước dẫn sang lá sau thế nào và cả trải bài nói gì về tình huống; với trải bài một lá, nối thông điệp của lá với diễn biến của tình huống. Viết ý mới, không nhắc lại summary.",
+  "- cards_analysis: đúng một phần tử cho mỗi thẻ <card> trong <reading_data>, theo đúng thứ tự; card_name chép nguyên giá trị name_en, position chép nguyên giá trị position, orientation chép nguyên giá trị orientation. interpretation dài đúng như dòng \"Độ dài phân tích mỗi lá\" trong <reading_data>, đi theo ba bước: (1) ý nghĩa của lá ở đúng vị trí đó theo dòng \"Vai trò vị trí\", có thể nhắc một chi tiết từ dòng \"Hình ảnh\"; (2) áp ý nghĩa đó vào tình huống và bối cảnh của người dùng, nhắc ít nhất một chi tiết cụ thể họ đã nêu; (3) một dấu hiệu cụ thể người dùng nên để ý trong thời gian tới.",
+  "- overall_interpretation: câu chuyện nối các lá với nhau theo thứ tự vị trí — lá trước dẫn sang lá sau thế nào và cả trải bài nói gì về tình huống; với trải bài một lá, nối thông điệp của lá với diễn biến của tình huống. Viết ý mới, không nhắc lại summary. Với trải bài có các vị trí đối chiếu nhau (hai hướng lựa chọn, hai người), đặt các vị trí đó cạnh nhau và nêu điểm giống, khác.",
   "- positive_aspects: 2–3 điểm thuận lợi; mỗi điểm gắn với một lá cụ thể và nêu tên tiếng Việt của lá đó (giá trị name_vi).",
   "- challenges: 2–3 thách thức cần lưu ý; mỗi điểm gắn với một lá cụ thể và nêu tên tiếng Việt của lá đó (giá trị name_vi).",
   "- advice: 2–4 bước cụ thể, thực tế, người dùng tự làm được trong thời gian gần; mỗi bước một dòng, đánh số 1., 2., 3.",
@@ -45,11 +48,6 @@ export const TOPIC_LABELS: Record<ReadingTopic, string> = {
   general: "Tổng quát",
 };
 
-const SPREAD_LABELS: Record<SpreadKind, string> = {
-  one_card: "Một lá — thông điệp",
-  three_cards: "Ba lá — Quá khứ, Hiện tại, Tương lai",
-};
-
 export type InterpretationPromptData = {
   question: string;
   /** Bối cảnh tuỳ chọn (FR-READ-020); rỗng/null ⇒ không có khối <user_context>. */
@@ -57,12 +55,16 @@ export type InterpretationPromptData = {
   topic: ReadingTopic;
   spreadType: SpreadKind;
   cards: PromptCard[];
+  /** Độ dài phân tích mỗi lá theo ngân sách số lá (FR-READ-022), ví dụ "4–6 câu". */
+  cardLength: string;
   /** History đã chọn và cắt độ dài, xếp cũ → mới. */
   history: PromptMessage[];
 };
 
-function cardBlock(card: PromptCard, index: number, topic: ReadingTopic): string[] {
+function cardBlock(card: PromptCard, index: number, topic: ReadingTopic, spreadType: SpreadKind): string[] {
   const lines = [cardOpenTag(card, index)];
+  const role = positionHint(spreadType, card.position);
+  if (role) lines.push(`Vai trò vị trí: ${escapeData(role)}`);
   const chieu = `chiều ${ORIENTATION_LABELS[card.orientation].toLowerCase()}`;
   if (card.imagery) lines.push(`Hình ảnh: ${escapeData(card.imagery)}`);
   if (card.keywords.length > 0) lines.push(`Từ khoá: ${escapeData(card.keywords.join(", "))}`);
@@ -79,8 +81,9 @@ export function buildInterpretationInput(data: InterpretationPromptData): string
   const lines = [
     "<reading_data>",
     `Chủ đề: ${TOPIC_LABELS[data.topic]} (${data.topic})`,
-    `Kiểu trải bài: ${SPREAD_LABELS[data.spreadType]} (${data.spreadType}), ${data.cards.length} lá`,
-    ...data.cards.flatMap((card, i) => cardBlock(card, i, data.topic)),
+    `Kiểu trải bài: ${SPREAD_CONFIG[data.spreadType].label} (${data.spreadType}), ${data.cards.length} lá — ${SPREAD_CONFIG[data.spreadType].purpose}`,
+    `Độ dài phân tích mỗi lá: ${data.cardLength}`,
+    ...data.cards.flatMap((card, i) => cardBlock(card, i, data.topic, data.spreadType)),
     "</reading_data>",
   ];
   if (data.history.length > 0) {

@@ -5,6 +5,8 @@
 // (`readingMaxAttempts`, sao cho mọi attempt + backoff vừa maxDuration của route — FR-READ-021). Không gọi LLM thật.
 // expected.json viết từ FR, không chép từ output của code. `{{TAROT_CANARY}}` trong llm-response được thay
 // bằng canary hiện hành (giả lập model làm lộ system prompt).
+import { INTERPRET_PROVIDER_BUDGET_MS } from "@/lib/config";
+import { readingBudget } from "@/modules/ai/reading-budget";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -124,6 +126,12 @@ async function run(name: string) {
   let status: "COMPLETED" | "FAILED" = "FAILED";
   let errorCode: string | null = null;
   let invalidReason: string | undefined;
+  // Cùng hàm ngân sách với interpretation-service (FR-READ-022): spread chuyên sâu nhận trần input/output riêng.
+  const budget = readingBudget(
+    cards.length,
+    { maxInputTokens: input.max_input_tokens ?? ai.maxInputTokens, maxOutputTokens: ai.readingMaxOutputTokens, timeoutMs: ai.readingTimeoutMs },
+    INTERPRET_PROVIDER_BUDGET_MS,
+  );
   try {
     ctx = buildInterpretationContext({
       question: input.question,
@@ -132,18 +140,19 @@ async function run(name: string) {
       spreadType: input.spread_type,
       cards,
       history: toHistory(input),
-      maxInputTokens: input.max_input_tokens ?? ai.maxInputTokens,
+      maxInputTokens: budget.maxInputTokens,
+      cardLength: budget.cardLength,
     });
     const request = {
       instructions: ctx.instructions,
       input: ctx.input,
       schemaName: ctx.schemaName,
       jsonSchema: ctx.jsonSchema,
-      maxOutputTokens: ai.readingMaxOutputTokens,
-      timeoutMs: ai.readingTimeoutMs,
+      maxOutputTokens: budget.maxOutputTokens,
+      timeoutMs: budget.timeoutMs,
     };
     await withRetry(async () => validateInterpretation((await fake.interpret(request)).text, cards), {
-      maxAttempts: ai.readingMaxAttempts,
+      maxAttempts: budget.maxAttempts,
       sleep: async () => undefined,
       random: () => 0,
     });

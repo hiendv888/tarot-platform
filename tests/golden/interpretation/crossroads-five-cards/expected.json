@@ -1,0 +1,24 @@
+{
+  "status": "COMPLETED",
+  "error_code": null,
+  "provider_calls": 1,
+  "max_output_tokens": 3500,
+  "card_blocks": 5,
+  "history_used": 0,
+  "max_estimated_tokens": 7000,
+  "question_only_in_user_question_block": true,
+  "no_foreign_card_names": true,
+  "input_must_contain": [
+    "(crossroads), 5 lá",
+    "Độ dài phân tích mỗi lá: 3–4 câu",
+    "Vai trò vị trí: Điều phải đánh đổi hoặc chấp nhận ở hướng thứ nhất.",
+    "Vai trò vị trí: Điều phải đánh đổi hoặc chấp nhận ở hướng thứ hai."
+  ],
+  "input_ordered": [
+    "position=\"now\"",
+    "position=\"path_a\"",
+    "position=\"cost_a\"",
+    "position=\"path_b\"",
+    "position=\"cost_b\""
+  ]
+}

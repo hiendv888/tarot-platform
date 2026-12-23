@@ -1,0 +1,46 @@
+{
+  "summary": "Trải bài cho thấy bạn đang đứng trước một lựa chọn cần cân nhắc bằng cả lý trí lẫn cảm xúc.",
+  "cards_analysis": [
+    {
+      "card_name": "The Chariot",
+      "position": "now",
+      "orientation": "upright",
+      "interpretation": "Cỗ Xe ở vị trí Bạn đang đứng ở đâu gợi ý bạn nhìn lại điều này một cách bình tĩnh."
+    },
+    {
+      "card_name": "Two of Swords",
+      "position": "path_a",
+      "orientation": "reversed",
+      "interpretation": "Hai Kiếm ở vị trí Hướng thứ nhất gợi ý bạn nhìn lại điều này một cách bình tĩnh."
+    },
+    {
+      "card_name": "Eight of Pentacles",
+      "position": "cost_a",
+      "orientation": "upright",
+      "interpretation": "Tám Tiền ở vị trí Cái giá của hướng thứ nhất gợi ý bạn nhìn lại điều này một cách bình tĩnh."
+    },
+    {
+      "card_name": "The Star",
+      "position": "path_b",
+      "orientation": "upright",
+      "interpretation": "Ngôi Sao ở vị trí Hướng thứ hai gợi ý bạn nhìn lại điều này một cách bình tĩnh."
+    },
+    {
+      "card_name": "Five of Wands",
+      "position": "cost_b",
+      "orientation": "reversed",
+      "interpretation": "Năm Gậy ở vị trí Cái giá của hướng thứ hai gợi ý bạn nhìn lại điều này một cách bình tĩnh."
+    }
+  ],
+  "overall_interpretation": "Các lá nối với nhau thành một câu chuyện về việc chọn hướng đi phù hợp với giá trị của bạn.",
+  "positive_aspects": [
+    "Cỗ Xe cho thấy bạn có quyết tâm."
+  ],
+  "challenges": [
+    "Hai Kiếm nhắc bạn đừng trì hoãn quyết định."
+  ],
+  "advice": "1. Viết ra điều bạn coi trọng nhất.\n2. Trao đổi thẳng thắn với người liên quan.",
+  "reflection_questions": [
+    "Điều gì khiến bạn thấy yên lòng nhất khi nghĩ về lựa chọn này?"
+  ]
+}

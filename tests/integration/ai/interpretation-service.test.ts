@@ -103,7 +103,7 @@ describe("interpret service", () => {
     const row = await db.reading.findUniqueOrThrow({ where: { id: reading.id } });
     expect(row.status).toBe("COMPLETED");
     expect(row.promptVersion).toBe(INTERPRETATION_PROMPT_VERSION);
-    expect(INTERPRETATION_PROMPT_VERSION).toBe("interpretation-v3");
+    expect(INTERPRETATION_PROMPT_VERSION).toBe("interpretation-v4");
     expect(row.model).toBe("m-read");
     expect(row.interpretation).toEqual(res.interpretation);
     expect(row.inputTokens).toBe(res.usage.input_tokens);

@@ -66,6 +66,8 @@ export type InterpretationContextParams = {
   /** Message cũ của user ở các reading khác (caller loại reading hiện tại), thứ tự bất kỳ. */
   history: PromptMessage[];
   maxInputTokens: number;
+  /** Độ dài phân tích mỗi lá theo ngân sách số lá (FR-READ-022); mặc định như v3: "4–6 câu". */
+  cardLength?: string;
   /**
    * Che tên lá trong nội dung history trước khi cắt độ dài. Mặc định: thay mọi tên lá của deck 78 lá
    * không thuộc `cards` bằng "một lá bài khác" (FR-READ-005 — history đến từ reading khác).
@@ -133,6 +135,7 @@ export function buildInterpretationContext(params: InterpretationContextParams):
       topic: params.topic,
       spreadType: params.spreadType,
       cards,
+      cardLength: params.cardLength ?? "4–6 câu",
       history,
     }),
   );

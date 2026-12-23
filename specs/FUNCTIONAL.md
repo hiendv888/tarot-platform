@@ -440,7 +440,7 @@ không gọi LLM.
 Priority: Must. Nguồn: INPUT 2026-12-23 (mục 2, phương án A). Liên quan: R4, R5, R11, FR-READ-002, FR-READ-009.
 
 **FR-READ-021** — *Ubiquitous.* The system SHALL luận giải lần đầu bằng prompt `interpretation-v3`:
-`summary` 2–3 câu trả lời thẳng câu hỏi; mỗi phần tử `cards_analysis` 4–6 câu theo ba bước (ý nghĩa của lá
+`summary` 2–3 câu trả lời thẳng câu hỏi; mỗi phần tử `cards_analysis` 4–6 câu (spread 1–3 lá; nhiều lá hơn theo FR-READ-022, prompt `interpretation-v4`) theo ba bước (ý nghĩa của lá
 ở vị trí đó → áp vào tình huống và bối cảnh người dùng nêu, nhắc chi tiết cụ thể của họ → một dấu hiệu cụ
 thể nên để ý); `overall_interpretation` là câu chuyện nối các lá, không lặp `summary`; `positive_aspects`
 và `challenges` mỗi phần 2–3 ý, mỗi ý gắn với một lá; `advice` 2–4 bước cụ thể; với câu hỏi "có nên" chỉ nêu

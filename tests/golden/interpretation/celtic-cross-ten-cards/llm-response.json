@@ -1,0 +1,76 @@
+{
+  "summary": "Trải bài cho thấy bạn đang đứng trước một lựa chọn cần cân nhắc bằng cả lý trí lẫn cảm xúc.",
+  "cards_analysis": [
+    {
+      "card_name": "The Lovers",
+      "position": "present",
+      "orientation": "upright",
+      "interpretation": "Người Tình ở vị trí Hiện trạng gợi ý bạn nhìn lại điều này một cách bình tĩnh."
+    },
+    {
+      "card_name": "Three of Swords",
+      "position": "challenge",
+      "orientation": "reversed",
+      "interpretation": "Ba Kiếm ở vị trí Thách thức gợi ý bạn nhìn lại điều này một cách bình tĩnh."
+    },
+    {
+      "card_name": "The Sun",
+      "position": "crown",
+      "orientation": "upright",
+      "interpretation": "Mặt Trời ở vị trí Điều hướng tới gợi ý bạn nhìn lại điều này một cách bình tĩnh."
+    },
+    {
+      "card_name": "The Empress",
+      "position": "foundation",
+      "orientation": "upright",
+      "interpretation": "Hoàng Hậu ở vị trí Nền tảng gợi ý bạn nhìn lại điều này một cách bình tĩnh."
+    },
+    {
+      "card_name": "Five of Cups",
+      "position": "recent_past",
+      "orientation": "upright",
+      "interpretation": "Năm Cốc ở vị trí Quá khứ gần gợi ý bạn nhìn lại điều này một cách bình tĩnh."
+    },
+    {
+      "card_name": "Two of Cups",
+      "position": "near_future",
+      "orientation": "upright",
+      "interpretation": "Hai Cốc ở vị trí Tương lai gần gợi ý bạn nhìn lại điều này một cách bình tĩnh."
+    },
+    {
+      "card_name": "The Hermit",
+      "position": "self",
+      "orientation": "reversed",
+      "interpretation": "Ẩn Sĩ ở vị trí Bản thân gợi ý bạn nhìn lại điều này một cách bình tĩnh."
+    },
+    {
+      "card_name": "The Moon",
+      "position": "environment",
+      "orientation": "upright",
+      "interpretation": "Mặt Trăng ở vị trí Môi trường xung quanh gợi ý bạn nhìn lại điều này một cách bình tĩnh."
+    },
+    {
+      "card_name": "Ten of Cups",
+      "position": "hopes_fears",
+      "orientation": "upright",
+      "interpretation": "Mười Cốc ở vị trí Hy vọng và lo sợ gợi ý bạn nhìn lại điều này một cách bình tĩnh."
+    },
+    {
+      "card_name": "The World",
+      "position": "outcome",
+      "orientation": "upright",
+      "interpretation": "Thế Giới ở vị trí Kết quả tiềm năng gợi ý bạn nhìn lại điều này một cách bình tĩnh."
+    }
+  ],
+  "overall_interpretation": "Các lá nối với nhau thành một câu chuyện về việc chọn hướng đi phù hợp với giá trị của bạn.",
+  "positive_aspects": [
+    "Người Tình cho thấy bạn có quyết tâm."
+  ],
+  "challenges": [
+    "Ba Kiếm nhắc bạn đừng trì hoãn quyết định."
+  ],
+  "advice": "1. Viết ra điều bạn coi trọng nhất.\n2. Trao đổi thẳng thắn với người liên quan.",
+  "reflection_questions": [
+    "Điều gì khiến bạn thấy yên lòng nhất khi nghĩ về lựa chọn này?"
+  ]
+}

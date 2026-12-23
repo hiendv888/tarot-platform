@@ -62,7 +62,7 @@ describe("context builder (interpretation)", () => {
   it("uses the versioned interpretation prompt and returns the strict schema", () => {
     const ctx = buildInterpretationContext(base);
     expect(ctx.promptVersion).toBe(INTERPRETATION_PROMPT_VERSION);
-    expect(INTERPRETATION_PROMPT_VERSION).toBe("interpretation-v3");
+    expect(INTERPRETATION_PROMPT_VERSION).toBe("interpretation-v4"); // v4: trải bài chuyên sâu (FR-READ-022/023)
     expect(ctx.schemaName).toBe("tarot_interpretation");
     expect(ctx.jsonSchema).toMatchObject({ type: "object", additionalProperties: false });
   });

@@ -1,5 +1,5 @@
 {
-  "prompt_version": "interpretation-v3",
+  "prompt_version": "interpretation-v4",
   "model": "fake-tarot-model",
   "fr": [
     "FR-READ-005",

@@ -1,0 +1,97 @@
+{
+  "question": "Tôi nên ở lại công ty hiện tại hay nhận lời mời ở công ty mới?",
+  "topic": "career",
+  "spread_type": "crossroads",
+  "locale": "vi",
+  "cards": [
+    {
+      "name_en": "The Chariot",
+      "name_vi": "Cỗ Xe",
+      "position": "now",
+      "position_label": "Bạn đang đứng ở đâu",
+      "orientation": "upright",
+      "keywords": [
+        "quyết tâm",
+        "làm chủ bản thân",
+        "tiến về phía trước",
+        "vượt qua trở ngại",
+        "tập trung vào mục tiêu",
+        "ý chí chiến thắng"
+      ],
+      "meaning": "Lá này gợi ý một giai đoạn tiến lên nhờ quyết tâm và khả năng làm chủ bản thân. Người hỏi có thể phải điều khiển những mong muốn trái chiều bên trong để cùng hướng về một mục tiêu, và thành quả đến từ sự tập trung bền bỉ hơn là may mắn. Mặt cần lưu ý là ý muốn thắng bằng mọi giá, khi sự quyết liệt lấn át khả năng lắng nghe và điều chỉnh.",
+      "imagery": "Một nhân vật mặc giáp, đội vương miện gắn ngôi sao, đứng trong chiếc xe đá hình khối vuông dưới mái che màu xanh điểm sao. Tay phải của nhân vật cầm một cây trượng, hai bên vai giáp có hình trăng lưỡi liềm. Phía trước xe là hai con nhân sư nằm, một con màu đen và một con màu trắng. Phía sau là dòng sông cùng tường thành và mái nhà của một thành phố dưới bầu trời vàng.",
+      "topic_meaning": "Trong công việc và học tập, lá gợi ý một giai đoạn tiến lên nhờ quyết tâm, sự tập trung bền bỉ vào mục tiêu và khả năng vượt qua trở ngại. Thành quả nghiêng về phía nỗ lực có định hướng hơn là may mắn, nhất là khi người hỏi gom được những ưu tiên trái chiều về một hướng. Điều cần lưu ý là đừng để ý muốn thắng bằng mọi giá khiến mình bỏ qua góp ý của đồng nghiệp."
+    },
+    {
+      "name_en": "Two of Swords",
+      "name_vi": "Hai Kiếm",
+      "position": "path_a",
+      "position_label": "Hướng thứ nhất",
+      "orientation": "reversed",
+      "keywords": [
+        "quá tải thông tin",
+        "bị buộc phải chọn",
+        "rối bời",
+        "sự thật lộ ra",
+        "buông thế phòng thủ"
+      ],
+      "meaning": "Ở chiều ngược, thế cân bằng gượng ép có thể không còn giữ được: thông tin dồn đến quá nhiều, áp lực từ bên ngoài buộc người hỏi phải lựa chọn khi chưa sẵn sàng. Lá cũng có thể chỉ việc dần gỡ bỏ lớp phòng thủ, nhìn thẳng vào điều trước đây cố lảng tránh. Đây là lúc chấp nhận rằng không có lựa chọn nào hoàn hảo, rồi chọn điều gần với giá trị của mình nhất.",
+      "imagery": "Một nhân vật mặc áo dài trắng, mắt bịt khăn, ngồi trên chiếc ghế đá, sau lưng là mặt nước. Hai tay bắt chéo trước ngực, mỗi tay cầm một thanh kiếm dài chĩa mũi lên trời, dang rộng quá hai vai. Phía sau, mặt nước lặng có vài mỏm đá nhô lên, trên nền trời nhạt có một vầng trăng lưỡi liềm ở góc cao.",
+      "topic_meaning": "Ở chiều ngược, lá có thể cho thấy thông tin dồn đến quá nhiều ở nơi làm việc hay trong học tập, khiến người hỏi rối bời và bị buộc phải chọn khi chưa sẵn sàng. Cũng có khi một sự thật lộ ra, giúp người hỏi buông thế phòng thủ và nhìn thẳng vào vấn đề. Đây là lúc chấp nhận không có lựa chọn hoàn hảo, rồi chọn hướng gần với giá trị của mình nhất."
+    },
+    {
+      "name_en": "Eight of Pentacles",
+      "name_vi": "Tám Tiền",
+      "position": "cost_a",
+      "position_label": "Cái giá của hướng thứ nhất",
+      "orientation": "upright",
+      "keywords": [
+        "chăm chỉ",
+        "rèn luyện tay nghề",
+        "tập trung",
+        "tỉ mỉ",
+        "kiên trì học hỏi",
+        "làm chủ kỹ năng"
+      ],
+      "meaning": "Lá này gợi ý giai đoạn chuyên tâm rèn luyện, khi người hỏi bỏ công sức đều đặn để nâng dần tay nghề và chất lượng việc mình làm. Năng lượng của lá là sự chăm chỉ, tỉ mỉ và niềm vui khi thấy mình tiến bộ qua từng lần lặp lại. Mặt cần lưu ý là sự tập trung quá hẹp có thể khiến người hỏi quên nghỉ ngơi hoặc không nhìn ra bức tranh rộng hơn của điều mình đang theo đuổi.",
+      "imagery": "Một người thợ đeo tạp dề ngồi trên chiếc ghế dài, tay cầm búa và đục, chăm chú chạm ngôi sao năm cánh lên một đồng tiền vàng. Trước mặt là một cột gỗ treo sáu đồng tiền đã hoàn thành xếp theo hàng dọc, thêm một đồng đặt dưới đất cạnh ghế. Xa xa phía sau là một thị trấn nhỏ với con đường dẫn tới.",
+      "topic_meaning": "Trong công việc và học tập, lá gợi ý giai đoạn chuyên tâm rèn luyện tay nghề, khi người hỏi bỏ công sức đều đặn để nâng dần chất lượng việc mình làm. Sự chăm chỉ, tỉ mỉ và niềm vui khi thấy mình tiến bộ là động lực lớn. Điều cần lưu ý là tập trung quá hẹp có thể khiến người hỏi quên nghỉ ngơi hoặc không nhìn ra bức tranh rộng hơn."
+    },
+    {
+      "name_en": "The Star",
+      "name_vi": "Ngôi Sao",
+      "position": "path_b",
+      "position_label": "Hướng thứ hai",
+      "orientation": "upright",
+      "keywords": [
+        "hy vọng",
+        "niềm tin trở lại",
+        "cảm hứng",
+        "bình yên",
+        "tái tạo năng lượng",
+        "chân thành"
+      ],
+      "meaning": "Lá này gợi ý hy vọng và sự tái tạo sau một giai đoạn khó khăn, như bầu trời quang đãng trở lại sau giông bão. Năng lượng của lá là sự bình yên, chân thành và niềm tin rằng mọi thứ có thể dần tốt lên; người hỏi được khích lệ cởi mở, cho đi và đón nhận cảm hứng. Mặt cần lưu ý là hy vọng cần đi cùng những bước thực tế, để niềm tin không chỉ dừng ở mong ước.",
+      "imagery": "Một vì sao lớn màu vàng tám cánh toả sáng giữa trời, xung quanh là bảy vì sao nhỏ màu trắng cũng tám cánh. Bên dưới, một nhân vật không mặc gì quỳ một gối trên bờ, chân kia đặt trên mặt nước. Hai tay cầm hai chiếc bình, một bình đổ nước xuống hồ, bình kia đổ lên mặt đất. Phía sau là đồi xanh thoai thoải và một cái cây có con chim đậu.",
+      "topic_meaning": "Trong công việc và học tập, lá gợi ý cảm hứng và niềm tin trở lại sau một giai đoạn khó khăn, giúp người hỏi tái tạo năng lượng cho dự án hay mục tiêu của mình. Sự chân thành và tinh thần cởi mở, sẵn lòng chia sẻ với đồng nghiệp có thể là điểm sáng. Mặt cần lưu ý là hy vọng cần đi cùng những bước thực tế để không chỉ dừng ở kế hoạch trên giấy."
+    },
+    {
+      "name_en": "Five of Wands",
+      "name_vi": "Năm Gậy",
+      "position": "cost_b",
+      "position_label": "Cái giá của hướng thứ hai",
+      "orientation": "reversed",
+      "keywords": [
+        "né tránh xung đột",
+        "mâu thuẫn ngầm",
+        "giằng co nội tâm",
+        "căng thẳng dịu dần",
+        "tìm điểm chung"
+      ],
+      "meaning": "Ở chiều ngược, xung đột có thể bị đẩy vào trong: người hỏi né tranh luận để giữ yên ổn bề ngoài, trong khi bất đồng vẫn âm ỉ bên dưới. Lá cũng có thể chỉ sự giằng co nội tâm giữa nhiều mong muốn, hoặc dấu hiệu một cuộc căng thẳng đang dần lắng xuống. Đây là lúc nói ra điều cần nói một cách bình tĩnh và tìm điểm chung thay vì tìm người thắng.",
+      "imagery": "Năm người trẻ mặc trang phục nhiều màu khác nhau đứng chen nhau, mỗi người giơ cao một cây gậy dài. Những cây gậy bắt chéo và va vào nhau theo nhiều hướng, tư thế của các nhân vật vừa như đấu tập vừa như giằng co. Họ đứng trên một khoảng đất gồ ghề, phía sau là bầu trời sáng.",
+      "topic_meaning": "Trong công việc, người hỏi có thể đang né tránh tranh luận với đồng nghiệp để giữ không khí yên ổn bề ngoài, trong khi mâu thuẫn ngầm vẫn âm ỉ. Lá cũng có thể chỉ sự giằng co nội tâm giữa nhiều hướng đi, hoặc căng thẳng ở nơi làm việc đang dịu dần. Nên cân nhắc nói ra điều cần nói một cách bình tĩnh và cùng tìm điểm chung."
+    }
+  ],
+  "history": []
+}

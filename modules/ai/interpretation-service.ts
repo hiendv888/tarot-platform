@@ -12,7 +12,7 @@
 // Không transaction nào mở trong lúc gọi provider. Mọi cập nhật sau claim đều khoá theo đúng claim của
 // request này (status INTERPRETING + interpret_started_at), nên request bị chiếm lại sau 120 s không ghi đè.
 import type { Prisma, PrismaClient } from "@/generated/prisma/client";
-import type { AiConfig } from "@/lib/config";
+import { INTERPRET_PROVIDER_BUDGET_MS, type AiConfig } from "@/lib/config";
 import { AppError } from "@/lib/http/errors";
 import { log } from "@/lib/log";
 import { findReadingForAi, recentUserHistory, type AiReading } from "./ai-repository";
@@ -24,6 +24,7 @@ import { isProviderError, type AIProvider } from "./provider";
 import { AiNotConfiguredError } from "./provider-factory";
 import { INTERPRETATION_PROMPT_VERSION } from "./prompts/interpretation.prompt";
 import type { Interpretation } from "./prompts/output.schema";
+import { readingBudget } from "./reading-budget";
 import { classifyReadingInput } from "./safety";
 import { SUPPORT_RESOURCES } from "./support-resources";
 import { callTracked, PersistFailedError, toClientError } from "./tracked-call";
@@ -239,6 +240,12 @@ async function interpretClaimed(
   const { db } = deps;
   const cards = toPromptCards(reading.cards);
   const history = await recentUserHistory(db, claim.userId, reading.id);
+  // FR-READ-022: ngân sách theo số lá — spread chuyên sâu tới 10 lá không rơi vào TOKEN_BUDGET_EXCEEDED/AI_INCOMPLETE.
+  const budget = readingBudget(
+    cards.length,
+    { maxInputTokens: ai.maxInputTokens, maxOutputTokens: ai.readingMaxOutputTokens, timeoutMs: ai.readingTimeoutMs },
+    INTERPRET_PROVIDER_BUDGET_MS,
+  );
   const context = buildInterpretationContext({
     question: reading.question,
     context: reading.context,
@@ -246,7 +253,8 @@ async function interpretClaimed(
     spreadType: reading.spreadType as SpreadKind,
     cards,
     history,
-    maxInputTokens: ai.maxInputTokens,
+    maxInputTokens: budget.maxInputTokens,
+    cardLength: budget.cardLength,
   });
 
   const outcome = await callTracked(
@@ -266,11 +274,11 @@ async function interpretClaimed(
         input: context.input,
         schemaName: context.schemaName,
         jsonSchema: context.jsonSchema,
-        maxOutputTokens: ai.readingMaxOutputTokens,
-        timeoutMs: ai.readingTimeoutMs,
+        maxOutputTokens: budget.maxOutputTokens,
+        timeoutMs: budget.timeoutMs,
       }),
     (text) => validateInterpretation(text, cards),
-    { maxAttempts: ai.readingMaxAttempts, sleep: deps.sleep, random: deps.random },
+    { maxAttempts: budget.maxAttempts, sleep: deps.sleep, random: deps.random },
   );
   stats.attempts = outcome.attempts;
   if (!outcome.ok) throw outcome.error;
