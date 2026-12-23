@@ -93,3 +93,15 @@ export function useReducedMotion(preference?: boolean): boolean {
   const system = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   return system || preference === true;
 }
+
+const getStoredSnapshot = () => readStoredPreference(window);
+const getMediaSnapshot = () => readMediaReduce(window);
+// Công tắc chưa biết preference khi prerender: hiện "tắt", cập nhật ngay sau hydrate.
+const getServerOff = () => false;
+
+/** Trạng thái cho công tắc "Giảm chuyển động": preference đã lưu ở trình duyệt và thiết lập của hệ điều hành. */
+export function useReduceMotionSetting(): { stored: boolean; system: boolean } {
+  const stored = useSyncExternalStore(subscribe, getStoredSnapshot, getServerOff);
+  const system = useSyncExternalStore(subscribe, getMediaSnapshot, getServerOff);
+  return { stored, system };
+}

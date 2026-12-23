@@ -1,6 +1,7 @@
 // Implements: FR-HIST-007, FR-HIST-009, FR-SEC-005, FR-SEC-007 — danh sách lịch sử (client): trang đầu do server render,
 // lọc chủ đề + sắp xếp mới/cũ gọi lại API, "Tải thêm" theo cursor, xoá một reading qua hộp thoại xác nhận ("Huỷ" không
-// gửi gì), và "Dữ liệu của tôi" — xoá toàn bộ sau khi gõ "XOA". Câu hỏi chỉ hiện dạng text, không vào URL (R5).
+// gửi gì), "Cài đặt hiển thị" (công tắc giảm chuyển động — FR-UI-006) và "Dữ liệu của tôi" — xoá toàn bộ sau khi gõ
+// "XOA". Câu hỏi chỉ hiện dạng text, không vào URL (R5).
 "use client";
 
 import Image from "next/image";
@@ -15,6 +16,7 @@ import {
   type ReadingListPage,
   type ReadingStatus,
 } from "@/components/reading/api-client";
+import { ReduceMotionToggle } from "@/components/motion/reduce-motion-toggle";
 import { TOPICS, isTopic, type Topic } from "@/components/reading/draft";
 import {
   DELETE_ALL_CONFIRM_TEXT,
@@ -245,8 +247,21 @@ export function HistoryList({ initialPage, hasSession }: HistoryListProps) {
         </div>
       </Dialog>
 
+      <SettingsSection />
       {hasSession ? <MyDataSection /> : null}
     </div>
+  );
+}
+
+/** Cài đặt ở trình duyệt này — không cần session (preference lưu localStorage, server best-effort). */
+function SettingsSection() {
+  return (
+    <section aria-labelledby="settings-title" className="grid gap-3 rounded-2xl border border-line bg-surface/60 p-5 sm:p-6">
+      <h2 id="settings-title" className="text-2xl text-text">
+        {t.settings.title}
+      </h2>
+      <ReduceMotionToggle />
+    </section>
   );
 }
 

@@ -1,5 +1,5 @@
-// Implements: FR-HIST-007, FR-HIST-009, FR-SEC-005 — chuỗi giao diện tiếng Việt cho trang lịch sử, hộp thoại xoá
-// và mục "Dữ liệu của tôi". Chỉ chuỗi, không có domain logic.
+// Implements: FR-HIST-007, FR-HIST-009, FR-SEC-005, FR-UI-006 — chuỗi giao diện tiếng Việt cho trang lịch sử, hộp
+// thoại xoá, mục "Cài đặt hiển thị" và mục "Dữ liệu của tôi". Chỉ chuỗi, không có domain logic.
 
 export const historyText = {
   metaTitle: "Lịch sử trải bài",
@@ -51,6 +51,9 @@ export const historyText = {
     confirm: "Xoá",
     error: "Chưa xoá được. Bạn có thể thử lại.",
     done: "Đã xoá lần trải bài.",
+  },
+  settings: {
+    title: "Cài đặt hiển thị",
   },
   myData: {
     title: "Dữ liệu của tôi",

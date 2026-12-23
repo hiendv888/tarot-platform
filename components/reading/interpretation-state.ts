@@ -1,7 +1,7 @@
 // Implements: FR-UI-008, FR-HIST-008, FR-UI-011, FR-READ-011 — logic thuần của phần luận giải trên trang kết quả:
-// khi nào tự gọi interpret (chỉ PENDING/INTERPRETING/FAILED còn lượt — COMPLETED không bao giờ gọi, BR12), khoá
-// idempotency theo lần thử, ánh xạ lỗi API → trạng thái hiển thị, và quyết định poll sau 202 (2 s, tối đa 60 s).
-// Không có React ở đây để test được bằng node.
+// khi nào tự gọi interpret (chỉ PENDING/INTERPRETING; FAILED chỉ gọi khi người dùng bấm "Thử lại" — mở trang không
+// tiêu lượt thất bại nào, R6; COMPLETED không bao giờ gọi, BR12), khoá idempotency theo lần thử, ánh xạ lỗi API →
+// trạng thái hiển thị, và quyết định poll sau 202 (2 s, tối đa 60 s). Không có React ở đây để test được bằng node.
 import {
   crisisResourcesFrom,
   type ApiFailure,
@@ -41,9 +41,13 @@ function hasRetriesLeft(reading: ReadingDetail): boolean {
   return reading.failure_count < MAX_INTERPRET_FAILURES;
 }
 
-export function shouldAutoInterpret(reading: ReadingDetail): boolean {
-  if (reading.status === "pending" || reading.status === "interpreting") return true;
-  return reading.status === "failed" && hasRetriesLeft(reading);
+/**
+ * Mở trang tự gọi interpret chỉ khi reading chưa có kết quả và chưa thất bại: PENDING (gọi lần đầu) hoặc INTERPRETING
+ * (request khác đang chạy — gọi lại cùng khoá nhận 202 rồi poll). FAILED chờ người dùng bấm "Thử lại": mỗi lần mở
+ * `/history/{id}` không được tự đốt lượt thất bại của reading (R6, FR-HIST-008).
+ */
+export function shouldAutoInterpret(reading: Pick<ReadingDetail, "status">): boolean {
+  return reading.status === "pending" || reading.status === "interpreting";
 }
 
 export function initialInterpretView(reading: ReadingDetail): InterpretView {
@@ -52,7 +56,9 @@ export function initialInterpretView(reading: ReadingDetail): InterpretView {
   }
   if (reading.status === "blocked_safety") return { kind: "crisis", resources: crisisResourcesFrom(null) };
   if (shouldAutoInterpret(reading)) return { kind: "loading" };
-  return { kind: "failed", code: "RETRY_LIMIT_REACHED", canRetry: false, retryAfterSec: null };
+  return hasRetriesLeft(reading)
+    ? { kind: "failed", code: "INTERPRET_FAILED", canRetry: true, retryAfterSec: null }
+    : { kind: "failed", code: "RETRY_LIMIT_REACHED", canRetry: false, retryAfterSec: null };
 }
 
 /** Một khoá cho mỗi lần thử của một reading: tải lại trang ở cùng lần thử dùng lại đúng khoá đó. */
@@ -132,6 +138,46 @@ export async function runInterpretation(idempotencyKey: string, deps: InterpretD
     const step = nextPollStep(await deps.fetchReading(), deps.now() - startedAt);
     if (step.kind === "settle") return deps.isActive() ? step.view : null;
   }
+}
+
+/** Điều phối lời gọi interpret của một trang kết quả — tách khỏi React để test được "mở trang" và "bấm Thử lại". */
+export type InterpretRunner = {
+  /** Khi trang mở: chỉ chạy nếu `shouldAutoInterpret`, và chỉ một lần (effect chạy đúp ở StrictMode không gọi lại). */
+  autoStart: () => Promise<InterpretView | null>;
+  /** "Thử lại" do người dùng bấm: một request cho mỗi lần bấm; bấm trong lúc đang chạy ⇒ `null`, không request. */
+  retry: () => Promise<InterpretView | null>;
+  isRunning: () => boolean;
+};
+
+export function createInterpretRunner(
+  reading: Pick<ReadingDetail, "id" | "status" | "failure_count">,
+  deps: InterpretDeps,
+): InterpretRunner {
+  // Lần thử tiếp theo = số lần thất bại server đã ghi + 1: tải lại trang ở cùng lần thử dùng lại đúng khoá.
+  let attempt = reading.failure_count;
+  let running = false;
+  let autoStarted = false;
+
+  async function run(): Promise<InterpretView | null> {
+    if (running) return null;
+    running = true;
+    attempt += 1;
+    try {
+      return await runInterpretation(interpretKey(reading.id, attempt), deps);
+    } finally {
+      running = false;
+    }
+  }
+
+  return {
+    autoStart: async () => {
+      if (autoStarted || !shouldAutoInterpret(reading)) return null;
+      autoStarted = true;
+      return run();
+    },
+    retry: run,
+    isRunning: () => running,
+  };
 }
 
 export type FailureCopy = { title: string; body: string; detail: string | null };

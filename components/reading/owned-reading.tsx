@@ -37,7 +37,7 @@ export async function OwnedReading({ params }: { params: Promise<{ id: string }>
   // Hội thoại đã lưu render cùng trang (FR-HIST-008: xem lại không gọi LLM). Parse lỗi ⇒ client tự tải lại.
   const messages: ChatMessage[] | null =
     reading.status === "completed" ? parseMessages(await historyApi.messages(reading.id, user.id)) : null;
-  return <InterpretationPanel reading={reading} initialMessages={messages} />;
+  return <InterpretationPanel key={reading.id} reading={reading} initialMessages={messages} />;
 }
 
 /** Khung chờ trong static shell, trước khi reading của owner được đọc. */

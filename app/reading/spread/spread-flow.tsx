@@ -1,10 +1,12 @@
 // Implements: FR-UI-005, FR-UI-006, FR-UI-009, FR-UI-011 — luồng /reading/spread: chọn spread → bộ lá úp → chọn đủ
-// N lá → MỘT request POST /api/v1/readings → lật lần lượt các lá server trả → "Xem luận giải".
+// N lá → MỘT request POST /api/v1/readings → lật lần lượt các lá server trả → tự chuyển tới /reading/result/{id} sau
+// một nhịp dừng ngắn ("Xem luận giải" vẫn là link dự phòng).
 // R1: UI chỉ gửi {question, topic, spread_type}; lá thứ k người dùng bấm hiển thị lá display_order k của server.
 // 422 CRISIS_DETECTED ⇒ màn hình hỗ trợ (không lá bài). Câu hỏi chỉ là text, không log, không vào URL (R5).
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { preload } from "react-dom";
 import { useReducedMotion } from "@/components/motion/use-reduced-motion";
@@ -19,6 +21,7 @@ import {
 } from "@/components/reading/api-client";
 import { browserSessionStorage, clearDraft, type ReadingDraft } from "@/components/reading/draft";
 import { describeFailure } from "@/components/reading/failure-copy";
+import { scheduleResultRedirect } from "@/components/reading/reveal-redirect";
 import {
   applyPick,
   createRequestGate,
@@ -440,6 +443,7 @@ type RevealStepProps = {
 
 function RevealStep({ draft, readingId, slots, instant, focusOnMount, onSkip }: RevealStepProps) {
   const titleId = useId();
+  const router = useRouter();
   const [flippedCount, setFlippedCount] = useState(0);
   const [finished, setFinished] = useState(false);
   const ctaRef = useRef<HTMLAnchorElement>(null);
@@ -454,6 +458,13 @@ function RevealStep({ draft, readingId, slots, instant, focusOnMount, onSkip }: 
 
   const shown = instant ? slots.length : flippedCount;
   const done = instant || finished;
+
+  // Lật xong ⇒ tự chuyển tới trang kết quả (trang đó gọi interpret), không để reading nằm ở PENDING nếu người dùng
+  // không bấm "Xem luận giải". Huỷ hẹn giờ khi bước này unmount (đã bấm link, rời trang).
+  useEffect(
+    () => scheduleResultRedirect({ done, instant, navigate: () => router.push(resultPath(readingId)) }),
+    [done, instant, readingId, router],
+  );
 
   // Nút "Bỏ qua hiệu ứng" biến mất khi lật xong: nếu nó đang giữ focus thì chuyển focus sang nút xem luận giải.
   useEffect(() => {
