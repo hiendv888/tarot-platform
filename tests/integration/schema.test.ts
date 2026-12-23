@@ -83,13 +83,28 @@ describe("schema constraints", () => {
     await expect(db.reading.create({ data })).rejects.toThrow();
   });
 
-  it("enables row level security on every public table (Supabase Data API)", async () => {
+  it("enables row level security on every public table incl. _prisma_migrations (Supabase Data API)", async () => {
     const rows = await db.$queryRaw<{ relname: string; relrowsecurity: boolean }[]>`
       SELECT c.relname, c.relrowsecurity FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
-      WHERE n.nspname = 'public' AND c.relkind = 'r' AND c.relname <> '_prisma_migrations'`;
-    expect(rows.length).toBeGreaterThanOrEqual(8);
+      WHERE n.nspname = 'public' AND c.relkind = 'r'`;
+    expect(rows.length).toBeGreaterThanOrEqual(9);
+    expect(rows.map((r) => r.relname)).toContain("_prisma_migrations");
     expect(rows.filter((r) => !r.relrowsecurity).map((r) => r.relname)).toEqual([]);
     const policies = await db.$queryRaw<{ n: bigint }[]>`SELECT count(*)::bigint AS n FROM pg_policies WHERE schemaname = 'public'`;
     expect(Number(policies[0].n)).toBe(0);
+  });
+
+  it("grants nothing on public tables to the Supabase API roles anon/authenticated", async () => {
+    // Global setup tạo role anon/authenticated (như Supabase) trước khi migrate, nên migration revoke được kiểm thật.
+    const leaks = await db.$queryRaw<{ role: string; relname: string }[]>`
+      SELECT r.rolname AS role, c.relname
+      FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+      CROSS JOIN (SELECT rolname FROM pg_roles WHERE rolname IN ('anon', 'authenticated')) r
+      WHERE n.nspname = 'public' AND c.relkind = 'r'
+        AND (has_table_privilege(r.rolname, c.oid, 'SELECT') OR has_table_privilege(r.rolname, c.oid, 'INSERT')
+          OR has_table_privilege(r.rolname, c.oid, 'UPDATE') OR has_table_privilege(r.rolname, c.oid, 'DELETE'))`;
+    const roles = await db.$queryRaw<{ n: bigint }[]>`SELECT count(*)::bigint AS n FROM pg_roles WHERE rolname IN ('anon', 'authenticated')`;
+    expect(Number(roles[0].n)).toBe(2);
+    expect(leaks).toEqual([]);
   });
 });
