@@ -3,11 +3,18 @@
 // gọi interpret đúng một lần khi mở trang (runner chặn lần hai, kể cả StrictMode), 202 ⇒ poll. FAILED: mở trang chỉ
 // hiện lỗi + "Thử lại" — không request nào tới khi người dùng bấm (R6). Lá bài luôn hiện ngay — AI không bao giờ chặn
 // lá. Lỗi ⇒ thông báo + "Thử lại" trên cùng reading (R7).
-// 422 CRISIS_DETECTED / BLOCKED_SAFETY ⇒ chỉ màn hình hỗ trợ, không lá bài (R4). Ô hỏi tiếp chỉ hiện khi đã có luận giải.
+// 422 CRISIS_DETECTED (interpret hoặc follow-up) / BLOCKED_SAFETY ⇒ cả view thay bằng màn hình hỗ trợ, không lá bài
+// (R4, FR-UI-011). Ô hỏi tiếp chỉ hiện khi đã có luận giải.
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { getReading, interpretReading, type ChatMessage, type ReadingDetail } from "@/components/reading/api-client";
+import {
+  getReading,
+  interpretReading,
+  type ChatMessage,
+  type ReadingDetail,
+  type SupportLink,
+} from "@/components/reading/api-client";
 import { FollowUpChat } from "@/components/reading/follow-up-chat";
 import {
   createInterpretRunner,
@@ -70,14 +77,46 @@ export function InterpretationPanel({ reading, initialMessages = null }: Interpr
     });
   }
 
-  if (view.kind === "crisis") return <SupportScreen resources={view.resources} />;
+  return (
+    <InterpretationPanelView
+      reading={reading}
+      view={view}
+      initialMessages={initialMessages}
+      onRetry={retry}
+      onFollowUpCrisis={(resources) => setView({ kind: "crisis", resources })}
+    />
+  );
+}
 
+export type InterpretationPanelViewProps = {
+  reading: ReadingDetail;
+  view: InterpretView;
+  initialMessages: ChatMessage[] | null;
+  onRetry: () => void;
+  /** Follow-up trả 422 CRISIS_DETECTED: thay cả view (lá, luận giải, chat) bằng màn hình hỗ trợ (FR-UI-011). */
+  onFollowUpCrisis: (resources: SupportLink[]) => void;
+};
+
+/** Phần hiển thị thuần của trang kết quả theo `view` — không state, render được bằng react-dom/server. */
+export function InterpretationPanelView({
+  reading,
+  view,
+  initialMessages,
+  onRetry,
+  onFollowUpCrisis,
+}: InterpretationPanelViewProps) {
+  // Khủng hoảng (interpret 422, reading BLOCKED_SAFETY hoặc follow-up 422): chỉ màn hình hỗ trợ, không lá bài (R4).
+  if (view.kind === "crisis") return <SupportScreen resources={view.resources} />;
   return (
     <ReadingView
       reading={reading}
       analysis={toAnalysis(view)}
-      status={<InterpretStatus view={view} onRetry={retry} />}
-      followUp={view.kind === "ready" ? <FollowUpChat readingId={reading.id} initialMessages={initialMessages} /> : null}
+      status={<InterpretStatus view={view} onRetry={onRetry} />}
+      followUp={
+        view.kind === "ready" ? (
+          <FollowUpChat readingId={reading.id} initialMessages={initialMessages} onCrisis={onFollowUpCrisis} />
+        ) : null
+      }
     />
   );
 }

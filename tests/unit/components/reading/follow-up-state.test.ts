@@ -11,6 +11,7 @@ import {
   answeredCount,
   canCompose,
   chatReducer,
+  crisisFromAction,
   deliverFollowUp,
   followUpFailureCopy,
   initialChatState,
@@ -113,6 +114,23 @@ describe("chat state", () => {
     expect(state.crisis?.map((r) => r.number)).toEqual(["115", "113", "111"]);
     expect(state.pending).toBeNull();
     expect(canCompose(state)).toBe(false);
+  });
+
+  it("escalates 422 CRISIS_DETECTED to the whole result page with the support channels (FR-UI-011)", () => {
+    const crisis = crisisFromAction({
+      type: "failed",
+      key: "key-1",
+      failure: failure("CRISIS_DETECTED", 422, { resources: [] }),
+    });
+    expect(crisis?.map((r) => r.number)).toEqual(["115", "113", "111"]);
+    expect(crisis?.every((r) => r.href === `tel:${r.number}`)).toBe(true);
+  });
+
+  it("does not escalate other follow-up outcomes", () => {
+    expect(crisisFromAction({ type: "failed", key: "key-1", failure: failure("AI_UNAVAILABLE", 502) })).toBeNull();
+    expect(crisisFromAction({ type: "failed", key: "key-1", failure: failure("FOLLOW_UP_LIMIT_REACHED", 409) })).toBeNull();
+    expect(crisisFromAction({ type: "answered", key: "key-1", message: msg("a1", "assistant") })).toBeNull();
+    expect(crisisFromAction({ type: "dismiss" })).toBeNull();
   });
 
   it("lets the user drop a failed question; a new question gets a new key", () => {

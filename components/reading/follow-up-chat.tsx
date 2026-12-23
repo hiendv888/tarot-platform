@@ -1,7 +1,9 @@
 // Implements: FR-UI-010, FR-UI-011, FR-READ-012, FR-SEC-007, FR-HIST-008 — ô hỏi tiếp dưới kết quả (chỉ khi reading đã
 // COMPLETED). Hội thoại đã lưu hiện từ server (không gọi LLM), bỏ 2 message của luận giải gốc. Gửi: câu hỏi hiện ngay,
 // nút khoá tới khi có kết quả (ref chặn bấm đúp), idempotency key sinh một lần cho mỗi câu hỏi và giữ khi "Gửi lại".
-// Disclaimer cố định dưới mỗi câu trả lời (R3). Hết 5 lượt ⇒ ẩn ô nhập; 422 ⇒ kênh hỗ trợ. Nội dung là text node (R11).
+// Disclaimer cố định dưới mỗi câu trả lời (R3). Hết 5 lượt ⇒ ẩn ô nhập; 422 CRISIS_DETECTED ⇒ báo lên trang kết quả qua
+// `onCrisis` để cả view (lá, luận giải, chat) được thay bằng màn hình hỗ trợ (FR-UI-011); không có `onCrisis` thì hiện
+// kênh hỗ trợ ngay trong khối chat. Nội dung là text node (R11).
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from "react";
@@ -11,12 +13,14 @@ import {
   getMessages,
   type ChatMessage,
   type FollowUpBody,
+  type SupportLink,
 } from "@/components/reading/api-client";
 import {
   FOLLOW_UP_LIMIT,
   FOLLOW_UP_MAX_LENGTH,
   canCompose,
   chatReducer,
+  crisisFromAction,
   deliverFollowUp,
   followUpFailureCopy,
   initialChatState,
@@ -41,11 +45,13 @@ export type FollowUpChatProps = {
   readingId: string;
   /** Toàn bộ hội thoại do server render; `null` ⇒ tải qua `GET /readings/{id}/messages` khi mở. */
   initialMessages: ChatMessage[] | null;
+  /** 422 CRISIS_DETECTED: trang kết quả thay cả view bằng màn hình hỗ trợ (FR-UI-011). */
+  onCrisis?: (resources: SupportLink[]) => void;
 };
 
 const sleep = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
 
-export function FollowUpChat({ readingId, initialMessages }: FollowUpChatProps) {
+export function FollowUpChat({ readingId, initialMessages, onCrisis }: FollowUpChatProps) {
   const [state, setState] = useState<ChatState>(() => initialChatState(initialMessages));
   const [draft, setDraft] = useState("");
   const aliveRef = useRef(false);
@@ -87,7 +93,10 @@ export function FollowUpChat({ readingId, initialMessages }: FollowUpChatProps) 
       // deliverFollowUp không ném theo thiết kế; nhánh này chỉ để nút gửi không bao giờ kẹt ở trạng thái "đang gửi".
       .catch((): ChatAction => ({ type: "failed", key: request.idempotency_key, failure: clientFailure("NETWORK_ERROR", 0) }))
       .then((action) => {
-        if (action && aliveRef.current) apply(action);
+        if (!action || !aliveRef.current) return;
+        apply(action);
+        const crisis = crisisFromAction(action);
+        if (crisis && onCrisis) onCrisis(crisis);
       })
       .finally(() => {
         inFlightRef.current = false;
@@ -159,7 +168,7 @@ export function FollowUpChat({ readingId, initialMessages }: FollowUpChatProps) 
             </ol>
           ) : null}
 
-          {state.crisis ? <SupportScreen resources={state.crisis} headingLevel="h2" /> : null}
+          {state.crisis && !onCrisis ? <SupportScreen resources={state.crisis} headingLevel="h2" /> : null}
 
           {state.notCompleted ? <p className="text-sm text-text-muted">{t.notCompleted}</p> : null}
 

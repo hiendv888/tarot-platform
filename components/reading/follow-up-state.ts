@@ -2,7 +2,7 @@
 // - ẩn 2 message đầu (câu hỏi gốc + tóm tắt luận giải), đếm lượt đã trả lời (tối đa 5);
 // - đang gửi thì lần gửi thứ hai không sinh request (không double submit);
 // - idempotency key sinh MỘT lần cho mỗi câu hỏi, giữ nguyên khi "Gửi lại" và khi server trả 202 (R6);
-// - 409 hết lượt ⇒ ẩn ô nhập; 422 ⇒ kênh hỗ trợ, dừng chat (R4).
+// - 409 hết lượt ⇒ ẩn ô nhập; 422 ⇒ kênh hỗ trợ, dừng chat, và trang kết quả thay cả view bằng màn hình hỗ trợ (R4).
 import {
   clientFailure,
   crisisResourcesFrom,
@@ -144,6 +144,15 @@ export function chatReducer(state: ChatState, action: ChatAction): ChatState {
       }
     }
   }
+}
+
+/**
+ * Kênh hỗ trợ khi câu hỏi tiếp bị chặn vì khủng hoảng (422 `CRISIS_DETECTED`), `null` cho mọi kết quả khác. Trang kết
+ * quả dùng nó để thay CẢ view (lá, luận giải, chat) bằng màn hình hỗ trợ — FR-UI-011: không hiển thị lá bài (R4).
+ */
+export function crisisFromAction(action: ChatAction): SupportLink[] | null {
+  if (action.type !== "failed" || action.failure.code !== "CRISIS_DETECTED") return null;
+  return crisisResourcesFrom(action.failure.details);
 }
 
 /** Lỗi mà gửi lại cùng câu hỏi không thể thành công ngay. */
