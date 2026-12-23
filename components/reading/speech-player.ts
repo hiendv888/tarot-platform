@@ -1,6 +1,9 @@
-// Implements: FR-UI-016 — cầu nối mỏng tới Web Speech API của trình duyệt: phát một đoạn bằng giọng vi-VN, huỷ đúng
-// đoạn của mình, theo dõi danh sách giọng. Môi trường được truyền vào (window hoặc fake trong test). Văn bản chỉ đi
-// vào `speechSynthesis` của máy — không có lời gọi mạng nào ở đây.
+// Implements: FR-UI-016 — cầu nối mỏng tới Web Speech API của trình duyệt: phát một đoạn bằng giọng vi-VN cài sẵn trên
+// máy, huỷ đúng đoạn của mình, theo dõi danh sách giọng. Môi trường được truyền vào (window hoặc fake trong test). Văn
+// bản chỉ đi vào `speechSynthesis` của máy — không có lời gọi mạng nào ở đây.
+// Review fix 2026-12-23 (R5): luôn gán tường minh một giọng vi cục bộ; không có thì KHÔNG phát. Để `voice = null`,
+// trình duyệt tự chọn giọng mặc định cho vi-VN — có thể là giọng online (Edge "HoaiMy Online", Chrome "Google") gửi
+// văn bản luận giải lên máy chủ của hãng.
 import { pickVietnameseVoice, type VoiceLike } from "@/components/reading/speech-queue";
 
 /** Phần của `SpeechSynthesisUtterance` được dùng. */
@@ -32,6 +35,8 @@ export type ChunkHandlers = {
   onInterrupted(): void;
   /** Trình duyệt không phát được (synthesis-failed, voice-unavailable…). */
   onError(): void;
+  /** Máy không có giọng vi cục bộ (hoặc danh sách giọng chưa nạp): không có gì được phát. */
+  onNoVoice(): void;
 };
 
 export const SPEECH_LANG = "vi-VN";
@@ -42,16 +47,20 @@ export const SPEECH_RATE = 1;
 const inFlight = new Set<UtteranceLike>();
 
 /**
- * Phát một đoạn. Trả hàm huỷ: huỷ khi đoạn chưa xong thì gọi `speechSynthesis.cancel()`, và mọi sự kiện đến sau khi
+ * Phát một đoạn bằng giọng vi cục bộ; không có giọng đó thì báo `onNoVoice` và không phát. Trả hàm huỷ: huỷ khi đoạn chưa xong thì gọi `speechSynthesis.cancel()`, và mọi sự kiện đến sau khi
  * huỷ (kể cả `interrupted` do chính cancel gây ra) đều bị bỏ qua. Mỗi đoạn báo kết quả tối đa một lần.
  */
 export function speakChunk(env: SpeechEnvironment, text: string, handlers: ChunkHandlers): () => void {
   const synth = env.speechSynthesis;
+  const voice = pickVietnameseVoice(synth.getVoices());
+  if (!voice) {
+    handlers.onNoVoice();
+    return () => {};
+  }
   const utterance = new env.SpeechSynthesisUtterance(text);
   utterance.lang = SPEECH_LANG;
   utterance.rate = SPEECH_RATE;
-  const voice = pickVietnameseVoice(synth.getVoices());
-  if (voice) utterance.voice = voice;
+  utterance.voice = voice;
 
   let live = true;
   let settled = false;

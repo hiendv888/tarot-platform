@@ -1,7 +1,7 @@
 // Implements: FR-UI-014, FR-UI-015, FR-UI-016, FR-DRAW-010, FR-DRAW-011 — trải bài chuyên sâu trên trình duyệt thật với
 // fake LLM (AI_PROVIDER=fake): chọn spread trong nhóm "Chuyên sâu", "Rút ngẫu nhiên tất cả" gửi đúng MỘT request với body
 // chỉ có question/topic/spread_type (R1), 10 lá lật theo hình Thập tự Celtic, trang kết quả có đủ 10 nhãn vị trí và mọi
-// phần luận giải, không cuộn ngang ở 360 px; lịch sử hiện đủ 10 thumbnail ở 320 px; Ngã rẽ (5 lá) chọn tay.
+// phần luận giải, không cuộn ngang ở 360 px và 320 px; lịch sử hiện đủ 10 thumbnail ở 320 px; Ngã rẽ (5 lá) chọn tay.
 import AxeBuilder from "@axe-core/playwright";
 import type { Page, Request, TestInfo } from "@playwright/test";
 import {
@@ -206,6 +206,9 @@ test("Thập tự Celtic: 'Rút ngẫu nhiên tất cả' → 1 POST, 10 lá, k�
   await page.setViewportSize({ width: 360, height: 800 });
   await expect.poll(() => pageScrollWidth(page)).toBeLessThanOrEqual(360);
   await shot(page, testInfo, "celtic-result-360");
+  await page.setViewportSize({ width: 320, height: 800 });
+  await expect.poll(() => pageScrollWidth(page)).toBeLessThanOrEqual(320);
+  await shot(page, testInfo, "celtic-result-320");
 
   // Lịch sử: mục có tên spread và đủ 10 thumbnail, không cuộn ngang ở 320 px.
   await page.setViewportSize({ width: 320, height: 800 });

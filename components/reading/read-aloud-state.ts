@@ -4,7 +4,7 @@ import { readAloudText } from "@/lib/i18n/read-aloud";
 
 export type ReadAloudStatus = "idle" | "speaking" | "paused";
 /** Phiên đọc trước kết thúc thế nào — chỉ để báo trạng thái; `null` khi chưa đọc lần nào hoặc đang đọc. */
-export type ReadAloudOutcome = "done" | "stopped" | "failed" | null;
+export type ReadAloudOutcome = "done" | "stopped" | "failed" | "noVoice" | null;
 
 export type ReadAloudState = {
   status: ReadAloudStatus;
@@ -21,7 +21,9 @@ export type ReadAloudAction =
   /** Đoạn `index` đã đọc xong. Mang index để bỏ qua sự kiện trễ của một đoạn cũ. */
   | { type: "chunkEnd"; index: number }
   | { type: "stop" }
-  | { type: "fail" };
+  | { type: "fail" }
+  /** Lúc phát không có giọng vi cục bộ — không đoạn nào được đọc. */
+  | { type: "noVoice" };
 
 export const initialReadAloudState: ReadAloudState = { status: "idle", index: 0, total: 0, outcome: null };
 
@@ -45,6 +47,8 @@ export function readAloudReducer(state: ReadAloudState, action: ReadAloudAction)
       return state.status === "idle" ? state : ended("stopped");
     case "fail":
       return state.status === "idle" ? state : ended("failed");
+    case "noVoice":
+      return state.status === "idle" ? state : ended("noVoice");
   }
 }
 

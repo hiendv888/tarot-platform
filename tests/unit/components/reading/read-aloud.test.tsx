@@ -56,6 +56,16 @@ describe("readAloudReducer", () => {
     });
   });
 
+  it("no local Vietnamese voice at play time ends the session as noVoice (nothing was spoken)", () => {
+    expect(run([{ type: "start", total: 2 }, { type: "noVoice" }])).toEqual({
+      status: "idle",
+      index: 0,
+      total: 0,
+      outcome: "noVoice",
+    });
+    expect(readAloudReducer(initialReadAloudState, { type: "noVoice" })).toBe(initialReadAloudState);
+  });
+
   it("a playback error ends the session as failed; starting again clears it", () => {
     const failed = run([{ type: "start", total: 2 }, { type: "fail" }]);
     expect(failed).toEqual({ status: "idle", index: 0, total: 0, outcome: "failed" });
@@ -168,10 +178,25 @@ describe("ReadAloudControls", () => {
     }
   });
 
-  it("warns softly when the device has no Vietnamese voice, and only then", () => {
-    const note = "Máy bạn chưa có giọng tiếng Việt, âm thanh có thể không tự nhiên.";
-    expect(render(initialReadAloudState, { voiceMissing: true })).toContain(note);
-    expect(render(initialReadAloudState)).not.toContain(note);
+  it("without a local Vietnamese voice: 'Nghe luận giải' is disabled and the note says why (review fix R5)", () => {
+    const note = "Máy bạn chưa có giọng đọc tiếng Việt cài sẵn nên chưa nghe được luận giải.";
+    const html = render(initialReadAloudState, { voiceMissing: true });
+    expect(html).toContain(note);
+    const tag = html.match(/<button\b[^>]*data-testid="read-aloud-primary"[^>]*>/)?.[0] ?? "";
+    expect(tag).toMatch(/\sdisabled(?:=|\s|>)/);
+    const describedBy = tag.match(/aria-describedby="([^"]+)"/)?.[1];
+    expect(describedBy).toBeDefined();
+    expect(html).toContain(`id="${describedBy}"`);
+
+    const ok = render(initialReadAloudState);
+    expect(ok).not.toContain(note);
+    expect(ok.match(/<button\b[^>]*data-testid="read-aloud-primary"[^>]*>/)?.[0]).not.toMatch(/\sdisabled(?:=|\s|>)/);
+  });
+
+  it("announces that nothing was read when the voice disappeared at play time", () => {
+    const html = render(run([{ type: "start", total: 3 }, { type: "noVoice" }]));
+    expect(buttons(html)).toEqual(["Nghe luận giải"]);
+    expect(statusRegion(html)?.[1]).toBe("Máy bạn chưa có giọng đọc tiếng Việt cài sẵn nên chưa nghe được luận giải.");
   });
 });
 
@@ -190,7 +215,9 @@ class FakeUtterance implements UtteranceLike {
   }
 }
 
-function fakeSpeech(voices: VoiceLike[] = []) {
+const viLocal: VoiceLike = { lang: "vi-VN", name: "Linh", localService: true };
+
+function fakeSpeech(voices: VoiceLike[] = [viLocal]) {
   const spoken: FakeUtterance[] = [];
   const calls = { cancel: 0 };
   const env: SpeechEnvironment = {
@@ -205,7 +232,7 @@ function fakeSpeech(voices: VoiceLike[] = []) {
     },
     SpeechSynthesisUtterance: FakeUtterance,
   };
-  const handlers = { onEnd: vi.fn(), onInterrupted: vi.fn(), onError: vi.fn() };
+  const handlers = { onEnd: vi.fn(), onInterrupted: vi.fn(), onError: vi.fn(), onNoVoice: vi.fn() };
   return { env, spoken, calls, handlers };
 }
 
@@ -221,10 +248,21 @@ describe("speakChunk", () => {
     expect(SPEECH_RATE).toBe(1);
   });
 
-  it("still speaks with lang=vi-VN when no Vietnamese voice is installed", () => {
-    const { env, spoken, handlers } = fakeSpeech([{ lang: "en-US" }]);
-    speakChunk(env, "Một.", handlers);
-    expect(spoken[0]).toMatchObject({ lang: "vi-VN", voice: null });
+  // Review fix (R5): không có giọng vi cục bộ thì trình duyệt sẽ tự chọn giọng mặc định cho vi-VN — có thể là giọng
+  // online gửi văn bản lên máy chủ của hãng. Không phát gì, báo onNoVoice.
+  it.each([
+    ["no Vietnamese voice at all", [{ lang: "en-US", localService: true }]],
+    ["only an online Vietnamese voice", [{ lang: "vi-VN", name: "HoaiMy Online", localService: false }]],
+    ["the voice list is not loaded yet", []],
+  ] as [string, VoiceLike[]][])("does not speak when there is %s", (_label, voices) => {
+    const { env, spoken, calls, handlers } = fakeSpeech(voices);
+    const dispose = speakChunk(env, "Một.", handlers);
+    expect(spoken).toHaveLength(0);
+    expect(handlers.onNoVoice).toHaveBeenCalledTimes(1);
+    expect(handlers.onEnd).not.toHaveBeenCalled();
+    expect(handlers.onError).not.toHaveBeenCalled();
+    dispose();
+    expect(calls.cancel).toBe(0);
   });
 
   it("reports the end of the chunk once, and does not cancel speech that already finished", () => {

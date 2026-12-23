@@ -339,7 +339,9 @@ request. Repository reading/message (`modules/history/reading-repository.ts`) ch
 Bước chọn spread chia "Nhanh"/"Chuyên sâu" (`components/reading/spread-picker.tsx`); deck hiển thị đủ lá cho 10 lá
 trên mobile; nút "Rút ngẫu nhiên tất cả" chọn các lá úp còn thiếu (trình diễn); kết quả dùng
 `components/tarot/spread-layout.tsx` theo `layout` (Thập tự Celtic: chữ thập + cột). Nghe luận giải:
-`components/reading/read-aloud.tsx` dùng `speechSynthesis` (vi-VN), chỉ client, ẩn khi không hỗ trợ.
+`components/reading/read-aloud.tsx` dùng `speechSynthesis`, chỉ client, ẩn khi không hỗ trợ. Chỉ phát bằng giọng vi-VN
+cục bộ (`pickVietnameseVoice` bỏ giọng `localService === false`, `speakChunk` gán tường minh `utterance.voice`, không
+có giọng ⇒ không gọi `speak()`); máy chỉ có giọng online ⇒ nút vô hiệu kèm lý do (review fix R5, 2026-12-23).
 
 ## 9. Error handling, quan sát và vận hành
 

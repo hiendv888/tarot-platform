@@ -73,6 +73,12 @@ trên Vercel).
     2026-12-30) mở dashboard Supabase kiểm `tarot-platform-prod` không có cảnh báo pause.
 - Chi phí AI: `/admin` (Basic auth) — token, latency p95, tỉ lệ lỗi, chi phí ước tính theo `AI_PRICING_JSON`.
 - Backup: `DIRECT_URL=... npm run db:backup` (pg_dump custom format vào `backups/`, đã gitignore); khôi phục thử
-  bằng `pg_restore` vào DB Docker local.
+  bằng `pg_restore` vào DB Docker local. Không chạy backup trong lúc deploy Production: migration đổi constraint
+  (vd. `20261223120000_deep_spreads`) giữ ACCESS EXCLUSIVE trên bảng và sẽ xếp hàng sau pg_dump, kéo theo mọi
+  request tới bảng đó.
+- Rollback chỉ đi tiến: migration không có bản down. Sau khi Production đã có reading spread chuyên sâu (5–10 lá),
+  instant rollback về bản trước `feat/deep-spreads` làm UI cũ không đọc được các reading đó (parser cũ từ chối
+  `spread_type` lạ). Sự cố sau deploy ⇒ sửa và deploy bản mới (sự cố chi phí AI: hạ `AI_MAX_REQUESTS_PER_DAY`), không rollback lùi
+  qua mốc này.
 - Lighthouse (NFR-PERF-001): `npx lighthouse https://<domain> --preset=perf --form-factor=mobile`.
 

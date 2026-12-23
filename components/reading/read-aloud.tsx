@@ -1,9 +1,10 @@
-// Implements: FR-UI-016 — "Nghe luận giải": đọc to các phần được truyền vào bằng Web Speech API của trình duyệt, giọng
-// vi-VN có sẵn trên máy (A17). Không render gì khi server render hoặc trình duyệt không có speechSynthesis. Huỷ đọc khi
-// unmount (rời trang), khi `pagehide` và khi nội dung đổi. Văn bản chỉ đi vào speechSynthesis — không gửi đi đâu (R5).
+// Implements: FR-UI-016 — "Nghe luận giải": đọc to các phần được truyền vào bằng Web Speech API của trình duyệt, chỉ
+// bằng giọng vi-VN cài sẵn trên máy (A17). Không render gì khi server render hoặc trình duyệt không có speechSynthesis.
+// Máy chỉ có giọng online hoặc không có giọng vi: nút bị vô hiệu kèm lý do. Huỷ đọc khi unmount (rời trang), khi
+// `pagehide` và khi nội dung đổi. Văn bản chỉ đi vào speechSynthesis của máy — không gửi đi đâu (R5).
 "use client";
 
-import { useEffect, useMemo, useReducer, useRef, useSyncExternalStore, type Ref } from "react";
+import { useEffect, useId, useMemo, useReducer, useRef, useSyncExternalStore, type Ref } from "react";
 import {
   initialReadAloudState,
   readAloudReducer,
@@ -66,6 +67,7 @@ function ReadAloudPlayer({ queue, className }: { queue: readonly string[]; class
       onEnd: () => dispatch({ type: "chunkEnd", index }),
       onInterrupted: () => dispatch({ type: "stop" }),
       onError: () => dispatch({ type: "fail" }),
+      onNoVoice: () => dispatch({ type: "noVoice" }),
     });
   }, [chunk, index]);
 
@@ -82,7 +84,7 @@ function ReadAloudPlayer({ queue, className }: { queue: readonly string[]; class
   return (
     <ReadAloudControls
       state={state}
-      voiceMissing={voices === "missing" || (voices === "unknown" && status !== "idle")}
+      voiceMissing={voices === "missing"}
       className={className}
       primaryRef={primaryRef}
       onStart={() => dispatch({ type: "start", total: queue.length })}
@@ -99,7 +101,7 @@ function ReadAloudPlayer({ queue, className }: { queue: readonly string[]; class
 
 export type ReadAloudControlsProps = {
   state: ReadAloudState;
-  /** Máy không có giọng tiếng Việt cục bộ: vẫn đọc với lang="vi-VN" nhưng báo trước. */
+  /** Máy không có giọng tiếng Việt cục bộ: nút "Nghe" bị vô hiệu, kèm lý do (không phát bằng giọng online — R5). */
   voiceMissing: boolean;
   className?: string;
   primaryRef?: Ref<HTMLButtonElement>;
@@ -123,6 +125,7 @@ export function ReadAloudControls({
   onResume,
   onStop,
 }: ReadAloudControlsProps) {
+  const noteId = useId();
   const primary =
     state.status === "speaking"
       ? { label: t.pause, onClick: onPause }
@@ -133,7 +136,14 @@ export function ReadAloudControls({
   return (
     <div role="group" aria-label={t.groupLabel} data-testid="read-aloud" className={`grid gap-2 ${className}`}>
       <div className="flex flex-wrap items-center gap-3">
-        <Button ref={primaryRef} variant="secondary" onClick={primary.onClick} data-testid="read-aloud-primary">
+        <Button
+          ref={primaryRef}
+          variant="secondary"
+          onClick={primary.onClick}
+          disabled={voiceMissing && state.status === "idle"}
+          aria-describedby={voiceMissing ? noteId : undefined}
+          data-testid="read-aloud-primary"
+        >
           {primary.label}
         </Button>
         {state.status !== "idle" ? (
@@ -145,7 +155,11 @@ export function ReadAloudControls({
       <p role="status" aria-live="polite" className="text-sm text-text-muted">
         {readAloudStatusText(state)}
       </p>
-      {voiceMissing ? <p className="text-sm text-text-muted">{t.noVietnameseVoice}</p> : null}
+      {voiceMissing ? (
+        <p id={noteId} className="text-sm text-text-muted">
+          {t.noVietnameseVoice}
+        </p>
+      ) : null}
     </div>
   );
 }

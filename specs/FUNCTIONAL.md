@@ -666,18 +666,24 @@ bàn phím.
 Priority: Must. Nguồn: INPUT 2026-12-23. Liên quan: FR-DRAW-010, FR-UI-009.
 
 **FR-UI-015** — *Event-driven.* WHEN người dùng bấm "Rút ngẫu nhiên tất cả", the system SHALL tự chọn đủ số lá úp
-còn thiếu theo thứ tự trình diễn, gửi đúng một request tạo reading rồi lật lần lượt; WHEN spread có từ 6 lá, the
+còn thiếu theo thứ tự trình diễn, gửi đúng một request tạo reading rồi lật lần lượt; WHEN spread có từ 4 lá, the
 system SHALL bố trí kết quả theo hình của spread (Thập tự Celtic: chữ thập 6 lá + cột 4 lá; các spread khác: lưới
-có nhãn vị trí), không cuộn ngang ở 320 px.
+có nhãn vị trí), không cuộn ngang ở 320 px. Spread 1–3 lá giữ hàng ngang như cũ.
 *Given* spread 10 lá đã chọn 2 lá, *When* bấm "Rút ngẫu nhiên tất cả", *Then* đủ 10 lá được chọn và có 1 POST;
-*Given* trang kết quả Thập tự Celtic ở 360 px, *Then* `scrollWidth ≤ 360`.
+*Given* trang kết quả Thập tự Celtic ở 360 px và 320 px, *Then* `scrollWidth ≤` bề rộng viewport.
+Ghi chú 2026-12-23 (review): bản đầu ghi "từ 6 lá"; T-047 bày theo hình từ 4 lá (Nhịp tuần, Gỡ rối, Năm lá, Ngã rẽ
+đều có nhãn vị trí rõ hơn ở dạng lưới) — FR sửa theo hành vi đã kiểm.
 Priority: Must. Nguồn: INPUT 2026-12-23. Liên quan: FR-UI-005, FR-UI-002.
 
 **FR-UI-016** — *Optional.* WHERE trình duyệt hỗ trợ Web Speech API (`speechSynthesis`), the system SHALL cho
-nghe phần luận giải (tóm tắt, từng lá, tổng quan, lời khuyên) bằng giọng `vi-VN` nếu có, với nút phát/tạm dừng/
-dừng; dừng đọc khi rời trang; không gửi nội dung ra dịch vụ ngoài.
-*Given* trình duyệt không có `speechSynthesis`, *When* render kết quả, *Then* không có nút nghe; *Given* có, *When*
-bấm "Nghe", *Then* phát lần lượt các phần, bấm "Dừng" thì huỷ.
+nghe phần luận giải (tóm tắt, từng lá, tổng quan, lời khuyên) chỉ bằng giọng `vi-VN` cài sẵn trên máy
+(`localService !== false`, gán tường minh cho utterance), với nút phát/tạm dừng/dừng; dừng đọc khi rời trang; không
+gửi nội dung ra dịch vụ ngoài. IF máy không có giọng `vi-VN` cục bộ (chỉ có giọng online hoặc không có giọng vi),
+THEN nút nghe bị vô hiệu kèm lý do và không có lời gọi `speak()` nào — không để trình duyệt tự chọn giọng mặc định,
+vì giọng đó có thể là giọng online gửi văn bản lên máy chủ của hãng (R5).
+*Given* trình duyệt không có `speechSynthesis`, *When* render kết quả, *Then* không có nút nghe; *Given* có giọng vi
+cục bộ, *When* bấm "Nghe", *Then* phát lần lượt các phần bằng giọng đó, bấm "Dừng" thì huỷ; *Given* chỉ có giọng vi
+online, *Then* nút bị vô hiệu, có câu giải thích, không phát.
 Priority: Should. Nguồn: INPUT 2026-12-23 (tham khảo có nghe luận giải) [ASSUMED A17]. Liên quan: R5.
 
 ## 8. ADM — Quản trị
