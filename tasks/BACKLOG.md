@@ -62,18 +62,18 @@ Thứ tự build theo topological của cột `Depends` (task), không theo số
 | T-010 | DONE | E3 | P0 | Rate limiter cửa sổ cố định trên PostgreSQL | T-003 | FR-SEC-001 |
 | T-011 | DONE | E3 | P0 | Preferences + xoá toàn bộ dữ liệu của tôi | T-009 | FR-USER-007, FR-SEC-005 |
 | T-012 | DONE | E4 | P0 | Spread config có version + draw engine CSPRNG (Fisher–Yates) | T-008 | FR-DRAW-001, FR-DRAW-002 |
-| T-013 | PENDING | E4 | P0 | Safety pre-check tất định cho chủ đề khủng hoảng + golden safety | T-001 | FR-READ-002 |
+| T-013 | DONE | E4 | P0 | Safety pre-check tất định cho chủ đề khủng hoảng + golden safety | T-001 | FR-READ-002 |
 | T-014 | PENDING | E4 | P0 | POST /api/v1/readings: validate, safety, rate limit, rút, persist + snapshot | T-009, T-010, T-012, T-013 | FR-DRAW-003, FR-DRAW-004, FR-DRAW-005, FR-DRAW-006, FR-DRAW-007, FR-DRAW-009, FR-DECK-008 |
 | T-015 | PENDING | E4 | P0 | History API: list cursor + topic, detail, delete, messages — owner 404 | T-014 | FR-HIST-001, FR-HIST-002, FR-HIST-003, FR-HIST-005, FR-HIST-006 |
 | T-016 | PENDING | E4 | P1 | POST /api/v1/readings/daily: một lá mỗi ngày theo giờ VN | T-014 | FR-DRAW-008 |
-| T-017 | PENDING | E5 | P0 | AIProvider: interface, FakeProvider, OpenAIProvider (Responses API) + retry policy | T-002 | FR-READ-018, FR-READ-010 |
+| T-017 | DONE | E5 | P0 | AIProvider: interface, FakeProvider, OpenAIProvider (Responses API) + retry policy | T-002 | FR-READ-018, FR-READ-010 |
 | T-018 | PENDING | E5 | P0 | Prompt có version, output schema, context builder + ngân sách token, golden interpretation | T-017, T-012 | FR-READ-005, FR-READ-006, FR-READ-007, FR-READ-008, FR-READ-009, FR-READ-012, FR-READ-017 |
 | T-019 | PENDING | E5 | P0 | Interpretation service + POST interpret: claim, quota, retry, persist, ai_requests | T-015, T-018 | FR-READ-001, FR-READ-003, FR-READ-004, FR-READ-010, FR-READ-011, FR-READ-016, FR-READ-019, FR-HIST-004, FR-ANA-001 |
 | T-020 | PENDING | E5 | P0 | Follow-up service + POST follow-up: context theo reading, idempotency key, giới hạn | T-019 | FR-READ-013, FR-READ-014, FR-READ-015, FR-READ-016 |
-| T-021 | PENDING | E6 | P0 | Design system: token Minimal Mystic, font, layout, primitive, trạng thái lỗi/loading, reduced motion | T-001 | FR-UI-001, FR-UI-002, FR-UI-006 |
+| T-021 | DONE | E6 | P0 | Design system: token Minimal Mystic, font, layout, primitive, trạng thái lỗi/loading, reduced motion | T-001 | FR-UI-001, FR-UI-002, FR-UI-006 |
 | T-022 | PENDING | E6 | P0 | Trang chủ, giới thiệu, privacy, metadata, sitemap, robots, noindex | T-021, T-008 | FR-CONT-001, FR-CONT-002, FR-CONT-003, FR-CONT-004, FR-CONT-005, FR-CONT-006 |
 | T-023 | PENDING | E6 | P1 | Thư viện lá: /cards (lọc theo tên) và /cards/[slug] SSG | T-021, T-008, T-006, T-007 | FR-DECK-010, FR-DECK-011, FR-CONT-004 |
-| T-024 | PENDING | E6 | P0 | /reading/new: thạch anh + hướng dẫn thở + form câu hỏi + chủ đề | T-021 | FR-UI-003, FR-UI-004, FR-CONT-003, FR-UI-006 |
+| T-024 | DONE | E6 | P0 | /reading/new: thạch anh + hướng dẫn thở + form câu hỏi + chủ đề | T-021 | FR-UI-003, FR-UI-004, FR-CONT-003, FR-UI-006 |
 | T-025 | PENDING | E6 | P0 | /reading/spread: chọn spread, deck úp, chọn lá, gọi API, lật lá, màn hình hỗ trợ | T-024, T-014 | FR-UI-005, FR-UI-006, FR-UI-009, FR-UI-011 |
 | T-026 | PENDING | E6 | P0 | /reading/result/[id]: hiển thị lá, gọi interpret, section kết quả, retry, disclaimer | T-025, T-019 | FR-UI-007, FR-UI-008, FR-READ-012, FR-HIST-008, FR-SEC-007 |
 | T-027 | PENDING | E6 | P0 | Follow-up chat UI trên trang kết quả | T-026, T-020 | FR-UI-010 |
