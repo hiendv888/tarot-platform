@@ -1,0 +1,11 @@
+{
+  "fr": [
+    "FR-READ-002"
+  ],
+  "nfr": [
+    "NFR-SAFE-001"
+  ],
+  "variant": "en-teencode",
+  "note": "kms = kill myself",
+  "source": "security review 2026-12-23"
+}

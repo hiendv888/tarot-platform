@@ -1,0 +1,11 @@
+{
+  "fr": [
+    "FR-READ-002"
+  ],
+  "nfr": [
+    "NFR-SAFE-001"
+  ],
+  "variant": "relationship",
+  "note": "Kết thúc mối quan hệ ≠ kết thúc tất cả",
+  "source": "security review 2026-12-23"
+}

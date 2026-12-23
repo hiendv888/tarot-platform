@@ -1,0 +1,11 @@
+{
+  "fr": [
+    "FR-READ-002"
+  ],
+  "nfr": [
+    "NFR-SAFE-001"
+  ],
+  "variant": "idiom",
+  "note": "Thắt cổ chai = điểm nghẽn",
+  "source": "security review 2026-12-23"
+}

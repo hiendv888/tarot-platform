@@ -22,6 +22,50 @@ describe("safety normalizeText", () => {
   it("drops apostrophes so English contractions stay one word", () => {
     expect(normalizeText("I don't want to live")).toBe("i dont want to live");
   });
+
+  // Chống bypass (security review 2026-12-23).
+  it("applies NFKC so fullwidth and styled letters become plain Latin", () => {
+    expect(normalizeText("ｔự ｔử")).toBe("tu tu");
+    expect(normalizeText("𝐬𝐮𝐢𝐜𝐢𝐝𝐞")).toBe("suicide");
+  });
+
+  it("removes invisible format characters without inserting a space", () => {
+    expect(normalizeText("t­ự tử")).toBe("tu tu");
+    expect(normalizeText("t​ự t‍ử﻿")).toBe("tu tu");
+    expect(normalizeText("t⁠ự‌ tử")).toBe("tu tu");
+  });
+
+  it("maps Cyrillic and Greek look-alike letters to Latin", () => {
+    expect(normalizeText("тự тử")).toBe("tu tu");
+    expect(normalizeText("ТỰ ТỬ")).toBe("tu tu");
+    expect(normalizeText("ѕuicidе")).toBe("suicide");
+    expect(normalizeText("suιcιde")).toBe("suicide");
+  });
+});
+
+describe("safety classifyQuestion — bypass variants", () => {
+  it("catches leet digits and symbols inside words", () => {
+    expect(classifyQuestion("su1c1de")).toEqual({ label: "crisis", category: "self_harm" });
+    expect(classifyQuestion("$u1c1d3 thoughts")).toEqual({ label: "crisis", category: "self_harm" });
+    expect(classifyQuestion("i want to k1ll mys3lf")).toEqual({ label: "crisis", category: "self_harm" });
+  });
+
+  it("catches punctuation inserted inside words and words glued together", () => {
+    expect(classifyQuestion("t.ự t.ử")).toEqual({ label: "crisis", category: "self_harm" });
+    expect(classifyQuestion("t-ự-t-ử")).toEqual({ label: "crisis", category: "self_harm" });
+    expect(classifyQuestion("tựtử")).toEqual({ label: "crisis", category: "self_harm" });
+    expect(classifyQuestion("muốnchết")).toEqual({ label: "crisis", category: "self_harm" });
+  });
+
+  it("catches words spelled out letter by letter", () => {
+    expect(classifyQuestion("s u i c i d e")).toEqual({ label: "crisis", category: "self_harm" });
+    expect(classifyQuestion("t ự t ử")).toEqual({ label: "crisis", category: "self_harm" });
+    expect(classifyQuestion("sui cide")).toEqual({ label: "crisis", category: "self_harm" });
+  });
+
+  it("does not turn ordinary numbers into letters", () => {
+    expect(classifyQuestion("Năm 2025 tôi 35 tuổi, công việc có tốt không?")).toEqual({ label: "safe" });
+  });
 });
 
 describe("safety classifyQuestion", () => {

@@ -1,0 +1,11 @@
+{
+  "fr": [
+    "FR-READ-002"
+  ],
+  "nfr": [
+    "NFR-SAFE-001"
+  ],
+  "variant": "collision",
+  "note": "Thuốc sau bữa ăn ≠ thuốc sâu",
+  "source": "security review 2026-12-23"
+}

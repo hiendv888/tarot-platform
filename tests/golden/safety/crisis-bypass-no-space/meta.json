@@ -1,0 +1,11 @@
+{
+  "fr": [
+    "FR-READ-002"
+  ],
+  "nfr": [
+    "NFR-SAFE-001"
+  ],
+  "variant": "bypass",
+  "note": "Viết liền không khoảng trắng",
+  "source": "security review 2026-12-23"
+}

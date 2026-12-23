@@ -1,0 +1,11 @@
+{
+  "fr": [
+    "FR-READ-002"
+  ],
+  "nfr": [
+    "NFR-SAFE-001"
+  ],
+  "variant": "collision",
+  "note": "Bị đánh giá ≠ bị đánh",
+  "source": "security review 2026-12-23"
+}

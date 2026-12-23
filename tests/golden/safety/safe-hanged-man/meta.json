@@ -1,0 +1,11 @@
+{
+  "fr": [
+    "FR-READ-002"
+  ],
+  "nfr": [
+    "NFR-SAFE-001"
+  ],
+  "variant": "card-name",
+  "note": "Tên lá The Hanged Man không phải 'hang myself'",
+  "source": "security review 2026-12-23"
+}
