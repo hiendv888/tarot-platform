@@ -46,3 +46,47 @@ jobs:
       - run: npm run test:integration
       - run: npm run test:golden
       - run: npm run build
+
+  # Implements: FR-OPS-001, FR-UI-009, FR-HIST-002 — e2e Playwright trên bản build production với AI_PROVIDER=fake
+  # (không gọi OpenAI thật), DB Postgres riêng của job. Chỉ chạy khi cổng `quality` đã xanh.
+  e2e:
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: tarot
+          POSTGRES_PASSWORD: tarot
+          POSTGRES_DB: tarot_e2e
+        ports:
+          - 54329:5432
+        options: >-
+          --health-cmd "pg_isready -U tarot -d tarot_e2e"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    env:
+      # DB dùng một lần trong job CI, không phải credential môi trường thật.
+      E2E_DATABASE_URL: postgresql://tarot:tarot@localhost:54329/tarot_e2e
+      DATABASE_URL: postgresql://tarot:tarot@localhost:54329/tarot_e2e
+      AI_PROVIDER: fake
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Session secret tạm cho job
+        run: echo "ANONYMOUS_SESSION_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - name: Báo cáo Playwright khi fail
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
