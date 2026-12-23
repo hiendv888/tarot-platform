@@ -1,10 +1,11 @@
-// Implements: FR-HIST-001, FR-HIST-002, FR-HIST-003, FR-HIST-005, FR-HIST-006
+// Implements: FR-HIST-001, FR-HIST-002, FR-HIST-003, FR-HIST-005, FR-HIST-006, FR-DRAW-008
 // Repository duy nhất cho reading/message của user (DESIGN §7, R9). Mọi hàm export đều BẮT BUỘC
 // `userId` lấy từ session và lọc theo nó ngay trong câu truy vấn: reading của người khác và id không
 // tồn tại cho cùng một kết quả (null/false) để tầng trên trả 404 đồng nhất. Id không phải UUID → coi
 // như không tồn tại (không để Postgres ném lỗi cast).
 import type { ConversationMessage, Prisma, PrismaClient } from "@/generated/prisma/client";
 import { AppError } from "@/lib/http/errors";
+import { toDbDate } from "@/modules/reading/calendar";
 import type { ReadingListRecord, ReadingRecord } from "@/modules/reading/dto";
 import type { Topic } from "@/modules/reading/schemas";
 
@@ -86,6 +87,15 @@ export async function findOwnedReading(db: PrismaClient, id: string, userId: str
   requireUserId(userId);
   if (!isUuid(id)) return null;
   return db.reading.findFirst({ where: { id, userId }, include: { cards: cardsInOrder } });
+}
+
+/** Daily reading của user cho ngày `YYYY-MM-DD` (giờ Việt Nam), hoặc null (FR-DRAW-008). */
+export async function findOwnedDailyReading(db: PrismaClient, userId: string, dailyDate: string): Promise<OwnedReading | null> {
+  requireUserId(userId);
+  return db.reading.findFirst({
+    where: { userId, dailyDate: toDbDate(dailyDate) },
+    include: { cards: cardsInOrder },
+  });
 }
 
 /**
