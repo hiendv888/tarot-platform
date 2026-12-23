@@ -102,7 +102,7 @@ Thực thể: `users` 1–n `user_sessions`; `users` 1–n `readings`; `readings
 
 | Hệ thống | Mục đích | Contract/tài liệu | Sandbox/credential |
 |---|---|---|---|
-| OpenAI API | Luận giải + follow-up | Responses API `POST /v1/responses`, `text.format: json_schema` | `OPENAI_API_KEY`, `OPENAI_MODEL` — chủ dự án nhập trên Vercel (chưa có, 2026-12-23) |
+| OpenAI API | Luận giải + follow-up | Responses API `POST /v1/responses`, `text.format: json_schema` | `OPENAI_API_KEY` có ở Production (2026-12-23), chưa có ở Preview/Development → fail closed; `OPENAI_MODEL=gpt-6-luna` (chủ dự án chọn sau benchmark, cả 3 môi trường) |
 | Supabase PostgreSQL | DB Preview/Production | Postgres connection string pooled (pgBouncer, 6543) + direct (5432) | Do session hạ tầng cấp qua Vercel Marketplace; `DATABASE_URL` (pooled), `DIRECT_URL` (direct) |
 | Vercel | Hosting, env, Git deploy | `vercel.json`, Git integration | Project `hiendv888s-projects/tarot-platform`, đã nối GitHub |
 | GitHub Actions | CI | `.github/workflows/ci.yml`, actions pin SHA | — |
