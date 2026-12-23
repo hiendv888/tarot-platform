@@ -109,7 +109,12 @@ export async function deleteOwnedReading(db: PrismaClient, id: string, userId: s
   return db.$transaction(async (tx) => {
     const owned = await tx.reading.findFirst({ where: { id, userId }, select: { id: true } });
     if (!owned) return false;
-    await tx.aiRequest.updateMany({ where: { readingId: id, reading: { userId } }, data: { readingId: null } });
+    // Gỡ liên kết và xoá luôn idempotency_key: key mang id reading (`interpret:{id}:{n}`) hoặc chuỗi client
+    // đặt — không được sống sót sau khi xoá (R5). Token/latency/status giữ lại cho số liệu chi phí.
+    await tx.aiRequest.updateMany({
+      where: { readingId: id, reading: { userId } },
+      data: { readingId: null, idempotencyKey: null },
+    });
     const { count } = await tx.reading.deleteMany({ where: { id, userId } });
     return count === 1;
   });

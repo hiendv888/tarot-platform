@@ -34,14 +34,19 @@ export type DeletedUserData = { deleted: boolean; readings: number; messages: nu
 /**
  * Xoá cứng user và mọi dữ liệu của user (R5, FR-SEC-005). Trong một transaction: xoá `users` →
  * CASCADE `user_sessions`, `readings` (→ `reading_cards`, `conversation_messages`), `conversation_messages`;
- * FK `ai_requests.user_id/reading_id` ON DELETE SET NULL giữ số liệu chi phí nhưng gỡ liên kết tới user.
- * Gọi lại khi user đã bị xoá là no-op.
+ * `ai_requests` của user (theo `user_id` hoặc reading của user) được gỡ `user_id`/`reading_id` và xoá
+ * `idempotency_key` (key mang id reading hoặc chuỗi client đặt — R5) trước khi xoá user; FK ON DELETE SET NULL
+ * là lưới an toàn. Số liệu chi phí (token, latency, status) giữ lại. Gọi lại khi user đã bị xoá là no-op.
  */
 export async function deleteUserData(db: PrismaClient, userId: string): Promise<DeletedUserData> {
   const result = await db.$transaction(async (tx) => {
     const readings = await tx.reading.count({ where: { userId } });
     const messages = await tx.conversationMessage.count({ where: { userId } });
     const sessions = await tx.userSession.count({ where: { userId } });
+    await tx.aiRequest.updateMany({
+      where: { OR: [{ userId }, { reading: { userId } }] },
+      data: { userId: null, readingId: null, idempotencyKey: null },
+    });
     const { count } = await tx.user.deleteMany({ where: { id: userId } });
     return { deleted: count > 0, readings, messages, sessions };
   });

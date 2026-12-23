@@ -17,6 +17,7 @@ import { POST as createRoute } from "@/app/api/v1/readings/route";
 import { POST as postSession } from "@/app/api/v1/session/route";
 import { aiConfig, resetConfigCache, type AppConfig } from "@/lib/config";
 import { ProviderError } from "@/modules/ai/provider";
+import { interpretBodySchema } from "@/modules/ai/schemas";
 import { FakeProvider } from "@/modules/ai/providers/fake-provider";
 import { closeDb, resetDb, testDb, TEST_DATABASE_URL } from "@/tests/helpers/db";
 import { callRoute } from "@/tests/helpers/route";
@@ -195,6 +196,22 @@ describe("POST /api/v1/readings/{id}/interpret", () => {
     expect(r.status).toBe(400);
     expect(((await r.json()) as { error: { code: string } }).error.code).toBe("VALIDATION_ERROR");
     expect((await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).status).toBe("PENDING");
+  });
+
+  // Review m5 (R5): idempotency_key được lưu vào ai_requests — không cho client nhét văn bản tự do.
+  it("400 VALIDATION_ERROR for an idempotency_key outside [A-Za-z0-9:_-]", async () => {
+    useFake((modelFor) => FakeProvider.scripted([], { modelFor }));
+    const s = await newSession("198.51.100.88");
+    const reading = await seedReading(db, s.id);
+    for (const key of ["câu hỏi riêng tư", "has space", "a/b", "key;drop"]) {
+      const r = await interpret(reading.id, s.sid, { idempotency_key: key });
+      expect(r.status, key).toBe(400);
+      expect(((await r.json()) as { error: { code: string } }).error.code).toBe("VALIDATION_ERROR");
+    }
+    expect((await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).status).toBe("PENDING");
+    expect(await db.aiRequest.count({ where: { readingId: reading.id } })).toBe(0);
+    // Định dạng client thật vẫn hợp lệ ở tầng schema (interpret:{uuid}:{n}).
+    expect(interpretBodySchema.safeParse({ idempotency_key: `interpret:${reading.id}:1` }).success).toBe(true);
   });
 
   it("FR-READ-018 OPENAI_MODEL_READING=m-read is recorded on the reading and on ai_requests", async () => {

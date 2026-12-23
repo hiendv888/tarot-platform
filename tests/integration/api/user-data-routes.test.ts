@@ -139,6 +139,42 @@ describe("preferences", () => {
 });
 
 describe("delete my data", () => {
+  // Review m5 (R5): idempotency_key (mang id reading hoặc chuỗi client đặt) không sống sót sau xoá dữ liệu.
+  it("clears idempotency_key on every detached ai_request of the user, leaving other users' keys intact", async () => {
+    const a = await newSession("198.51.100.42");
+    const aReading = await seedReading(a.id, CARD_IDS[0]);
+    const b = await newSession("198.51.100.43");
+    const bReading = await seedReading(b.id, CARD_IDS[1]);
+    await db.aiRequest.createMany({
+      data: [
+        { readingId: aReading.id, userId: a.id, requestType: "follow_up", idempotencyKey: `k-${aReading.id}`, attempt: 1, promptVersion: "p1", model: "fake", latencyMs: 5, status: "SUCCEEDED" },
+        // Dòng của A đã mất liên kết reading từ trước (reading bị xoá trước khi có bản sửa) nhưng còn key.
+        { readingId: null, userId: a.id, requestType: "initial_interpretation", idempotencyKey: "interpret:old-reading:1", attempt: 1, promptVersion: "p1", model: "fake", latencyMs: 5, status: "FAILED" },
+        { readingId: bReading.id, userId: b.id, requestType: "follow_up", idempotencyKey: `k-${bReading.id}`, attempt: 1, promptVersion: "p1", model: "fake", latencyMs: 5, status: "SUCCEEDED" },
+      ],
+    });
+    const aIds = (await db.aiRequest.findMany({ where: { userId: a.id }, select: { id: true } })).map((x) => x.id);
+    expect(aIds).toHaveLength(3);
+
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    expect((await deleteMyData(a.sid)).status).toBe(204);
+
+    const detached = await db.aiRequest.findMany({ where: { id: { in: aIds } } });
+    expect(detached).toHaveLength(3);
+    for (const row of detached) {
+      expect({ userId: row.userId, readingId: row.readingId, idempotencyKey: row.idempotencyKey }).toEqual({
+        userId: null,
+        readingId: null,
+        idempotencyKey: null,
+      });
+    }
+    expect(await db.aiRequest.count({ where: { idempotencyKey: { contains: aReading.id } } })).toBe(0);
+    expect(await db.aiRequest.findFirstOrThrow({ where: { readingId: bReading.id, requestType: "follow_up" } })).toMatchObject({
+      userId: b.id,
+      idempotencyKey: `k-${bReading.id}`,
+    });
+  });
+
   it("hard-deletes every content row of the user, detaches ai_requests and kills all sessions", async () => {
     const a = await newSession("198.51.100.40");
     const otherDeviceOfA = await db.userSession.count({ where: { userId: a.id } });

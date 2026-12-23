@@ -137,6 +137,9 @@ describe("POST /api/v1/readings/{id}/follow-up", () => {
       { question: "Hợp lệ?" },
       { question: "Hợp lệ?", idempotency_key: "short" },
       { question: "Hợp lệ?", idempotency_key: "k".repeat(101) },
+      // Review m5 (R5): key được lưu vào DB — chỉ [A-Za-z0-9:_-], không văn bản tự do.
+      { question: "Hợp lệ?", idempotency_key: "câu hỏi riêng tư" },
+      { question: "Hợp lệ?", idempotency_key: "ui fu valid key" },
     ];
     for (const body of bodies) {
       const r = await followUp(reading.id, s.sid, body);
