@@ -90,7 +90,7 @@ Thứ tự build theo topological của cột `Depends` (task), không theo số
 | T-044 | DONE | E9 | P1 | UI component trải bài chuyên sâu: spread picker 2 nhóm, deck ≤ 10 lá + "Rút ngẫu nhiên tất cả", spread layout (Celtic Cross/grid) | T-043 | FR-UI-014, FR-UI-015 |
 | T-045 | DONE | E9 | P2 | Nghe luận giải bằng Web Speech API (read-aloud) | — | FR-UI-016 |
 | T-046 | DONE | E9 | P1 | Ngân sách luận giải theo số lá + mô tả vị trí trong prompt (trên interpretation-v3) + golden 5/10 lá | T-043, T-039 | FR-READ-022, FR-READ-023 |
-| T-047 | PENDING | E9 | P1 | Nối UI chuyên sâu vào spread-flow/kết quả + e2e spread 10 lá | T-044, T-045, T-046, T-040 | FR-UI-014, FR-UI-015, FR-UI-016 |
+| T-047 | DONE | E9 | P1 | Nối UI chuyên sâu vào spread-flow/kết quả + e2e spread 10 lá | T-044, T-045, T-046, T-040 | FR-UI-014, FR-UI-015, FR-UI-016 |
 | T-036 | PENDING | E2 | P1 | /cards hiển thị lớp display (xưng "bạn") + keywords core thay bản dịch Waite; Waite thành mục nguồn thu gọn | T-034 | FR-DECK-015 |
 | T-037 | DONE | E6 | P1 | Text cố định trên site: bỏ nhắc "AI chỉ diễn giải"/"hệ thống rút", giọng huyền bí; bỏ ghi chú bản dịch chờ duyệt | T-022, T-007 | FR-CONT-001, FR-CONT-002, FR-UI-001 |
 | T-038 | DONE | E5 | P0 | Bối cảnh tuỳ chọn cho reading (backend) + migration reading_feedback | T-014, T-019 | FR-READ-020, FR-ANA-003 |
