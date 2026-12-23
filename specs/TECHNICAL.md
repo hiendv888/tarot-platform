@@ -96,7 +96,9 @@ Golden test không gọi LLM thật. `expected.json` viết từ FR, không ché
 
 Thực thể: `users` 1–n `user_sessions`; `users` 1–n `readings`; `readings` 1–n `reading_cards` n–1
 `tarot_cards`; `readings` 1–n `conversation_messages` (n–1 `users`); `readings` 1–n `ai_requests`;
-`rate_limit_hits` (key, window). Chi tiết schema, index, constraint ở `specs/DESIGN.md §2`.
+`rate_limit_hits` (key, window). `ai_requests` có `quota_units` (SMALLINT, mặc định 1, CHECK 1–4): số lượt quota
+attempt chiếm — luận giải spread 7–10 lá = 2, còn lại 1; quota user và trần ngày toàn hệ thống tính `SUM(quota_units)`
+(FR-READ-016, migration `20261223130000_ai_quota_units`). Chi tiết schema, index, constraint ở `specs/DESIGN.md §2`.
 
 ## 4. Tích hợp bên ngoài
 

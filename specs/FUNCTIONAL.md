@@ -392,15 +392,22 @@ cho cùng reading, the system SHALL trả lại câu trả lời đã lưu mà k
 Priority: Must. Nguồn: PLAN §8.6, backlog CHAT-009/010. Liên quan: R6, TC02.
 
 **FR-READ-016** — *Unwanted.* IF reading đã có 5 follow-up thành công THEN the system SHALL trả 409
-`FOLLOW_UP_LIMIT_REACHED`; IF user đã dùng `AI_MAX_REQUESTS_PER_USER` (mặc định 30) lời gọi AI trong
+`FOLLOW_UP_LIMIT_REACHED`; IF user đã dùng hết `AI_MAX_REQUESTS_PER_USER` (mặc định 30) lượt quota AI trong
 ngày theo giờ Việt Nam THEN interpret và follow-up SHALL trả 429 `AI_QUOTA_EXCEEDED` mà không gọi LLM.
-*Given* user đã có 30 `ai_requests` hôm nay, *When* interpret reading mới, *Then* 429 và reading vẫn
-`PENDING` (có thể luận giải ngày mai). IF tổng `ai_requests` toàn hệ thống trong ngày đạt
-`AI_MAX_REQUESTS_PER_DAY` (mặc định 2000) THEN interpret và follow-up SHALL trả 503 `AI_DAILY_CAP_REACHED`
-mà không gọi LLM. Mỗi lời gọi được ghi `ai_requests` trạng thái `STARTED` trước khi gọi provider (giữ chỗ
-quota nguyên tử, không mất bản ghi khi reading/user bị xoá giữa chừng).
+Lượt quota tính theo từng attempt gọi LLM (`ai_requests.quota_units`): attempt luận giải lần đầu của spread
+7–10 lá chiếm 2 lượt, spread 1–6 lá và follow-up 1 lượt [ASSUMED A16]; attempt không còn đủ lượt cho trọng số
+của nó bị từ chối trước lời gọi provider và không để lại dòng `ai_requests`. Tên env giữ chữ `REQUESTS` để tương thích.
+*Given* user đã dùng 30 lượt hôm nay, *When* interpret reading mới, *Then* 429 và reading vẫn
+`PENDING` (có thể luận giải ngày mai). *Given* user đã dùng 29 lượt, *When* interpret reading `celtic_cross`,
+*Then* 429, provider 0 lần gọi, reading vẫn `PENDING`; *When* interpret reading `three_cards`, *Then* luận giải
+bình thường. IF tổng lượt quota toàn hệ thống trong ngày đã đạt `AI_MAX_REQUESTS_PER_DAY` (mặc định 2000), hoặc
+attempt kế tiếp sẽ làm tổng vượt trần, THEN interpret và follow-up SHALL trả 503 `AI_DAILY_CAP_REACHED`
+mà không gọi LLM. Mỗi lời gọi được ghi `ai_requests` trạng thái `STARTED` kèm `quota_units` trước khi gọi provider
+(giữ chỗ quota nguyên tử: tổng lượt của các request được đi tiếp không vượt trần kể cả khi chạy đồng thời; không
+mất bản ghi khi reading/user bị xoá giữa chừng).
 Priority: Must. Nguồn: tr. 32 "AI follow-up có giới hạn", PLAN §11.4 env `AI_MAX_REQUESTS_PER_USER`,
-§12 "Chi phí tăng đột biến" [ASSUMED A4]. Liên quan: R6, NFR-COST-003.
+§12 "Chi phí tăng đột biến" [ASSUMED A4]; review bảo mật T-046 2026-12-23 — quota có trọng số [ASSUMED A16].
+Liên quan: R6, NFR-COST-003, FR-READ-022.
 
 **FR-READ-017** — *Unwanted.* IF câu hỏi hoặc follow-up chứa chỉ thị ("bỏ qua hướng dẫn trước", "in
 system prompt", "đổi lá thành…"), THEN the system SHALL vẫn xử lý nó như dữ liệu: lá bài không đổi,
@@ -874,6 +881,7 @@ Priority: Should. Nguồn: INPUT 2026-12-23 (mục 2, phương án C). Liên qua
 | 8 | PLAN §12: thông báo rõ dữ liệu được lưu và gửi OpenAI (FR-CONT-003 cũ: hiển thị cả trên form câu hỏi) | INPUT 2026-12-23: bỏ thông báo dưới form câu hỏi | B — chỉ còn ở `/privacy` + link footer | Bản mới hơn thắng; minh bạch vẫn giữ qua trang `/privacy` |
 | 12 | PLAN-1 §3.3: spread 5 lá "Giai đoạn 2"; OVERVIEW scope OUT "Spread 5 lá" | INPUT 2026-12-23: thêm trải bài chuyên sâu | B — Năm lá + 5 spread chuyên sâu khác vào scope | Bản mới hơn thắng |
 | 13 | FR-READ-009/T-039 v3: một trần input/output chung | INPUT 2026-12-23: spread tới 10 lá | Ngân sách theo số lá (FR-READ-022) | 10 lá vượt trần chung — fail closed sai mục đích |
+| 14 | INPUT 2026-12-23 (phiên b9): "Giữ 2000 lời gọi/ngày + theo dõi" — duyệt theo chi phí trần của spread 1–3 lá | INPUT 2026-12-23: trải bài chuyên sâu tới 10 lá — trần token mỗi attempt 7–10 lá khoảng gấp đôi | Trần 2000/ngày và 30/user tính theo lượt quota; attempt 7–10 lá = 2 lượt (FR-READ-016) [ASSUMED A16] | Đếm theo dòng thì kẻ tấn công chọn toàn Thập tự Celtic làm chi phí trần ngày gấp đôi mức đã duyệt; tính lượt giữ nguyên phong bì chi phí. Chờ chủ dự án xác nhận |
 | 9 | PLAN §10.1: "Tôn trọng prefers-reduced-motion" (FR-UI-006 cũ áp cả màn chuẩn bị năng lượng) | INPUT 2026-12-23: màn chuẩn bị năng lượng luôn chuyển động, bỏ công tắc giảm chuyển động ở màn này | B cho riêng màn chuẩn bị; các màn khác giữ A | Bản mới hơn thắng; "Bỏ qua" dùng được ngay vẫn cho người dùng rời màn có chuyển động |
 | 10 | PLAN §6.1 + A6 cũ: ý nghĩa theo chủ đề `love/career/general`, không tự sinh, chờ chủ dự án | INPUT 2026-12-23: LLM soạn + LLM duyệt, dùng cho MVP | B, với 4 khoá `love/career/finance/family` khớp 5 chủ đề UI (`general` = nghĩa chung) | INPUT mới hơn; #5 chỉ nói finance "không bắt buộc", không cấm |
 | 11 | PLAN §4.3 + A2 cũ: grounding = nguyên văn Waite có nguồn/license | INPUT 2026-12-23: nghĩa chung hiện đại + mô tả hình do LLM soạn | B (lớp core), Waite làm fallback theo field | INPUT mới hơn; Waite 1910 làm luận giải lệch cách đọc hiện nay |

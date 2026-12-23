@@ -58,8 +58,10 @@ let seq = 0;
 export async function seedReading(db: PrismaClient, userId: string, opts: SeedReadingOptions = {}) {
   const spread = opts.spread ?? "three_cards";
   const catalog = getCatalog();
-  const offset = (seq++ * 3) % (catalog.cards.length - 3);
-  const cards = SPREAD_CONFIG[spread].positions.map((p, i) => {
+  const positions = SPREAD_CONFIG[spread].positions;
+  // Spread ≤ 3 lá giữ đúng dãy offset cũ; spread dài (tới 10 lá) không vượt cuối catalog.
+  const offset = (seq++ * 3) % (catalog.cards.length - Math.max(positions.length, 3));
+  const cards = positions.map((p, i) => {
     const card = catalog.cards[offset + i];
     const drawn = {
       cardId: card.id,

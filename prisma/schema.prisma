@@ -1,4 +1,4 @@
-// Implements: FR-OPS-004, FR-DRAW-009, FR-HIST-006, FR-READ-020, FR-ANA-003 — schema theo specs/DESIGN.md §2, §10.
+// Implements: FR-OPS-004, FR-DRAW-009, FR-HIST-006, FR-READ-020, FR-ANA-003, FR-READ-016 — schema theo specs/DESIGN.md §2, §10.
 // CHECK constraint và Row Level Security nằm trong SQL migration (Prisma không biểu diễn được).
 
 generator client {
@@ -171,6 +171,8 @@ model AiRequest {
   latencyMs      Int             @default(0) @map("latency_ms")
   status         AiRequestStatus
   errorCode      String?         @map("error_code")
+  /// Lượt quota attempt này chiếm (FR-READ-016): spread 7–10 lá = 2, còn lại 1. `quota_units` ∈ [1, 4] (CHECK trong migration).
+  quotaUnits     Int             @default(1) @map("quota_units") @db.SmallInt
   createdAt      DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
 
   reading Reading? @relation(fields: [readingId], references: [id], onDelete: SetNull)
