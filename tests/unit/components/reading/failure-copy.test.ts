@@ -26,7 +26,7 @@ describe("failure copy", () => {
   it.each([
     ["DECK_UNAVAILABLE", "Bộ bài tạm thời chưa sẵn sàng"],
     ["NETWORK_ERROR", "Không kết nối được"],
-    ["TIMEOUT", "Máy chủ phản hồi quá lâu"],
+    ["TIMEOUT", "Phản hồi đang chậm hơn thường lệ"],
     ["INVALID_RESPONSE", "Chưa rút được bài"],
     ["HTTP_ERROR", "Chưa rút được bài"],
     ["INTERNAL_ERROR", "Chưa rút được bài"],

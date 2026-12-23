@@ -18,7 +18,7 @@ export const vi = {
     about: "Giới thiệu",
   },
   footer: {
-    intro: "Một không gian tối giản để đặt câu hỏi, rút bài và suy ngẫm. Lá bài do hệ thống rút, AI chỉ giúp diễn giải.",
+    intro: "Một không gian yên tĩnh để đặt câu hỏi, rút bài và lắng nghe chính mình. Mỗi lá bài đến với bạn một cách ngẫu nhiên, mang theo một thông điệp để bạn chiêm nghiệm.",
     linksLabel: "Liên kết",
     privacy: "Quyền riêng tư",
   },

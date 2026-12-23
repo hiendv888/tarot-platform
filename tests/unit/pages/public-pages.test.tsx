@@ -49,7 +49,7 @@ describe("home page (FR-CONT-001)", () => {
 
   it("explains how it works in 4 ordered steps", () => {
     expect(text).toContain("Cách thức hoạt động");
-    const steps = ["Chuẩn bị năng lượng", "Đặt câu hỏi", "Bốc bài", "AI luận giải &amp; hỏi tiếp"];
+    const steps = ["Chuẩn bị năng lượng", "Đặt câu hỏi", "Bốc bài", "Luận giải &amp; hỏi tiếp"];
     const positions = steps.map((s) => html.indexOf(s));
     expect(positions.every((p) => p >= 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);

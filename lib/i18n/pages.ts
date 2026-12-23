@@ -16,7 +16,7 @@ export const homePage = {
     title: "Tarot là gì?",
     paragraphs: [
       "Tarot là bộ 78 lá bài: 22 lá Ẩn Chính (Major Arcana) nói về những chủ đề lớn của đời sống, và 56 lá Ẩn Phụ (Minor Arcana) chia thành bốn bộ Gậy, Cốc, Kiếm, Tiền, nói về những chuyện thường ngày. Mỗi lá có hình ảnh và ý nghĩa riêng khi xuôi và khi ngược.",
-      "Ở đây, tarot là một cách để nhìn lại tình huống từ góc khác và tự đặt câu hỏi cho mình — không phải lời tiên tri. Lá bài do hệ thống rút ngẫu nhiên; AI chỉ giúp diễn giải dựa trên ý nghĩa gốc của từng lá.",
+      "Ở đây, tarot là tấm gương để bạn nhìn lại tình huống từ một góc khác và lắng nghe trực giác của mình — không phải lời tiên tri. Lá bài đến với bạn một cách ngẫu nhiên, đúng vào khoảnh khắc bạn tập trung vào câu hỏi; ý nghĩa của từng lá được luận giải gắn với điều bạn đang băn khoăn.",
     ],
   },
   spreads: {
@@ -55,11 +55,11 @@ export const homePage = {
       },
       {
         title: "Bốc bài",
-        body: "Chọn trải bài một lá hoặc ba lá rồi bấm vào các lá úp. Hệ thống rút ngẫu nhiên, mỗi lá có thể xuôi hoặc ngược.",
+        body: "Chọn trải bài một lá hoặc ba lá, giữ câu hỏi trong tâm trí rồi chạm vào các lá úp. Lá bài đến ngẫu nhiên, mỗi lá có thể xuôi hoặc ngược.",
       },
       {
-        title: "AI luận giải & hỏi tiếp",
-        body: "Đọc ý nghĩa từng lá, tổng quan và lời khuyên, rồi đặt thêm câu hỏi tiếp nối nếu bạn cần.",
+        title: "Luận giải & hỏi tiếp",
+        body: "Đọc thông điệp của từng lá, bức tranh chung và lời khuyên, rồi hỏi thêm nếu bạn muốn hiểu sâu hơn.",
       },
     ],
   },
@@ -73,15 +73,15 @@ export const aboutPage = {
   meta: {
     title: "Giới thiệu và hướng dẫn",
     description:
-      "Website trải bài tarot miễn phí bằng tiếng Việt: cách hệ thống rút bài, AI diễn giải ra sao, hướng dẫn từng bước và lưu ý chỉ mang tính tham khảo.",
+      "Website trải bài tarot miễn phí bằng tiếng Việt: một lần trải bài diễn ra thế nào, hướng dẫn từng bước và lưu ý chỉ mang tính tham khảo.",
   },
   title: "Giới thiệu",
-  lead: "Đây là website trải bài tarot miễn phí bằng tiếng Việt. Bạn đặt câu hỏi, hệ thống rút bài, AI giúp diễn giải dựa trên ý nghĩa gốc của từng lá.",
+  lead: "Đây là website trải bài tarot miễn phí bằng tiếng Việt. Bạn đặt câu hỏi, rút bài, rồi nhận luận giải dựa trên ý nghĩa của từng lá trong bối cảnh câu hỏi của mình.",
   principles: {
-    title: "Cách website hoạt động",
+    title: "Một lần trải bài diễn ra thế nào",
     items: [
-      "Lá bài do máy chủ rút ngẫu nhiên bằng bộ sinh số ngẫu nhiên an toàn và được lưu lại trước khi luận giải. Lá đã rút không thay đổi.",
-      "AI chỉ diễn giải các lá đã rút, dựa trên ý nghĩa gốc của từng lá. AI không chọn hay đổi lá.",
+      "Lá bài đến với bạn một cách ngẫu nhiên, trong lúc bạn tập trung vào câu hỏi. Mỗi lá có thể xuôi hoặc ngược, và các lá đã rút được giữ nguyên trong suốt lần trải bài.",
+      "Luận giải dựa trên ý nghĩa của từng lá trong bộ Rider–Waite–Smith, gắn với câu hỏi và chủ đề bạn chọn.",
       "Không cần đăng nhập: lịch sử trải bài gắn với trình duyệt bạn đang dùng.",
       "Câu hỏi liên quan tới tự hại, bạo lực hoặc xâm hại sẽ không được trải bài; thay vào đó, website hiển thị các kênh hỗ trợ.",
     ],
@@ -107,7 +107,7 @@ export const aboutPage = {
   },
   sources: {
     title: "Nguồn nội dung",
-    text: "Ý nghĩa gốc của các lá lấy từ “The Illustrated Key to the Tarot” của A. E. Waite (bản 1918, Project Gutenberg), thuộc phạm vi công cộng. Bản dịch tiếng Việt đang chờ duyệt.",
+    text: "Ý nghĩa gốc của các lá lấy từ “The Illustrated Key to the Tarot” của A. E. Waite (bản 1918, Project Gutenberg), thuộc phạm vi công cộng.",
     images:
       "Hình lá bài: Pamela Colman Smith, bộ Rider–Waite–Smith (1909), nguồn Wikimedia Commons, thuộc phạm vi công cộng.",
     libraryLink: "Xem thư viện 78 lá bài",

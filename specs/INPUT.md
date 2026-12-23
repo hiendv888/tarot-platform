@@ -88,3 +88,16 @@ chốt cả 3 đề xuất
 Nâng lên 4500
 
 Merge main, deploy luôn
+
+## 2026-12-23 — rà task/GAP; góp ý người dùng thử; bỏ text nhắc AI và "hệ thống rút"; bỏ ghi chú bản dịch chờ duyệt
+
+> Ngữ cảnh: sau khi T-034 lên production, Claude (phiên b9) chạy 3 reading thật trên production (chủ dự án
+> cho phép) và đánh giá chất lượng. Nguyên văn yêu cầu tiếp theo của chủ dự án:
+
+1. kiểm tra lại toàn bộ task đã hoàn thành chưa, còn GAP gì không
+2. đã đưa cho người dùng thử ở lần deploy trước có comment sau 
+- diễn giải ngắn quá
+- trả lời chung chung
+=> đưa phương án, giải pháp (có thể sử dụng llm model tối ưu diễn giải tốt nhất, về việc đặt câu hỏi, có nên gợi ý đặt câu hỏi cho đầy đủ ngữ cảnh không)
+3. các text mô tả "AI chỉ giúp diễn giải" các nội dung tương tự này bỏ đi, "lá bài do hệ thống rút" cũng nên sửa thành việc lá bài ngẫu nhiên với năng lượng  (rà soát hết cả site, đây là các text fix cứng), nên tạo cảm giác huyền bí, có tính đúng đắn tham khảo cho người dùng
+4. trong thư viện lá bài vẫn còn để bản dịch nháp - đang chờ duyệt -> bỏ thông tin này, xác nhận duyệt

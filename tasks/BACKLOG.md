@@ -86,3 +86,4 @@ Thứ tự build theo topological của cột `Depends` (task), không theo số
 | T-034 | DONE | E2 | P1 | Nghĩa chung hiện đại + imagery (core) và ý nghĩa theo chủ đề cho 78 lá (LLM soạn + LLM duyệt), grounding v2, trang kết quả gọn | T-008, T-018 | FR-DECK-009, FR-DECK-013, FR-DECK-014 |
 | T-035 | DONE | E8 | P1 | Uptime check hằng ngày: Vercel Cron gọi /api/health (chống Supabase Free tự pause) | T-031, T-033 | FR-OPS-005 |
 | T-036 | PENDING | E2 | P1 | /cards hiển thị lớp display (xưng "bạn") + keywords core thay bản dịch Waite; Waite thành mục nguồn thu gọn | T-034 | FR-DECK-015 |
+| T-037 | DONE | E6 | P1 | Text cố định trên site: bỏ nhắc "AI chỉ diễn giải"/"hệ thống rút", giọng huyền bí; bỏ ghi chú bản dịch chờ duyệt | T-022, T-007 | FR-CONT-001, FR-CONT-002, FR-UI-001 |

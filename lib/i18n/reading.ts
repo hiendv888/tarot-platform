@@ -57,14 +57,14 @@ export const readingSpreadText = {
     },
     deckUnavailable: {
       title: "Bộ bài tạm thời chưa sẵn sàng",
-      body: "Hệ thống chưa rút được bài lúc này. Bạn có thể thử lại sau ít phút.",
+      body: "Lá bài chưa thể rút lúc này. Bạn hãy thử lại sau ít phút.",
     },
     network: {
       title: "Không kết nối được",
       body: "Kiểm tra kết nối mạng của bạn rồi thử lại.",
     },
     timeout: {
-      title: "Máy chủ phản hồi quá lâu",
+      title: "Phản hồi đang chậm hơn thường lệ",
       body: "Yêu cầu rút bài chưa hoàn tất. Bạn có thể thử lại.",
     },
     generic: {
