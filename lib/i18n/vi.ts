@@ -93,7 +93,7 @@ export const vi = {
       questionHint: "Ví dụ: Mình nên chú ý điều gì trong công việc tháng này?",
       topicLegend: "Chủ đề",
       notice:
-        "Câu hỏi và kết quả được lưu trên trình duyệt này và gửi tới OpenAI để luận giải. Bạn có thể xoá bất cứ lúc nào.",
+        "Câu hỏi và kết quả được lưu trên máy chủ, gắn với trình duyệt này, và được gửi tới OpenAI để luận giải. Bạn có thể xoá bất cứ lúc nào.",
       privacyLink: "Chính sách quyền riêng tư",
       submit: "Tiếp tục chọn trải bài",
       errors: {

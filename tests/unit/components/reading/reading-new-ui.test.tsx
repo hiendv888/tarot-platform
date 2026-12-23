@@ -74,8 +74,9 @@ describe("question form", () => {
 
   it("shows the data notice with a link to /privacy (FR-CONT-003)", () => {
     expect(html).toContain(
-      "Câu hỏi và kết quả được lưu trên trình duyệt này và gửi tới OpenAI để luận giải. Bạn có thể xoá bất cứ lúc nào.",
+      "Câu hỏi và kết quả được lưu trên máy chủ, gắn với trình duyệt này, và được gửi tới OpenAI để luận giải. Bạn có thể xoá bất cứ lúc nào.",
     );
+    expect(html).not.toContain("được lưu trên trình duyệt này");
     expect(html).toMatch(/<a[^>]*href="\/privacy"/);
   });
 
