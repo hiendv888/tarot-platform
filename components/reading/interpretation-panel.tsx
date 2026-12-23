@@ -1,10 +1,12 @@
-// Implements: FR-UI-007, FR-UI-008, FR-UI-010, FR-UI-011, FR-HIST-008, FR-READ-012 — phần client của trang kết quả.
+// Implements: FR-UI-007, FR-UI-008, FR-UI-010, FR-UI-011, FR-HIST-008, FR-READ-012, FR-UI-014, FR-UI-016 — phần client
+// của trang kết quả.
 // Reading COMPLETED (từ server) hiển thị luận giải đã lưu, không gọi interpret (BR12, R6). PENDING/INTERPRETING: tự
 // gọi interpret đúng một lần khi mở trang (runner chặn lần hai, kể cả StrictMode), 202 ⇒ poll. FAILED: mở trang chỉ
 // hiện lỗi + "Thử lại" — không request nào tới khi người dùng bấm (R6). Lá bài luôn hiện ngay — AI không bao giờ chặn
 // lá. Lỗi ⇒ thông báo + "Thử lại" trên cùng reading (R7).
 // 422 CRISIS_DETECTED (interpret hoặc follow-up) / BLOCKED_SAFETY ⇒ cả view thay bằng màn hình hỗ trợ, không lá bài
-// (R4, FR-UI-011). Ô hỏi tiếp chỉ hiện khi đã có luận giải.
+// (R4, FR-UI-011). Ô hỏi tiếp và nút "Nghe luận giải" (FR-UI-016) chỉ hiện khi đã có luận giải; spread chuyên sâu báo
+// thời gian chờ dài hơn (FR-UI-014).
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -23,7 +25,10 @@ import {
   type InterpretRunner,
   type InterpretView,
 } from "@/components/reading/interpretation-state";
+import { ReadAloud } from "@/components/reading/read-aloud";
+import { readAloudSections } from "@/components/reading/read-aloud-sections";
 import { ReadingView, type AnalysisDisplay } from "@/components/reading/reading-view";
+import { interpretingMessage } from "@/components/reading/spread-display";
 import { SupportScreen } from "@/components/reading/support-screen";
 import { Alert } from "@/components/ui/alert";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -111,7 +116,10 @@ export function InterpretationPanelView({
     <ReadingView
       reading={reading}
       analysis={toAnalysis(view)}
-      status={<InterpretStatus view={view} onRetry={onRetry} />}
+      status={<InterpretStatus view={view} interpretingText={interpretingMessage(reading.spread_type)} onRetry={onRetry} />}
+      readAloud={
+        view.kind === "ready" ? <ReadAloud sections={readAloudSections(reading.cards, view.interpretation)} /> : null
+      }
       followUp={
         view.kind === "ready" ? (
           <FollowUpChat readingId={reading.id} initialMessages={initialMessages} onCrisis={onFollowUpCrisis} />
@@ -121,9 +129,18 @@ export function InterpretationPanelView({
   );
 }
 
-function InterpretStatus({ view, onRetry }: { view: InterpretView; onRetry: () => void }) {
+function InterpretStatus({
+  view,
+  interpretingText,
+  onRetry,
+}: {
+  view: InterpretView;
+  /** Câu chờ theo spread — spread chuyên sâu báo có thể tới một phút. */
+  interpretingText: string;
+  onRetry: () => void;
+}) {
   const loading = view.kind === "loading";
-  const message = loading ? t.status.interpreting : view.kind === "ready" ? t.status.ready : t.status.stopped;
+  const message = loading ? interpretingText : view.kind === "ready" ? t.status.ready : t.status.stopped;
   return (
     <div className="grid gap-3">
       <p

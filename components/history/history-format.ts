@@ -1,4 +1,4 @@
-// Implements: FR-HIST-007, FR-HIST-009, FR-SEC-005 — logic thuần của trang lịch sử: ngày giờ theo Asia/Ho_Chi_Minh
+// Implements: FR-HIST-007, FR-HIST-009, FR-SEC-005, FR-UI-015 — logic thuần của trang lịch sử: ngày giờ theo Asia/Ho_Chi_Minh
 // (không phụ thuộc múi giờ máy chạy — server render và trình duyệt cho cùng chuỗi, không lệch hydrate), trích câu
 // hỏi 80 ký tự, nhãn trạng thái, gộp trang "Tải thêm", bỏ mục đã xoá, xác nhận "XOA".
 import type { ReadingStatus } from "@/components/reading/api-client";
@@ -53,4 +53,13 @@ export function removeReading<T extends { id: string }>(items: readonly T[], id:
 
 export function canConfirmDeleteAll(typed: string): boolean {
   return typed.trim() === DELETE_ALL_CONFIRM_TEXT;
+}
+
+/** Từ số lá này, thumbnail trong mục lịch sử thu nhỏ (spread chuyên sâu tới 10 lá) — FR-UI-015. */
+export const COMPACT_THUMBS_FROM = 4;
+export type ThumbDensity = "regular" | "compact";
+
+/** Implements: FR-UI-015 — 1–3 lá giữ cỡ thumbnail cũ; từ 4 lá thu nhỏ để 10 lá xuống dòng gọn ở 320 px. */
+export function thumbDensity(count: number): ThumbDensity {
+  return count >= COMPACT_THUMBS_FROM ? "compact" : "regular";
 }

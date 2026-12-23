@@ -34,6 +34,9 @@ export const resultText = {
   emptyList: "Không có nội dung cho phần này.",
   status: {
     interpreting: "Đang luận giải các lá bài của bạn… Các lá đã rút vẫn ở trên, bạn có thể đọc trước.",
+    /** Spread chuyên sâu (FR-UI-014): luận giải dài hơn. */
+    interpretingDeep:
+      "Đang luận giải các lá bài của bạn… Trải bài chuyên sâu có thể mất tới một phút. Các lá đã rút vẫn ở trên, bạn có thể đọc trước.",
     ready: "Luận giải đã sẵn sàng.",
     stopped: "Luận giải chưa hoàn tất.",
   },
