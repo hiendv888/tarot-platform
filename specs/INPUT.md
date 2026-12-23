@@ -9,3 +9,11 @@ Append-only. Mỗi lần chủ dự án đưa yêu cầu qua hội thoại, thê
 sử dụng skill phù hợp trong dự án để chạy phát triển deploy test toàn bộ sản phẩm theo tài liệu
 docs/Lên kế hoạch website tarot.pdf
 => ưu tiên việc hỏi confirm ít nhất có thể
+
+## 2026-12-23 — chọn model theo bước: Sol cho luận giải đầu, Luna cho follow-up
+
+> Chuyển tiếp nguyên văn qua phiên hạ tầng `tarot-platform-1d` (cùng chủ dự án), sau benchmark 3 model
+> trên Responses API. Biến môi trường do phiên hạ tầng đặt trên Vercel: `OPENAI_MODEL_READING=gpt-6.2-sol`,
+> `OPENAI_MODEL_FOLLOWUP=gpt-6-luna`, `OPENAI_MODEL=gpt-6-luna` (fallback).
+
+áp dụng đề xuất "dùng Sol cho lần luận giải đầu (lúc người dùng cảm nhận chất lượng rõ nhất) và Luna cho các câu follow-up. Việc này cần sửa code, nên để specs quyết định. Kết quả trên mới là 1 lần chạy cho mỗi tình huống, chỉ mang tính định hướng;" => đưa cho phiên bên cạnh thực hiện

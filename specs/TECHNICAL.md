@@ -15,7 +15,7 @@
 | ORM | Prisma 7.10 (`prisma-client` generator + `@prisma/adapter-pg`) | PLAN §14 "ORM: Prisma" | Drizzle (PLAN-1 nêu như phương án, §14 chốt Prisma) |
 | Validation | Zod 4 | PLAN §2.2 | — |
 | Cache/queue | Không có. Catalog 78 lá nạp từ JSON vào bộ nhớ process; rate limit lưu trong PostgreSQL | PLAN §2.2 "Không cần Redis, vector database, message broker" | Redis/Upstash — ngoài kiến trúc đã duyệt |
-| LLM provider + model | OpenAI qua SDK `openai` 7.x, Responses API + Structured Outputs; model từ `OPENAI_MODEL` | PLAN §5.2 (PLAN-1), §8.1–8.2 | Chat Completions (PLAN khuyên Responses cho dự án mới) |
+| LLM provider + model | OpenAI qua SDK `openai` 7.x, Responses API + Structured Outputs; model theo bước từ `OPENAI_MODEL_READING` / `OPENAI_MODEL_FOLLOWUP` (fallback `OPENAI_MODEL`) | PLAN §5.2 (PLAN-1), §8.1–8.2 | Chat Completions (PLAN khuyên Responses cho dự án mới) |
 | Thanh toán | Không áp dụng | Định hướng `free`, PLAN F15 | — |
 | Auth | Session ẩn danh: token 256 bit trong cookie HttpOnly, DB lưu HMAC-SHA256; admin = Basic auth qua env | PLAN §5; [ASSUMED A5] | NextAuth (không có đăng nhập ở MVP) |
 | Hosting/deploy | Vercel (region `sin1`), GitHub `hiendv888/tarot-platform`, GitHub Actions CI | PLAN §2.3, §11; hạ tầng đã dựng | — |
@@ -102,7 +102,7 @@ Thực thể: `users` 1–n `user_sessions`; `users` 1–n `readings`; `readings
 
 | Hệ thống | Mục đích | Contract/tài liệu | Sandbox/credential |
 |---|---|---|---|
-| OpenAI API | Luận giải + follow-up | Responses API `POST /v1/responses`, `text.format: json_schema` | `OPENAI_API_KEY` có ở Production (2026-12-23), chưa có ở Preview/Development → fail closed; `OPENAI_MODEL=gpt-6-luna` (chủ dự án chọn sau benchmark, cả 3 môi trường) |
+| OpenAI API | Luận giải + follow-up | Responses API `POST /v1/responses`, `text.format: json_schema` | `OPENAI_API_KEY` có ở Production (2026-12-23), chưa có ở Preview/Development → fail closed; `OPENAI_MODEL_READING=gpt-6.2-sol` (luận giải đầu), `OPENAI_MODEL_FOLLOWUP=gpt-6-luna` (follow-up), `OPENAI_MODEL=gpt-6-luna` fallback — cả 3 môi trường (INPUT 2026-12-23) |
 | Supabase PostgreSQL | DB Preview/Production | Postgres connection string pooled (pgBouncer, 6543) + direct (5432) | Do session hạ tầng cấp qua Vercel Marketplace; `DATABASE_URL` (pooled), `DIRECT_URL` (direct) |
 | Vercel | Hosting, env, Git deploy | `vercel.json`, Git integration | Project `hiendv888s-projects/tarot-platform`, đã nối GitHub |
 | GitHub Actions | CI | `.github/workflows/ci.yml`, actions pin SHA | — |

@@ -340,11 +340,16 @@ Priority: Must. Nguồn: PLAN §12 "Prompt injection", §13 Security test. Liên
 
 **FR-READ-018** — *Ubiquitous.* The system SHALL gọi LLM chỉ qua interface `AIProvider`
 (`interpret`, `followUp`) với hai implementation: `OpenAIProvider` (OpenAI Responses API, Structured
-Outputs, model từ `OPENAI_MODEL`) và `FakeProvider` cho test/e2e (`AI_PROVIDER=fake`); thiếu
-`OPENAI_API_KEY` hoặc `OPENAI_MODEL` khi `AI_PROVIDER=openai` thì interpret trả 503
+Outputs) và `FakeProvider` cho test/e2e (`AI_PROVIDER=fake`). Model chọn theo loại lời gọi từ env:
+luận giải lần đầu dùng `OPENAI_MODEL_READING`, follow-up dùng `OPENAI_MODEL_FOLLOWUP`, thiếu biến riêng
+thì dùng `OPENAI_MODEL`; model thực dùng được lưu trên reading và từng `ai_requests`. Thiếu
+`OPENAI_API_KEY` hoặc không xác định được model khi `AI_PROVIDER=openai` thì interpret/follow-up trả 503
 `AI_NOT_CONFIGURED` và reading giữ `PENDING`.
-*Given* `AI_PROVIDER=openai` không có key, *When* interpret, *Then* 503 `AI_NOT_CONFIGURED`, không crash.
-Priority: Must. Nguồn: PLAN §8.1, §8.2. Liên quan: R8, R10.
+*Given* `OPENAI_MODEL_READING=m-read`, `OPENAI_MODEL_FOLLOWUP=m-follow`, *When* interpret rồi follow-up,
+*Then* `ai_requests` ghi `model = m-read` cho lời gọi đầu và `m-follow` cho follow-up; *Given*
+`AI_PROVIDER=openai` không có key, *When* interpret, *Then* 503 `AI_NOT_CONFIGURED`, không crash.
+Priority: Must. Nguồn: PLAN §8.1, §8.2, INPUT 2026-12-23 (chọn model theo bước) [ASSUMED A14]. Liên
+quan: R8, R10.
 
 **FR-READ-019** — *State-driven.* WHILE reading ở `INTERPRETING` quá 120 giây (function chết giữa
 chừng), the system SHALL cho phép một interpret mới chiếm lại reading như thể `FAILED`.

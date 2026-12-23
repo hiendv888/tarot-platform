@@ -144,3 +144,4 @@ Chạy `--autonomous` theo yêu cầu "hỏi confirm ít nhất có thể" (INPU
 | A11 | Lá bài mỗi ngày (Daily Tarot) thuộc MVP mức Should | PLAN §10.2 liệt kê section Daily Tarot trên trang chủ của Solution Design | FR-DRAW-008 |
 | A12 | Giới hạn session mỗi user = 5 session còn hiệu lực; vượt thì thu hồi session cũ nhất | PLAN §5.3 "giới hạn số session trên user", không cho con số | FR-USER-006 |
 | A13 | Chi phí ước tính tính theo giá cấu hình qua env `AI_PRICE_INPUT_PER_1M` / `AI_PRICE_OUTPUT_PER_1M` (USD), không hardcode bảng giá | Giá thay đổi theo model; model đổi qua env (PLAN §13) | FR-ANA-002 |
+| A14 | Model theo bước: `gpt-6.2-sol` cho luận giải đầu, `gpt-6-luna` cho follow-up (env `OPENAI_MODEL_READING` / `OPENAI_MODEL_FOLLOWUP`, fallback `OPENAI_MODEL`) | Quyết định chủ dự án INPUT 2026-12-23 dựa trên benchmark n=1/tình huống — đánh giá lại bằng số liệu `ai_requests` (latency, lỗi) sau go-live | FR-READ-018, NFR-PERF-005, NFR-COST-004 |
