@@ -302,8 +302,8 @@ hai reading khác nhau (byte-identical prefix) và câu hỏi chỉ xuất hiệ
 Priority: Must. Nguồn: PLAN §8.3, PLAN-1 §5.5, §5.7 prompt caching. Liên quan: R8, R11.
 
 **FR-READ-008** — *Unwanted.* IF output của LLM không parse được theo JSON schema (summary,
-cards_analysis, overall_interpretation, positive_aspects, challenges, advice, reflection_questions,
-disclaimer) hoặc `cards_analysis` không khớp đúng tập (tên lá, vị trí, chiều) đã rút, THEN the system
+cards_analysis, overall_interpretation, positive_aspects, challenges, advice, reflection_questions; v2
+có thêm disclaimer, v3 bỏ — FR-READ-021) hoặc `cards_analysis` không khớp đúng tập (tên lá, vị trí, chiều) đã rút, THEN the system
 SHALL coi là output không hợp lệ (retry theo FR-READ-010) và không lưu như kết quả hoàn chỉnh.
 *Given* fake provider trả `cards_analysis` nhắc "The Tower" trong khi reading không có lá này, *When*
 interpret, *Then* output bị loại, không có interpretation nào được lưu với status `COMPLETED`.
@@ -313,18 +313,20 @@ quan: R2, R7.
 **FR-READ-009** — *Unwanted.* IF ước tính token input vượt `AI_MAX_INPUT_TOKENS` (mặc định 4500 — INPUT 2026-12-23), THEN
 the system SHALL bỏ bớt history cũ nhất cho tới khi vừa ngân sách, và nếu không còn history mà vẫn vượt
 thì đặt `FAILED` với `TOKEN_BUDGET_EXCEEDED` mà không gọi LLM; output giới hạn bởi
-`OPENAI_MAX_OUTPUT_TOKENS` (mặc định 1200).
+`OPENAI_MAX_OUTPUT_TOKENS_READING` (mặc định 2500) cho luận giải lần đầu và `OPENAI_MAX_OUTPUT_TOKENS` (mặc định
+1200) cho follow-up (FR-READ-021). Bối cảnh (FR-READ-020) tính vào ngân sách như câu hỏi, không bị cắt.
 *Given* 5 history message dài làm context vượt ngân sách, *When* build, *Then* history bị cắt từ tin cũ
-nhất và lời gọi provider có `maxOutputTokens = 1200`.
+nhất và lời gọi provider luận giải có `maxOutputTokens = 2500`.
 Priority: Must. Nguồn: PLAN §8.4 "giới hạn tổng token đầu vào", §8.5 [ASSUMED A4]. Liên quan: R6, NFR-COST-001.
 
 **FR-READ-010** — *Unwanted.* IF lời gọi LLM timeout (`OPENAI_TIMEOUT_MS`), gặp 429, lỗi 5xx, lỗi
-mạng, hoặc trả output không hợp lệ, THEN the system SHALL thử lại tối đa 2 lần với exponential backoff
-có jitter; lỗi xác thực (401/403) và lỗi request (400) không thử lại; hết lượt thì đặt reading `FAILED`
+mạng, hoặc trả output không hợp lệ, THEN the system SHALL thử lại với exponential backoff có jitter — follow-up tối đa
+3 attempt; luận giải lần đầu tối đa 3 attempt nhưng số attempt được giới hạn sao cho tổng timeout + backoff
+≤ 115 s (trong `maxDuration` 120 s của route), mặc định 2 attempt × `OPENAI_TIMEOUT_MS_READING` 55 s (FR-READ-021); lỗi xác thực (401/403) và lỗi request (400) không thử lại; hết lượt thì đặt reading `FAILED`
 với `error_code` tương ứng và không trả nội dung dở dang.
-*Given* fake provider timeout 3 lần liên tiếp, *When* interpret, *Then* response 504
+*Given* fake provider timeout ở mọi attempt (mặc định 2), *When* interpret, *Then* response 504
 `AI_TIMEOUT` (lỗi cuối là timeout; lỗi provider khác → 502 `AI_UNAVAILABLE`, output sai → 502
-`INVALID_OUTPUT`), reading `FAILED`, 3 dòng `ai_requests` trạng thái `FAILED`, response không chứa
+`INVALID_OUTPUT`), reading `FAILED`, mỗi attempt một dòng `ai_requests` trạng thái `FAILED`, response không chứa
 interpretation.
 Priority: Must. Nguồn: PLAN §8.7, §5.6 (PLAN-1). Liên quan: R7, TC03, NFR-REL-003.
 

@@ -63,6 +63,7 @@ export function readingDto(overrides: Record<string, unknown> = {}) {
     spread_type: "three_cards",
     question: "Công việc tháng này của tôi sẽ ra sao?",
     context: null,
+    feedback: null,
     is_daily: false,
     created_at: "2026-12-23T08:00:00.000Z",
     cards: [apiCard(0), apiCard(1), apiCard(2)],

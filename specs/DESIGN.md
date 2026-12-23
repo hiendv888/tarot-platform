@@ -241,11 +241,13 @@ flowchart LR
 - **Trần chi phí:** quota user/ngày (`AI_MAX_REQUESTS_PER_USER`, mặc định 30 attempt), trần toàn hệ thống/ngày (`AI_MAX_REQUESTS_PER_DAY`, mặc định 2000 → 503 `AI_DAILY_CAP_REACHED`); mỗi attempt ghi `ai_requests` `STARTED` trước khi gọi provider rồi mới đếm (giữ chỗ nguyên tử, bản ghi không mất khi reading/user bị xoá giữa chừng — FK SET NULL); rate limit
   20/10 phút/user + 60/10 phút/IP, ≤ 5 follow-up/reading, ≤ 3 interpret thất bại/reading, output ≤
   `OPENAI_MAX_OUTPUT_TOKENS`. Chạm trần ⇒ 429/409, reading giữ trạng thái để thử lại sau.
-- **Route handler** interpret/follow-up đặt `maxDuration = 120` (3 × 30 s + backoff).
+- **Route handler** interpret/follow-up đặt `maxDuration = 120`. Follow-up: 3 × 30 s + backoff. Luận giải: số attempt
+  suy ra từ `OPENAI_TIMEOUT_MS_READING` sao cho tổng ≤ 115 s (mặc định 2 × 55 s; xem §10).
 
 Schema output (PLAN §8.3):
 `{ summary, cards_analysis: [{ card_name, position, orientation, interpretation }], overall_interpretation,
-positive_aspects: string[], challenges: string[], advice, reflection_questions: string[], disclaimer }`.
+positive_aspects: string[], challenges: string[], advice, reflection_questions: string[] }` — v3; bản v2 đã lưu
+có thêm `disclaimer` và vẫn đọc được (§10).
 Follow-up: `{ answer }`.
 
 ## 6. Billing và entitlement

@@ -4,6 +4,7 @@
 // có kiểu; 201 sai hình dạng ⇒ INVALID_RESPONSE (fail closed, không hiển thị lá đoán mò — R7).
 // Lỗi được trả thành union có kiểu, hàm không bao giờ ném. Không log nội dung câu hỏi/kết quả (R5).
 import { isTopic, type Topic } from "@/components/reading/draft";
+import type { FeedbackRating } from "@/components/reading/feedback-client";
 import { SPREAD_CONFIG, isSpreadType, type SpreadType } from "@/modules/reading/spread-config";
 import { SUPPORT_RESOURCES } from "@/modules/ai/support-resources";
 
@@ -317,6 +318,8 @@ export type ReadingDetail = Omit<CreatedReading, "status"> & {
   context: string | null;
   /** Khác `null` khi và chỉ khi `status = "completed"`. */
   interpretation: Interpretation | null;
+  /** Đánh giá 👍/👎 hiện tại của owner (FR-ANA-003); `null` khi chưa đánh giá. */
+  feedback: FeedbackRating | null;
 };
 
 export type InterpretOutcome = { kind: "completed"; interpretation: Interpretation } | { kind: "interpreting" };
@@ -378,9 +381,10 @@ export function parseReadingDetail(json: unknown): ReadingDetail | null {
   const status = READING_STATUSES.find((s) => s === json.status);
   if (!status) return null;
   const context = isNonEmptyString(json.context) ? json.context : null;
-  if (status !== "completed") return { ...base, status, context, interpretation: null };
+  const feedback = json.feedback === "up" || json.feedback === "down" ? json.feedback : null;
+  if (status !== "completed") return { ...base, status, context, feedback, interpretation: null };
   const interpretation = parseInterpretation(json.interpretation);
-  return interpretation ? { ...base, status, context, interpretation } : null;
+  return interpretation ? { ...base, status, context, feedback, interpretation } : null;
 }
 
 function parseInterpretOutcome(json: unknown, id: string): InterpretOutcome | null {
@@ -403,7 +407,7 @@ export type ReadingListCard = Pick<
   "card_id" | "slug" | "name_en" | "name_vi" | "position" | "position_label" | "orientation" | "thumb" | "display_order"
 >;
 /** Mục lịch sử: không có ý nghĩa lá, không có interpretation, không có bối cảnh; `question` đã bị server cắt ≤ 120 ký tự. */
-export type ReadingListItem = Omit<ReadingDetail, "cards" | "interpretation" | "failure_count" | "context"> & { cards: ReadingListCard[] };
+export type ReadingListItem = Omit<ReadingDetail, "cards" | "interpretation" | "failure_count" | "context" | "feedback"> & { cards: ReadingListCard[] };
 export type ReadingListPage = { readings: ReadingListItem[]; next_cursor: string | null };
 
 /** Query của `GET /api/v1/readings`: chỉ giới hạn, thứ tự, chủ đề, cursor — không bao giờ có câu hỏi (R5). */

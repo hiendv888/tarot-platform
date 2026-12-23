@@ -16,7 +16,7 @@ import { resultText } from "@/lib/i18n/result";
 /** Số lần interpret thất bại tối đa cho một reading (FR-READ-011); vượt ⇒ 409 RETRY_LIMIT_REACHED. */
 export const MAX_INTERPRET_FAILURES = 3;
 export const POLL_INTERVAL_MS = 2_000;
-export const POLL_MAX_MS = 60_000;
+export const POLL_MAX_MS = 130_000;
 
 export type InterpretView =
   | { kind: "loading" }

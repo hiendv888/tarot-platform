@@ -1,12 +1,13 @@
 // Implements: FR-UI-007, FR-UI-008, FR-READ-012, FR-READ-021, FR-UI-012, FR-SEC-007 — khung trang kết quả, render được ở
 // server (không hook, không state). Thứ tự theo PLAN §10.5: câu hỏi (+ bối cảnh nếu có) → các lá → ý nghĩa từng lá →
 // tổng quan (trả lời thẳng + câu chuyện của trải bài) → cơ hội → thách thức → lời khuyên → câu hỏi suy ngẫm → (ô hỏi
-// tiếp do caller truyền vào). Lá và ý nghĩa theo bộ bài (snapshot lúc rút) hiện ngay; phần AI hiện skeleton khi đang
+// tiếp do caller truyền vào). Khối đánh giá 👍/👎 (FR-UI-013) hiện khi luận giải đã sẵn sàng. Lá và ý nghĩa theo bộ bài (snapshot lúc rút) hiện ngay; phần AI hiện skeleton khi đang
 // luận giải. Disclaimer chỉ là câu tham khảo cố định — không hiển thị disclaimer do AI viết, kể cả reading v2 đã lưu.
 // Mọi nội dung câu hỏi/bối cảnh/AI là React text node (R11).
 import type { ReactNode } from "react";
 import { formatReadingDateTime } from "@/components/history/history-format";
 import type { CardAnalysis, Interpretation, ReadingCard, ReadingDetail } from "@/components/reading/api-client";
+import { FeedbackPrompt } from "@/components/reading/feedback-prompt";
 import { orientationLabel, TarotCard } from "@/components/tarot/tarot-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { resultText as t } from "@/lib/i18n/result";
@@ -266,6 +267,7 @@ export function ReadingView({ reading, analysis, status, followUp }: ReadingView
       <AiSection id="result-challenges" title={s.challenges} analysis={analysis} render={(i) => <TextList items={i.challenges} />} />
       <AiSection id="result-advice" title={s.advice} analysis={analysis} render={(i) => <Paragraph>{i.advice}</Paragraph>} />
       <AiSection id="result-reflection" title={s.reflection} analysis={analysis} render={(i) => <TextList items={i.reflection_questions} />} />
+      {analysis.kind === "ready" ? <FeedbackPrompt readingId={reading.id} initial={reading.feedback} /> : null}
       <Disclaimer />
       {followUp}
     </article>

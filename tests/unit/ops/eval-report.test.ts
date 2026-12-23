@@ -17,7 +17,6 @@ const output: Interpretation = {
   challenges: ["Khó."],
   advice: "Làm.",
   reflection_questions: ["Hỏi?"],
-  disclaimer: "",
 };
 
 function rec(partial: Partial<OutputRecord> & Pick<OutputRecord, "variant_id" | "case_id">): OutputRecord {

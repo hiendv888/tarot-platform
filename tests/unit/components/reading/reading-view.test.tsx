@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { parseInterpretation, parseReadingDetail, type ReadingDetail } from "@/components/reading/api-client";
 import { matchCardAnalyses, ReadingView } from "@/components/reading/reading-view";
 import { resultText } from "@/lib/i18n/result";
+import { feedbackText } from "@/lib/i18n/feedback";
 import { vi } from "@/lib/i18n/vi";
 import { completedReadingDto, interpretationFixture, readingDto } from "@/tests/helpers/ui-fixtures";
 
@@ -219,5 +220,28 @@ describe("interpretation render", () => {
     expect(html).toContain("status-slot");
     expect(html).toContain("Chàng Khờ");
     expect(html).toContain(vi.disclaimer);
+  });
+});
+
+// Implements: FR-UI-013, FR-ANA-003 — khối đánh giá 👍/👎 gắn vào trang kết quả (T-041, nối sau T-039).
+describe("feedback prompt wiring", () => {
+  it("shows the feedback prompt with the stored rating once the interpretation is ready", () => {
+    const reading = detail(completedReadingDto({ feedback: "up" }));
+    expect(reading.feedback).toBe("up");
+    const html = renderToStaticMarkup(<ReadingView reading={reading} analysis={{ kind: "ready", interpretation: interpretation() }} />);
+    expect(html).toContain(feedbackText.question);
+    expect(html).toMatch(/aria-pressed="true"/);
+  });
+
+  it("hides the feedback prompt while interpreting or when there is no interpretation", () => {
+    for (const analysis of [{ kind: "loading" as const }, { kind: "none" as const }]) {
+      const html = renderToStaticMarkup(<ReadingView reading={completed} analysis={analysis} />);
+      expect(html).not.toContain(feedbackText.question);
+    }
+  });
+
+  it("reads feedback as null when the server sends nothing or an unknown value", () => {
+    expect(detail(completedReadingDto()).feedback).toBeNull();
+    expect(detail(completedReadingDto({ feedback: "maybe" })).feedback).toBeNull();
   });
 });
