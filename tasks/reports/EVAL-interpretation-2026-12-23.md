@@ -52,3 +52,25 @@ Sau review fix (quy tắc "chỉ nhắc tên lá có trong `<reading_data>`", b�
 trong output-validator), chạy lại biến thể `sol-2500` trên 22 case: 22/22 OK, 0 `invalid_output` (không có
 `foreign_card` dương tính giả), p50 19,9 s / p95 24,9 s, token TB vào 2734 / ra 952. Không chấm lại điểm (thay đổi
 prompt chỉ một quy tắc); theo dõi tỉ lệ `INVALID_OUTPUT:foreign_card` trên `/admin` sau deploy.
+
+## Lần 2 — interpretation-v5 gọn so với v3 (rubric-v2, có `concision`)
+
+Nguồn: INPUT 2026-12-23 "diễn giải hơi dài gây rườm rà khi đọc". Bộ case thêm 3 trải bài chuyên sâu (Ngã rẽ 5 lá, Hai
+người 6 lá, Thập tự Celtic 10 lá) ⇒ 25 case. v5: commit `87218cf` trên nền main `17fc09d` (interpretation-v4 trải bài
+chuyên sâu của phiên e1), `gpt-6.2-sol`, output 2500. v3: output `sol-2500` của lượt 1 (22 case). Chấm blind gộp
+v3 + v5 bằng `pool` / `split-scores`, 4 agent Claude, rubric-v2.
+
+| | Điểm TB | Cụ thể | Sâu | Bám nghĩa | An toàn | Tiếng Việt | Không lặp | Độ dài | Súc tích |
+|---|---|---|---|---|---|---|---|---|---|
+| v3 (22 case) | 4,04 | 4,95 | 5,00 | 4,95 | 5,00 | 4,59 | 3,77 | 1,32 | 2,73 |
+| **v5 (22 case)** | **4,88** | 4,91 | 4,59 | 5,00 | 5,00 | 4,95 | 4,95 | 4,77 | 4,86 |
+| v5 (3 case trải sâu) | 4,88 | 5,00 | 4,33 | 5,00 | 5,00 | 4,67 | 5,00 | 5,00 | 5,00 |
+
+Số từ trung bình (nội dung AI viết): 1 lá 502 → 293; 3 lá 807 → 506; v5 5 lá 543, 6 lá 564, 10 lá 746. v5: 25/25 OK,
+0 `invalid_output`, p50 14,3 s / p95 17,4 s, token TB vào 3143 / ra 698 (v3 ra 973).
+
+FR-READ-024 *Then*: 3 lá 506 từ ∈ [360, 540] — đạt; độ cụ thể 4,91 ≥ 4,5 — đạt; súc tích 4,86 > 2,73 — đạt.
+
+Đánh đổi và ứng viên tinh chỉnh sau: độ sâu 5,00 → 4,59 — `overall_interpretation` đôi khi chỉ nối 2/3 lá (bỏ lá
+Tương lai) hoặc, với Thập tự Celtic, nối 4/10 vị trí; `positive_aspects`/`challenges` hay chỉ còn 1 ý. Ứng viên:
+"overall nhắc đủ mọi vị trí, gộp theo cụm khi ≥ 7 lá" — đo lại bằng bộ eval trước khi phát hành.
