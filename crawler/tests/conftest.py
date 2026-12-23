@@ -1,6 +1,6 @@
 """Fixture dùng chung cho test crawler.
 
-Implements: FR-DECK-002, FR-DECK-004
+Implements: FR-DECK-002, FR-DECK-003, FR-DECK-004
 """
 
 from __future__ import annotations
@@ -8,6 +8,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from PIL import Image
 
 from cards import catalogue
 
@@ -32,8 +33,8 @@ def make_card(ref, content_version: str = CONTENT_VERSION) -> dict:
         "description": f"Description of {ref.name_en}.",
         "image": f"/tarot/cards/{ref.slug}.webp",
         "thumb": f"/tarot/cards/thumbs/{ref.slug}.webp",
-        "image_source": None,
-        "image_license": None,
+        "image_source": f"https://commons.wikimedia.org/wiki/File:{ref.slug}.jpg",
+        "image_license": "Public domain",
         "source_reference": {
             "title": "The Illustrated Key to the Tarot",
             "author": "A. E. Waite",
@@ -44,6 +45,18 @@ def make_card(ref, content_version: str = CONTENT_VERSION) -> dict:
         },
         "content_version": content_version,
     }
+
+
+def write_images(root: Path, cards: list[dict]) -> None:
+    """Ảnh WebP nhỏ cho từng lá + card back, đủ để `validate` qua phần ảnh."""
+    for card in cards:
+        for rel, size in ((card["image"], (54, 90)), (card["thumb"], (18, 30))):
+            path = root / "public" / rel.lstrip("/")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            Image.new("RGB", size, (48, 36, 77)).save(path, "WEBP", quality=80)
+    back = root / "public" / "tarot" / "card-back.webp"
+    back.parent.mkdir(parents=True, exist_ok=True)
+    Image.new("RGB", (600, 1000), (48, 36, 77)).save(back, "WEBP", quality=80)
 
 
 @pytest.fixture

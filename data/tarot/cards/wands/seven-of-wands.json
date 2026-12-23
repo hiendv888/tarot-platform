@@ -30,8 +30,8 @@
   "description": "A young man on a craggy eminence brandishing a staff; six other staves are raised towards him from below.",
   "image": "/tarot/cards/seven-of-wands.webp",
   "thumb": "/tarot/cards/thumbs/seven-of-wands.webp",
-  "image_source": null,
-  "image_license": null,
+  "image_source": "https://commons.wikimedia.org/wiki/File:Wands07.jpg",
+  "image_license": "Public domain",
   "source_reference": {
     "title": "The Illustrated Key to the Tarot",
     "author": "A. E. Waite",

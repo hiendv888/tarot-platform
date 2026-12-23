@@ -1,8 +1,8 @@
-"""Kiểm dataset deck: schema, đủ 78 lá, id/slug duy nhất, meaning không rỗng, file + manifest.
+"""Kiểm dataset deck: schema, đủ 78 lá, id/slug duy nhất, meaning không rỗng, file, manifest, ảnh.
 
 Mỗi lỗi là một dòng, mở đầu bằng `id (slug)` của lá khi lỗi thuộc về một lá.
 
-Implements: FR-DECK-004, FR-DECK-005
+Implements: FR-DECK-003, FR-DECK-004, FR-DECK-005
 """
 
 from __future__ import annotations
@@ -16,8 +16,10 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 from cards import GROUPS, catalogue
+from images import validate_images
 from schema import CARD_SCHEMA
 from settings import CONTENT_VERSION_PATTERN, EXPECTED_CARD_COUNT, Paths
+from sources.registry import is_public_domain
 
 _VALIDATOR = Draft202012Validator(CARD_SCHEMA)
 
@@ -44,6 +46,9 @@ def validate_cards(cards: list[dict]) -> list[str]:
             value = meaning.get(orientation)
             if not isinstance(value, str) or not value.strip():
                 errors.append(f"{label}: empty meaning.{orientation}")
+        image_license = card.get("image_license")
+        if isinstance(image_license, str) and image_license and not is_public_domain(image_license):
+            errors.append(f"{label}: image_license {image_license!r} is not public domain")
 
     cards = [c for c in cards if isinstance(c, dict)]
     for field in ("id", "slug"):
@@ -157,6 +162,7 @@ def validate_dataset(paths: Paths) -> list[str]:
     errors += _validate_card_files(cards, paths)
     if manifest is not None:
         errors += _validate_manifest(manifest, cards, paths)
+    errors += validate_images(cards, paths)
     return errors
 
 

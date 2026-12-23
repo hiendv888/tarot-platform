@@ -50,8 +50,8 @@ CARD_SCHEMA: dict = {
         "description": _TEXT,
         "image": {"type": "string", "pattern": "^/tarot/cards/[a-z]+(-[a-z]+)*\\.webp$"},
         "thumb": {"type": "string", "pattern": "^/tarot/cards/thumbs/[a-z]+(-[a-z]+)*\\.webp$"},
-        "image_source": {"type": ["string", "null"]},
-        "image_license": {"type": ["string", "null"]},
+        "image_source": {"type": "string", "pattern": "^https://commons\\.wikimedia\\.org/wiki/File:"},
+        "image_license": _TEXT,
         "source_reference": {
             "type": "object",
             "additionalProperties": False,

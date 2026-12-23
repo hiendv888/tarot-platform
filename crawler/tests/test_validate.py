@@ -1,6 +1,6 @@
 """validate báo lỗi theo từng lá và thoát ≠ 0 khi dataset sai.
 
-Implements: FR-DECK-004, FR-DECK-005
+Implements: FR-DECK-003, FR-DECK-004, FR-DECK-005
 """
 
 from __future__ import annotations
@@ -9,6 +9,7 @@ import copy
 import json
 
 import main
+from conftest import write_images
 from export import export_dataset
 from settings import Paths
 from validate import validate_cards, validate_dataset
@@ -58,6 +59,7 @@ def test_schema_violation_is_reported_on_that_card(valid_cards):
 
 def test_exported_dataset_passes_validation(tmp_path, valid_cards):
     paths = Paths.for_root(tmp_path)
+    write_images(tmp_path, valid_cards)
     manifest = export_dataset(valid_cards, paths, content_version=CV, sources=[])
 
     assert manifest["counts"] == {
@@ -75,6 +77,7 @@ def test_exported_dataset_passes_validation(tmp_path, valid_cards):
 
 def test_tampered_card_file_breaks_manifest_checksum(tmp_path, valid_cards):
     paths = Paths.for_root(tmp_path)
+    write_images(tmp_path, valid_cards)
     export_dataset(valid_cards, paths, content_version=CV, sources=[])
     target = paths.cards_dir / "major" / "the-fool.json"
     card = json.loads(target.read_text(encoding="utf-8"))
@@ -97,6 +100,7 @@ def test_cli_validate_exits_non_zero_on_77_cards(tmp_path, valid_cards, capsys):
 
 def test_cli_validate_exits_zero_on_valid_dataset(tmp_path, valid_cards):
     paths = Paths.for_root(tmp_path)
+    write_images(tmp_path, valid_cards)
     export_dataset(valid_cards, paths, content_version=CV, sources=[])
 
     assert main.main(["--mode", "validate", "--root", str(tmp_path)]) == 0
