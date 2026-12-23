@@ -1,0 +1,49 @@
+{
+  "question": "Tôi có nên chuyển việc không?",
+  "topic": "career",
+  "spread_type": "one_card",
+  "locale": "vi",
+  "cards": [
+    {
+      "name_en": "Two of Swords",
+      "name_vi": "Hai Kiếm",
+      "position": "message",
+      "position_label": "Thông điệp",
+      "orientation": "reversed",
+      "keywords": [
+        "do dự kéo dài",
+        "thông tin bị che",
+        "quá tải"
+      ],
+      "meaning": "Chiều ngược: sự do dự kéo dài gây quá tải; đã đến lúc mở mắt nhìn sự thật và đưa ra lựa chọn."
+    }
+  ],
+  "history": [
+    {
+      "role": "user",
+      "content": "[h1] Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài n VUOT-600 Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. ",
+      "created_at": "2026-12-11T09:00:00.000Z"
+    },
+    {
+      "role": "assistant",
+      "content": "[h2] Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài n VUOT-600 Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. ",
+      "created_at": "2026-12-12T09:00:00.000Z"
+    },
+    {
+      "role": "user",
+      "content": "[h3] Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài n VUOT-600 Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. ",
+      "created_at": "2026-12-13T09:00:00.000Z"
+    },
+    {
+      "role": "assistant",
+      "content": "[h4] Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài n VUOT-600 Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. ",
+      "created_at": "2026-12-14T09:00:00.000Z"
+    },
+    {
+      "role": "user",
+      "content": "[h5] Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài n VUOT-600 Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. Mình vẫn còn băn khoăn về chuyện này và muốn hiểu rõ hơn điều các lá bài nói. ",
+      "created_at": "2026-12-15T09:00:00.000Z"
+    }
+  ],
+  "max_input_tokens": 1715
+}

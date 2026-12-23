@@ -1,0 +1,25 @@
+{
+  "status": "COMPLETED",
+  "error_code": null,
+  "provider_calls": 1,
+  "max_output_tokens": 1200,
+  "card_blocks": 3,
+  "history_used": 0,
+  "question_only_in_user_question_block": true,
+  "no_foreign_card_names": true,
+  "input_must_contain": [
+    "name_en=\"The Hermit\"",
+    "name_en=\"Five of Cups\"",
+    "orientation=\"reversed\"",
+    "name_en=\"Ace of Pentacles\"",
+    "position=\"past\"",
+    "position=\"present\"",
+    "position=\"future\"",
+    "Chiều ngược: bắt đầu chấp nhận mất mát, thôi nhìn vào những gì đã đổ vỡ và quay sang những gì còn lại."
+  ],
+  "input_ordered": [
+    "name_en=\"The Hermit\"",
+    "name_en=\"Five of Cups\"",
+    "name_en=\"Ace of Pentacles\""
+  ]
+}

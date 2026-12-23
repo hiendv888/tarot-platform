@@ -1,0 +1,9 @@
+{
+  "prompt_version": "interpretation-v1",
+  "model": "fake-tarot-model",
+  "fr": [
+    "FR-READ-008",
+    "FR-READ-010"
+  ],
+  "description": "Output nhắc lá không có trong reading (The Tower): INVALID_OUTPUT, không lưu như kết quả hoàn chỉnh."
+}

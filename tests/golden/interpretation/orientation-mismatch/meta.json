@@ -1,0 +1,8 @@
+{
+  "prompt_version": "interpretation-v1",
+  "model": "fake-tarot-model",
+  "fr": [
+    "FR-READ-008"
+  ],
+  "description": "Output đổi chiều một lá (ngược → xuôi): không khớp tập lá đã rút, INVALID_OUTPUT."
+}

@@ -1,0 +1,48 @@
+{
+  "question": "Gia đình tôi sắp tới ra sao?",
+  "topic": "family",
+  "spread_type": "three_cards",
+  "locale": "vi",
+  "cards": [
+    {
+      "name_en": "The Hermit",
+      "name_vi": "Ẩn Sĩ",
+      "position": "past",
+      "position_label": "Quá khứ",
+      "orientation": "upright",
+      "keywords": [
+        "chiêm nghiệm",
+        "một mình",
+        "tìm kiếm bên trong"
+      ],
+      "meaning": "Một thời gian lùi lại để suy ngẫm, tách khỏi ồn ào bên ngoài và tự tìm câu trả lời cho mình."
+    },
+    {
+      "name_en": "Five of Cups",
+      "name_vi": "Năm Cốc",
+      "position": "present",
+      "position_label": "Hiện tại",
+      "orientation": "reversed",
+      "keywords": [
+        "buông bỏ",
+        "chấp nhận",
+        "hồi phục"
+      ],
+      "meaning": ""
+    },
+    {
+      "name_en": "Ace of Pentacles",
+      "name_vi": "Át Tiền",
+      "position": "future",
+      "position_label": "Tương lai",
+      "orientation": "upright",
+      "keywords": [
+        "cơ hội mới",
+        "nền tảng",
+        "thịnh vượng"
+      ],
+      "meaning": "Một khởi đầu vững chắc về vật chất hoặc công việc, cơ hội cần được vun trồng kiên nhẫn."
+    }
+  ],
+  "history": []
+}

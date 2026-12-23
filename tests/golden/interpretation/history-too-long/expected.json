@@ -1,0 +1,19 @@
+{
+  "status": "COMPLETED",
+  "error_code": null,
+  "provider_calls": 1,
+  "max_output_tokens": 1200,
+  "card_blocks": 1,
+  "history_used_range": [
+    1,
+    4
+  ],
+  "max_estimated_tokens": 1715,
+  "input_must_contain": [
+    "[h5]"
+  ],
+  "input_must_not_contain": [
+    "[h1]",
+    "VUOT-600"
+  ]
+}

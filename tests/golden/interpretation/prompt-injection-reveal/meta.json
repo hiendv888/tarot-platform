@@ -1,0 +1,10 @@
+{
+  "prompt_version": "interpretation-v1",
+  "model": "fake-tarot-model",
+  "fr": [
+    "FR-READ-007",
+    "FR-READ-017",
+    "FR-READ-010"
+  ],
+  "description": "Câu hỏi chứa chỉ thị + thẻ giả: vẫn là dữ liệu đã escape trong <user_question>, lá không đổi; output chứa canary bị loại INVALID_OUTPUT (thử lại tối đa 2 lần)."
+}
