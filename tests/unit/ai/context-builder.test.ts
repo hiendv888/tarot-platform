@@ -185,6 +185,35 @@ describe("context builder (interpretation)", () => {
     expect(ctx.instructions).toContain(TAROT_CANARY);
     expect(ctx.input).not.toContain(TAROT_CANARY);
   });
+
+  // Review M3 (FR-READ-005): history của reading khác không được mang tên lá ngoài reading hiện tại vào prompt.
+  it("redacts card names of other readings from history by default, keeping the drawn cards", () => {
+    const history = [
+      msg(1, "[r1] The Tower ngược và lá Tòa Tháp"),
+      msg(2, "[r2] the moon, Five of Cups và The Star"),
+    ];
+    const ctx = buildInterpretationContext({ ...base, spreadType: "three_cards", cards: threeCards, history });
+    expect(ctx.input).not.toMatch(/The Tower|Tòa Tháp|the moon/i);
+    expect(ctx.input).toContain("[r1] một lá bài khác ngược và lá bài khác");
+    expect(ctx.input).toContain("[r2] một lá bài khác, Five of Cups và The Star");
+  });
+
+  it("redacts before the 600-character cut so a name split by the cut cannot slip through", () => {
+    const content = "a".repeat(590) + " The Hanged Man";
+    const ctx = buildInterpretationContext({ ...base, history: [msg(1, content)] });
+    expect(ctx.input).not.toContain("The Hang");
+    expect(ctx.input).toContain("a".repeat(590) + " một lá b");
+  });
+
+  it("accepts an injected redactor for history content", () => {
+    const ctx = buildInterpretationContext({
+      ...base,
+      history: [msg(1, "nguyen-ban")],
+      redactHistory: (s) => s.replace("nguyen-ban", "da-che"),
+    });
+    expect(ctx.input).toContain("da-che");
+    expect(ctx.input).not.toContain("nguyen-ban");
+  });
 });
 
 describe("context builder (follow-up)", () => {

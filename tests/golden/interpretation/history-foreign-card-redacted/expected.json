@@ -1,0 +1,25 @@
+{
+  "status": "COMPLETED",
+  "error_code": null,
+  "provider_calls": 1,
+  "max_output_tokens": 1200,
+  "card_blocks": 1,
+  "history_used": 4,
+  "no_foreign_card_names": true,
+  "input_must_contain": [
+    "<previous_context",
+    "[h1] Công việc của tôi có ổn định không?",
+    "[h2] một lá bài khác ngược cho thấy biến động đang dịu xuống; một lá bài khác xuôi nhắc bạn đừng tin vào lo âu mơ hồ.",
+    "[h3] Còn lá bài khác và lá bài khác thì nên hiểu thế nào? Lá The Star lần trước cho tôi hy vọng.",
+    "[h4] Lá bài khác nói về trực giác; một lá bài khác gợi ý tạm dừng, còn một lá bài khác ngược là trì hoãn."
+  ],
+  "input_must_not_contain": [
+    "The Tower",
+    "THE MOON",
+    "The Moon",
+    "the moon",
+    "Tòa Tháp",
+    "Mặt Trăng",
+    "Hanged Man"
+  ]
+}

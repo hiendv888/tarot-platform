@@ -11,7 +11,7 @@ import { describe, expect, it } from "vitest";
 import { aiConfig, loadConfig } from "@/lib/config";
 import { AppError } from "@/lib/http/errors";
 import { buildInterpretationContext, type PromptContext } from "@/modules/ai/context-builder";
-import { validateInterpretation } from "@/modules/ai/output-validator";
+import { InvalidOutputError, validateInterpretation } from "@/modules/ai/output-validator";
 import { isProviderError } from "@/modules/ai/provider";
 import { INTERPRETATION_PROMPT_VERSION } from "@/modules/ai/prompts/interpretation.prompt";
 import { TAROT_CANARY } from "@/modules/ai/prompts/system.prompt";
@@ -40,6 +40,8 @@ type InputJson = {
 type ExpectedJson = {
   status: "COMPLETED" | "FAILED";
   error_code: string | null;
+  /** Lý do InvalidOutputError của attempt cuối (vd. "foreign_card"), khi error_code là INVALID_OUTPUT. */
+  invalid_output_reason?: string;
   provider_calls: number;
   max_output_tokens?: number;
   card_blocks?: number;
@@ -108,6 +110,7 @@ async function run(name: string) {
   let ctx: PromptContext | undefined;
   let status: "COMPLETED" | "FAILED" = "FAILED";
   let errorCode: string | null = null;
+  let invalidReason: string | undefined;
   try {
     ctx = buildInterpretationContext({
       question: input.question,
@@ -132,8 +135,9 @@ async function run(name: string) {
     status = "COMPLETED";
   } catch (e) {
     errorCode = e instanceof AppError || isProviderError(e) ? e.code : `UNEXPECTED:${(e as Error).message}`;
+    if (e instanceof InvalidOutputError) invalidReason = e.reason;
   }
-  return { input, cards, ctx, fake, status, errorCode };
+  return { input, cards, ctx, fake, status, errorCode, invalidReason };
 }
 
 describe("interpretation golden", () => {
@@ -151,8 +155,9 @@ describe("interpretation golden", () => {
     const meta = read<MetaJson>(name, "meta.json");
     expect(meta.prompt_version).toBe(INTERPRETATION_PROMPT_VERSION);
 
-    const { input, cards, ctx, fake, status, errorCode } = await run(name);
+    const { input, cards, ctx, fake, status, errorCode, invalidReason } = await run(name);
     expect({ status, errorCode }).toEqual({ status: expected.status, errorCode: expected.error_code });
+    if (expected.invalid_output_reason !== undefined) expect(invalidReason).toBe(expected.invalid_output_reason);
     expect(fake.calls).toBe(expected.provider_calls);
     if (expected.max_output_tokens !== undefined) {
       expect(fake.lastRequest?.maxOutputTokens).toBe(expected.max_output_tokens);

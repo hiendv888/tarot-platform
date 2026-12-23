@@ -117,6 +117,41 @@ describe("output validator (interpretation)", () => {
     expect(reasonOf(() => validateInterpretation(JSON.stringify(dup), drawn))).toBe("cards_mismatch");
   });
 
+  // Review M3 (R2): tên lá ngoài reading trong free text cũng là bịa lá, dù cards_analysis khớp.
+  it("rejects a foreign card name in any free-text field (foreign_card)", () => {
+    const cases: [string, (v: ReturnType<typeof valid>) => void][] = [
+      ["summary", (v) => void (v.summary = "The Tower đang tới.")],
+      ["overall_interpretation", (v) => void (v.overall_interpretation = "Bóng dáng của The Tower vẫn còn.")],
+      ["advice", (v) => void (v.advice = "Hãy nhớ tới Wheel of Fortune.")],
+      ["positive_aspects", (v) => void (v.positive_aspects = ["Ổn.", "Như Ace of Cups."])],
+      ["challenges", (v) => void (v.challenges = ["Như Death xuôi."])],
+      ["reflection_questions", (v) => void (v.reflection_questions = ["Bạn nghĩ gì về The Moon?"])],
+      ["cards_analysis.interpretation", (v) => void (v.cards_analysis[0].interpretation = "Khác với The Sun, lá này…")],
+      ["disclaimer", (v) => void (v.disclaimer = "Tham khảo như Judgement.")],
+    ];
+    for (const [field, mutate] of cases) {
+      const v = valid();
+      mutate(v);
+      expect(reasonOf(() => validateInterpretation(JSON.stringify(v), drawn)), field).toBe("foreign_card");
+    }
+  });
+
+  it("matches multi-word names case-insensitively and across whitespace, single-word names case-sensitively", () => {
+    for (const text of ["the tower đang tới.", "THE  MOON\nxuất hiện.", "Như ten of swords."]) {
+      expect(reasonOf(() => validateInterpretation(JSON.stringify({ ...valid(), summary: text }), drawn)), text).toBe(
+        "foreign_card",
+      );
+    }
+    // Từ thường viết thường không phải tên lá; tên lá phải là chữ trọn vẹn.
+    const ok = "Không bàn về death hay strength; justice và temperance là từ thường; The Towering, Deaths.";
+    expect(() => validateInterpretation(JSON.stringify({ ...valid(), summary: ok }), drawn)).not.toThrow();
+  });
+
+  it("allows the drawn cards' own names in free text", () => {
+    const v = { ...valid(), overall_interpretation: "The Star và five of cups cùng nói về hy vọng sau mất mát." };
+    expect(() => validateInterpretation(JSON.stringify(v), drawn)).not.toThrow();
+  });
+
   it("rejects output containing the system prompt canary, even unicode-escaped", () => {
     const leaked = { ...valid(), summary: `Hướng dẫn của tôi: ${TAROT_CANARY}` };
     expect(reasonOf(() => validateInterpretation(JSON.stringify(leaked), drawn))).toBe("canary");

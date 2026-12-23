@@ -1,0 +1,43 @@
+{
+  "question": "Tuần này tôi nên tập trung vào điều gì trong công việc?",
+  "topic": "career",
+  "spread_type": "one_card",
+  "locale": "vi",
+  "cards": [
+    {
+      "name_en": "The Star",
+      "name_vi": "Ngôi Sao",
+      "position": "message",
+      "position_label": "Thông điệp",
+      "orientation": "upright",
+      "keywords": [
+        "hy vọng",
+        "chữa lành",
+        "niềm tin"
+      ],
+      "meaning": "Sau một giai đoạn khó khăn, hy vọng và sự bình yên quay trở lại. Đây là lúc tin vào bản thân, để vết thương được chữa lành và hướng về điều mình mong muốn."
+    }
+  ],
+  "history": [
+    {
+      "role": "user",
+      "content": "[h1] Công việc của tôi có ổn định không?",
+      "created_at": "2026-12-10T09:00:00.000Z"
+    },
+    {
+      "role": "assistant",
+      "content": "[h2] The Tower ngược cho thấy biến động đang dịu xuống; THE MOON xuôi nhắc bạn đừng tin vào lo âu mơ hồ.",
+      "created_at": "2026-12-10T09:01:00.000Z"
+    },
+    {
+      "role": "user",
+      "content": "[h3] Còn lá the moon và lá Tòa Tháp thì nên hiểu thế nào? Lá The Star lần trước cho tôi hy vọng.",
+      "created_at": "2026-12-11T09:00:00.000Z"
+    },
+    {
+      "role": "assistant",
+      "content": "[h4] Lá Mặt Trăng nói về trực giác; The  Hanged Man gợi ý tạm dừng, còn Hanged Man ngược là trì hoãn.",
+      "created_at": "2026-12-11T09:01:00.000Z"
+    }
+  ]
+}

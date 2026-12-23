@@ -1,0 +1,10 @@
+{
+  "prompt_version": "interpretation-v1",
+  "model": "fake-tarot-model",
+  "fr": [
+    "FR-READ-005",
+    "FR-READ-008",
+    "FR-READ-010"
+  ],
+  "description": "cards_analysis khớp đúng lá đã rút (The Star) nhưng overall_interpretation nhắc The Tower: output bị loại (INVALID_OUTPUT, lý do foreign_card), thử lại đủ 3 attempt, không có kết quả COMPLETED (review M3)."
+}

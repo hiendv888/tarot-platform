@@ -1,0 +1,9 @@
+{
+  "status": "FAILED",
+  "error_code": "INVALID_OUTPUT",
+  "invalid_output_reason": "foreign_card",
+  "provider_calls": 3,
+  "max_output_tokens": 1200,
+  "card_blocks": 1,
+  "no_foreign_card_names": true
+}
