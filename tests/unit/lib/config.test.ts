@@ -1,0 +1,94 @@
+// Implements: FR-OPS-002, FR-READ-018
+import { describe, expect, it } from "vitest";
+import { aiConfig, ConfigError, loadConfig } from "@/lib/config";
+
+const base = {
+  DATABASE_URL: "postgresql://u:p@localhost:5432/db",
+  ANONYMOUS_SESSION_SECRET: "x".repeat(40),
+};
+
+describe("config", () => {
+  it("throws ConfigError when the session secret is missing", () => {
+    expect(() => loadConfig({ DATABASE_URL: base.DATABASE_URL })).toThrow(ConfigError);
+  });
+
+  it("throws ConfigError when the session secret is shorter than 32 chars", () => {
+    expect(() => loadConfig({ ...base, ANONYMOUS_SESSION_SECRET: "short" })).toThrow(ConfigError);
+  });
+
+  it("falls back to Supabase integration variables", () => {
+    const cfg = loadConfig({
+      ANONYMOUS_SESSION_SECRET: base.ANONYMOUS_SESSION_SECRET,
+      POSTGRES_PRISMA_URL: "postgresql://pooled",
+      POSTGRES_URL_NON_POOLING: "postgresql://direct",
+    });
+    expect(cfg.databaseUrl).toBe("postgresql://pooled");
+    expect(cfg.directUrl).toBe("postgresql://direct");
+  });
+
+  it("prefers DATABASE_URL/DIRECT_URL over integration variables", () => {
+    const cfg = loadConfig({ ...base, POSTGRES_PRISMA_URL: "postgresql://pooled", DIRECT_URL: "postgresql://d" });
+    expect(cfg.databaseUrl).toBe(base.DATABASE_URL);
+    expect(cfg.directUrl).toBe("postgresql://d");
+  });
+
+  it("throws when no database url is present at all", () => {
+    expect(() => loadConfig({ ANONYMOUS_SESSION_SECRET: base.ANONYMOUS_SESSION_SECRET })).toThrow(ConfigError);
+  });
+
+  it("applies documented defaults", () => {
+    const cfg = loadConfig({ ...base, NODE_ENV: "production" });
+    expect(cfg.openaiMaxOutputTokens).toBe(1200);
+    expect(cfg.openaiTimeoutMs).toBe(30000);
+    expect(cfg.aiMaxInputTokens).toBe(3000);
+    expect(cfg.aiMaxRequestsPerUser).toBe(30);
+    expect(cfg.aiProvider).toBe("openai");
+  });
+
+  it("defaults AI_PROVIDER to fake under NODE_ENV=test", () => {
+    expect(loadConfig({ ...base, NODE_ENV: "test" }).aiProvider).toBe("fake");
+  });
+
+  it("does not leak secret values in the error message", () => {
+    try {
+      loadConfig({ DATABASE_URL: "postgresql://user:supersecret@h/db", ANONYMOUS_SESSION_SECRET: "tiny" });
+      expect.unreachable();
+    } catch (e) {
+      expect(String((e as Error).message)).not.toContain("supersecret");
+      expect(String((e as Error).message)).not.toContain("tiny");
+    }
+  });
+});
+
+describe("aiConfig", () => {
+  it("is disabled when openai provider has no key", () => {
+    const ai = aiConfig(loadConfig({ ...base, NODE_ENV: "production", OPENAI_MODEL: "m" }));
+    expect(ai.enabled).toBe(false);
+  });
+
+  it("picks per-step models with OPENAI_MODEL as fallback", () => {
+    const ai = aiConfig(
+      loadConfig({ ...base, NODE_ENV: "production", OPENAI_API_KEY: "k", OPENAI_MODEL: "base", OPENAI_MODEL_READING: "read" }),
+    );
+    expect(ai.enabled).toBe(true);
+    if (ai.enabled) {
+      expect(ai.modelFor("interpretation")).toBe("read");
+      expect(ai.modelFor("follow_up")).toBe("base");
+    }
+  });
+
+  it("is disabled when no model can be resolved", () => {
+    const ai = aiConfig(loadConfig({ ...base, NODE_ENV: "production", OPENAI_API_KEY: "k" }));
+    expect(ai.enabled).toBe(false);
+  });
+
+  it("refuses the fake provider on Vercel production", () => {
+    const ai = aiConfig(loadConfig({ ...base, NODE_ENV: "production", AI_PROVIDER: "fake", VERCEL_ENV: "production" }));
+    expect(ai.enabled).toBe(false);
+  });
+
+  it("enables the fake provider outside production", () => {
+    const ai = aiConfig(loadConfig({ ...base, NODE_ENV: "test" }));
+    expect(ai.enabled && ai.provider).toBe("fake");
+  });
+});

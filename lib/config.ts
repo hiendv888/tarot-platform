@@ -1,0 +1,178 @@
+// Implements: FR-OPS-002, FR-READ-018, FR-SEC-008
+// Cấu hình server-only, validate bằng Zod. Không bao giờ đưa giá trị env vào message lỗi (R10).
+import "server-only";
+import { z } from "zod";
+
+export class ConfigError extends Error {
+  constructor(public readonly missing: string[]) {
+    super(`Cấu hình thiếu hoặc không hợp lệ: ${missing.join(", ")}`);
+    this.name = "ConfigError";
+  }
+}
+
+const optionalString = z
+  .string()
+  .optional()
+  .transform((v) => (v && v.trim() !== "" ? v.trim() : undefined));
+const optionalNumber = z
+  .string()
+  .optional()
+  .transform((v, ctx) => {
+    if (v === undefined || v.trim() === "") return undefined;
+    const n = Number(v);
+    if (!Number.isFinite(n) || n < 0) {
+      ctx.addIssue({ code: "custom", message: "invalid number" });
+      return z.NEVER;
+    }
+    return n;
+  });
+const intWithDefault = (def: number) =>
+  z
+    .string()
+    .optional()
+    .transform((v, ctx) => {
+      if (v === undefined || v.trim() === "") return def;
+      const n = Number(v);
+      if (!Number.isInteger(n) || n <= 0) {
+        ctx.addIssue({ code: "custom", message: "invalid integer" });
+        return z.NEVER;
+      }
+      return n;
+    });
+
+const envSchema = z.object({
+  NODE_ENV: optionalString,
+  VERCEL_ENV: optionalString,
+  // Local/CI đặt DATABASE_URL; Vercel dùng biến do Supabase integration quản lý (tự cập nhật khi rotate).
+  DATABASE_URL: optionalString,
+  POSTGRES_PRISMA_URL: optionalString,
+  DIRECT_URL: optionalString,
+  POSTGRES_URL_NON_POOLING: optionalString,
+  ANONYMOUS_SESSION_SECRET: z.string().min(32),
+  APP_URL: optionalString,
+  AI_PROVIDER: z.enum(["openai", "fake"]).optional(),
+  OPENAI_API_KEY: optionalString,
+  OPENAI_MODEL: optionalString,
+  OPENAI_MODEL_READING: optionalString,
+  OPENAI_MODEL_FOLLOWUP: optionalString,
+  OPENAI_MAX_OUTPUT_TOKENS: intWithDefault(1200),
+  OPENAI_TIMEOUT_MS: intWithDefault(30000),
+  AI_MAX_INPUT_TOKENS: intWithDefault(3000),
+  AI_MAX_REQUESTS_PER_USER: intWithDefault(30),
+  AI_PRICE_INPUT_PER_1M: optionalNumber,
+  AI_PRICE_OUTPUT_PER_1M: optionalNumber,
+  ADMIN_USERNAME: optionalString,
+  ADMIN_PASSWORD: optionalString,
+});
+
+export type AppConfig = {
+  nodeEnv: string;
+  vercelEnv: string | undefined;
+  isProduction: boolean;
+  databaseUrl: string;
+  directUrl: string;
+  sessionSecret: string;
+  appUrl: string | undefined;
+  aiProvider: "openai" | "fake";
+  openaiApiKey: string | undefined;
+  openaiModel: string | undefined;
+  openaiModelReading: string | undefined;
+  openaiModelFollowUp: string | undefined;
+  openaiMaxOutputTokens: number;
+  openaiTimeoutMs: number;
+  aiMaxInputTokens: number;
+  aiMaxRequestsPerUser: number;
+  aiPriceInputPer1M: number | undefined;
+  aiPriceOutputPer1M: number | undefined;
+  adminUsername: string | undefined;
+  adminPassword: string | undefined;
+};
+
+type Env = Record<string, string | undefined>;
+
+export function loadConfig(env: Env = process.env): AppConfig {
+  const parsed = envSchema.safeParse(env);
+  if (!parsed.success) {
+    const names = [...new Set(parsed.error.issues.map((i) => String(i.path[0] ?? "?")))];
+    throw new ConfigError(names);
+  }
+  const e = parsed.data;
+  const databaseUrl = e.DATABASE_URL ?? e.POSTGRES_PRISMA_URL;
+  if (!databaseUrl) throw new ConfigError(["DATABASE_URL"]);
+  const nodeEnv = e.NODE_ENV ?? "development";
+  return {
+    nodeEnv,
+    vercelEnv: e.VERCEL_ENV,
+    isProduction: nodeEnv === "production",
+    databaseUrl,
+    directUrl: e.DIRECT_URL ?? e.POSTGRES_URL_NON_POOLING ?? databaseUrl,
+    sessionSecret: e.ANONYMOUS_SESSION_SECRET,
+    appUrl: e.APP_URL,
+    aiProvider: e.AI_PROVIDER ?? (nodeEnv === "test" ? "fake" : "openai"),
+    openaiApiKey: e.OPENAI_API_KEY,
+    openaiModel: e.OPENAI_MODEL,
+    openaiModelReading: e.OPENAI_MODEL_READING,
+    openaiModelFollowUp: e.OPENAI_MODEL_FOLLOWUP,
+    openaiMaxOutputTokens: e.OPENAI_MAX_OUTPUT_TOKENS,
+    openaiTimeoutMs: e.OPENAI_TIMEOUT_MS,
+    aiMaxInputTokens: e.AI_MAX_INPUT_TOKENS,
+    aiMaxRequestsPerUser: e.AI_MAX_REQUESTS_PER_USER,
+    aiPriceInputPer1M: e.AI_PRICE_INPUT_PER_1M,
+    aiPriceOutputPer1M: e.AI_PRICE_OUTPUT_PER_1M,
+    adminUsername: e.ADMIN_USERNAME,
+    adminPassword: e.ADMIN_PASSWORD,
+  };
+}
+
+let cached: AppConfig | undefined;
+
+/** Config của process hiện tại. Ném ConfigError khi env bắt buộc thiếu (R7 — không chạy với mặc định). */
+export function getConfig(): AppConfig {
+  cached ??= loadConfig();
+  return cached;
+}
+
+/** Chỉ dùng trong test: buộc đọc lại env. */
+export function resetConfigCache(): void {
+  cached = undefined;
+}
+
+export type AiCallKind = "interpretation" | "follow_up";
+
+export type AiConfig =
+  | {
+      enabled: true;
+      provider: "openai" | "fake";
+      apiKey: string | undefined;
+      modelFor: (kind: AiCallKind) => string;
+      timeoutMs: number;
+      maxOutputTokens: number;
+      maxInputTokens: number;
+      maxRequestsPerUser: number;
+    }
+  | { enabled: false; reason: "missing_api_key" | "missing_model" | "fake_in_production" };
+
+export function aiConfig(cfg: AppConfig): AiConfig {
+  const common = {
+    timeoutMs: cfg.openaiTimeoutMs,
+    maxOutputTokens: cfg.openaiMaxOutputTokens,
+    maxInputTokens: cfg.aiMaxInputTokens,
+    maxRequestsPerUser: cfg.aiMaxRequestsPerUser,
+  };
+  if (cfg.aiProvider === "fake") {
+    // Fake provider không bao giờ phục vụ người dùng thật trên Production.
+    if (cfg.vercelEnv === "production") return { enabled: false, reason: "fake_in_production" };
+    return { enabled: true, provider: "fake", apiKey: undefined, modelFor: () => "fake-tarot-model", ...common };
+  }
+  if (!cfg.openaiApiKey) return { enabled: false, reason: "missing_api_key" };
+  const reading = cfg.openaiModelReading ?? cfg.openaiModel;
+  const followUp = cfg.openaiModelFollowUp ?? cfg.openaiModel;
+  if (!reading || !followUp) return { enabled: false, reason: "missing_model" };
+  return {
+    enabled: true,
+    provider: "openai",
+    apiKey: cfg.openaiApiKey,
+    modelFor: (kind) => (kind === "interpretation" ? reading : followUp),
+    ...common,
+  };
+}

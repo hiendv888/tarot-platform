@@ -51,7 +51,7 @@ Thứ tự build theo topological của cột `Depends` (task), không theo số
 | ID | Status | Epic | Priority | Title | Depends | Implements |
 |---|---|---|---|---|---|---|
 | T-001 | DONE | E1 | P0 | Tooling test: Vitest 3 project, coverage, script chuẩn | — | FR-OPS-001 |
-| T-002 | PENDING | E1 | P0 | lib: config env Zod, logger allowlist, HTTP envelope + withApi (origin check) | T-001 | FR-OPS-002, FR-SEC-002, FR-SEC-003, FR-SEC-006, FR-SEC-009 |
+| T-002 | DONE | E1 | P0 | lib: config env Zod, logger allowlist, HTTP envelope + withApi (origin check) | T-001 | FR-OPS-002, FR-SEC-002, FR-SEC-003, FR-SEC-006, FR-SEC-009 |
 | T-003 | PENDING | E1 | P0 | DB: Docker Postgres, Prisma 7 schema + migration, lib/db, integration harness | T-001 | FR-OPS-004, FR-DRAW-009, FR-HIST-006 |
 | T-004 | PENDING | E1 | P0 | CI: Postgres service, prisma validate, unit + integration + golden, build | T-003 | FR-OPS-001 |
 | T-005 | PENDING | E2 | P0 | Crawler Python: fetch Waite (Gutenberg), normalize 78 lá, validate, export JSON | — | FR-DECK-001, FR-DECK-002, FR-DECK-004, FR-DECK-005 |
