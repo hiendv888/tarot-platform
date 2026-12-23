@@ -15,7 +15,8 @@
     "name_en=\"The Star\"",
     "position=\"message\"",
     "orientation=\"upright\"",
-    "Sau một giai đoạn khó khăn, hy vọng và sự bình yên quay trở lại. Đây là lúc tin vào bản thân, để vết thương được chữa lành và hướng về điều mình mong muốn."
+    "Sau một giai đoạn khó khăn, hy vọng và sự bình yên quay trở lại. Đây là lúc tin vào bản thân, để vết thương được chữa lành và hướng về điều mình mong muốn.",
+    "Độ dài phân tích mỗi lá: 3 câu, câu đầu là ý chính"
   ],
   "input_must_not_contain": [
     "<previous_context"
@@ -23,5 +24,8 @@
   "instructions_must_not_contain": [
     "Công việc của tôi trong tháng tới sẽ thế nào?",
     "Sau một giai đoạn khó khăn, hy vọng và sự bình yên quay trở lại. Đây là lúc tin vào bản thân, để vết thương được chữa lành và hướng về điều mình mong muốn."
+  ],
+  "instructions_must_contain": [
+    "1 lá khoảng 250 từ"
   ]
 }

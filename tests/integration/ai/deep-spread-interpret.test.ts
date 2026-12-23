@@ -1,4 +1,4 @@
-// Implements: FR-READ-022, FR-READ-023 — luận giải spread chuyên sâu (Ngã rẽ 5 lá, Thập tự Celtic 10 lá) dùng ngân sách
+// Implements: FR-READ-022, FR-READ-023, FR-READ-024 — luận giải spread chuyên sâu (Ngã rẽ 5 lá, Thập tự Celtic 10 lá) dùng ngân sách
 // theo số lá và mô tả vị trí từ SPREAD_CONFIG; không rơi vào TOKEN_BUDGET_EXCEEDED với dữ liệu lá thật. Attempt theo
 // deadline của ngân sách provider (review fix 2026-12-23): 10 lá bị validator từ chối giữa chừng vẫn được thử lại với phần
 // thời gian còn lại; attempt đầu hết 110 s thì không thử lại.
@@ -74,7 +74,7 @@ describe("deep spread interpretation", () => {
     expect(req.timeoutMs).toBe(110_000);
     expect((req.input.match(/<card /g) ?? []).length).toBe(10);
     for (const p of SPREAD_CONFIG.celtic_cross.positions) expect(req.input, p.key).toContain(`Vai trò vị trí: ${p.hint}`);
-    expect(req.input).toContain("Độ dài phân tích mỗi lá: 2–3 câu");
+    expect(req.input).toContain("Độ dài phân tích mỗi lá: 2 câu, câu đầu là ý chính");
     expect(req.input).toContain("(celtic_cross, nhóm chuyên sâu), 10 lá");
     const row = await db.reading.findFirstOrThrow({ where: { spreadType: "celtic_cross" } });
     expect(row).toMatchObject({ status: "COMPLETED", promptVersion: INTERPRETATION_PROMPT_VERSION });
@@ -85,7 +85,7 @@ describe("deep spread interpretation", () => {
     expect(res).toMatchObject({ status: "completed" });
     expect(fake.lastRequest!.maxOutputTokens).toBe(2500);
     expect(fake.lastRequest!.timeoutMs).toBe(55_000);
-    expect(fake.lastRequest!.input).toContain("Độ dài phân tích mỗi lá: 3–4 câu");
+    expect(fake.lastRequest!.input).toContain("Độ dài phân tích mỗi lá: 2–3 câu, câu đầu là ý chính");
   });
 
   it("10 cards: attempt 1 rejected by the validator at 46 s -> attempt 2 runs with the provider budget left after the backoff", async () => {

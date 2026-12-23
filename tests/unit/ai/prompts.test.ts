@@ -1,4 +1,4 @@
-// Implements: FR-READ-007, FR-READ-012, FR-READ-017, FR-READ-018, FR-READ-020, FR-READ-021, FR-DECK-009, FR-DECK-014
+// Implements: FR-READ-007, FR-READ-012, FR-READ-017, FR-READ-018, FR-READ-020, FR-READ-021, FR-READ-024, FR-DECK-009, FR-DECK-014
 import { describe, expect, it } from "vitest";
 import { buildFollowUpContext, buildInterpretationContext } from "@/modules/ai/context-builder";
 import { validateFollowUp, validateInterpretation } from "@/modules/ai/output-validator";
@@ -168,43 +168,38 @@ describe("interpretation prompt v2 card block (FR-DECK-009, FR-DECK-014)", () =>
   });
 });
 
-// FR-READ-021: prompt interpretation-v3 — trả lời thẳng, từng lá theo ba bước, câu chuyện nối các lá, mỗi ý gắn một lá,
-// không lặp ý, không tự viết disclaimer; bối cảnh người dùng là dữ liệu dùng để cá nhân hoá (FR-READ-020, R11).
-describe("interpretation prompt v3 (FR-READ-021)", () => {
+// FR-READ-021: quy tắc của interpretation-v3 vẫn giữ ở v5 — trả lời thẳng, "có nên" không quyết định thay, không lặp ý,
+// không tự viết disclaimer; bối cảnh người dùng là dữ liệu dùng để cá nhân hoá (FR-READ-020, R11). Phần độ dài và hình
+// dạng từng trường do FR-READ-024 thay — kiểm ở tests/unit/ai/prompt-v5-concise.test.ts.
+describe("interpretation prompt — rules kept from v3 (FR-READ-021)", () => {
   const I = INTERPRETATION_INSTRUCTIONS;
 
   it("bumps both prompt versions together (system prompt changed)", () => {
-    expect(INTERPRETATION_PROMPT_VERSION).toBe("interpretation-v4"); // v4: trải bài chuyên sâu (FR-READ-022/023)
+    expect(INTERPRETATION_PROMPT_VERSION).toBe("interpretation-v5"); // v5: luận giải gọn (FR-READ-024)
     expect(FOLLOW_UP_PROMPT_VERSION).toBe("follow-up-v2");
   });
 
-  it("asks for a 2–3 sentence summary that answers the question directly", () => {
-    expect(I).toMatch(/- summary: 2–3 câu trả lời thẳng vào câu hỏi/);
+  it("asks for a summary that answers the question directly", () => {
+    expect(I).toMatch(/- summary: [^\n]*trả lời thẳng vào câu hỏi/);
   });
 
-  it("asks for 4–6 sentences per card in three steps: meaning at the position, applied to the user's situation and context, one concrete sign", () => {
-    // v4: độ dài mỗi lá do dòng "Độ dài phân tích mỗi lá" trong <reading_data> quyết định (1–3 lá: 4–6 câu — FR-READ-022).
+  it("analyses each card at its position, applied to the user's situation and context, with one concrete sign", () => {
     expect(I).toContain("Độ dài phân tích mỗi lá");
-    expect(I).toContain("ba bước");
     expect(I).toContain("ý nghĩa của lá ở đúng vị trí đó");
     expect(I).toContain("chi tiết cụ thể");
     expect(I).toContain("một dấu hiệu cụ thể");
   });
 
-  it("asks for an overall story linking the cards that does not repeat the summary", () => {
-    expect(I).toMatch(/- overall_interpretation: câu chuyện nối các lá/);
+  it("asks for an overall interpretation linking the cards that does not repeat the summary", () => {
+    expect(I).toMatch(/- overall_interpretation: [^\n]*mối nối/);
     expect(I).toContain("không nhắc lại summary");
   });
 
-  it("asks for 2–3 strengths and 2–3 challenges, each tied to one card by its Vietnamese name", () => {
-    expect(I).toMatch(/- positive_aspects: 2–3 điểm/);
-    expect(I).toMatch(/- challenges: 2–3 thách thức/);
-    expect(I.split("nêu tên tiếng Việt của lá").length - 1).toBeGreaterThanOrEqual(2);
-  });
-
-  it("asks for 2–4 concrete advice steps and 2–3 personalised reflection questions", () => {
-    expect(I).toMatch(/- advice: 2–4 bước cụ thể/);
-    expect(I).toMatch(/- reflection_questions: 2–3 câu hỏi/);
+  it("ties strengths and challenges to the cards, and asks for concrete numbered advice and personalised reflection questions", () => {
+    expect(I).toMatch(/- positive_aspects: [^\n]*gắn với một lá/);
+    expect(I).toMatch(/- challenges: [^\n]*gắn với một lá/);
+    expect(I).toMatch(/- advice: [^\n]*bước cụ thể/);
+    expect(I).toMatch(/- reflection_questions: [^\n]*gắn với tình huống riêng của người dùng/);
   });
 
   it("handles \"có nên\" questions without deciding for the user, and vague questions by stating how they were understood", () => {

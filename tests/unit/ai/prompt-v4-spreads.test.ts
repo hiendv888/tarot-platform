@@ -1,5 +1,5 @@
-// Implements: FR-READ-023, FR-READ-022 — prompt v4 lấy tên spread, nhóm, mục đích và vai trò vị trí từ SPREAD_CONFIG; text
-// SPREAD_CONFIG đi vào prompt được ghim bằng sha256 kèm prompt version (review MINOR-6).
+// Implements: FR-READ-023, FR-READ-022, FR-READ-024 — prompt (từ v4, giữ ở v5) lấy tên spread, nhóm, mục đích và vai trò vị
+// trí từ SPREAD_CONFIG; text SPREAD_CONFIG đi vào prompt được ghim bằng sha256 kèm prompt version (review MINOR-6).
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { INTERPRETATION_INSTRUCTIONS, INTERPRETATION_PROMPT_VERSION, buildInterpretationInput } from "@/modules/ai/prompts/interpretation.prompt";
@@ -13,12 +13,12 @@ function cardsFor(spread: SpreadType): PromptCard[] {
   }));
 }
 
-const input = (spread: SpreadType, cardLength = "2–3 câu") =>
+const input = (spread: SpreadType, cardLength = "2 câu, câu đầu là ý chính") =>
   buildInterpretationInput({ question: "Tôi nên chọn hướng nào?", context: null, topic: "career", spreadType: spread, cards: cardsFor(spread), history: [], cardLength });
 
-describe("interpretation prompt v4", () => {
+describe("interpretation prompt spreads (v4 data block, kept in v5)", () => {
   it("bumps the prompt version", () => {
-    expect(INTERPRETATION_PROMPT_VERSION).toBe("interpretation-v4");
+    expect(INTERPRETATION_PROMPT_VERSION).toBe("interpretation-v5");
   });
 
   it("takes the spread name, group and purpose from SPREAD_CONFIG", () => {
@@ -39,13 +39,14 @@ describe("interpretation prompt v4", () => {
   });
 
   it("tells the model how long each card analysis should be, from the budget", () => {
-    expect(input("celtic_cross", "2–3 câu")).toContain("Độ dài phân tích mỗi lá: 2–3 câu");
-    expect(input("three_cards", "4–6 câu")).toContain("Độ dài phân tích mỗi lá: 4–6 câu");
+    expect(input("celtic_cross", "2 câu, câu đầu là ý chính")).toContain("Độ dài phân tích mỗi lá: 2 câu, câu đầu là ý chính");
+    expect(input("three_cards", "3 câu, câu đầu là ý chính")).toContain("Độ dài phân tích mỗi lá: 3 câu, câu đầu là ý chính");
   });
 
   it("keeps instructions static and points the per-card length to the data line", () => {
     expect(INTERPRETATION_INSTRUCTIONS).toContain("Độ dài phân tích mỗi lá");
     expect(INTERPRETATION_INSTRUCTIONS).not.toContain("interpretation dài 4–6 câu");
+    expect(INTERPRETATION_INSTRUCTIONS).not.toContain("câu, câu đầu là ý chính");
     expect(INTERPRETATION_INSTRUCTIONS).not.toContain("Tôi nên chọn hướng nào");
   });
 
@@ -78,7 +79,7 @@ const sha256 = (text: string) => createHash("sha256").update(text).digest("hex")
 
 /** Ghim: prompt version hiện hành + sha256 của text SPREAD_CONFIG nó dùng. */
 const PINNED_SPREAD_PROMPT = {
-  promptVersion: "interpretation-v4",
+  promptVersion: "interpretation-v5",
   sha256: "a09f92ed0a8595ddc0fbe499acccb87506735b5d58c4427636c61d7ceaaac0fe",
 } as const;
 

@@ -1,4 +1,4 @@
-// Implements: FR-READ-001, FR-READ-003, FR-READ-004, FR-READ-010, FR-READ-011, FR-READ-016, FR-READ-019, FR-HIST-004, FR-ANA-001, FR-READ-020, FR-READ-021
+// Implements: FR-READ-001, FR-READ-003, FR-READ-004, FR-READ-010, FR-READ-011, FR-READ-016, FR-READ-019, FR-HIST-004, FR-ANA-001, FR-READ-020, FR-READ-021, FR-READ-024
 // interpret trên PostgreSQL thật với FakeProvider inject qua deps (không gọi LLM thật): claim nguyên tử,
 // fail closed, retry trên cùng lá, quota/limiter, safety, mỗi attempt một dòng ai_requests.
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -103,7 +103,7 @@ describe("interpret service", () => {
     const row = await db.reading.findUniqueOrThrow({ where: { id: reading.id } });
     expect(row.status).toBe("COMPLETED");
     expect(row.promptVersion).toBe(INTERPRETATION_PROMPT_VERSION);
-    expect(INTERPRETATION_PROMPT_VERSION).toBe("interpretation-v4");
+    expect(INTERPRETATION_PROMPT_VERSION).toBe("interpretation-v5");
     expect(row.model).toBe("m-read");
     expect(row.interpretation).toEqual(res.interpretation);
     expect(row.inputTokens).toBe(res.usage.input_tokens);

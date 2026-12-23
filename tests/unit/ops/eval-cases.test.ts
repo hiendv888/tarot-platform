@@ -219,7 +219,7 @@ describe("buildCasePrompt", () => {
     expect(prompt.request.input).toContain(`Độ dài phân tích mỗi lá: ${budget.cardLength}`);
     expect(prompt.estimatedInputTokens).toBeGreaterThan(DEFAULT_MAX_INPUT_TOKENS);
     expect(prompt.estimatedInputTokens).toBeLessThanOrEqual(budget.maxInputTokens);
-    expect(buildCasePrompt(three, DEFAULT_MAX_INPUT_TOKENS).request.input).toContain("Độ dài phân tích mỗi lá: 4–6 câu");
+    expect(buildCasePrompt(three, DEFAULT_MAX_INPUT_TOKENS).request.input).toContain("Độ dài phân tích mỗi lá: 3 câu, câu đầu là ý chính");
   });
 
   it("detects context in the prompt input only in its escaped form", () => {

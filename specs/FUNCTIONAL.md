@@ -469,9 +469,9 @@ nguyên — env là núm duy nhất, hạ env là hạ mọi bậc:
 
 | Số lá | Input | Output | Timeout | Mỗi lá | Mặc định (input / output / timeout) |
 |---|---|---|---|---|---|
-| 1–3 | ×1 | ×1 | ×1 | 4–6 câu | 4500 / 2500 / 55 s |
-| 4–6 | ×1.6 | ×1 | ×1 | 3–4 câu | 7200 / 2500 / 55 s |
-| 7–10 | ×2.2 | ×1.6 | ×2 (≤ ngân sách provider) | 2–3 câu | 9900 / 4000 / 110 s |
+| 1–3 | ×1 | ×1 | ×1 | 3 câu, câu đầu là ý chính | 4500 / 2500 / 55 s |
+| 4–6 | ×1.6 | ×1 | ×1 | 2–3 câu, câu đầu là ý chính | 7200 / 2500 / 55 s |
+| 7–10 | ×2.2 | ×1.6 | ×2 (≤ ngân sách provider) | 2 câu, câu đầu là ý chính | 9900 / 4000 / 110 s |
 
 Trần output khớp timeout theo throughput đo thật ~45 token/s (Preview 2026-12-23: Thập tự Celtic 2017 token / 46 s,
 Ngã rẽ 1416 / 30 s, đều trong trần). Attempt chạy theo deadline của ngân sách provider 115 s (trong `maxDuration` 120 s

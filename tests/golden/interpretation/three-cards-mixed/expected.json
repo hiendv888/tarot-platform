@@ -15,11 +15,20 @@
     "position=\"past\"",
     "position=\"present\"",
     "position=\"future\"",
-    "Chiều ngược: bắt đầu chấp nhận mất mát, thôi nhìn vào những gì đã đổ vỡ và quay sang những gì còn lại."
+    "Chiều ngược: bắt đầu chấp nhận mất mát, thôi nhìn vào những gì đã đổ vỡ và quay sang những gì còn lại.",
+    "Độ dài phân tích mỗi lá: 3 câu, câu đầu là ý chính"
   ],
   "input_ordered": [
     "name_en=\"The Hermit\"",
     "name_en=\"Five of Cups\"",
     "name_en=\"Ace of Pentacles\""
+  ],
+  "instructions_must_contain": [
+    "3 lá khoảng 450 từ",
+    "trong đó câu đầu là ý chính",
+    "không mở đầu bằng tên lá"
+  ],
+  "instructions_must_not_contain": [
+    "nêu tên tiếng Việt của lá"
   ]
 }

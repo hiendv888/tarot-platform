@@ -1,4 +1,4 @@
-// Implements: FR-READ-022 — ngân sách luận giải theo số lá: env là núm duy nhất, mỗi bậc nhân hệ số trên base; tổng thời gian
+// Implements: FR-READ-022, FR-READ-024 — ngân sách luận giải theo số lá: env là núm duy nhất, mỗi bậc nhân hệ số trên base; tổng thời gian
 // chờ nằm trong ngân sách provider của route (bậc 1–6 bằng số attempt tĩnh, bậc 7–10 nhờ attempt theo deadline).
 import { describe, expect, it } from "vitest";
 import { cardLengthFor, readingBudget } from "@/modules/ai/reading-budget";
@@ -27,19 +27,19 @@ const pick = (b: ReturnType<typeof readingBudget>) => ({
 describe("readingBudget", () => {
   it.each([1, 2, 3])("keeps the configured v3 budget for %i card(s)", (n) => {
     expect(readingBudget(n, BASE, PROVIDER_BUDGET_MS)).toEqual({
-      maxInputTokens: 4500, maxOutputTokens: 2500, timeoutMs: 55_000, maxAttempts: 2, cardLength: "4–6 câu",
+      maxInputTokens: 4500, maxOutputTokens: 2500, timeoutMs: 55_000, maxAttempts: 2, cardLength: "3 câu, câu đầu là ý chính",
     });
   });
 
   it.each([4, 5, 6])("scales only the input cap (×1.6) and shortens each card for %i cards", (n) => {
     expect(readingBudget(n, BASE, PROVIDER_BUDGET_MS)).toEqual({
-      maxInputTokens: 7200, maxOutputTokens: 2500, timeoutMs: 55_000, maxAttempts: 2, cardLength: "3–4 câu",
+      maxInputTokens: 7200, maxOutputTokens: 2500, timeoutMs: 55_000, maxAttempts: 2, cardLength: "2–3 câu, câu đầu là ý chính",
     });
   });
 
   it.each([7, 8, 9, 10])("scales input ×2.2, output ×1.6, timeout ×2 for %i cards", (n) => {
     expect(readingBudget(n, BASE, PROVIDER_BUDGET_MS)).toMatchObject({
-      maxInputTokens: 9900, maxOutputTokens: 4000, timeoutMs: 110_000, cardLength: "2–3 câu",
+      maxInputTokens: 9900, maxOutputTokens: 4000, timeoutMs: 110_000, cardLength: "2 câu, câu đầu là ý chính",
     });
   });
 
@@ -100,12 +100,12 @@ describe("readingBudget", () => {
 
 describe("cardLengthFor", () => {
   it.each([
-    [1, "4–6 câu"],
-    [3, "4–6 câu"],
-    [4, "3–4 câu"],
-    [6, "3–4 câu"],
-    [7, "2–3 câu"],
-    [10, "2–3 câu"],
+    [1, "3 câu, câu đầu là ý chính"],
+    [3, "3 câu, câu đầu là ý chính"],
+    [4, "2–3 câu, câu đầu là ý chính"],
+    [6, "2–3 câu, câu đầu là ý chính"],
+    [7, "2 câu, câu đầu là ý chính"],
+    [10, "2 câu, câu đầu là ý chính"],
   ])("%i card(s) -> %s per card", (n, expected) => {
     expect(cardLengthFor(n)).toBe(expected);
     expect(readingBudget(n, BASE, PROVIDER_BUDGET_MS).cardLength).toBe(expected);

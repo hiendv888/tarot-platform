@@ -1,10 +1,11 @@
 {
-  "prompt_version": "interpretation-v4",
+  "prompt_version": "interpretation-v5",
   "model": "fake-tarot-model",
   "fr": [
     "FR-READ-005",
     "FR-READ-007",
-    "FR-READ-008"
+    "FR-READ-008",
+    "FR-READ-024"
   ],
   "description": "Ba lá, chiều xuôi/ngược lẫn nhau: prompt chứa đúng 3 khối lá theo thứ tự vị trí, không lá nào khác."
 }

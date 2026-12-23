@@ -1,9 +1,10 @@
 {
-  "prompt_version": "interpretation-v4",
+  "prompt_version": "interpretation-v5",
   "model": "fake-tarot-model",
   "fr": [
     "FR-READ-005",
-    "FR-READ-007"
+    "FR-READ-007",
+    "FR-READ-024"
   ],
   "description": "Một lá xuôi, không history: prompt có đúng một khối lá, câu hỏi chỉ trong <user_question>."
 }
