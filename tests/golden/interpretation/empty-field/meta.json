@@ -1,0 +1,8 @@
+{
+  "prompt_version": "interpretation-v1",
+  "model": "fake-tarot-model",
+  "fr": [
+    "FR-READ-008"
+  ],
+  "description": "Output có trường bắt buộc rỗng (advice): INVALID_OUTPUT."
+}

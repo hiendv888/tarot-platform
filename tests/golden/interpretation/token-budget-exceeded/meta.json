@@ -1,0 +1,8 @@
+{
+  "prompt_version": "interpretation-v1",
+  "model": "fake-tarot-model",
+  "fr": [
+    "FR-READ-009"
+  ],
+  "description": "Không còn history mà prompt vẫn vượt ngân sách: FAILED TOKEN_BUDGET_EXCEEDED, không gọi LLM."
+}

@@ -1,0 +1,30 @@
+{
+  "status": "COMPLETED",
+  "error_code": null,
+  "provider_calls": 1,
+  "max_output_tokens": 1200,
+  "card_blocks": 1,
+  "history_used": 5,
+  "input_must_contain": [
+    "<previous_context",
+    "</previous_context>"
+  ],
+  "input_ordered": [
+    "<reading_data>",
+    "[m4]",
+    "[m5]",
+    "[m6]",
+    "[m7]",
+    "[m8]",
+    "<user_question>"
+  ],
+  "input_must_not_contain": [
+    "[m1]",
+    "[m2]",
+    "[m3]"
+  ],
+  "instructions_must_not_contain": [
+    "[m8]",
+    "Người ấy thực sự nghĩ gì về tôi?"
+  ]
+}

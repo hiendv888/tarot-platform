@@ -1,0 +1,63 @@
+{
+  "question": "Người ấy thực sự nghĩ gì về tôi?",
+  "topic": "love",
+  "spread_type": "one_card",
+  "locale": "vi",
+  "cards": [
+    {
+      "name_en": "Queen of Cups",
+      "name_vi": "Hoàng Hậu Cốc",
+      "position": "message",
+      "position_label": "Thông điệp",
+      "orientation": "upright",
+      "keywords": [
+        "thấu cảm",
+        "trực giác",
+        "dịu dàng"
+      ],
+      "meaning": "Lắng nghe cảm xúc và trực giác, đối xử với bản thân và người khác bằng sự dịu dàng, thấu hiểu."
+    }
+  ],
+  "history": [
+    {
+      "role": "user",
+      "content": "[m5] Mình hỏi về chuyện tình cảm lần trước.",
+      "created_at": "2026-12-05T09:00:00.000Z"
+    },
+    {
+      "role": "assistant",
+      "content": "[m2] Lá bài lần trước gợi ý bạn kiên nhẫn.",
+      "created_at": "2026-12-02T09:00:00.000Z"
+    },
+    {
+      "role": "assistant",
+      "content": "[m8] Lá bài lần trước gợi ý bạn kiên nhẫn.",
+      "created_at": "2026-12-08T09:00:00.000Z"
+    },
+    {
+      "role": "user",
+      "content": "[m1] Mình hỏi về chuyện tình cảm lần trước.",
+      "created_at": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "role": "user",
+      "content": "[m7] Mình hỏi về chuyện tình cảm lần trước.",
+      "created_at": "2026-12-07T09:00:00.000Z"
+    },
+    {
+      "role": "user",
+      "content": "[m3] Mình hỏi về chuyện tình cảm lần trước.",
+      "created_at": "2026-12-03T09:00:00.000Z"
+    },
+    {
+      "role": "assistant",
+      "content": "[m6] Lá bài lần trước gợi ý bạn kiên nhẫn.",
+      "created_at": "2026-12-06T09:00:00.000Z"
+    },
+    {
+      "role": "assistant",
+      "content": "[m4] Lá bài lần trước gợi ý bạn kiên nhẫn.",
+      "created_at": "2026-12-04T09:00:00.000Z"
+    }
+  ]
+}

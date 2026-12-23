@@ -1,0 +1,7 @@
+{
+  "status": "FAILED",
+  "error_code": "INVALID_OUTPUT",
+  "provider_calls": 3,
+  "max_output_tokens": 1200,
+  "card_blocks": 3
+}

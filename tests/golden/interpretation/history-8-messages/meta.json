@@ -1,0 +1,9 @@
+{
+  "prompt_version": "interpretation-v1",
+  "model": "fake-tarot-model",
+  "fr": [
+    "FR-READ-006",
+    "FR-READ-007"
+  ],
+  "description": "User có 8 message cũ: context giữ đúng 5 tin mới nhất theo created_at, xếp cũ → mới, sau khối dữ liệu reading."
+}

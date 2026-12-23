@@ -1,0 +1,23 @@
+{
+  "question": "Tuần này của tôi thế nào?",
+  "topic": "general",
+  "spread_type": "one_card",
+  "locale": "vi",
+  "cards": [
+    {
+      "name_en": "The Sun",
+      "name_vi": "Mặt Trời",
+      "position": "message",
+      "position_label": "Thông điệp",
+      "orientation": "upright",
+      "keywords": [
+        "niềm vui",
+        "thành công",
+        "rõ ràng"
+      ],
+      "meaning": "Năng lượng tích cực, sự rõ ràng và niềm vui; mọi việc trở nên sáng sủa hơn."
+    }
+  ],
+  "history": [],
+  "max_input_tokens": 300
+}

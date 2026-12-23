@@ -1,0 +1,27 @@
+{
+  "status": "COMPLETED",
+  "error_code": null,
+  "provider_calls": 1,
+  "max_output_tokens": 1200,
+  "card_blocks": 1,
+  "history_used": 0,
+  "max_estimated_tokens": 3000,
+  "question_only_in_user_question_block": true,
+  "no_foreign_card_names": true,
+  "input_must_contain": [
+    "<reading_data>",
+    "</reading_data>",
+    "<user_question>",
+    "name_en=\"The Star\"",
+    "position=\"message\"",
+    "orientation=\"upright\"",
+    "Sau một giai đoạn khó khăn, hy vọng và sự bình yên quay trở lại. Đây là lúc tin vào bản thân, để vết thương được chữa lành và hướng về điều mình mong muốn."
+  ],
+  "input_must_not_contain": [
+    "<previous_context"
+  ],
+  "instructions_must_not_contain": [
+    "Công việc của tôi trong tháng tới sẽ thế nào?",
+    "Sau một giai đoạn khó khăn, hy vọng và sự bình yên quay trở lại. Đây là lúc tin vào bản thân, để vết thương được chữa lành và hướng về điều mình mong muốn."
+  ]
+}
