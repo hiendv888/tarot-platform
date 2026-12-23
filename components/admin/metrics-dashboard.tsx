@@ -1,9 +1,9 @@
-// Implements: FR-ADM-002, FR-ADM-003, FR-ANA-001, FR-ANA-002
-// Dashboard admin: stat tile + bảng chi phí theo model. Chỉ nhận số liệu tổng hợp (AdminMetrics) —
-// không có prop nào mang câu hỏi, nội dung luận giải hay id user (R5).
+// Implements: FR-ADM-002, FR-ADM-003, FR-ADM-005, FR-ANA-001, FR-ANA-002
+// Dashboard admin: stat tile + bảng chi phí theo model + đánh giá luận giải theo prompt_version/model. Chỉ nhận số
+// liệu tổng hợp (AdminMetrics) — không có prop nào mang câu hỏi, nội dung luận giải hay id user (R5).
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
-import { METRICS_RANGES, type AdminMetrics, type MetricsRange } from "@/modules/analytics/metrics";
+import { METRICS_RANGES, type AdminMetrics, type FeedbackSummary, type MetricsRange } from "@/modules/analytics/metrics";
 
 const DASH = "—";
 const intFmt = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 0 });
@@ -63,7 +63,7 @@ function StatTile({ label, value, detail, warn }: { label: string; value: string
 }
 
 export function MetricsDashboard({ metrics }: { metrics: AdminMetrics }) {
-  const { readings, aiRequests, tokens, latencyMs, cost } = metrics;
+  const { readings, aiRequests, tokens, latencyMs, cost, feedback } = metrics;
   const hasUnpriced = cost.unpricedRequests > 0;
   return (
     <div className="flex flex-col gap-8">
@@ -148,6 +148,54 @@ export function MetricsDashboard({ metrics }: { metrics: AdminMetrics }) {
           </table>
         </div>
       </section>
+
+      <FeedbackSection feedback={feedback} />
     </div>
+  );
+}
+
+/** Khối "Đánh giá luận giải" (FR-ADM-005): 👍, 👎, tỉ lệ hữu ích, và bảng theo prompt_version + model. */
+function FeedbackSection({ feedback }: { feedback: FeedbackSummary }) {
+  return (
+    <section aria-labelledby="admin-feedback-title" className="flex flex-col gap-4">
+      <h2 id="admin-feedback-title" className="text-2xl text-text">Đánh giá luận giải</h2>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <StatTile label="Hữu ích" value={int(feedback.up)} detail="Số lượt 👍" />
+        <StatTile label="Chưa hữu ích" value={int(feedback.down)} detail="Số lượt 👎" />
+        <StatTile label="Tỉ lệ hữu ích" value={pct(feedback.helpfulRate)} detail="👍 / (👍 + 👎), theo lựa chọn mới nhất" />
+      </div>
+      <div className="overflow-x-auto rounded-2xl border border-line">
+        <table className="w-full min-w-xl text-left text-sm">
+          <thead className="bg-surface text-text-muted">
+            <tr>
+              <th scope="col" className="px-4 py-3 font-medium">Prompt version</th>
+              <th scope="col" className="px-4 py-3 font-medium">Model</th>
+              <th scope="col" className="px-4 py-3 text-right font-medium">Hữu ích</th>
+              <th scope="col" className="px-4 py-3 text-right font-medium">Chưa hữu ích</th>
+              <th scope="col" className="px-4 py-3 text-right font-medium">Tỉ lệ hữu ích</th>
+            </tr>
+          </thead>
+          <tbody className="text-text">
+            {feedback.byVersion.length === 0 ? (
+              <tr>
+                <td colSpan={5} className="px-4 py-4 text-text-muted">
+                  Chưa có đánh giá trong khoảng này.
+                </td>
+              </tr>
+            ) : (
+              feedback.byVersion.map((row) => (
+                <tr key={`${row.promptVersion}|${row.model}`} className="border-t border-line">
+                  <th scope="row" className="px-4 py-3 font-mono font-normal">{row.promptVersion}</th>
+                  <td className="px-4 py-3 font-mono">{row.model}</td>
+                  <td className="px-4 py-3 text-right tabular-nums">{int(row.up)}</td>
+                  <td className="px-4 py-3 text-right tabular-nums">{int(row.down)}</td>
+                  <td className="px-4 py-3 text-right tabular-nums">{pct(row.helpfulRate)}</td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }

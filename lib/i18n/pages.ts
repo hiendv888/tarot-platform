@@ -1,4 +1,4 @@
-// Implements: FR-CONT-001, FR-CONT-002, FR-CONT-003, FR-CONT-004, FR-DECK-010, FR-DECK-011
+// Implements: FR-CONT-001, FR-CONT-002, FR-CONT-003, FR-CONT-004, FR-DECK-010, FR-DECK-011, FR-ANA-003
 // Chuỗi tiếng Việt của các trang public (trang chủ, giới thiệu, quyền riêng tư, thư viện lá).
 // Tách khỏi lib/i18n/vi.ts để không sửa chung file với lane khác. Không có domain logic ở đây.
 
@@ -136,6 +136,7 @@ export const privacyPage = {
         "Câu hỏi, chủ đề và kiểu trải bài bạn chọn.",
         "Các lá đã rút (tên, vị trí, chiều xuôi/ngược) và nội dung luận giải.",
         "Các câu hỏi tiếp nối và câu trả lời.",
+        "Đánh giá “hữu ích” hoặc “chưa hữu ích” bạn chọn cho một luận giải: hệ thống chỉ lưu lựa chọn kèm phiên bản luận giải, không lưu nội dung, và đánh giá được xoá cùng lần trải bài.",
         "Tuỳ chọn hiển thị, ví dụ giảm chuyển động.",
       ],
       note: "Dữ liệu này gắn với trình duyệt bạn đang dùng. Nếu đổi trình duyệt, dùng chế độ ẩn danh hoặc xoá cookie, lịch sử cũ sẽ không còn hiển thị.",

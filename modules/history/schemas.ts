@@ -1,6 +1,8 @@
-// Implements: FR-HIST-001, FR-HIST-007
-// Query của GET /api/v1/readings. Param lạ (kể cả `user_id`) bị strip — chủ sở hữu chỉ lấy từ session (R9).
+// Implements: FR-HIST-001, FR-HIST-007, FR-ANA-003
+// Query của GET /api/v1/readings và body của POST /readings/{id}/feedback. Param lạ (kể cả `user_id`) bị strip —
+// chủ sở hữu chỉ lấy từ session (R9).
 import { z } from "zod";
+import { FEEDBACK_RATINGS } from "@/modules/reading/dto";
 import { TOPICS } from "@/modules/reading/schemas";
 import { decodeCursor, LIST_LIMIT_MAX } from "./reading-repository";
 
@@ -21,3 +23,8 @@ export const listReadingsQuerySchema = z
   .strip();
 
 export type ListReadingsQuery = z.infer<typeof listReadingsQuerySchema>;
+
+/** Body của POST /readings/{id}/feedback: chỉ `rating`; prompt_version/model/user_id do server lấy từ reading (FR-ANA-003). */
+export const feedbackBodySchema = z.object({ rating: z.enum(FEEDBACK_RATINGS) }).strip();
+
+export type FeedbackBody = z.infer<typeof feedbackBodySchema>;

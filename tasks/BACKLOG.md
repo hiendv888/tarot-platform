@@ -90,5 +90,5 @@ Thứ tự build theo topological của cột `Depends` (task), không theo số
 | T-038 | DONE | E5 | P0 | Bối cảnh tuỳ chọn cho reading (backend) + migration reading_feedback | T-014, T-019 | FR-READ-020, FR-ANA-003 |
 | T-039 | PENDING | E5 | P0 | Prompt interpretation-v3 sâu và cụ thể, output schema v3, disclaimer cố định, trần output/timeout, UI kết quả v3 | T-038 | FR-READ-021, FR-READ-020, FR-UI-012 |
 | T-040 | PENDING | E6 | P1 | Hỗ trợ đặt câu hỏi ở /reading/new: câu hỏi mẫu, ô bối cảnh, gợi ý câu hỏi mở | T-038, T-039 | FR-UI-012, FR-READ-020 |
-| T-041 | PENDING | E7 | P1 | Đánh giá luận giải 👍/👎: API, UI trang kết quả, metric admin | T-038, T-039 | FR-ANA-003, FR-UI-013, FR-ADM-005 |
+| T-041 | DONE | E7 | P1 | Đánh giá luận giải 👍/👎: API, UI trang kết quả, metric admin | T-038, T-039 | FR-ANA-003, FR-UI-013, FR-ADM-005 |
 | T-042 | PENDING | E8 | P1 | Bộ eval luận giải với model thật: case lá cố định, judge theo rubric, báo cáo | T-018 | FR-OPS-007 |

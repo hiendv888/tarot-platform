@@ -1,4 +1,4 @@
-// Implements: FR-ADM-002, FR-ADM-003, FR-ANA-002
+// Implements: FR-ADM-002, FR-ADM-003, FR-ADM-005, FR-ANA-002
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { MetricsDashboard, RangeSwitch } from "@/components/admin/metrics-dashboard";
@@ -20,6 +20,15 @@ const sample: AdminMetrics = {
       { model: "model-unpriced", requests: 2, inputTokens: 2_345, outputTokens: 1_789, cachedTokens: 0, estimatedUsd: null },
     ],
   },
+  feedback: {
+    up: 7,
+    down: 3,
+    helpfulRate: 0.7,
+    byVersion: [
+      { promptVersion: "interpretation-v2", model: "model-priced", up: 5, down: 1, helpfulRate: 5 / 6 },
+      { promptVersion: "interpretation-v3", model: "model-next", up: 2, down: 2, helpfulRate: 0.5 },
+    ],
+  },
 };
 
 const empty: AdminMetrics = {
@@ -29,6 +38,7 @@ const empty: AdminMetrics = {
   tokens: { input: 0, output: 0, cached: 0, avgPerCompletedReading: null },
   latencyMs: { avg: null, p95: null },
   cost: { estimatedUsd: 0, unpricedRequests: 0, byModel: [] },
+  feedback: { up: 0, down: 0, helpfulRate: null, byVersion: [] },
 };
 
 describe("admin dashboard view (FR-ADM-002, FR-ANA-002)", () => {
@@ -79,6 +89,32 @@ describe("admin dashboard view (FR-ADM-002, FR-ANA-002)", () => {
     expect(emptyText).toContain("—");
     expect(emptyText).not.toContain("NaN");
     expect(emptyText).not.toContain("chưa định giá");
+  });
+});
+
+describe("admin dashboard feedback block (FR-ADM-005)", () => {
+  const html = renderToStaticMarkup(<MetricsDashboard metrics={sample} />);
+  const text = textOf(html);
+
+  it("has an 'Đánh giá luận giải' section with 👍, 👎 and the helpful rate for the range", () => {
+    expect(html).toMatch(/<h2[^>]*>Đánh giá luận giải<\/h2>/);
+    expect(text).toContain("Hữu ích 7");
+    expect(text).toContain("Chưa hữu ích 3");
+    expect(text).toMatch(/Tỉ lệ hữu ích 70\s?%/);
+  });
+
+  it("breaks feedback down by prompt version and model in a table", () => {
+    const section = html.slice(html.indexOf("Đánh giá luận giải"));
+    expect(section).toContain("<table");
+    expect(section).toMatch(/<th[^>]*scope="col"[^>]*>Prompt version<\/th>/);
+    expect(textOf(section)).toMatch(/interpretation-v2 model-priced 5 1 83,3\s?%/);
+    expect(textOf(section)).toMatch(/interpretation-v3 model-next 2 2 50\s?%/);
+  });
+
+  it("shows an empty state and a dash for the rate when there is no feedback", () => {
+    const emptyText = textOf(renderToStaticMarkup(<MetricsDashboard metrics={empty} />));
+    expect(emptyText).toContain("Chưa có đánh giá trong khoảng này.");
+    expect(emptyText).toMatch(/Tỉ lệ hữu ích —/);
   });
 });
 

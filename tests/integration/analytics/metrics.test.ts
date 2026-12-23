@@ -1,5 +1,5 @@
-// Implements: FR-ADM-002, FR-ADM-003, FR-ANA-002
-// Metric admin trên PostgreSQL thật: aggregate SQL, percentile_cont, cửa sổ thời gian, chi phí theo model.
+// Implements: FR-ADM-002, FR-ADM-003, FR-ADM-005, FR-ANA-002
+// Metric admin trên PostgreSQL thật: aggregate SQL, percentile_cont, cửa sổ thời gian, chi phí theo model, đánh giá luận giải.
 import { PrismaPg } from "@prisma/adapter-pg";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { PrismaClient } from "@/generated/prisma/client";
@@ -198,9 +198,70 @@ describe("metrics cost by model (FR-ANA-002)", () => {
   });
 });
 
+/** Đánh giá của một reading COMPLETED mới; `updatedAt` quyết định có nằm trong cửa sổ hay không. */
+async function seedFeedback(userId: string, rows: { rating: 1 | -1; promptVersion: string; model: string; updatedAt: Date }[]) {
+  for (const row of rows) {
+    const reading = await seedReading(userId, "COMPLETED", row.updatedAt);
+    await db.readingFeedback.create({
+      data: { readingId: reading.id, userId, rating: row.rating, promptVersion: row.promptVersion, model: row.model, createdAt: row.updatedAt },
+    });
+    // @updatedAt luôn ghi thời điểm hiện tại khi tạo — đặt lại bằng raw SQL để dựng dữ liệu theo cửa sổ thời gian.
+    await db.$executeRaw`UPDATE reading_feedback SET updated_at = ${row.updatedAt} WHERE reading_id = ${reading.id}::uuid`;
+  }
+}
+
+describe("feedback metrics (FR-ADM-005)", () => {
+  it("counts 👍/👎 and the helpful rate per prompt_version + model, filtered by updated_at inside the range", async () => {
+    const userId = await seedUser();
+    await seedFeedback(userId, [
+      { rating: 1, promptVersion: "interpretation-v2", model: "m-a", updatedAt: ago(1 * HOUR) },
+      { rating: 1, promptVersion: "interpretation-v2", model: "m-a", updatedAt: ago(2 * HOUR) },
+      { rating: -1, promptVersion: "interpretation-v2", model: "m-a", updatedAt: ago(3 * HOUR) },
+      { rating: -1, promptVersion: "interpretation-v3", model: "m-a", updatedAt: ago(4 * HOUR) },
+      { rating: 1, promptVersion: "interpretation-v3", model: "m-b", updatedAt: ago(5 * HOUR) },
+      // Ngoài 24h, trong 7d.
+      { rating: -1, promptVersion: "interpretation-v3", model: "m-b", updatedAt: ago(48 * HOUR) },
+      // Ngoài 7d, trong 30d.
+      { rating: 1, promptVersion: "interpretation-v1", model: "m-a", updatedAt: ago(240 * HOUR) },
+    ]);
+
+    const d1 = await getMetrics(db, "24h", PRICING, NOW);
+    expect(d1.feedback).toEqual({
+      up: 3,
+      down: 2,
+      helpfulRate: 0.6,
+      byVersion: [
+        { promptVersion: "interpretation-v2", model: "m-a", up: 2, down: 1, helpfulRate: 2 / 3 },
+        { promptVersion: "interpretation-v3", model: "m-a", up: 0, down: 1, helpfulRate: 0 },
+        { promptVersion: "interpretation-v3", model: "m-b", up: 1, down: 0, helpfulRate: 1 },
+      ],
+    });
+
+    const [d7, d30] = await Promise.all([getMetrics(db, "7d", PRICING, NOW), getMetrics(db, "30d", PRICING, NOW)]);
+    expect([d7.feedback.up, d7.feedback.down]).toEqual([3, 3]);
+    expect(d7.feedback.byVersion.find((r) => r.model === "m-b")).toMatchObject({ up: 1, down: 1, helpfulRate: 0.5 });
+    expect([d30.feedback.up, d30.feedback.down]).toEqual([4, 3]);
+    expect(d30.feedback.byVersion[0]).toMatchObject({ promptVersion: "interpretation-v1", model: "m-a", up: 1, down: 0 });
+  });
+
+  it("uses updated_at: a rating changed recently counts in the current window with its latest value", async () => {
+    const userId = await seedUser();
+    await seedFeedback(userId, [{ rating: 1, promptVersion: "interpretation-v2", model: "m-a", updatedAt: ago(240 * HOUR) }]);
+    expect((await getMetrics(db, "24h", PRICING, NOW)).feedback.byVersion).toEqual([]);
+    await db.$executeRaw`UPDATE reading_feedback SET rating = -1, updated_at = ${ago(HOUR)}`;
+    expect((await getMetrics(db, "24h", PRICING, NOW)).feedback).toMatchObject({ up: 0, down: 1, helpfulRate: 0 });
+  });
+
+  it("is empty with a null helpful rate when there is no feedback", async () => {
+    const m = await getMetrics(db, "7d", PRICING, NOW);
+    expect(m.feedback).toEqual({ up: 0, down: 0, helpfulRate: null, byVersion: [] });
+  });
+});
+
 describe("metrics privacy (FR-ADM-003)", () => {
   it("never reads question, interpretation or conversation content and exposes no user id", async () => {
     const userId = await seedScenario();
+    await seedFeedback(userId, [{ rating: 1, promptVersion: "interpretation-v2", model: "m-a", updatedAt: ago(HOUR) }]);
     const sql: string[] = [];
     const spy = new PrismaClient({
       adapter: new PrismaPg({ connectionString: TEST_DATABASE_URL }),

@@ -1,8 +1,8 @@
-// Implements: FR-DRAW-004, FR-HIST-001, FR-HIST-003, FR-HIST-005, FR-DECK-014, FR-READ-020
+// Implements: FR-DRAW-004, FR-HIST-001, FR-HIST-003, FR-HIST-005, FR-DECK-014, FR-READ-020, FR-ANA-003
 // Hình dạng reading trả ra API (snake_case), dùng chung cho POST /readings, /readings/daily,
 // GET /readings/{id} và trang kết quả. Vị trí/chiều/thứ tự lấy từ cột `reading_cards` (nguồn sự thật);
 // tên, ảnh, ý nghĩa lấy từ snapshot lúc rút — không tra lại dataset hiện tại.
-import type { ConversationMessage, Reading, ReadingCard } from "@/generated/prisma/client";
+import type { ConversationMessage, Reading, ReadingCard, ReadingFeedback } from "@/generated/prisma/client";
 import { parseSnapshot } from "./snapshot";
 
 export type ReadingStatusDto = "pending" | "interpreting" | "completed" | "failed" | "blocked_safety";
@@ -11,7 +11,24 @@ export type ReadingCardRecord = Pick<ReadingCard, "cardId" | "position" | "orien
 export type ReadingRecord = Pick<
   Reading,
   "id" | "status" | "topic" | "spreadType" | "question" | "context" | "isDaily" | "createdAt" | "interpretation" | "failureCount"
-> & { cards: ReadingCardRecord[] };
+> & {
+  cards: ReadingCardRecord[];
+  /** Đánh giá hiện tại của owner (FR-ANA-003); vắng mặt với reading vừa tạo — DTO trả `null`. */
+  feedback?: Pick<ReadingFeedback, "rating"> | null;
+};
+
+// --- Đánh giá luận giải (FR-ANA-003): API dùng "up"/"down", DB lưu 1/-1 (CHECK rating IN (-1, 1)). ---
+
+export const FEEDBACK_RATINGS = ["up", "down"] as const;
+export type FeedbackRatingDto = (typeof FEEDBACK_RATINGS)[number];
+export const FEEDBACK_RATING_VALUE = { up: 1, down: -1 } as const satisfies Record<FeedbackRatingDto, 1 | -1>;
+
+/** Giá trị lưu trong `reading_feedback.rating` → "up"/"down"; giá trị khác (không thể có do CHECK) ⇒ null. */
+export function toFeedbackDto(rating: number | null | undefined): FeedbackRatingDto | null {
+  if (rating === FEEDBACK_RATING_VALUE.up) return "up";
+  if (rating === FEEDBACK_RATING_VALUE.down) return "down";
+  return null;
+}
 
 export type ReadingCardDto = {
   card_id: string;
@@ -43,6 +60,8 @@ export type ReadingDto = {
   cards: ReadingCardDto[];
   interpretation: unknown;
   failure_count: number;
+  /** Đánh giá 👍/👎 hiện tại của owner, `null` khi chưa đánh giá (FR-ANA-003). Không có trong danh sách lịch sử. */
+  feedback: FeedbackRatingDto | null;
 };
 
 export class SnapshotMissingError extends Error {
@@ -95,6 +114,7 @@ export function toReadingDto(reading: ReadingRecord): ReadingDto {
     cards: byDisplayOrder(reading.cards).map(toCardDto),
     interpretation: reading.interpretation ?? null,
     failure_count: reading.failureCount,
+    feedback: toFeedbackDto(reading.feedback?.rating),
   };
 }
 
@@ -102,14 +122,14 @@ export function toReadingDto(reading: ReadingRecord): ReadingDto {
 
 export const LIST_QUESTION_MAX = 120;
 
-export type ReadingListRecord = Omit<ReadingRecord, "interpretation" | "failureCount" | "context">;
+export type ReadingListRecord = Omit<ReadingRecord, "interpretation" | "failureCount" | "context" | "feedback">;
 
 export type ReadingListCardDto = Pick<
   ReadingCardDto,
   "card_id" | "slug" | "name_en" | "name_vi" | "position" | "position_label" | "orientation" | "thumb" | "display_order"
 >;
 
-export type ReadingListItemDto = Omit<ReadingDto, "cards" | "interpretation" | "failure_count" | "context"> & {
+export type ReadingListItemDto = Omit<ReadingDto, "cards" | "interpretation" | "failure_count" | "context" | "feedback"> & {
   cards: ReadingListCardDto[];
 };
 
@@ -153,3 +173,4 @@ export type MessageDto = { id: string; role: string; content: string; created_at
 export function toMessageDto(m: MessageRecord): MessageDto {
   return { id: m.id, role: m.role, content: m.content, created_at: m.createdAt.toISOString() };
 }
+
