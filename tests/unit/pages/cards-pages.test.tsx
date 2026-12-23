@@ -84,15 +84,16 @@ describe("card detail content", () => {
     expect(text.match(/Public domain/g)?.length).toBeGreaterThanOrEqual(2);
   });
 
-  it("flags the draft Vietnamese translation", () => {
-    expect(fool.reviewStatus).toBe("draft");
-    expect(text).toContain("Bản dịch nháp — đang chờ duyệt");
-    expect(text).toContain("Bản dịch tiếng Việt đang chờ duyệt");
+  it("shows the owner-approved Vietnamese translation without a draft note (INPUT 2026-12-23)", () => {
+    expect(fool.reviewStatus).toBe("approved");
+    expect(text).not.toContain("đang chờ duyệt");
   });
 
-  it("has no draft note once the translation is approved", () => {
-    const approved: TarotCard = { ...fool, reviewStatus: "approved" };
-    expect(textOf(renderToString(<CardDetail card={approved} />))).not.toContain("đang chờ duyệt");
+  it("flags a draft Vietnamese translation", () => {
+    const draft: TarotCard = { ...fool, reviewStatus: "draft" };
+    const out = textOf(renderToString(<CardDetail card={draft} />));
+    expect(out).toContain("Bản dịch nháp — đang chờ duyệt");
+    expect(out).toContain("Bản dịch tiếng Việt đang chờ duyệt");
   });
 
   it("falls back to the English text when there is no Vietnamese layer", () => {

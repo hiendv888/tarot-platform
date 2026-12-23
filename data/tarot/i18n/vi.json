@@ -1,7 +1,9 @@
 {
   "content_version": "2026.12.23-1",
-  "review_status": "draft",
+  "review_status": "approved",
   "translator": "machine-assisted",
+  "reviewed_by": "chủ dự án",
+  "reviewed_at": "2026-12-23",
   "cards": {
     "the-fool": {
       "name_vi": "Chàng Khờ",

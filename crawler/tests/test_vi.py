@@ -92,7 +92,8 @@ def test_repository_vi_layer_matches_repository_deck():
     vi = json.loads(REPO_VI.read_text(encoding="utf-8"))
 
     assert validate_vi(vi, deck) == []
-    assert vi["review_status"] == "draft"
+    assert vi["review_status"] == "approved"
+    assert vi["reviewed_by"] == "chủ dự án"
     assert vi["translator"] == "machine-assisted"
     assert len(vi["cards"]) == 78
     assert vi["cards"]["the-fool"]["name_vi"] == "Chàng Khờ"
