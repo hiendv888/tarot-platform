@@ -87,7 +87,7 @@ describe("create reading", () => {
     expect(r.status).toBe(201);
     expect(r.res.headers.get("cache-control")).toBe("private, no-store");
     expect(r.sessionCookie?.value).toBeTruthy();
-    const { reading } = (await r.json()) as ReadingBody;
+    const { reading } = ({ reading: await r.json() }) as ReadingBody;
     expect(reading).toMatchObject({ status: "pending", topic: "love", spread_type: "three_cards", question: QUESTION, is_daily: false });
     expect(reading.cards.map((c) => c.display_order)).toEqual([0, 1, 2]);
     expect(reading.cards.map((c) => c.position)).toEqual(["past", "present", "future"]);
@@ -136,7 +136,7 @@ describe("create reading", () => {
     const second = await create({ question: "Công việc tuần này?", topic: "career", spread_type: "one_card" }, { sid });
     expect(second.status).toBe(201);
     expect(second.sessionCookie).toBeUndefined();
-    const { reading } = (await second.json()) as ReadingBody;
+    const { reading } = ({ reading: await second.json() }) as ReadingBody;
     expect(reading.cards).toHaveLength(1);
     expect(reading.cards[0]).toMatchObject({ position: "message", position_label: "Thông điệp", display_order: 0 });
     expect(await db.user.count()).toBe(1);
@@ -153,7 +153,7 @@ describe("create reading", () => {
         { ip: `203.0.113.${i + 1}` },
       );
       expect(r.status).toBe(201);
-      const { reading } = (await r.json()) as ReadingBody;
+      const { reading } = ({ reading: await r.json() }) as ReadingBody;
       drawn.push(reading.cards[0].card_id);
       const stored = await db.readingCard.findMany({ where: { readingId: reading.id } });
       expect(stored.map((c) => c.cardId)).toEqual([reading.cards[0].card_id]);

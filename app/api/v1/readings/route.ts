@@ -21,7 +21,7 @@ export const POST = withApi(async ({ req, ip }) => {
     topic: body.topic,
     spreadType: body.spread_type,
   });
-  return jsonOk({ reading }, { status: 201, headers: PRIVATE_HEADERS });
+  return jsonOk(reading, { status: 201, headers: PRIVATE_HEADERS });
 });
 
 /** Lịch sử của user hiện tại (FR-HIST-001). Không có session → danh sách rỗng, không tạo user. */

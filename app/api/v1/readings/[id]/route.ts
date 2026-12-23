@@ -17,7 +17,7 @@ async function requireSessionUserId(): Promise<string> {
 
 export const GET = withApi<{ id: string }>(async ({ params }) => {
   const reading = await historyApi.get(params.id, await requireSessionUserId());
-  return jsonOk({ reading }, { headers: PRIVATE_HEADERS });
+  return jsonOk(reading, { headers: PRIVATE_HEADERS });
 });
 
 /** Xoá cứng reading + lá + hội thoại; ai_requests được gỡ liên kết (FR-HIST-006). */

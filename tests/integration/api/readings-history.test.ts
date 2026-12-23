@@ -134,12 +134,12 @@ describe("history api", () => {
       body: { question: "Sự nghiệp của tôi?", topic: "career", spread_type: "three_cards" },
     });
     const sid = created.sessionCookie!.value;
-    const { reading } = (await created.json()) as DetailBody;
+    const { reading } = ({ reading: await created.json() }) as DetailBody;
     for (let i = 0; i < 3; i++) {
       const r = await detail(reading.id, sid);
       expect(r.status).toBe(200);
       expect(r.res.headers.get("cache-control")).toBe("private, no-store");
-      expect(await r.json()).toEqual({ reading });
+      expect(await r.json()).toEqual(reading);
     }
     expect(ai.getProvider).not.toHaveBeenCalled();
     expect(await db.aiRequest.count()).toBe(0);
@@ -148,7 +148,7 @@ describe("history api", () => {
   it("returns a stored interpretation as-is for a completed reading", async () => {
     const a = await newSession("198.51.100.60");
     const r = await seedReading(a.id, { status: "COMPLETED", spread: "three_cards" });
-    const body = (await (await detail(r.id, a.sid)).json()) as DetailBody;
+    const body = ({ reading: await (await detail(r.id, a.sid)).json() }) as DetailBody;
     expect(body.reading.status).toBe("completed");
     expect(body.reading.interpretation).toEqual({ summary: "Tóm tắt", advice: "Lời khuyên" });
     expect(body.reading.cards).toHaveLength(3);

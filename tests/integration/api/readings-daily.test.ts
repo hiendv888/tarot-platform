@@ -65,14 +65,14 @@ describe("daily reading", () => {
     expect(first.status).toBe(201);
     expect(first.res.headers.get("cache-control")).toBe("private, no-store");
     const sid = first.sessionCookie!.value;
-    const a = (await first.json()) as DailyBody;
+    const a = ({ reading: await first.json() }) as DailyBody;
     expect(a.reading).toMatchObject({ status: "pending", topic: "general", spread_type: "one_card", question: DAILY_QUESTION, is_daily: true });
     expect(a.reading.cards).toHaveLength(1);
     expect(a.reading.cards[0].position).toBe("message");
 
     const second = await daily({ sid });
     expect(second.status).toBe(200);
-    const b = (await second.json()) as DailyBody;
+    const b = ({ reading: await second.json() }) as DailyBody;
     expect(b.reading.id).toBe(a.reading.id);
     expect(b.reading.cards).toEqual(a.reading.cards);
 
@@ -86,12 +86,12 @@ describe("daily reading", () => {
     freezeAt("2026-12-23T16:30:00.000Z"); // 23:30 giờ VN ngày 23
     const first = await daily();
     const sid = first.sessionCookie!.value;
-    const day1 = ((await first.json()) as DailyBody).reading.id;
+    const day1 = (({ reading: await first.json() }) as DailyBody).reading.id;
 
     vi.setSystemTime(new Date("2026-12-23T23:30:00.000Z")); // 06:30 giờ VN ngày 24, cùng ngày UTC
     const next = await daily({ sid });
     expect(next.status).toBe(201);
-    const day2 = ((await next.json()) as DailyBody).reading.id;
+    const day2 = (({ reading: await next.json() }) as DailyBody).reading.id;
     expect(day2).not.toBe(day1);
 
     const dates = (await db.reading.findMany({ orderBy: { dailyDate: "asc" } })).map((r) => r.dailyDate?.toISOString().slice(0, 10));
@@ -102,8 +102,8 @@ describe("daily reading", () => {
     freezeAt("2026-12-23T10:20:00.000Z");
     const a = await newSession("198.51.100.80");
     const b = await newSession("198.51.100.81");
-    const ra = (await (await daily({ sid: a.sid })).json()) as DailyBody;
-    const rb = (await (await daily({ sid: b.sid })).json()) as DailyBody;
+    const ra = ({ reading: await (await daily({ sid: a.sid })).json() }) as DailyBody;
+    const rb = ({ reading: await (await daily({ sid: b.sid })).json() }) as DailyBody;
     expect(ra.reading.id).not.toBe(rb.reading.id);
     expect(await db.reading.count({ where: { userId: a.id } })).toBe(1);
     expect(await db.reading.count({ where: { userId: b.id } })).toBe(1);
@@ -114,7 +114,7 @@ describe("daily reading", () => {
     const a = await newSession("198.51.100.82");
     const results = await Promise.all([daily({ sid: a.sid }), daily({ sid: a.sid })]);
     expect(results.map((r) => r.status).sort()).toEqual([200, 201]);
-    const ids = await Promise.all(results.map(async (r) => ((await r.json()) as DailyBody).reading.id));
+    const ids = await Promise.all(results.map(async (r) => (({ reading: await r.json() }) as DailyBody).reading.id));
     expect(ids[0]).toBe(ids[1]);
     expect(await db.reading.count()).toBe(1);
     expect(await db.readingCard.count()).toBe(1);
@@ -181,7 +181,7 @@ describe("daily reading", () => {
     freezeAt("2026-12-23T10:20:00.000Z");
     const r = await daily({ body: { cards: ["major_00"], question: "đổi câu hỏi", topic: "love", spread_type: "three_cards" } });
     expect(r.status).toBe(201);
-    expect(((await r.json()) as DailyBody).reading).toMatchObject({ question: DAILY_QUESTION, topic: "general", spread_type: "one_card" });
+    expect((({ reading: await r.json() }) as DailyBody).reading).toMatchObject({ question: DAILY_QUESTION, topic: "general", spread_type: "one_card" });
 
     const evil = await daily({ headers: { origin: "https://evil.example" } });
     expect(evil.status).toBe(403);

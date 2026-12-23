@@ -14,5 +14,5 @@ export const POST = withApi(async ({ req, ip }) => {
   await parseJson(req, dailyBody);
   const session = await ensureSessionUser(ip);
   const { reading, created } = await readingApi.createDaily({ userId: session.id, ip });
-  return jsonOk({ reading }, { status: created ? 201 : 200, headers: PRIVATE_HEADERS });
+  return jsonOk(reading, { status: created ? 201 : 200, headers: PRIVATE_HEADERS });
 });
