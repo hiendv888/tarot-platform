@@ -1,4 +1,5 @@
-// Implements: FR-CONT-001, FR-CONT-002, FR-CONT-003, FR-CONT-004, FR-ANA-003 — trang chủ, giới thiệu, quyền riêng tư.
+// Implements: FR-CONT-001, FR-CONT-002, FR-CONT-003, FR-CONT-004, FR-ANA-003, FR-READ-020 — trang chủ, giới thiệu, quyền
+// riêng tư.
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -144,6 +145,17 @@ describe("privacy page (FR-CONT-003)", () => {
     expect(sentence).toMatch(/không lưu nội dung/);
     expect(sentence).toMatch(/xoá cùng lần trải bài/);
     expect(text).toContain(sentence);
+  });
+
+  it("says the optional context is stored and sent to OpenAI like the question, and deleted with the reading (FR-READ-020)", () => {
+    const sentence = privacyPage.sections.stored.items.find((item) => item.includes("Bối cảnh"));
+    expect(sentence).toBeDefined();
+    expect(sentence).toMatch(/nếu bạn nhập/);
+    expect(sentence).toMatch(/OpenAI/);
+    expect(sentence).toMatch(/như câu hỏi/);
+    expect(sentence).toMatch(/xoá cùng lần trải bài/);
+    expect(text).toContain(sentence);
+    expect(privacyPage.sections.openai.body[0]).toMatch(/câu hỏi, bối cảnh \(nếu bạn nhập\)/);
   });
 
   it("has Open Graph metadata and is enforced static", () => {

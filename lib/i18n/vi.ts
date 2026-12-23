@@ -1,4 +1,5 @@
-// Implements: FR-UI-001, FR-READ-012 — chuỗi giao diện tiếng Việt dùng chung (chỉ tiếng Việt, không có domain logic).
+// Implements: FR-UI-001, FR-READ-012, FR-UI-012 — chuỗi giao diện tiếng Việt dùng chung (chỉ tiếng Việt, không có domain
+// logic).
 
 export const vi = {
   brand: {
@@ -92,11 +93,51 @@ export const vi = {
       questionLabel: "Câu hỏi của bạn",
       questionHint: "Ví dụ: Mình nên chú ý điều gì trong công việc tháng này?",
       topicLegend: "Chủ đề",
+      /** Câu hỏi mẫu MỞ theo chủ đề (FR-UI-012): không tiên đoán chắc chắn, không chủ đề khủng hoảng, không khuyên tài chính cụ thể. */
+      samplesLabel: (topic: string) => `Gợi ý cho chủ đề ${topic} (bấm để điền vào ô câu hỏi)`,
+      sampleFilled: "Đã điền câu hỏi gợi ý vào ô câu hỏi. Bạn có thể sửa lại theo ý mình.",
+      sampleQuestions: {
+        love: [
+          "Điều gì đang cản trở mình trong mối quan hệ này?",
+          "Mình cần hiểu thêm điều gì về cảm xúc của bản thân trong tình yêu lúc này?",
+          "Làm thế nào để mình vun đắp mối quan hệ hiện tại?",
+        ],
+        career: [
+          "Mình cần chú ý điều gì để phát triển trong công việc lúc này?",
+          "Điểm mạnh nào của mình nên được phát huy nhiều hơn trong công việc?",
+          "Điều gì đang khiến mình chưa hài lòng với công việc hiện tại?",
+        ],
+        finance: [
+          "Mình nên chú ý điều gì trong cách chi tiêu thời gian này?",
+          "Thói quen nào đang ảnh hưởng đến sự ổn định tài chính của mình?",
+          "Mình cần thay đổi điều gì để cảm thấy an tâm hơn về tiền bạc?",
+        ],
+        family: [
+          "Làm sao để mình gắn kết hơn với gia đình?",
+          "Điều gì sẽ giúp không khí gia đình mình ấm áp hơn?",
+          "Mình cần thấu hiểu điều gì ở người thân lúc này?",
+        ],
+        general: [
+          "Mình cần tập trung vào điều gì trong giai đoạn này?",
+          "Bài học nào đang đến với mình lúc này?",
+          "Điều gì sẽ giúp mình cân bằng hơn trong cuộc sống hiện tại?",
+        ],
+      },
+      /** Gợi ý không chặn (FR-UI-012): vẫn tiếp tục được. */
+      openHint: {
+        short:
+          "Câu hỏi còn khá ngắn. Thêm chút chi tiết, hoặc kể bối cảnh ở ô bên dưới, để luận giải sát với bạn hơn. Bạn vẫn có thể tiếp tục.",
+        closed:
+          "Câu hỏi này có vẻ chỉ chờ câu trả lời có hoặc không. Tarot gợi mở rõ hơn với câu hỏi mở như “Điều gì…”, “Mình cần làm gì để…”, và khi bạn kể thêm bối cảnh ở ô bên dưới. Bạn vẫn có thể tiếp tục.",
+      },
+      contextLabel: "Bối cảnh (không bắt buộc)",
+      contextHint: "Bạn có thể kể ngắn: tình huống hiện tại, điều bạn đã thử, điều bạn mong muốn.",
       submit: "Tiếp tục chọn trải bài",
       errors: {
         empty: "Hãy nhập câu hỏi của bạn.",
         too_short: "Câu hỏi cần ít nhất 3 ký tự.",
         too_long: "Câu hỏi tối đa 500 ký tự. Hãy rút gọn một chút.",
+        contextTooLong: "Bối cảnh tối đa 500 ký tự. Hãy rút gọn một chút.",
         topic: "Hãy chọn một chủ đề.",
         storage:
           "Trình duyệt đang chặn lưu tạm dữ liệu nên chưa thể tiếp tục. Hãy cho phép lưu trữ cho trang này (hoặc thoát chế độ riêng tư) rồi thử lại.",

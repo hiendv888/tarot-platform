@@ -1,7 +1,8 @@
 // Implements: FR-UI-005, FR-UI-011, FR-DRAW-003, FR-DRAW-004, FR-DRAW-008, FR-UI-007, FR-UI-008, FR-UI-010,
-// FR-HIST-007, FR-HIST-008, FR-HIST-009, FR-SEC-005, FR-USER-007, FR-READ-021, FR-UI-012 — client gọi API reading từ trình duyệt.
-// R1: chỉ gửi {question, topic, spread_type}; lá bài luôn lấy từ response của server. Mọi response được parse
-// có kiểu; 201 sai hình dạng ⇒ INVALID_RESPONSE (fail closed, không hiển thị lá đoán mò — R7).
+// FR-HIST-007, FR-HIST-008, FR-HIST-009, FR-SEC-005, FR-USER-007, FR-READ-021, FR-UI-012, FR-READ-020 — client gọi API
+// reading từ trình duyệt. R1: chỉ gửi {question, topic, spread_type} và `context` khi có; lá bài luôn lấy từ response
+// của server. Mọi response được parse có kiểu; 201 sai hình dạng ⇒ INVALID_RESPONSE (fail closed, không hiển thị lá đoán
+// mò — R7).
 // Lỗi được trả thành union có kiểu, hàm không bao giờ ném. Không log nội dung câu hỏi/kết quả (R5).
 import { isTopic, type Topic } from "@/components/reading/draft";
 import type { FeedbackRating } from "@/components/reading/feedback-client";
@@ -77,7 +78,8 @@ export type CreatedReading = {
   failure_count: number;
 };
 
-export type CreateReadingBody = { question: string; topic: Topic; spread_type: SpreadType };
+/** `context`: bối cảnh tuỳ chọn (FR-READ-020); rỗng/chỉ khoảng trắng/`null` ⇒ không gửi. */
+export type CreateReadingBody = { question: string; topic: Topic; spread_type: SpreadType; context?: string | null };
 export type CreateReadingResult = { ok: true; reading: CreatedReading } | ApiFailure;
 
 /** Kênh hỗ trợ hiển thị trên màn hình khủng hoảng (FR-UI-011). Chỉ `tel:`. */
@@ -97,14 +99,21 @@ const READING_ID = /^[A-Za-z0-9_-]{1,64}$/;
 const PHONE_NUMBER = /^\+?[0-9]{2,15}$/;
 
 /**
- * Tạo reading: server validate → safety → rate limit → rút bài → persist rồi trả lá (FR-DRAW-004).
- * Body chỉ gồm ba trường, dựng tường minh để trường lá bài lọt vào input không bao giờ được gửi (R1).
+ * Tạo reading: server validate → safety (câu hỏi và bối cảnh) → rate limit → rút bài → persist rồi trả lá (FR-DRAW-004).
+ * Body chỉ gồm ba trường cộng `context` (đã trim) khi người dùng có nhập, dựng tường minh để trường lá bài lọt vào input
+ * không bao giờ được gửi (R1).
  */
 export async function createReading(
   body: CreateReadingBody,
   options: ApiClientOptions = {},
 ): Promise<CreateReadingResult> {
-  const payload = { question: body.question, topic: body.topic, spread_type: body.spread_type };
+  const context = typeof body.context === "string" ? body.context.trim() : "";
+  const payload = {
+    question: body.question,
+    topic: body.topic,
+    spread_type: body.spread_type,
+    ...(context ? { context } : {}),
+  };
   const result = await apiRequest(READINGS_ENDPOINT, { method: "POST", body: payload }, parseCreatedReading, options);
   return result.ok ? { ok: true, reading: result.data } : result;
 }
