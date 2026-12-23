@@ -102,7 +102,7 @@ export function SpreadFlow() {
     selectionRef.current = step.state;
     setSelection(step.state);
     if (step.shouldSend) {
-      send({ question: draft.question, topic: draft.topic, spread_type: phase.spread });
+      send({ question: draft.question, topic: draft.topic, spread_type: phase.spread, context: draft.context });
     }
   }
 
@@ -111,7 +111,7 @@ export function SpreadFlow() {
     const gate = gateRef.current;
     if (!gate.tryStart()) return;
     lastBodyRef.current = body;
-    setSentDraft({ question: body.question, topic: body.topic });
+    setSentDraft({ question: body.question, topic: body.topic, context: body.context ?? "" });
     setRequesting(true);
     setFailure(null);
     // createReading không ném theo thiết kế; nhánh catch chỉ để khoá không bao giờ kẹt ở trạng thái "đang gửi".
@@ -211,13 +211,20 @@ function StepHeading({ id, focusOnMount, children }: { id: string; focusOnMount:
   );
 }
 
-function QuestionSummary({ draft }: { draft: ReadingDraft }) {
+/** Implements: FR-UI-012 — nhắc lại câu hỏi, bối cảnh (nếu có) và chủ đề của nháp; chỉ render dạng text (R11). */
+export function QuestionSummary({ draft }: { draft: ReadingDraft }) {
   return (
     <dl className="grid gap-3 rounded-xl border border-line bg-surface/60 p-4 text-sm">
       <div>
         <dt className="text-text-muted">{t.summary.question}</dt>
         <dd className="mt-1 text-base whitespace-pre-line text-text [overflow-wrap:anywhere]">{draft.question}</dd>
       </div>
+      {draft.context ? (
+        <div>
+          <dt className="text-text-muted">{t.summary.context}</dt>
+          <dd className="mt-1 whitespace-pre-line text-text [overflow-wrap:anywhere]">{draft.context}</dd>
+        </div>
+      ) : null}
       <div className="flex flex-wrap items-center gap-2">
         <dt className="text-text-muted">{t.summary.topic}:</dt>
         <dd className="rounded-full border border-crystal/60 px-3 py-0.5 text-text">{vi.topics[draft.topic]}</dd>

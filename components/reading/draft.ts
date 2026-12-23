@@ -1,17 +1,19 @@
-// Implements: FR-UI-004 — câu hỏi nháp: validate (trim, 3..500, 5 chủ đề) và lưu ở sessionStorage['tarot.draft'].
-// Câu hỏi chỉ nằm trong sessionStorage của tab, không bao giờ vào URL (R5). Validation ở đây chỉ là UX —
-// server validate lại (FR-DRAW-005).
+// Implements: FR-UI-004, FR-UI-012, FR-READ-020 — câu hỏi nháp: validate (trim, 3..500, 5 chủ đề, bối cảnh tuỳ chọn
+// trim ≤ 500) và lưu ở sessionStorage['tarot.draft']. Câu hỏi và bối cảnh chỉ nằm trong sessionStorage của tab, không
+// bao giờ vào URL (R5). Validation ở đây chỉ là UX — server validate lại (FR-DRAW-005, FR-READ-020).
 
 export const DRAFT_STORAGE_KEY = "tarot.draft";
 export const QUESTION_MIN_LENGTH = 3;
 export const QUESTION_MAX_LENGTH = 500;
+export const CONTEXT_MAX_LENGTH = 500;
 export const TOPICS = ["love", "career", "finance", "family", "general"] as const;
 export const DEFAULT_TOPIC: Topic = "general";
 
 export type Topic = (typeof TOPICS)[number];
-export type ReadingDraft = { question: string; topic: Topic };
+/** `context` là bối cảnh tuỳ chọn đã trim; chuỗi rỗng = người dùng không nhập. */
+export type ReadingDraft = { question: string; topic: Topic; context: string };
 export type QuestionError = "empty" | "too_short" | "too_long";
-export type DraftErrors = { question?: QuestionError; topic?: "invalid" };
+export type DraftErrors = { question?: QuestionError; topic?: "invalid"; context?: "too_long" };
 export type DraftValidation = { ok: true; draft: ReadingDraft } | { ok: false; errors: DraftErrors };
 export type StorageLike = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
@@ -32,15 +34,19 @@ export function questionError(question: string): QuestionError | undefined {
   return undefined;
 }
 
-export function validateDraft(input: { question: string; topic: string }): DraftValidation {
+/** Nháp lưu trước khi có ô bối cảnh không có `context` ⇒ coi như bối cảnh rỗng. */
+export function validateDraft(input: { question: string; topic: string; context?: string }): DraftValidation {
   const question = questionError(input.question);
   const { topic } = input;
-  if (question === undefined && isTopic(topic)) {
-    return { ok: true, draft: { question: input.question.trim(), topic } };
+  const context = (input.context ?? "").trim();
+  const contextTooLong = context.length > CONTEXT_MAX_LENGTH;
+  if (question === undefined && isTopic(topic) && !contextTooLong) {
+    return { ok: true, draft: { question: input.question.trim(), topic, context } };
   }
   const errors: DraftErrors = {};
   if (question) errors.question = question;
   if (!isTopic(topic)) errors.topic = "invalid";
+  if (contextTooLong) errors.context = "too_long";
   return { ok: false, errors };
 }
 
@@ -57,7 +63,10 @@ export function browserSessionStorage(): StorageLike | null {
 export function saveDraft(storage: StorageLike | null, draft: ReadingDraft): boolean {
   if (!storage) return false;
   try {
-    storage.setItem(DRAFT_STORAGE_KEY, JSON.stringify({ question: draft.question, topic: draft.topic }));
+    storage.setItem(
+      DRAFT_STORAGE_KEY,
+      JSON.stringify({ question: draft.question, topic: draft.topic, context: draft.context }),
+    );
     return true;
   } catch {
     return false;
@@ -76,9 +85,10 @@ export function readDraft(storage: StorageLike | null): ReadingDraft | null {
     return null;
   }
   if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) return null;
-  const { question, topic } = parsed as Record<string, unknown>;
+  const { question, topic, context } = parsed as Record<string, unknown>;
   if (typeof question !== "string" || typeof topic !== "string") return null;
-  const result = validateDraft({ question, topic });
+  if (context !== undefined && typeof context !== "string") return null;
+  const result = validateDraft({ question, topic, context });
   return result.ok ? result.draft : null;
 }
 
