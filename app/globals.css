@@ -1,24 +1,82 @@
+/* Implements: FR-UI-001, FR-UI-002, FR-UI-006 — design token "Minimal Mystic", focus ring, reduced motion. */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Token màu. Chỉ dùng nền tối (không có theme sáng — ngoài scope).
+ * Tương phản chữ >= 4.5:1 trên bg và surface được kiểm ở tests/unit/components/ui/design-tokens.test.ts.
+ * Gold chỉ dùng cho CTA và điểm nhấn.
+ */
+@theme {
+  --color-bg: #171326;
+  --color-surface: #30244D;
+  --color-surface-raised: #3B2D5E;
+  --color-gold: #C8A66A;
+  --color-gold-strong: #D9BB84;
+  --color-on-gold: #171326;
+  --color-crystal: #B69BE8;
+  --color-text: #F4EFFB;
+  --color-text-muted: #C3B8DA;
+  --color-line: #4A3B70;
+  --color-line-strong: #9284B8;
+  --color-danger: #F4A3B4;
+  --color-success: #9FD9B8;
 }
 
+/* Font tự host qua next/font (biến gắn ở <html> trong app/layout.tsx). */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --font-heading: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-body: var(--font-be-vietnam), "Be Vietnam Pro", system-ui, sans-serif;
+  --font-sans: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  ::selection {
+    background-color: var(--color-crystal);
+    color: var(--color-bg);
+  }
+
+  /* Focus ring gold nhìn thấy được cho mọi control khi dùng bàn phím (FR-UI-009). */
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+/* Tắt animation/transition CSS khi hệ điều hành yêu cầu giảm chuyển động (FR-UI-006).
+   Animation bằng Motion tự kiểm qua components/motion/use-reduced-motion.ts. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
