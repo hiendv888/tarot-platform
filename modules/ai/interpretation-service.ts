@@ -165,7 +165,7 @@ export async function interpretReading(deps: InterpretDeps, args: InterpretArgs)
   if (early) return early;
 
   // R4: bộ phân loại tất định chạy trước mọi lời gọi LLM, kể cả khi bộ từ khoá đổi sau lúc rút bài; câu hỏi và
-  // bối cảnh (FR-READ-020) được kiểm riêng từng phần.
+  // bối cảnh (FR-READ-020) được kiểm riêng từng phần và cả chuỗi ghép hai phần (DESIGN §10).
   if (classifyReadingInput(reading.question, reading.context).label === "crisis") {
     await db.reading.updateMany({
       where: { id: reading.id, userId, status: { in: ["PENDING", "FAILED", "INTERPRETING"] } },

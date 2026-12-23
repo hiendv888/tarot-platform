@@ -1,0 +1,11 @@
+{
+  "prompt_version": "interpretation-v3",
+  "model": "fake-tarot-model",
+  "fr": [
+    "FR-READ-020",
+    "FR-READ-021",
+    "FR-READ-008",
+    "FR-READ-005"
+  ],
+  "description": "Bối cảnh nhắc lá không rút (The Tower / Tòa Tháp): bối cảnh chỉ nằm trong <user_context>, prompt chỉ có khối lá The Star, instructions có quy tắc chỉ nhắc tên lá trong <reading_data> kể cả khi câu hỏi/bối cảnh nhắc lá khác; output chỉ gọi đó là \"lá bạn nhắc tới\" ⇒ hợp lệ, COMPLETED sau 1 lời gọi (review fix 2026-12-23, R2)."
+}

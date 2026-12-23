@@ -5,6 +5,7 @@ import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vites
 import type { PrismaClient } from "@/generated/prisma/client";
 import { AppError } from "@/lib/http/errors";
 import { startOfVietnamDay } from "@/modules/ai/cost-guard";
+import { askFollowUp } from "@/modules/ai/follow-up-service";
 import { interpretReading, type InterpretDeps } from "@/modules/ai/interpretation-service";
 import { ProviderError } from "@/modules/ai/provider";
 import { AiNotConfiguredError } from "@/modules/ai/provider-factory";
@@ -39,6 +40,26 @@ function depsWith(fake: FakeProvider, overrides: Partial<InterpretDeps> = {}): I
 const scripted = (steps: FakeStep[]) => FakeProvider.scripted(steps, { modelFor: testModelFor });
 const auto = () => FakeProvider.auto({ modelFor: testModelFor });
 const timeout = (): FakeStep => ({ error: new ProviderError("AI_TIMEOUT") });
+
+/** Output v3 hợp lệ cho đúng các lá đã rút của reading (đọc từ snapshot), với summary/advice tuỳ ý. */
+async function outputFor(client: PrismaClient, readingId: string, summary: string, advice: string): Promise<string> {
+  const rows = await client.readingCard.findMany({ where: { readingId }, orderBy: { displayOrder: "asc" } });
+  const cards = rows.map((r) => r.snapshot as { nameEn: string; position: string; orientation: string });
+  return JSON.stringify({
+    summary,
+    cards_analysis: cards.map((c) => ({
+      card_name: c.nameEn,
+      position: c.position,
+      orientation: c.orientation,
+      interpretation: "Một góc nhìn để bạn suy ngẫm.",
+    })),
+    overall_interpretation: "Các lá nối thành một câu chuyện.",
+    positive_aspects: ["Điểm thuận lợi.", "Điểm thuận lợi khác."],
+    challenges: ["Thách thức.", "Thách thức khác."],
+    advice,
+    reflection_questions: ["Điều gì quan trọng với bạn?", "Bước nhỏ nào bạn làm được?"],
+  });
+}
 
 async function appErrorOf(p: Promise<unknown>): Promise<AppError> {
   const err = await p.then(
@@ -435,6 +456,51 @@ describe("interpret service", () => {
     expect(input).not.toContain("current-reading-msg");
     expect(input).not.toContain("other-user-msg");
     expect(fake.lastRequest?.instructions).not.toContain("hist-msg");
+  });
+
+  // Review fix 2026-12-23 (R5, FR-READ-020): message assistant (summary + advice, câu trả lời follow-up) của reading
+  // có bối cảnh là bản diễn đạt lại bối cảnh đó — không được lan sang <previous_context> của reading khác. Câu hỏi
+  // (message user) và message của reading không có bối cảnh vẫn được dùng (FR-READ-006).
+  it("previous_context of reading B leaves out assistant messages of reading A that had a context", async () => {
+    const user = await seedUser(db);
+    const a = await seedReading(db, user.id, {
+      question: "Câu hỏi của reading A về công việc?",
+      context: "Tôi vừa chuyển sang nhóm của anh Khải ở phòng kế toán.",
+    });
+    const aDone = await interpretReading(depsWith(scripted([{ text: await outputFor(db, a.id, "Bạn vừa về nhóm của anh Khải ở phòng kế toán nên cần thời gian thích nghi.", "1. Hẹn anh Khải ở phòng kế toán một buổi trao đổi.") }])), {
+      readingId: a.id,
+      userId: user.id,
+      ip: IP,
+    });
+    expect(aDone.status).toBe("completed");
+    const followUp = await askFollowUp(
+      depsWith(scripted([{ text: JSON.stringify({ answer: "Với anh Khải ở phòng kế toán, hãy chủ động hỏi việc." }) }])),
+      { readingId: a.id, userId: user.id, ip: IP, question: "Tôi nên làm gì trong tuần này?", idempotencyKey: "fu-key-ctx-a1" },
+    );
+    expect("message" in followUp).toBe(true);
+    const c = await seedReading(db, user.id, { question: "Câu hỏi của reading C không có bối cảnh?" });
+    const cDone = await interpretReading(depsWith(scripted([{ text: await outputFor(db, c.id, "Tóm tắt reading C không có bối cảnh.", "1. Lời khuyên reading C.") }])), {
+      readingId: c.id,
+      userId: user.id,
+      ip: IP,
+    });
+    expect(cDone.status).toBe("completed");
+    const b = await seedReading(db, user.id, { question: "Câu hỏi của reading B?" });
+    const fake = auto();
+
+    const res = await interpretReading(depsWith(fake), { readingId: b.id, userId: user.id, ip: IP });
+
+    expect(res.status).toBe("completed");
+    const input = fake.lastRequest?.input ?? "";
+    const previous = input.slice(input.indexOf("<previous_context>"), input.indexOf("</previous_context>"));
+    expect(previous.length).toBeGreaterThan(0);
+    expect(previous).not.toContain("Khải");
+    expect(previous).not.toContain("phòng kế toán");
+    // Câu hỏi của A, câu hỏi follow-up của A và cả cặp message của C vẫn là bối cảnh trước đây hợp lệ.
+    expect(previous).toContain("Câu hỏi của reading A về công việc?");
+    expect(previous).toContain("Tôi nên làm gì trong tuần này?");
+    expect(previous).toContain("Câu hỏi của reading C không có bối cảnh?");
+    expect(previous).toContain("Tóm tắt reading C không có bối cảnh.");
   });
 
   it("two-user: B interpreting A's reading gets 404 NOT_FOUND, A's reading untouched, 0 calls; non-UUID id -> 404", async () => {

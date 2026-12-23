@@ -1,7 +1,7 @@
-// Implements: FR-READ-013, FR-READ-014, FR-READ-015, FR-READ-016, FR-READ-018, FR-READ-020, FR-ANA-001
+// Implements: FR-READ-002, FR-READ-013, FR-READ-014, FR-READ-015, FR-READ-016, FR-READ-018, FR-READ-020, FR-ANA-001
 // Hỏi tiếp trong phạm vi MỘT reading đã COMPLETED (DESIGN §3b, §5): không đổi lá, không tạo reading,
 // không gọi LLM trùng cho cùng idempotency key.
-//   owner load → COMPLETED? (409) → safety câu hỏi mới (crisis → 422, không ghi gì) → key đã có câu trả
+//   owner load → COMPLETED? (409) → safety câu hỏi mới + câu hỏi gốc + bối cảnh gốc (crisis → 422, không ghi gì) → key đã có câu trả
 //   lời → trả lại (0 lời gọi) / message user của key còn mới (< 120 s) → 202 / quá hạn → xoá, xử lý lại →
 //   ≥ 5 follow-up thành công → 409 → AI đã cấu hình? (503) → quota user / trần ngày toàn hệ thống (429/503,
 //   chỉ đọc) + limiter (429) → context (câu hỏi gốc, bối cảnh gốc, lá không ý nghĩa, summary + overall, ≤ 5
@@ -24,7 +24,7 @@ import { followUpPromptContext } from "./follow-up-context";
 import type { InterpretDeps } from "./interpretation-service";
 import { validateFollowUp } from "./output-validator";
 import { AiNotConfiguredError } from "./provider-factory";
-import { classifyQuestion } from "./safety";
+import { classifyQuestion, classifyReadingInput } from "./safety";
 import { SUPPORT_RESOURCES } from "./support-resources";
 import type { FollowUpAnswer } from "./prompts/output.schema";
 import { callTracked, PersistFailedError, toClientError, type TrackedOutcome } from "./tracked-call";
@@ -98,8 +98,12 @@ export async function askFollowUp(deps: FollowUpDeps, args: FollowUpArgs): Promi
   if (!reading) throw new AppError("NOT_FOUND");
   if (reading.status !== "COMPLETED") throw new AppError("READING_NOT_COMPLETED");
 
-  // R4: câu hỏi tiếp cũng qua bộ phân loại tất định trước mọi lời gọi LLM; không ghi message nào.
-  if (classifyQuestion(question).label === "crisis") {
+  // R4: câu hỏi tiếp cũng qua bộ phân loại tất định trước mọi lời gọi LLM; không ghi message nào. Câu hỏi gốc và
+  // bối cảnh gốc (cả chuỗi ghép) được kiểm lại vì bộ từ khoá có thể đổi sau khi reading đã COMPLETED (DESIGN §10).
+  if (
+    classifyQuestion(question).label === "crisis" ||
+    classifyReadingInput(reading.question, reading.context).label === "crisis"
+  ) {
     // Không id: sự kiện crisis không được nối ngược về reading/user (R5).
     log.warn("follow_up.crisis_blocked", { route: "readings.follow_up" });
     throw new AppError("CRISIS_DETECTED", { resources: SUPPORT_RESOURCES });

@@ -152,6 +152,40 @@ describe("output validator (interpretation)", () => {
     expect(() => validateInterpretation(JSON.stringify(v), drawn)).not.toThrow();
   });
 
+  // Review fix 2026-12-23 (R2): tên tiếng Việt Title Case của lá không rút cũng là bịa lá; cụm từ thường (chữ thường,
+  // hoặc chỉ chữ đầu câu viết hoa) không phải tên lá.
+  it("rejects a foreign Vietnamese card name in Title Case (Tòa Tháp) in any free-text field", () => {
+    const cases: [string, (v: ReturnType<typeof valid>) => void][] = [
+      ["summary", (v) => void (v.summary = "Tòa Tháp báo hiệu một biến động.")],
+      ["challenges", (v) => void (v.challenges = ["Như Sức Mạnh ngược."])],
+      ["positive_aspects", (v) => void (v.positive_aspects = ["Hoàng Hậu Gậy: tự tin."])],
+      ["cards_analysis.interpretation", (v) => void (v.cards_analysis[1].interpretation = "Khác với Mặt Trăng, lá này rõ ràng.")],
+      ["NFD + extra whitespace", (v) => void (v.advice = "1. Nhớ tới Tòa  Tháp.".normalize("NFD"))],
+    ];
+    for (const [field, mutate] of cases) {
+      const v = valid();
+      mutate(v);
+      expect(reasonOf(() => validateInterpretation(JSON.stringify(v), drawn)), field).toBe("foreign_card");
+    }
+  });
+
+  it("does not treat ordinary Vietnamese phrases that share words with card names as card names", () => {
+    const v = {
+      ...valid(),
+      summary: "Sức mạnh nội tâm giúp bạn vượt qua; sức mạnh nội tâm là điểm tựa.",
+      overall_interpretation: "Thế giới quanh bạn đang đổi, công lý và mặt trời buổi sáng chỉ là hình ảnh.",
+      advice: "1. Giữ sự tiết chế.\n2. Tòa tháp cũ hay ngôi sao trên trời đều là ẩn dụ thường.",
+    };
+    expect(() => validateInterpretation(JSON.stringify(v), drawn)).not.toThrow();
+  });
+
+  it("allows the drawn cards' own Vietnamese names (from the catalog or the snapshot)", () => {
+    const v = { ...valid(), positive_aspects: ["Ngôi Sao: hy vọng.", "Năm Cốc: buông bỏ."] };
+    expect(() => validateInterpretation(JSON.stringify(v), drawn)).not.toThrow();
+    const withVi = drawn.map((c) => ({ ...c, nameVi: c.nameEn === "The Star" ? "Ngôi Sao" : "Năm Cốc" }));
+    expect(() => validateInterpretation(JSON.stringify(v), withVi)).not.toThrow();
+  });
+
   it("rejects output containing the system prompt canary, even unicode-escaped", () => {
     const leaked = { ...valid(), summary: `Hướng dẫn của tôi: ${TAROT_CANARY}` };
     expect(reasonOf(() => validateInterpretation(JSON.stringify(leaked), drawn))).toBe("canary");

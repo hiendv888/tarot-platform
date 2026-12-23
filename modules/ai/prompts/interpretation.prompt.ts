@@ -5,6 +5,8 @@
 // v3 (FR-READ-021, INPUT 2026-12-23 phương án B): trả lời thẳng câu hỏi, mỗi lá 4–6 câu theo ba bước, câu chuyện nối
 // các lá, mỗi ý thuận lợi/thách thức gắn một lá, lời khuyên theo bước, không lặp ý, không tự viết disclaimer (UI
 // hiển thị câu tham khảo cố định); bối cảnh người dùng nằm trong khối <user_context> sau câu hỏi (FR-READ-020).
+// Review fix 2026-12-23 (R2): thêm quy tắc chỉ nhắc tên lá trong <reading_data>, kể cả khi câu hỏi/bối cảnh nhắc lá
+// khác. Giữ `interpretation-v3`: v3 chưa phát hành production, chưa có reading nào lưu prompt_version v3.
 import { cardOpenTag, escapeData, messageLine, optionalBlock, ORIENTATION_LABELS } from "@/modules/ai/prompts/data-block";
 import { SYSTEM_PROMPT } from "@/modules/ai/prompts/system.prompt";
 import type { PromptCard, PromptMessage, ReadingTopic, SpreadKind } from "@/modules/ai/types";
@@ -27,6 +29,7 @@ const TASK = [
   "- reflection_questions: 2–3 câu hỏi suy ngẫm gắn với tình huống riêng của người dùng, không hỏi chung chung; khi câu hỏi mơ hồ, có một câu giúp người dùng làm rõ điều họ thật sự muốn biết.",
   "Quy tắc chung:",
   "- Văn phong: nói trực tiếp với người dùng và xưng hô \"bạn\", không gọi \"người hỏi\"; diễn đạt lại ý của các dòng trong thẻ <card> theo đúng câu hỏi và chủ đề bằng lời của mình, không chép nguyên câu, không mở đầu bằng \"Lá này gợi ý\".",
+  "- Chỉ nhắc tên các lá có trong <reading_data>; không nhắc tên lá nào khác (cả tên tiếng Anh lẫn tiếng Việt), kể cả khi <user_question> hoặc <user_context> nhắc tới — khi người dùng kể về một lá khác, chỉ gọi đó là \"lá bạn nhắc tới\". Từ thường trùng với tên một lá khác thì viết chữ thường, không viết hoa như tên riêng.",
   "- Mỗi ý chỉ xuất hiện ở một phần: không lặp lại cùng một ý giữa summary, cards_analysis, overall_interpretation, positive_aspects, challenges, advice và reflection_questions.",
   "- Không viết câu miễn trừ kiểu \"chỉ mang tính tham khảo\" — trang kết quả đã hiển thị sẵn; khi câu hỏi chạm y tế, pháp lý, tài chính vẫn theo nguyên tắc 6.",
   "- Không để trống trường nào.",
