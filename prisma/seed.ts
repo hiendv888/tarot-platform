@@ -15,9 +15,12 @@ if (!url) {
 const conn = buildPgConfig(url, process.env.DATABASE_CA_CERT);
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: conn.connectionString, ssl: conn.ssl }) });
 seedDeck(db, getCatalog())
-  .then((n) => console.log(`seed: ${n} lá, content_version ${getCatalog().contentVersion}`))
+  .then((r) => console.log(`seed: ${r.cards} lá, content_version ${getCatalog().contentVersion}${r.skipped ? " (đã đúng version — bỏ qua)" : ""}`))
   .catch((err: unknown) => {
-    console.error(`seed: thất bại (${err instanceof Error ? err.name : "unknown"})`);
+    // Chỉ in tên lỗi + mã Prisma (P2xxx) + meta.code của driver — không in connection string hay dữ liệu.
+    const e = err as { name?: string; code?: string; meta?: { code?: string; driverAdapterError?: { cause?: { kind?: string; code?: string } } } };
+    const cause = e.meta?.driverAdapterError?.cause;
+    console.error(`seed: thất bại (${e.name ?? "unknown"} ${e.code ?? ""} ${e.meta?.code ?? ""} ${cause?.kind ?? ""} ${cause?.code ?? ""})`.replace(/\s+\)/, ")"));
     process.exitCode = 1;
   })
   .finally(() => db.$disconnect());
