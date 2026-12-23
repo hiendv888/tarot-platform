@@ -1,0 +1,20 @@
+# Implements: FR-OPS-004 — PostgreSQL local/test. Credential chỉ dùng cho máy dev, không dùng môi trường thật.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tarot
+      POSTGRES_PASSWORD: tarot
+      POSTGRES_DB: tarot
+    ports:
+      - "54329:5432"
+    volumes:
+      - tarot-pg:/var/lib/postgresql/data
+      - ./scripts/db-init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tarot -d tarot"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  tarot-pg:

@@ -30,6 +30,8 @@ export default defineConfig({
         test: {
           name: "integration",
           include: ["tests/integration/**/*.test.ts"],
+          globalSetup: ["tests/helpers/integration-global-setup.ts"],
+          env: { NODE_ENV: "test" },
           fileParallelism: false,
           testTimeout: 20_000,
           hookTimeout: 60_000,

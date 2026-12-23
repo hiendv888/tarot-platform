@@ -1,0 +1,187 @@
+// Implements: FR-OPS-004, FR-DRAW-009, FR-HIST-006 — schema theo specs/DESIGN.md §2.
+// CHECK constraint và Row Level Security nằm trong SQL migration (Prisma không biểu diễn được).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ReadingStatus {
+  PENDING
+  INTERPRETING
+  COMPLETED
+  FAILED
+  BLOCKED_SAFETY
+}
+
+enum AiRequestType {
+  initial_interpretation
+  follow_up
+}
+
+enum AiRequestStatus {
+  SUCCEEDED
+  FAILED
+}
+
+model User {
+  id           String    @id @default(uuid()) @db.Uuid
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  lastActiveAt DateTime  @default(now()) @map("last_active_at") @db.Timestamptz(3)
+  preferences  Json      @default("{}")
+  userSummary  String?   @map("user_summary")
+
+  sessions   UserSession[]
+  readings   Reading[]
+  messages   ConversationMessage[]
+  aiRequests AiRequest[]
+
+  @@map("users")
+}
+
+model UserSession {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash") @db.Char(64)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(3)
+  revokedAt DateTime? @map("revoked_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("user_sessions")
+}
+
+model TarotCard {
+  id              String   @id
+  slug            String   @unique
+  nameEn          String   @map("name_en")
+  nameVi          String   @map("name_vi")
+  arcana          String
+  suit            String?
+  number          Int
+  imageUrl        String   @map("image_url")
+  thumbUrl        String   @map("thumb_url")
+  keywords        Json
+  meanings        Json
+  description     String
+  sourceReference Json     @map("source_reference")
+  contentVersion  String   @map("content_version")
+  updatedAt       DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  readingCards ReadingCard[]
+
+  @@map("tarot_cards")
+}
+
+model Reading {
+  id                 String        @id @default(uuid()) @db.Uuid
+  userId             String        @map("user_id") @db.Uuid
+  question           String
+  topic              String
+  spreadType         String        @map("spread_type")
+  spreadVersion      Int           @map("spread_version")
+  contentVersion     String        @map("content_version")
+  status             ReadingStatus @default(PENDING)
+  isDaily            Boolean       @default(false) @map("is_daily")
+  dailyDate          DateTime?     @map("daily_date") @db.Date
+  interpretation     Json?
+  promptVersion      String?       @map("prompt_version")
+  model              String?
+  inputTokens        Int?          @map("input_tokens")
+  outputTokens       Int?          @map("output_tokens")
+  cachedTokens       Int?          @map("cached_tokens")
+  failureCount       Int           @default(0) @map("failure_count")
+  lastErrorCode      String?       @map("last_error_code")
+  interpretStartedAt DateTime?     @map("interpret_started_at") @db.Timestamptz(3)
+  completedAt        DateTime?     @map("completed_at") @db.Timestamptz(3)
+  createdAt          DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt          DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user       User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cards      ReadingCard[]
+  messages   ConversationMessage[]
+  aiRequests AiRequest[]
+
+  @@unique([userId, dailyDate])
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([userId, topic, createdAt(sort: Desc)])
+  @@map("readings")
+}
+
+model ReadingCard {
+  id           String @id @default(uuid()) @db.Uuid
+  readingId    String @map("reading_id") @db.Uuid
+  cardId       String @map("card_id")
+  position     String
+  orientation  String
+  displayOrder Int    @map("display_order")
+  snapshot     Json
+
+  reading Reading   @relation(fields: [readingId], references: [id], onDelete: Cascade)
+  card    TarotCard @relation(fields: [cardId], references: [id], onDelete: Restrict)
+
+  @@unique([readingId, displayOrder])
+  @@unique([readingId, cardId])
+  @@index([readingId])
+  @@map("reading_cards")
+}
+
+model ConversationMessage {
+  id             String   @id @default(uuid()) @db.Uuid
+  userId         String   @map("user_id") @db.Uuid
+  readingId      String?  @map("reading_id") @db.Uuid
+  role           String
+  content        String
+  idempotencyKey String?  @map("idempotency_key")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reading Reading? @relation(fields: [readingId], references: [id], onDelete: Cascade)
+
+  @@unique([readingId, idempotencyKey, role])
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([readingId, createdAt])
+  @@map("conversation_messages")
+}
+
+model AiRequest {
+  id             String          @id @default(uuid()) @db.Uuid
+  readingId      String?         @map("reading_id") @db.Uuid
+  userId         String?         @map("user_id") @db.Uuid
+  requestType    AiRequestType   @map("request_type")
+  idempotencyKey String?         @map("idempotency_key")
+  attempt        Int
+  promptVersion  String          @map("prompt_version")
+  model          String
+  inputTokens    Int             @default(0) @map("input_tokens")
+  outputTokens   Int             @default(0) @map("output_tokens")
+  cachedTokens   Int             @default(0) @map("cached_tokens")
+  latencyMs      Int             @map("latency_ms")
+  status         AiRequestStatus
+  errorCode      String?         @map("error_code")
+  createdAt      DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  reading Reading? @relation(fields: [readingId], references: [id], onDelete: SetNull)
+  user    User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([createdAt])
+  @@index([readingId])
+  @@map("ai_requests")
+}
+
+model RateLimitHit {
+  key         String
+  windowStart DateTime @map("window_start") @db.Timestamptz(3)
+  count       Int      @default(0)
+
+  @@id([key, windowStart])
+  @@index([windowStart])
+  @@map("rate_limit_hits")
+}

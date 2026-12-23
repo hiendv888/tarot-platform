@@ -554,9 +554,12 @@ error_code, created_at — không ghi nội dung prompt hay câu trả lời.
 `prompt_version = "interpretation@1"`.
 Priority: Must. Nguồn: PLAN §4.2 `ai_requests`, PLAN-1 §11.4, backlog AI-012. Liên quan: R8, R12.
 
-**FR-ANA-002** — *Ubiquitous.* The system SHALL tính chi phí ước tính = input × `AI_PRICE_INPUT_PER_1M`
-/ 10⁶ + output × `AI_PRICE_OUTPUT_PER_1M` / 10⁶ (USD); thiếu giá thì hiển thị "chưa cấu hình giá".
-*Given* 1 000 000 input token và giá input 0.4, *When* tính, *Then* 0.40 USD.
+**FR-ANA-002** — *Ubiquitous.* The system SHALL tính chi phí ước tính theo bảng giá từng model trong
+`AI_PRICING_JSON` (`{ "<model>": { "input", "output", "cached" } }`, USD / 1 triệu token, khoá = model lưu
+trên `ai_requests`): (input − cached) × input + cached × cached + output × output, chia 10⁶; model không có
+trong bảng thì tính là "chưa cấu hình giá" và báo số request chưa định giá.
+*Given* 1 000 000 input token (0 cached) của model có giá input 0.1, *When* tính, *Then* 0.10 USD; *Given*
+model không có giá, *Then* dashboard hiển thị số request chưa định giá.
 Priority: Should. Nguồn: PLAN-1 §11.4 "Chi phí ước tính" [ASSUMED A13]. Liên quan: NFR-COST-004.
 
 ## 10. SEC — Bảo mật và privacy
