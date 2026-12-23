@@ -104,6 +104,15 @@ Quyết định:
   mã hoá cột ở tầng ứng dụng; dựa vào mã hoá at-rest của Supabase + TLS + quyền truy cập chỉ qua
   repository có `userId`. Phương án loại: mã hoá AES theo cột — tăng độ phức tạp key rotation, không
   có requirement pháp lý bắt buộc ở MVP; ghi nợ ở §9.
+- **Supabase Data API (PostgREST):** Supabase mở REST cho schema `public` với anon/publishable key
+  (bán công khai theo thiết kế). Mọi bảng do Prisma tạo **bật Row Level Security, không có policy** —
+  anon/authenticated bị từ chối, Prisma kết nối bằng role `postgres` (bypass RLS) nên không ảnh hưởng.
+  Migration nào tạo bảng phải kèm `ALTER TABLE … ENABLE ROW LEVEL SECURITY`; integration test kiểm
+  `pg_class.relrowsecurity` cho mọi bảng `public` (R5, R9). Ứng dụng không dùng `supabase-js` và không
+  tham chiếu `NEXT_PUBLIC_SUPABASE_*`.
+- **Kết nối:** runtime dùng `DATABASE_URL ?? POSTGRES_PRISMA_URL` (pooler :6543 transaction mode —
+  không dùng named prepared statement hay state theo session); migration dùng
+  `DIRECT_URL ?? POSTGRES_URL_NON_POOLING` (:5432).
 - **Xoá:** hard delete. `users → user_sessions, readings, conversation_messages` ON DELETE CASCADE;
   `readings → reading_cards, conversation_messages` CASCADE; `ai_requests.reading_id/user_id` ON DELETE
   SET NULL (giữ số liệu chi phí, không chứa nội dung). Không có share link nên không có gì phải vô hiệu.
@@ -337,5 +346,7 @@ request. Repository reading/message (`modules/history/reading-repository.ts`) ch
   không migration phá huỷ tự động — migration xoá cột phải tách 2 bước (thêm/chuyển dữ liệu trước).
 - **Backup/khôi phục:** Supabase backup hằng ngày (theo gói); `scripts/db-backup.sh` (`pg_dump -Fc`) và
   hướng dẫn restore vào Docker local để kiểm (NFR-OPS-003).
+- **Supabase Free tự pause project sau ~7 ngày không có truy cập** — trước go-live nâng gói hoặc
+  đặt uptime check gọi `/api/health` (truy vấn DB) theo chu kỳ < 7 ngày.
 - **Nợ kỹ thuật đã biết:** không mã hoá cột nội dung reading; rate limit DB không chống DDoS phân tán;
   safety dựa trên từ khoá.

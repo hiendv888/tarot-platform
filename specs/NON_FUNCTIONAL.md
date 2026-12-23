@@ -34,6 +34,8 @@
 | NFR-OPS-001 | CI chặn lỗi | 100% PR chạy đủ bước FR-OPS-001 trước merge | `.github/workflows/ci.yml` | Must | FR-OPS-001 |
 | NFR-OPS-002 | Quan sát được | Log JSON có `event`, `level`, `requestId`; metric AI xem được trên `/admin` | Test logger format; dashboard | Should | FR-ANA-001, FR-OPS-005 |
 | NFR-OPS-003 | Backup database | Có backup tự động hằng ngày (Supabase) + script `npm run db:backup` (pg_dump) khôi phục được vào DB local | Chạy backup → restore vào DB Docker → đếm `tarot_cards` = 78 | Should | PLAN §12 Backup, QA-012 |
+| NFR-SEC-006 | Không đọc/ghi được dữ liệu qua Supabase Data API | 100% bảng `public` có RLS bật, 0 policy cho `anon`/`authenticated` | Integration test truy vấn `pg_class.relrowsecurity` + `pg_policies` | Must | R5, R9 |
+| NFR-OPS-004 | DB Production không bị pause | Có truy cập DB ít nhất mỗi 24h (uptime check `/api/health`) hoặc gói không auto-pause | Cấu hình uptime check / gói Supabase; kiểm trước go-live | Should | FR-OPS-005 |
 | NFR-MAINT-001 | Domain service độc lập ORM và framework | Module `modules/*` không import `next/*`; route handler chỉ parse/validate/gọi service | Boundary scan R-layer | Should | PLAN §2.2, §16 |
 
 ## Ngưỡng cổng chất lượng

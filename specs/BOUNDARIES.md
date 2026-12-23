@@ -12,7 +12,7 @@
 | R2 LLM chỉ diễn giải | Để LLM chọn/đổi lá; gửi lá ngoài reading; cho LLM tự viết ý nghĩa lá vào dataset; nhắc giá/khuyến mại | Grounding bằng snapshot deck content có `content_version`; kiểm `cards_analysis` khớp lá đã rút | Dùng nội dung lá chưa có nguồn/license | Test FR-READ-005/008 · golden · review |
 | R3 Không thay chuyên gia | Khẳng định chắc chắn tương lai, chẩn đoán bệnh, kết luận pháp lý/đầu tư; tiên đoán cái chết | System prompt cấm rõ; disclaimer cố định trên UI cạnh mọi kết quả | Đổi câu disclaimer | Golden interpretation · test FR-READ-012 · review |
 | R4 Khủng hoảng dừng reading | Gọi LLM hoặc rút bài cho câu hỏi khủng hoảng; dựa vào LLM tự từ chối | Bộ phân loại tất định chạy trước rút bài, trước interpret và trước follow-up; hiển thị kênh hỗ trợ | Đổi bộ từ khoá, nhãn, kênh hỗ trợ (A7 chờ duyệt) | Golden safety · test FR-DRAW-007, FR-READ-003 |
-| R5 Reading nhạy cảm | Log câu hỏi/kết quả/message; đưa câu hỏi vào URL query, analytics, admin; soft delete | Chỉ owner xem; xoá cứng; `noindex` trang riêng; thông báo dữ liệu gửi OpenAI | Thêm tính năng chia sẻ công khai | Hook `guard-secrets-pii` · boundary scan R5 · test FR-HIST-006, FR-SEC-005 |
+| R5 Reading nhạy cảm | Log câu hỏi/kết quả/message; đưa câu hỏi vào URL query, analytics, admin; soft delete; bảng `public` không bật RLS (Supabase REST đọc được bằng anon key) | Chỉ owner xem; xoá cứng; `noindex` trang riêng; thông báo dữ liệu gửi OpenAI; `ENABLE ROW LEVEL SECURITY` cho mọi bảng | Thêm tính năng chia sẻ công khai | Hook `guard-secrets-pii` · boundary scan R5 · test FR-HIST-006, FR-SEC-005 |
 | R6 Chi phí AI do server quyết | Gọi LLM khi reading đã `COMPLETED`; gọi trùng cho cùng idempotency key; gọi khi xem lịch sử; bỏ quota | Claim nguyên tử `PENDING/FAILED → INTERPRETING`; idempotency key cho follow-up; quota user/ngày; trần token in/out | Nới quota/trần token mặc định | Test FR-READ-004/015/016 · review |
 | R7 Fail closed | Trả nội dung cắt cụt như hoàn chỉnh; `catch {}` rỗng; diễn giải khi thiếu deck content; chạy với secret mặc định | Lỗi → `FAILED` + `error_code`, retry trên cùng lá; config thiếu → 503 | — | Boundary scan R7 · test FR-READ-010/019, FR-OPS-002 |
 | R8 Prompt versioned + golden | Chuỗi prompt inline trong service; gọi LLM thật trong test | Prompt ở `modules/ai/prompts/*` có `PROMPT_VERSION`; reading + ai_requests lưu `prompt_version` + `model`; golden fixture + `FakeProvider` | Đổi model mặc định ở môi trường thật | Golden test · boundary scan R8 |
@@ -43,6 +43,7 @@ trừ. Bất kỳ hit nào = FAIL. Pattern theo stack Next.js + Prisma + TypeScr
 | R11 | `\$\{[^}]*(question\|userQuestion\|content)[^}]*\}` | `modules/ai/prompts/system*.ts` | — | Câu hỏi không vào system prompt |
 | R11 | `dangerouslySetInnerHTML` | `app components` | — | AI output render dạng text |
 | Layer | `from ['"]next/` | `modules` | — | Domain độc lập framework (NFR-MAINT-001) |
+| R5 | `NEXT_PUBLIC_SUPABASE\|supabase-js\|@supabase/` | `app components lib modules` | — | Không đi qua Supabase Data API |
 
 Ghi chú vận hành: `/verify` chạy `grep -rnE` với phạm vi trên, rồi `grep -vE` theo cột loại trừ; trong
 cột Pattern, `\|` là ký tự `|` đã escape cho bảng Markdown.
