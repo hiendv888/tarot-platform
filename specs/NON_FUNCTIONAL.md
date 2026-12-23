@@ -35,7 +35,7 @@
 | NFR-OPS-002 | Quan sát được | Log JSON có `event`, `level`, `requestId`; metric AI xem được trên `/admin` | Test logger format; dashboard | Should | FR-ANA-001, FR-OPS-005 |
 | NFR-OPS-003 | Backup database | Có backup tự động hằng ngày (Supabase) + script `npm run db:backup` (pg_dump) khôi phục được vào DB local | Chạy backup → restore vào DB Docker → đếm `tarot_cards` = 78 | Should | PLAN §12 Backup, QA-012 |
 | NFR-SEC-006 | Không đọc/ghi được dữ liệu qua Supabase Data API | 100% bảng `public` có RLS bật, 0 policy cho `anon`/`authenticated` | Integration test truy vấn `pg_class.relrowsecurity` + `pg_policies` | Must | R5, R9 |
-| NFR-OPS-004 | DB Production không bị pause | Có truy cập DB ít nhất mỗi 24h: Vercel Cron gọi `GET /api/health` (chạy `SELECT 1`) lúc 01:00 UTC mỗi ngày (INPUT 2026-12-23) | `vercel.json` `crons` + unit test; `vercel crons list` trên project; log Vercel của `/api/health` | Must | FR-OPS-005 |
+| NFR-OPS-004 | DB Production không bị pause | Có truy cập DB ít nhất mỗi 24h: Vercel Cron gọi `GET /api/health` (chạy `SELECT 1`) lúc 01:00 UTC mỗi ngày (INPUT 2026-12-23) | `vercel.json` `crons` + unit test; `vercel crons list` trên project; log Vercel của `/api/health`; dashboard Supabase không cảnh báo pause sau tuần đầu. Chỉ áp cho DB Production — DB Preview có thể pause, restore thủ công (README §Vận hành) | Must | FR-OPS-005 |
 | NFR-MAINT-001 | Domain service độc lập ORM và framework | Module `modules/*` không import `next/*`; route handler chỉ parse/validate/gọi service | Boundary scan R-layer | Should | PLAN §2.2, §16 |
 
 ## Ngưỡng cổng chất lượng

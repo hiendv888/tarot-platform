@@ -63,7 +63,14 @@ trên Vercel).
   Preview có deployment protection: dùng `vercel curl <path> --deployment <url>`.
 - Health: `GET /api/health` → `{status, db, deck, ai}`. Supabase Free tự pause sau ~7 ngày không truy cập —
   Vercel Cron (`vercel.json` `crons`) gọi `/api/health` lúc 01:00 UTC (08:00 giờ VN) mỗi ngày; kiểm bằng
-  `vercel crons list`, chạy thử bằng `vercel crons run /api/health`.
+  `vercel crons list`, chạy thử bằng `vercel crons run /api/health`. Gói Hobby chạy 1 lần/ngày, có thể lệch trong
+  khung giờ đó.
+  - Cron **chỉ chạy trên Production** → chỉ giữ `tarot-platform-prod` thức. DB `tarot-platform-preview`
+    (Preview + Development) vẫn tự pause sau ~7 ngày không có build Preview hay chạy local; khi đó build Preview
+    lỗi ở `prisma migrate deploy` (lỗi kết nối) — **không phải bug code**. Xử lý: Vercel → Integrations →
+    Supabase → `tarot-platform-preview` → Restore project, rồi redeploy.
+  - Data API đã tắt nên `SELECT 1` qua pooler của cron là tín hiệu hoạt động duy nhất; sau tuần đầu (khoảng
+    2026-12-30) mở dashboard Supabase kiểm `tarot-platform-prod` không có cảnh báo pause.
 - Chi phí AI: `/admin` (Basic auth) — token, latency p95, tỉ lệ lỗi, chi phí ước tính theo `AI_PRICING_JSON`.
 - Backup: `DIRECT_URL=... npm run db:backup` (pg_dump custom format vào `backups/`, đã gitignore); khôi phục thử
   bằng `pg_restore` vào DB Docker local.
