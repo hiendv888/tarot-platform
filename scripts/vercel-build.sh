@@ -19,3 +19,6 @@ else
 fi
 
 npx next build
+
+# R10: bundle client không được chứa tên/giá trị secret của môi trường build (FR-SEC-008).
+node scripts/scan-bundle.mjs .next/static
