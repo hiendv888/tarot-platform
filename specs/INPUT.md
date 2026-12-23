@@ -101,3 +101,8 @@ Merge main, deploy luôn
 => đưa phương án, giải pháp (có thể sử dụng llm model tối ưu diễn giải tốt nhất, về việc đặt câu hỏi, có nên gợi ý đặt câu hỏi cho đầy đủ ngữ cảnh không)
 3. các text mô tả "AI chỉ giúp diễn giải" các nội dung tương tự này bỏ đi, "lá bài do hệ thống rút" cũng nên sửa thành việc lá bài ngẫu nhiên với năng lượng  (rà soát hết cả site, đây là các text fix cứng), nên tạo cảm giác huyền bí, có tính đúng đắn tham khảo cho người dùng
 4. trong thư viện lá bài vẫn còn để bản dịch nháp - đang chờ duyệt -> bỏ thông tin này, xác nhận duyệt
+
+## 2026-12-23 — thêm trải bài chuyên sâu, tham khảo keepember.com/vi/tarot
+
+tham khảo phần trả bài chuyên sâu (https://keepember.com/vi/tarot)
+=> apply thêm tính năng cho site hiện tại

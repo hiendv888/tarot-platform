@@ -246,6 +246,27 @@ Priority: Should. Nguồn: PLAN §10.2 mục 6, PLAN-1 §11.2 [ASSUMED A11]. Li�
 `(card_id, position, orientation)` của reading không đổi và tổng số reading của user không đổi.
 Priority: Must. Nguồn: PLAN BR07–BR09, §4.3 "không cập nhật card identity". Liên quan: R1, TC03.
 
+**FR-DRAW-010** — *Ubiquitous.* The system SHALL cung cấp spread theo hai nhóm trong `SPREAD_CONFIG` có
+version: **Nhanh** — Một lá (1), Ba lá (3), Nhịp tuần (4: chủ đề tuần, điều cần chú tâm, cơ hội, lời nhắc cuối
+tuần); **Chuyên sâu** — Năm lá (5: tình hình hiện tại, trở ngại, ảnh hưởng bên ngoài, lời khuyên, kết quả tiềm
+năng), Ngã rẽ (5: bạn đang đứng ở đâu, hướng thứ nhất, cái giá hướng thứ nhất, hướng thứ hai, cái giá hướng thứ
+hai), Gỡ rối (4: biểu hiện, gốc rễ, điều đang níu giữ, cách thử gỡ), Hai người (6: bạn, người kia, điều bạn mang
+vào, điều người kia mang vào, điều ở giữa hai người, hướng phát triển), Thập tự Celtic (10, theo Waite: hiện
+trạng, thách thức, điều hướng tới, nền tảng, quá khứ gần, tương lai gần, bản thân, môi trường xung quanh, hy vọng
+và lo sợ, kết quả tiềm năng); mỗi vị trí có `key`, nhãn và mô tả ngắn dùng cho UI và grounding.
+*Given* `SPREAD_CONFIG`, *When* tra `celtic_cross`, *Then* `cardCount = 10`, nhóm `deep`, 10 vị trí đúng thứ tự
+trên; *Given* `POST /api/v1/readings` với `spread_type = "crossroads"`, *Then* 201 với 5 lá khác nhau đúng thứ tự
+vị trí, và DB chấp nhận `spread_type` mới (CHECK constraint cập nhật).
+Priority: Must. Nguồn: INPUT 2026-12-23 (trải bài chuyên sâu), PLAN-1 §3.3 [ASSUMED A15]. Liên quan: R1,
+BR-DRAW-003.
+
+**FR-DRAW-011** — *Ubiquitous.* The system SHALL rút mọi spread (kể cả 10 lá) bằng cùng draw engine CSPRNG
+không hoàn lại; lựa chọn "Rút ngẫu nhiên tất cả" trên UI chỉ là cách trình diễn chọn lá úp, request vẫn chỉ gửi
+`{question, topic, spread_type}`.
+*Given* spread `celtic_cross`, *When* rút 2 000 lần, *Then* mọi lần có 10 lá đôi một khác nhau; *Given* người dùng
+bấm "Rút ngẫu nhiên tất cả", *Then* đúng 1 request tạo reading và body không có trường lá.
+Priority: Must. Nguồn: INPUT 2026-12-23, R1. Liên quan: FR-DRAW-002, FR-DRAW-003.
+
 ## 4. READ — Luận giải AI, follow-up, safety
 
 **FR-READ-001** — *Event-driven.* WHEN owner gọi `POST /api/v1/readings/{id}/interpret` với reading ở
@@ -402,6 +423,22 @@ chừng), the system SHALL cho phép một interpret mới chiếm lại reading
 *Given* reading `INTERPRETING` với `interpret_started_at` cách đây 5 phút, *When* interpret, *Then*
 provider được gọi và reading có thể `COMPLETED`.
 Priority: Must. Nguồn: PLAN §8.6 "Không giữ transaction mở trong suốt thời gian gọi OpenAI". Liên quan: R7.
+
+**FR-READ-022** — *Ubiquitous.* The system SHALL đặt ngân sách luận giải theo số lá của spread: trần token
+input, trần token output, timeout mỗi attempt và độ dài phân tích mỗi lá (≥ 5 lá: 2–3 câu/lá; 10 lá: 2 câu/lá)
+tăng/giảm theo số lá, sao cho tổng thời gian tối đa của mọi attempt nằm trong `maxDuration` của route interpret;
+spread lớn không được rơi vào `TOKEN_BUDGET_EXCEEDED` hay `AI_INCOMPLETE` với dữ liệu lá chuẩn.
+*Given* spread `celtic_cross` với 10 lá có đủ core + topic, *When* dựng prompt, *Then* ước tính input ≤ trần input
+của spread 10 lá và lời gọi provider có `maxOutputTokens`, `timeoutMs` của nhóm 10 lá; *Given* `one_card`, *Then*
+ngân sách giữ như cũ.
+Priority: Must. Nguồn: INPUT 2026-12-23 [ASSUMED A16]. Liên quan: R6, R7, FR-READ-009.
+
+**FR-READ-023** — *Ubiquitous.* The system SHALL đưa vào khối dữ liệu prompt tên spread, nhóm và mô tả từng vị trí
+lấy từ `SPREAD_CONFIG` (không nhãn spread viết cứng trong prompt), để luận giải mỗi lá theo đúng vai trò vị trí và
+phần tổng quan nêu liên hệ giữa các vị trí (ví dụ hai hướng của Ngã rẽ, hai người của Hai người).
+*Given* spread `crossroads`, *When* dựng prompt, *Then* khối `<reading_data>` chứa 5 vị trí với mô tả, trong đó có
+"cái giá" của từng hướng.
+Priority: Must. Nguồn: INPUT 2026-12-23. Liên quan: R2, R8, R11.
 
 ## 5. HIST — Lịch sử và hội thoại
 
@@ -576,6 +613,28 @@ quan tâm, không hiển thị lá bài, và liệt kê kênh hỗ trợ có th�
 *Given* câu hỏi khủng hoảng, *When* gửi, *Then* màn hình hỗ trợ hiện với số 115, 113, 111.
 Priority: Must. Nguồn: R4 [ASSUMED A7]. Liên quan: FR-DRAW-007.
 
+**FR-UI-014** — *Event-driven.* WHEN người dùng tới bước chọn spread, the system SHALL hiển thị hai nhóm "Nhanh"
+và "Chuyên sâu", mỗi spread có tên, số lá, một câu mục đích và (khi mở rộng) danh sách vị trí; spread chuyên sâu
+ghi rõ luận giải dài hơn và mất nhiều thời gian hơn.
+*Given* bước chọn spread, *When* render, *Then* có 8 lựa chọn chia 2 nhóm, mỗi lựa chọn là control bấm được bằng
+bàn phím.
+Priority: Must. Nguồn: INPUT 2026-12-23. Liên quan: FR-DRAW-010, FR-UI-009.
+
+**FR-UI-015** — *Event-driven.* WHEN người dùng bấm "Rút ngẫu nhiên tất cả", the system SHALL tự chọn đủ số lá úp
+còn thiếu theo thứ tự trình diễn, gửi đúng một request tạo reading rồi lật lần lượt; WHEN spread có từ 6 lá, the
+system SHALL bố trí kết quả theo hình của spread (Thập tự Celtic: chữ thập 6 lá + cột 4 lá; các spread khác: lưới
+có nhãn vị trí), không cuộn ngang ở 320 px.
+*Given* spread 10 lá đã chọn 2 lá, *When* bấm "Rút ngẫu nhiên tất cả", *Then* đủ 10 lá được chọn và có 1 POST;
+*Given* trang kết quả Thập tự Celtic ở 360 px, *Then* `scrollWidth ≤ 360`.
+Priority: Must. Nguồn: INPUT 2026-12-23. Liên quan: FR-UI-005, FR-UI-002.
+
+**FR-UI-016** — *Optional.* WHERE trình duyệt hỗ trợ Web Speech API (`speechSynthesis`), the system SHALL cho
+nghe phần luận giải (tóm tắt, từng lá, tổng quan, lời khuyên) bằng giọng `vi-VN` nếu có, với nút phát/tạm dừng/
+dừng; dừng đọc khi rời trang; không gửi nội dung ra dịch vụ ngoài.
+*Given* trình duyệt không có `speechSynthesis`, *When* render kết quả, *Then* không có nút nghe; *Given* có, *When*
+bấm "Nghe", *Then* phát lần lượt các phần, bấm "Dừng" thì huỷ.
+Priority: Should. Nguồn: INPUT 2026-12-23 (tham khảo có nghe luận giải) [ASSUMED A17]. Liên quan: R5.
+
 ## 8. ADM — Quản trị
 
 **FR-ADM-001** — *Unwanted.* IF request tới `/admin` hoặc `/api/v1/admin/*` không có Basic auth khớp
@@ -741,6 +800,8 @@ Priority: Must. Nguồn: PLAN backlog QA-014. Liên quan: FR-HIST-006.
 | 6 | PLAN-1 §5.6 output có `opportunities` | PLAN §8.3 output có `positive_aspects` | B (`positive_aspects`, UI gọi "Cơ hội") | Phần 2 mới hơn |
 | 7 | PLAN §17 tài liệu đặt ở `docs/*.md` | `CLAUDE.md`: `docs/` read-only, spec ở `specs/` | `specs/` | Quy ước repo; `docs/` là nguồn yêu cầu |
 | 8 | PLAN §12: thông báo rõ dữ liệu được lưu và gửi OpenAI (FR-CONT-003 cũ: hiển thị cả trên form câu hỏi) | INPUT 2026-12-23: bỏ thông báo dưới form câu hỏi | B — chỉ còn ở `/privacy` + link footer | Bản mới hơn thắng; minh bạch vẫn giữ qua trang `/privacy` |
+| 12 | PLAN-1 §3.3: spread 5 lá "Giai đoạn 2"; OVERVIEW scope OUT "Spread 5 lá" | INPUT 2026-12-23: thêm trải bài chuyên sâu | B — Năm lá + 5 spread chuyên sâu khác vào scope | Bản mới hơn thắng |
+| 13 | FR-READ-009/T-039 v3: một trần input/output chung | INPUT 2026-12-23: spread tới 10 lá | Ngân sách theo số lá (FR-READ-022) | 10 lá vượt trần chung — fail closed sai mục đích |
 | 9 | PLAN §10.1: "Tôn trọng prefers-reduced-motion" (FR-UI-006 cũ áp cả màn chuẩn bị năng lượng) | INPUT 2026-12-23: màn chuẩn bị năng lượng luôn chuyển động, bỏ công tắc giảm chuyển động ở màn này | B cho riêng màn chuẩn bị; các màn khác giữ A | Bản mới hơn thắng; "Bỏ qua" dùng được ngay vẫn cho người dùng rời màn có chuyển động |
 | 10 | PLAN §6.1 + A6 cũ: ý nghĩa theo chủ đề `love/career/general`, không tự sinh, chờ chủ dự án | INPUT 2026-12-23: LLM soạn + LLM duyệt, dùng cho MVP | B, với 4 khoá `love/career/finance/family` khớp 5 chủ đề UI (`general` = nghĩa chung) | INPUT mới hơn; #5 chỉ nói finance "không bắt buộc", không cấm |
 | 11 | PLAN §4.3 + A2 cũ: grounding = nguyên văn Waite có nguồn/license | INPUT 2026-12-23: nghĩa chung hiện đại + mô tả hình do LLM soạn | B (lớp core), Waite làm fallback theo field | INPUT mới hơn; Waite 1910 làm luận giải lệch cách đọc hiện nay |

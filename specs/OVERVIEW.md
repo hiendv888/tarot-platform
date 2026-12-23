@@ -30,8 +30,8 @@ theo trình duyệt**. Kèm tra cứu 78 lá và dashboard chi phí AI tối gi�
 | Trang chủ, giới thiệu, chính sách dữ liệu (PLAN F01, §10.2) | Đăng nhập Google/email — PLAN F14 "Không", §10.1 P2 |
 | Định danh ẩn danh theo trình duyệt, cookie HttpOnly, session token hash (F02, §5) | Thanh toán, credit, premium — PLAN F15 "Không", định hướng `free` |
 | Chuẩn bị năng lượng: thạch anh, hướng dẫn thở (F03, §10.3) | Voice AI, audio meditation — PLAN F16 "Không" |
-| Câu hỏi + chủ đề (tình yêu, công việc, tài chính, gia đình, tổng quan) (F04) | Spread 5 lá — PLAN §3.3 "Giai đoạn 2" |
-| Spread One Card và Three Cards (F05, quyết định `both`) | Tiếng Anh / song ngữ — quyết định `vi` |
+| Câu hỏi + chủ đề (tình yêu, công việc, tài chính, gia đình, tổng quan) (F04) | Spread tuỳ chọn số lá không luận giải (tham khảo có, không hợp sản phẩm luận giải) |
+| Spread One Card và Three Cards (F05, quyết định `both`); trải bài chuyên sâu (INPUT 2026-12-23): Nhịp tuần 4, Năm lá 5 (PLAN-1 §3.3), Ngã rẽ 5, Gỡ rối 4, Hai người 6, Thập tự Celtic 10; rút ngẫu nhiên tất cả; nghe luận giải | Tiếng Anh / song ngữ — quyết định `vi` |
 | Rút bài ở server bằng CSPRNG, persist trước diễn giải (F06, §7) | Reader thật / marketplace — PLAN chỉ có AI |
 | Animation lật bài, reduced-motion (F07, §3.2) | Chia sẻ reading bằng link — PLAN §11.3 là gợi ý, không thuộc F01–F16 |
 | AI luận giải có cấu trúc qua OpenAI Responses API (F08, §8) | Dark/Light theme, favorite cards, blog, CMS — PLAN §11.5 "cân nhắc" |
@@ -147,3 +147,6 @@ Chạy `--autonomous` theo yêu cầu "hỏi confirm ít nhất có thể" (INPU
 | A12 | Giới hạn session mỗi user = 5 session còn hiệu lực; vượt thì thu hồi session cũ nhất | PLAN §5.3 "giới hạn số session trên user", không cho con số | FR-USER-006 |
 | A13 | Chi phí ước tính tính theo bảng giá từng model trong env `AI_PRICING_JSON` (USD / 1M token: input, output, cached), không hardcode | Hai model giá khác nhau (A14); giá thay đổi theo thời gian (PLAN §13) | FR-ANA-002 |
 | A14 | Model theo bước: `gpt-6.2-sol` cho luận giải đầu, `gpt-6-luna` cho follow-up (env `OPENAI_MODEL_READING` / `OPENAI_MODEL_FOLLOWUP`, fallback `OPENAI_MODEL`) | Quyết định chủ dự án INPUT 2026-12-23 dựa trên benchmark n=1/tình huống — đánh giá lại bằng số liệu `ai_requests` (latency, lỗi) sau go-live | FR-READ-018, NFR-PERF-005, NFR-COST-004 |
+| A15 | Danh sách spread chuyên sâu và tên/ý nghĩa vị trí do hệ thống tự thiết kế (trang tham khảo chỉ nêu tên spread + mục đích); Thập tự Celtic dùng 10 vị trí theo "The Ancient Celtic Method" trong sách Waite (public domain); Năm lá theo PLAN-1 §3.3 | Trang tham khảo không công bố vị trí; tránh sao chép nội dung của họ | FR-DRAW-010 |
+| A16 | Spread chuyên sâu tính quota như spread nhanh (mỗi attempt 1 lượt); ngân sách token vào/ra và timeout tăng theo số lá, độ dài mỗi lá giảm khi ≥ 5 lá | Giữ trải nghiệm miễn phí; tránh AI_INCOMPLETE / TokenBudgetError với 10 lá | FR-READ-022 |
+| A17 | Nghe luận giải dùng Web Speech API của trình duyệt (giọng vi-VN có sẵn trên máy), không gọi dịch vụ TTS trả phí; ẩn nút khi trình duyệt không hỗ trợ | Không thêm chi phí và dữ liệu ra ngoài | FR-UI-016 |

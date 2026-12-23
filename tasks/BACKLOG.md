@@ -15,6 +15,7 @@ Một task chỉ DONE khi có code + test xanh + /verify pass + commit mang T-NN
 | E6 | Frontend: design system, trang public, luồng trải bài, kết quả, lịch sử | E2, E4, E5 | M2–M4 |
 | E7 | Admin + analytics | E5 | M5 |
 | E8 | Quality + production: header, health, e2e, deploy | E6, E7 | M5 |
+| E9 | Trải bài chuyên sâu (INPUT 2026-12-23) | E4, E5, E6 | M6 |
 
 ## Dependency
 
@@ -85,5 +86,10 @@ Thứ tự build theo topological của cột `Depends` (task), không theo số
 | T-033 | DONE | E8 | P0 | Deploy: vercel-build (migrate + seed), smoke, backup script, tài liệu deploy, production | T-032 | FR-OPS-003, FR-OPS-006 |
 | T-034 | DONE | E2 | P1 | Nghĩa chung hiện đại + imagery (core) và ý nghĩa theo chủ đề cho 78 lá (LLM soạn + LLM duyệt), grounding v2, trang kết quả gọn | T-008, T-018 | FR-DECK-009, FR-DECK-013, FR-DECK-014 |
 | T-035 | DONE | E8 | P1 | Uptime check hằng ngày: Vercel Cron gọi /api/health (chống Supabase Free tự pause) | T-031, T-033 | FR-OPS-005 |
+| T-043 | PENDING | E9 | P1 | Spread config v2 (8 spread, nhóm nhanh/chuyên sâu, mô tả vị trí) + migration CHECK spread_type + schema/preferences/type | T-012, T-014 | FR-DRAW-010, FR-DRAW-011 |
+| T-044 | PENDING | E9 | P1 | UI component trải bài chuyên sâu: spread picker 2 nhóm, deck ≤ 10 lá + "Rút ngẫu nhiên tất cả", spread layout (Celtic Cross/grid) | T-043 | FR-UI-014, FR-UI-015 |
+| T-045 | PENDING | E9 | P2 | Nghe luận giải bằng Web Speech API (read-aloud) | — | FR-UI-016 |
+| T-046 | PENDING | E9 | P1 | Ngân sách luận giải theo số lá + mô tả vị trí trong prompt (trên interpretation-v3) + golden 5/10 lá | T-043, T-039 | FR-READ-022, FR-READ-023 |
+| T-047 | PENDING | E9 | P1 | Nối UI chuyên sâu vào spread-flow/kết quả + e2e spread 10 lá | T-044, T-045, T-046, T-040 | FR-UI-014, FR-UI-015, FR-UI-016 |
 | T-036 | PENDING | E2 | P1 | /cards hiển thị lớp display (xưng "bạn") + keywords core thay bản dịch Waite; Waite thành mục nguồn thu gọn | T-034 | FR-DECK-015 |
 | T-037 | DONE | E6 | P1 | Text cố định trên site: bỏ nhắc "AI chỉ diễn giải"/"hệ thống rút", giọng huyền bí; bỏ ghi chú bản dịch chờ duyệt | T-022, T-007 | FR-CONT-001, FR-CONT-002, FR-UI-001 |

@@ -196,6 +196,14 @@ Trùng key: có assistant → trả lại (FR-READ-015); chỉ có user message 
 - **Thứ tự (R1):** validate → safety → rate limit → kiểm deck → rút → persist (1 transaction) → trả lá
   → UI chạy animation lật. Không gọi LLM trong request này.
 
+### Spread config v2 (trải bài chuyên sâu — INPUT 2026-12-23)
+
+`SPREAD_CONFIG_VERSION = 2`: mỗi spread có `group: "quick" | "deep"`, `label`, `purpose` (1 câu), `cardCount`,
+`layout: "row" | "grid" | "celtic_cross"` và `positions[] { key, label, hint }`. Spread: `one_card`, `three_cards`,
+`week_ahead` (quick); `five_cards`, `crossroads`, `untangle`, `relationship`, `celtic_cross` (deep). Draw engine không
+đổi (Fisher–Yates CSPRNG trên 78 id, N ≤ 10). DB: migration chỉ SQL thay CHECK `readings_spread_type_check` theo
+danh sách mới, timestamp sau `20261223110000` (migration bối cảnh của T-038). Reading cũ giữ `spread_version = 1`.
+
 ## 5. Interpretation pipeline
 
 ```mermaid
@@ -247,6 +255,13 @@ Schema output (PLAN §8.3):
 `{ summary, cards_analysis: [{ card_name, position, orientation, interpretation }], overall_interpretation,
 positive_aspects: string[], challenges: string[], advice, reflection_questions: string[], disclaimer }`.
 Follow-up: `{ answer }`.
+
+### Ngân sách theo spread (FR-READ-022, làm trên interpretation-v3)
+
+Hàm thuần `budgetFor(cardCount)` → `{ maxInputTokens, maxOutputTokens, timeoutMs, maxAttempts, sentencesPerCard }`,
+bậc: 1–3 lá (giữ cấu hình v3 hiện hành), 4–6 lá, 10 lá. Ràng buộc: `maxAttempts × timeoutMs + backoff ≤ maxDuration`
+của route interpret; nếu cần > 120 s phải tăng `maxDuration` trong giới hạn gói Vercel (kiểm lúc deploy). Prompt đưa
+mô tả vị trí từ `SPREAD_CONFIG` vào khối data (FR-READ-023), bỏ nhãn spread viết cứng. Golden thêm case 5 lá và 10 lá.
 
 ## 6. Billing và entitlement
 
@@ -315,6 +330,13 @@ request. Repository reading/message (`modules/history/reading-repository.ts`) ch
 - **Nội dung AI** render bằng text node (FR-SEC-007).
 - **Trang cần session:** `/history*`, `/reading/result/*` — không có session ⇒ trạng thái rỗng/404, không
   redirect đăng nhập (không có đăng nhập).
+
+### Trải bài chuyên sâu (UI)
+
+Bước chọn spread chia "Nhanh"/"Chuyên sâu" (`components/reading/spread-picker.tsx`); deck hiển thị đủ lá cho 10 lá
+trên mobile; nút "Rút ngẫu nhiên tất cả" chọn các lá úp còn thiếu (trình diễn); kết quả dùng
+`components/tarot/spread-layout.tsx` theo `layout` (Thập tự Celtic: chữ thập + cột). Nghe luận giải:
+`components/reading/read-aloud.tsx` dùng `speechSynthesis` (vi-VN), chỉ client, ẩn khi không hỗ trợ.
 
 ## 9. Error handling, quan sát và vận hành
 
