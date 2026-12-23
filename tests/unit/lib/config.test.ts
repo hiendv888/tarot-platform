@@ -60,6 +60,53 @@ describe("config", () => {
   });
 });
 
+// Implements: FR-ANA-002 — bảng giá từng model cho chi phí ước tính trên /admin.
+describe("config AI_PRICING_JSON", () => {
+  const configErrorNames = (env: Record<string, string>) => {
+    try {
+      loadConfig({ ...base, ...env });
+    } catch (e) {
+      expect(e).toBeInstanceOf(ConfigError);
+      return (e as ConfigError).missing;
+    }
+    return expect.unreachable("expected ConfigError");
+  };
+
+  it("defaults to an empty price map when unset or blank", () => {
+    expect(loadConfig(base).aiPricing).toEqual({});
+    expect(loadConfig({ ...base, AI_PRICING_JSON: "  " }).aiPricing).toEqual({});
+  });
+
+  it("parses a per-model map of USD per 1M tokens", () => {
+    const cfg = loadConfig({
+      ...base,
+      AI_PRICING_JSON: JSON.stringify({ "model-a": { input: 0.1, output: 0.4, cached: 0.025 }, "model-b": { input: 2, output: 8, cached: 0.5 } }),
+    });
+    expect(cfg.aiPricing).toEqual({
+      "model-a": { input: 0.1, output: 0.4, cached: 0.025 },
+      "model-b": { input: 2, output: 8, cached: 0.5 },
+    });
+  });
+
+  it("rejects invalid JSON with a ConfigError naming AI_PRICING_JSON", () => {
+    expect(configErrorNames({ AI_PRICING_JSON: "{model-a: 1" })).toEqual(["AI_PRICING_JSON"]);
+  });
+
+  it("rejects a wrong shape (array, missing rate, negative or non-numeric rate)", () => {
+    expect(configErrorNames({ AI_PRICING_JSON: "[]" })).toEqual(["AI_PRICING_JSON"]);
+    expect(configErrorNames({ AI_PRICING_JSON: "null" })).toEqual(["AI_PRICING_JSON"]);
+    expect(configErrorNames({ AI_PRICING_JSON: JSON.stringify({ m: { input: 1, output: 1 } }) })).toEqual(["AI_PRICING_JSON"]);
+    expect(configErrorNames({ AI_PRICING_JSON: JSON.stringify({ m: { input: -1, output: 1, cached: 1 } }) })).toEqual(["AI_PRICING_JSON"]);
+    expect(configErrorNames({ AI_PRICING_JSON: JSON.stringify({ m: { input: "1", output: 1, cached: 1 } }) })).toEqual(["AI_PRICING_JSON"]);
+  });
+
+  it("no longer exposes the flat AI_PRICE_*_PER_1M settings", () => {
+    const cfg = loadConfig({ ...base, AI_PRICE_INPUT_PER_1M: "1", AI_PRICE_OUTPUT_PER_1M: "2" }) as Record<string, unknown>;
+    expect(cfg).not.toHaveProperty("aiPriceInputPer1M");
+    expect(cfg).not.toHaveProperty("aiPriceOutputPer1M");
+  });
+});
+
 describe("aiConfig", () => {
   it("is disabled when openai provider has no key", () => {
     const ai = aiConfig(loadConfig({ ...base, NODE_ENV: "production", OPENAI_MODEL: "m" }));
