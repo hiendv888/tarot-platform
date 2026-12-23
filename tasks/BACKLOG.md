@@ -71,8 +71,8 @@ Thứ tự build theo topological của cột `Depends` (task), không theo số
 | T-019 | PENDING | E5 | P0 | Interpretation service + POST interpret: claim, quota, retry, persist, ai_requests | T-015, T-018 | FR-READ-001, FR-READ-003, FR-READ-004, FR-READ-010, FR-READ-011, FR-READ-016, FR-READ-019, FR-HIST-004, FR-ANA-001 |
 | T-020 | PENDING | E5 | P0 | Follow-up service + POST follow-up: context theo reading, idempotency key, giới hạn | T-019 | FR-READ-013, FR-READ-014, FR-READ-015, FR-READ-016 |
 | T-021 | DONE | E6 | P0 | Design system: token Minimal Mystic, font, layout, primitive, trạng thái lỗi/loading, reduced motion | T-001 | FR-UI-001, FR-UI-002, FR-UI-006 |
-| T-022 | PENDING | E6 | P0 | Trang chủ, giới thiệu, privacy, metadata, sitemap, robots, noindex | T-021, T-008 | FR-CONT-001, FR-CONT-002, FR-CONT-003, FR-CONT-004, FR-CONT-005, FR-CONT-006 |
-| T-023 | PENDING | E6 | P1 | Thư viện lá: /cards (lọc theo tên) và /cards/[slug] SSG | T-021, T-008, T-006, T-007 | FR-DECK-010, FR-DECK-011, FR-CONT-004 |
+| T-022 | DONE | E6 | P0 | Trang chủ, giới thiệu, privacy, metadata, sitemap, robots, noindex | T-021, T-008 | FR-CONT-001, FR-CONT-002, FR-CONT-003, FR-CONT-004, FR-CONT-005, FR-CONT-006 |
+| T-023 | DONE | E6 | P1 | Thư viện lá: /cards (lọc theo tên) và /cards/[slug] SSG | T-021, T-008, T-006, T-007 | FR-DECK-010, FR-DECK-011, FR-CONT-004 |
 | T-024 | DONE | E6 | P0 | /reading/new: thạch anh + hướng dẫn thở + form câu hỏi + chủ đề | T-021 | FR-UI-003, FR-UI-004, FR-CONT-003, FR-UI-006 |
 | T-025 | PENDING | E6 | P0 | /reading/spread: chọn spread, deck úp, chọn lá, gọi API, lật lá, màn hình hỗ trợ | T-024, T-014 | FR-UI-005, FR-UI-006, FR-UI-009, FR-UI-011 |
 | T-026 | PENDING | E6 | P0 | /reading/result/[id]: hiển thị lá, gọi interpret, section kết quả, retry, disclaimer | T-025, T-019 | FR-UI-007, FR-UI-008, FR-READ-012, FR-HIST-008, FR-SEC-007 |
