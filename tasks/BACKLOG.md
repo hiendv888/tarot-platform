@@ -87,3 +87,8 @@ Thứ tự build theo topological của cột `Depends` (task), không theo số
 | T-035 | DONE | E8 | P1 | Uptime check hằng ngày: Vercel Cron gọi /api/health (chống Supabase Free tự pause) | T-031, T-033 | FR-OPS-005 |
 | T-036 | PENDING | E2 | P1 | /cards hiển thị lớp display (xưng "bạn") + keywords core thay bản dịch Waite; Waite thành mục nguồn thu gọn | T-034 | FR-DECK-015 |
 | T-037 | DONE | E6 | P1 | Text cố định trên site: bỏ nhắc "AI chỉ diễn giải"/"hệ thống rút", giọng huyền bí; bỏ ghi chú bản dịch chờ duyệt | T-022, T-007 | FR-CONT-001, FR-CONT-002, FR-UI-001 |
+| T-038 | PENDING | E5 | P0 | Bối cảnh tuỳ chọn cho reading (backend) + migration reading_feedback | T-014, T-019 | FR-READ-020, FR-ANA-003 |
+| T-039 | PENDING | E5 | P0 | Prompt interpretation-v3 sâu và cụ thể, output schema v3, disclaimer cố định, trần output/timeout, UI kết quả v3 | T-038 | FR-READ-021, FR-READ-020, FR-UI-012 |
+| T-040 | PENDING | E6 | P1 | Hỗ trợ đặt câu hỏi ở /reading/new: câu hỏi mẫu, ô bối cảnh, gợi ý câu hỏi mở | T-038, T-039 | FR-UI-012, FR-READ-020 |
+| T-041 | PENDING | E7 | P1 | Đánh giá luận giải 👍/👎: API, UI trang kết quả, metric admin | T-038, T-039 | FR-ANA-003, FR-UI-013, FR-ADM-005 |
+| T-042 | PENDING | E8 | P1 | Bộ eval luận giải với model thật: case lá cố định, judge theo rubric, báo cáo | T-018 | FR-OPS-007 |

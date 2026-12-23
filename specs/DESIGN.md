@@ -352,3 +352,49 @@ request. Repository reading/message (`modules/history/reading-repository.ts`) ch
   đặt uptime check gọi `/api/health` (truy vấn DB) theo chu kỳ < 7 ngày.
 - **Nợ kỹ thuật đã biết:** không mã hoá cột nội dung reading; rate limit DB không chống DDoS phân tán;
   safety dựa trên từ khoá.
+
+## 10. Delta 2026-12-23 — chất lượng luận giải (T-038..T-042)
+
+Nguồn: INPUT 2026-12-23 (góp ý người dùng thử "ngắn quá, chung chung"; chủ dự án chọn làm đủ A, B, C, D).
+
+**Data model (một migration, T-038).**
+- `readings.context TEXT NULL` — bối cảnh người dùng nhập, cùng mức nhạy cảm với `question` (R5): không log,
+  chỉ owner xem, xoá theo cascade sẵn có.
+- `reading_feedback` — `id uuid pk`, `reading_id uuid UNIQUE → readings ON DELETE CASCADE`, `user_id uuid →
+  users ON DELETE CASCADE`, `rating smallint CHECK (rating IN (-1, 1))`, `prompt_version text`, `model text`,
+  `created_at`, `updated_at`. Bật RLS, không policy, revoke anon/authenticated như migration lock-down.
+  Thêm vào danh sách bảng của test helper (`tests/helpers/db.ts`, `tests/e2e/db.ts`).
+
+**Safety.** `classifyQuestion` chạy riêng trên `question` và `context` (nếu có) ở ba chỗ: tạo reading, trước
+khi gọi LLM luận giải, và khi dựng follow-up không cần kiểm lại context (đã kiểm lúc tạo và lúc luận giải).
+
+**Prompt.** `interpretation-v3` và follow-up bump một version (system prompt thêm thẻ dữ liệu
+`<user_context>` / `<original_context>`, nên theo quy ước phải bump cả hai). Thứ tự input luận giải:
+`<reading_data>` → `<previous_context>` → `<user_question>` → `<user_context>` (khi có). Message `user` lưu
+cho history vẫn chỉ là `question` (A9 giữ nguyên) — bối cảnh không lan sang reading khác.
+
+**Output schema v3.** Giữ `summary`, `cards_analysis`, `overall_interpretation`, `positive_aspects`,
+`challenges`, `advice`, `reflection_questions` (follow-up đọc `summary` + `overall_interpretation`); bỏ
+`disclaimer`. Client và validator đọc được cả v2 (có `disclaimer`, bị bỏ qua) lẫn v3. UI chỉ hiển thị
+`vi.disclaimer`.
+
+**Ngân sách và thời gian.** Input: trần `AI_MAX_INPUT_TOKENS` giữ 4500; context-builder cắt history trước,
+worst case (câu hỏi 500 + bối cảnh 500 + 3 lá đủ imagery + topic, không history) phải vừa trần. Output:
+`OPENAI_MAX_OUTPUT_TOKENS_READING` (mặc định 2500) cho luận giải; `OPENAI_MAX_OUTPUT_TOKENS` (1200) cho
+follow-up. Thời gian: timeout mỗi attempt luận giải `OPENAI_TIMEOUT_MS_READING` (mặc định 55000) và số
+attempt sao cho tổng ≤ `maxDuration` 120 s của route; client chờ lâu hơn tổng đó.
+
+**API.** `POST /api/v1/readings` nhận thêm `context?`. `GET /api/v1/readings/{id}` trả thêm `context` và
+`feedback: "up" | "down" | null`. Mới: `POST /api/v1/readings/{id}/feedback` `{ rating: "up" | "down" }` →
+200 `{ rating }`; theo mẫu owner-404 của follow-up; 409 `READING_NOT_COMPLETED`; rate limit `feedback_user`.
+
+**Frontend.** `/reading/new`: câu hỏi mẫu theo chủ đề, ô bối cảnh, gợi ý câu hỏi mở (heuristic thuần,
+không gọi AI); `draft.ts` lưu thêm `context`. Trang kết quả: hiển thị bối cảnh, bố cục v3, khối đánh giá
+👍/👎. Phần nghĩa thu gọn chuyển sang lớp display sau khi T-036 có loader (`displayFor`).
+
+**Admin.** Thêm khối "Đánh giá luận giải": 👍, 👎, tỉ lệ hữu ích theo `prompt_version` + `model`.
+
+**Eval (T-042).** `evals/interpretation/` (case, rubric có version) + `scripts/eval-interpretation.ts` chạy
+bằng `tsx`, ngoài vitest, không import module `server-only`; dùng `buildInterpretationContext`,
+`validateInterpretation`, grounding thật và `OpenAIProvider` với model/biến thể truyền vào; judge là một
+model khác cấu hình qua env; kết quả ghi `evals/out/` (gitignore).

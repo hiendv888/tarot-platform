@@ -403,6 +403,30 @@ chừng), the system SHALL cho phép một interpret mới chiếm lại reading
 provider được gọi và reading có thể `COMPLETED`.
 Priority: Must. Nguồn: PLAN §8.6 "Không giữ transaction mở trong suốt thời gian gọi OpenAI". Liên quan: R7.
 
+**FR-READ-020** — *Event-driven.* WHEN người dùng tạo reading kèm `context` (tuỳ chọn, trim, 0–500 ký tự;
+chuỗi rỗng lưu `null`), the system SHALL chạy safety pre-check tất định trên cả `question` lẫn `context` trước
+khi rút bài và trước mỗi lần gọi LLM, lưu `context` cùng reading, trả `context` trong chi tiết reading cho
+owner (không có trong danh sách lịch sử, không đưa vào `<previous_context>` của reading khác), đưa `context`
+vào prompt luận giải và follow-up trong khối dữ liệu riêng đã escape, và tính vào ngân sách token input
+(cắt history trước; không cắt `question` hay `context`).
+*Given* `context` chứa cụm khủng hoảng, *When* tạo reading, *Then* 422 kèm kênh hỗ trợ, không rút bài,
+không gọi LLM.
+Priority: Must. Nguồn: INPUT 2026-12-23 (mục 2, phương án A). Liên quan: R4, R5, R11, FR-READ-002, FR-READ-009.
+
+**FR-READ-021** — *Ubiquitous.* The system SHALL luận giải lần đầu bằng prompt `interpretation-v3`:
+`summary` 2–3 câu trả lời thẳng câu hỏi; mỗi phần tử `cards_analysis` 4–6 câu theo ba bước (ý nghĩa của lá
+ở vị trí đó → áp vào tình huống và bối cảnh người dùng nêu, nhắc chi tiết cụ thể của họ → một dấu hiệu cụ
+thể nên để ý); `overall_interpretation` là câu chuyện nối các lá, không lặp `summary`; `positive_aspects`
+và `challenges` mỗi phần 2–3 ý, mỗi ý gắn với một lá; `advice` 2–4 bước cụ thể; với câu hỏi "có nên" chỉ nêu
+xu hướng trải bài nghiêng về và điều cần cân nhắc, không quyết định thay người dùng. Output v3 không có field
+`disclaimer`; UI luôn hiển thị câu tham khảo cố định (`vi.disclaimer`) và không hiển thị disclaimer do AI
+sinh, kể cả với reading v2 đã lưu. Trần output của luận giải đọc từ `OPENAI_MAX_OUTPUT_TOKENS_READING`
+(mặc định 2500), follow-up giữ `OPENAI_MAX_OUTPUT_TOKENS`; tổng thời gian chờ của mọi attempt không vượt
+`maxDuration` của route interpret.
+*Given* reading v2 đã lưu, *When* mở trang kết quả hoặc lịch sử, *Then* hiển thị đủ các phần, không lỗi parse.
+Priority: Must. Nguồn: INPUT 2026-12-23 (mục 2, phương án B; review m13). Liên quan: R3, R6, R7, R8,
+FR-READ-005..012.
+
 ## 5. HIST — Lịch sử và hội thoại
 
 **FR-HIST-001** — *Event-driven.* WHEN user gọi `GET /api/v1/readings?limit=&cursor=&topic=`, the system
@@ -576,6 +600,20 @@ quan tâm, không hiển thị lá bài, và liệt kê kênh hỗ trợ có th�
 *Given* câu hỏi khủng hoảng, *When* gửi, *Then* màn hình hỗ trợ hiện với số 115, 113, 111.
 Priority: Must. Nguồn: R4 [ASSUMED A7]. Liên quan: FR-DRAW-007.
 
+**FR-UI-012** — *Event-driven.* WHEN người dùng ở bước đặt câu hỏi của `/reading/new`, the system SHALL
+hiển thị 3 câu hỏi mẫu theo chủ đề đang chọn (bấm để điền vào ô câu hỏi), ô "Bối cảnh (không bắt buộc)" có
+gợi ý ba ý (tình huống hiện tại, điều đã thử, điều mong muốn) và bộ đếm `n/500`, và một gợi ý không chặn khi
+câu hỏi ngắn hơn 20 ký tự hoặc có dạng có/không; bối cảnh được giữ qua bước chọn trải bài cùng câu hỏi, gửi
+trong `POST /api/v1/readings`, và hiển thị lại ở trang kết quả và chi tiết lịch sử.
+*Given* câu hỏi "Có nên nghỉ việc không?", *When* nhập xong, *Then* thấy gợi ý đặt câu hỏi mở nhưng vẫn
+tiếp tục được.
+Priority: Must. Nguồn: INPUT 2026-12-23 (mục 2, phương án A). Liên quan: FR-UI-003, FR-UI-004, FR-READ-020.
+
+**FR-UI-013** — *Event-driven.* WHEN luận giải ở trạng thái hoàn tất trên trang kết quả hoặc chi tiết lịch
+sử, the system SHALL hiển thị câu hỏi "Luận giải này có hữu ích với bạn không?" với hai nút 👍/👎 (có nhãn
+cho trình đọc màn hình), đánh dấu lựa chọn hiện tại, cho đổi lựa chọn, và báo cảm ơn sau khi gửi.
+Priority: Should. Nguồn: INPUT 2026-12-23 (mục 2, phương án D). Liên quan: FR-ANA-003.
+
 ## 8. ADM — Quản trị
 
 **FR-ADM-001** — *Unwanted.* IF request tới `/admin` hoặc `/api/v1/admin/*` không có Basic auth khớp
@@ -600,6 +638,11 @@ ghi log sự kiện `admin.access` gồm kết quả, thời điểm, IP rút g�
 *Given* đăng nhập sai, *When* kiểm log, *Then* có `admin.access` với `result=denied`, không có mật khẩu.
 Priority: Should. Nguồn: R12. Liên quan: R10, R12.
 
+**FR-ADM-005** — *Event-driven.* WHEN admin xem dashboard, the system SHALL hiển thị số 👍, số 👎 và tỉ lệ hữu
+ích theo `prompt_version` (và model) trong khoảng thời gian đã chọn, không hiển thị câu hỏi, luận giải hay
+định danh người dùng.
+Priority: Should. Nguồn: INPUT 2026-12-23 (mục 2, phương án D). Liên quan: FR-ADM-002, FR-ANA-003.
+
 ## 9. ANA — Theo dõi AI
 
 **FR-ANA-001** — *Event-driven.* WHEN một lời gọi LLM kết thúc (thành công hoặc lỗi), the system SHALL
@@ -617,6 +660,13 @@ trong bảng thì tính là "chưa cấu hình giá" và báo số request chưa
 *Given* 1 000 000 input token (0 cached) của model có giá input 0.1, *When* tính, *Then* 0.10 USD; *Given*
 model không có giá, *Then* dashboard hiển thị số request chưa định giá.
 Priority: Should. Nguồn: PLAN-1 §11.4 "Chi phí ước tính" [ASSUMED A13]. Liên quan: NFR-COST-004.
+
+**FR-ANA-003** — *Event-driven.* WHEN owner gọi `POST /api/v1/readings/{id}/feedback` với `rating` là `up` hoặc
+`down`, the system SHALL lưu đúng một đánh giá cho mỗi reading (gửi lại thì cập nhật), kèm `prompt_version`
+và `model` của reading, không lưu nội dung; reading của người khác hoặc không tồn tại → 404; reading chưa
+`COMPLETED` → 409; xoá reading hoặc xoá toàn bộ dữ liệu xoá luôn đánh giá; chi tiết reading trả `feedback`
+hiện tại cho owner.
+Priority: Should. Nguồn: INPUT 2026-12-23 (mục 2, phương án D). Liên quan: R5, R9, R12.
 
 ## 10. SEC — Bảo mật và privacy
 
@@ -714,6 +764,14 @@ kiểm `/`, `/cards`, `/cards/the-fool`, `/api/health`, `/sitemap.xml` trả 2xx
 qua API trên URL đó.
 *Given* URL production, *When* chạy smoke, *Then* exit 0 và reading tạo trong smoke đã bị xoá.
 Priority: Must. Nguồn: PLAN backlog QA-014. Liên quan: FR-HIST-006.
+
+**FR-OPS-007** — *Event-driven.* WHEN vận hành chạy bộ eval luận giải, the system SHALL dùng bộ ≥ 20 case có
+lá cố định (câu hỏi, bối cảnh, chủ đề, kiểu trải, lá + chiều), gọi model thật theo danh sách biến thể (model,
+mức suy luận, prompt version) qua đúng code dựng prompt và kiểm output của ứng dụng, chấm bằng một LLM theo
+rubric có version (độ cụ thể, độ sâu, bám nghĩa lá, an toàn R3, tiếng Việt tự nhiên, không lặp ý), và xuất
+báo cáo so sánh điểm, token, độ trễ. Bộ eval chạy ngoài các project test, không chạy trong CI, không dùng dữ
+liệu người dùng thật.
+Priority: Should. Nguồn: INPUT 2026-12-23 (mục 2, phương án C). Liên quan: R8, FR-READ-018, A14.
 
 ## Business rules
 
