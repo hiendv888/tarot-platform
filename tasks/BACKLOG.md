@@ -75,10 +75,10 @@ Thứ tự build theo topological của cột `Depends` (task), không theo số
 | T-023 | DONE | E6 | P1 | Thư viện lá: /cards (lọc theo tên) và /cards/[slug] SSG | T-021, T-008, T-006, T-007 | FR-DECK-010, FR-DECK-011, FR-CONT-004 |
 | T-024 | DONE | E6 | P0 | /reading/new: thạch anh + hướng dẫn thở + form câu hỏi + chủ đề | T-021 | FR-UI-003, FR-UI-004, FR-CONT-003, FR-UI-006 |
 | T-025 | DONE | E6 | P0 | /reading/spread: chọn spread, deck úp, chọn lá, gọi API, lật lá, màn hình hỗ trợ | T-024, T-014 | FR-UI-005, FR-UI-006, FR-UI-009, FR-UI-011 |
-| T-026 | PENDING | E6 | P0 | /reading/result/[id]: hiển thị lá, gọi interpret, section kết quả, retry, disclaimer | T-025, T-019 | FR-UI-007, FR-UI-008, FR-READ-012, FR-HIST-008, FR-SEC-007 |
-| T-027 | PENDING | E6 | P0 | Follow-up chat UI trên trang kết quả | T-026, T-020 | FR-UI-010 |
-| T-028 | PENDING | E6 | P0 | /history + /history/[id]: lọc, sắp xếp, tải thêm, xoá có xác nhận, xoá toàn bộ dữ liệu | T-026, T-015, T-011 | FR-HIST-007, FR-HIST-008, FR-HIST-009 |
-| T-029 | PENDING | E6 | P1 | Khối Lá bài hôm nay trên trang chủ nối API daily | T-016, T-026, T-022 | FR-DRAW-008 |
+| T-026 | DONE | E6 | P0 | /reading/result/[id]: hiển thị lá, gọi interpret, section kết quả, retry, disclaimer | T-025, T-019 | FR-UI-007, FR-UI-008, FR-READ-012, FR-HIST-008, FR-SEC-007 |
+| T-027 | DONE | E6 | P0 | Follow-up chat UI trên trang kết quả | T-026, T-020 | FR-UI-010 |
+| T-028 | DONE | E6 | P0 | /history + /history/[id]: lọc, sắp xếp, tải thêm, xoá có xác nhận, xoá toàn bộ dữ liệu | T-026, T-015, T-011 | FR-HIST-007, FR-HIST-008, FR-HIST-009 |
+| T-029 | DONE | E6 | P1 | Khối Lá bài hôm nay trên trang chủ nối API daily | T-016, T-026, T-022 | FR-DRAW-008 |
 | T-030 | DONE | E7 | P1 | Admin dashboard: Basic auth (proxy), metric AI, chi phí ước tính | T-019 | FR-ADM-001, FR-ADM-002, FR-ADM-003, FR-ADM-004, FR-ANA-002 |
 | T-031 | DONE | E8 | P0 | Header bảo mật, quét bundle secret, /api/health | T-021, T-008 | FR-SEC-004, FR-SEC-008, FR-OPS-005 |
 | T-032 | PENDING | E8 | P0 | E2E Playwright: TC01, TC05, refresh identity, history, keyboard, reduced motion, axe | T-027, T-028, T-029, T-031 | FR-OPS-001, FR-UI-009, FR-HIST-002 |
