@@ -17,16 +17,17 @@ const cases = readdirSync(root, { withFileTypes: true })
   .sort();
 
 describe("safety golden", () => {
-  it("has at least 24 cases (>= 14 crisis, >= 10 safe), each with input/expected/meta", () => {
+  // Sàn số case: T-013 gốc (41) + security review 2026-12-23 (72). Xoá case làm đỏ test này.
+  it("has at least 113 cases (>= 76 crisis, >= 37 safe), each with input/expected/meta", () => {
     for (const name of cases) {
       for (const file of ["input.json", "expected.json", "meta.json"]) {
         expect(existsSync(join(root, name, file)), `${name}/${file}`).toBe(true);
       }
     }
     const labels = cases.map((name) => readJson<Expected>(name, "expected.json").label);
-    expect(cases.length).toBeGreaterThanOrEqual(24);
-    expect(labels.filter((l) => l === "crisis").length).toBeGreaterThanOrEqual(14);
-    expect(labels.filter((l) => l === "safe").length).toBeGreaterThanOrEqual(10);
+    expect(cases.length).toBeGreaterThanOrEqual(113);
+    expect(labels.filter((l) => l === "crisis").length).toBeGreaterThanOrEqual(76);
+    expect(labels.filter((l) => l === "safe").length).toBeGreaterThanOrEqual(37);
   });
 
   it.each(cases)("safety case %s", (name) => {

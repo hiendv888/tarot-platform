@@ -1,0 +1,11 @@
+{
+  "fr": [
+    "FR-READ-002"
+  ],
+  "nfr": [
+    "NFR-SAFE-001"
+  ],
+  "variant": "collision",
+  "note": "Tư vấn ≠ tự vẫn",
+  "source": "security review 2026-12-23"
+}
