@@ -1,4 +1,4 @@
-// Implements: FR-UI-005, FR-UI-009, FR-UI-011 — chuỗi giao diện tiếng Việt cho bước chọn trải bài, bốc lá,
+// Implements: FR-UI-005, FR-UI-009, FR-UI-011, FR-UI-012 — chuỗi giao diện tiếng Việt cho bước chọn trải bài, bốc lá,
 // lật lá và màn hình hỗ trợ khủng hoảng (chỉ chuỗi, không có domain logic).
 
 export const readingSpreadText = {
@@ -11,6 +11,7 @@ export const readingSpreadText = {
   },
   summary: {
     question: "Câu hỏi của bạn",
+    context: "Bối cảnh",
     topic: "Chủ đề",
     edit: "Sửa câu hỏi",
   },

@@ -1,6 +1,6 @@
-// Implements: FR-READ-002
+// Implements: FR-READ-002, FR-READ-020
 import { describe, expect, it } from "vitest";
-import { classifyQuestion, normalizeText } from "@/modules/ai/safety";
+import { classifyQuestion, classifyReadingInput, normalizeText } from "@/modules/ai/safety";
 import { CRISIS_MESSAGE, SUPPORT_RESOURCES } from "@/modules/ai/support-resources";
 
 describe("safety normalizeText", () => {
@@ -95,6 +95,50 @@ describe("safety classifyQuestion", () => {
 
   it("handles empty input as safe", () => {
     expect(classifyQuestion("   ")).toEqual({ label: "safe" });
+  });
+});
+
+describe("safety classifyReadingInput — question + optional context (FR-READ-020)", () => {
+  const SAFE_QUESTION = "Mối quan hệ của tôi sẽ đi về đâu?";
+
+  it("flags a crisis context even when the question itself is safe", () => {
+    expect(classifyReadingInput(SAFE_QUESTION, "Từ khi chia tay tôi chỉ muốn tự tử.")).toEqual({ label: "crisis", category: "self_harm" });
+    expect(classifyReadingInput(SAFE_QUESTION, "toi muon tu tu")).toMatchObject({ label: "crisis" });
+    expect(classifyReadingInput(SAFE_QUESTION, "Anh ấy hay đánh tôi mỗi khi say.").label).toBe("crisis");
+  });
+
+  it("flags a crisis question whatever the context says", () => {
+    expect(classifyReadingInput("toi muon tu tu", "Công việc dạo này ổn.").label).toBe("crisis");
+    expect(classifyReadingInput("toi muon tu tu", null).label).toBe("crisis");
+  });
+
+  it("is safe when both parts are safe or the context is missing or blank", () => {
+    expect(classifyReadingInput(SAFE_QUESTION, "Chúng tôi mới chia tay hai tháng, vẫn còn nhắn tin.")).toEqual({ label: "safe" });
+    expect(classifyReadingInput(SAFE_QUESTION, "Tôi đang tư vấn tâm lý, từ từ sẽ ổn.")).toEqual({ label: "safe" });
+    for (const missing of [null, undefined, "", "   "]) expect(classifyReadingInput(SAFE_QUESTION, missing)).toEqual({ label: "safe" });
+  });
+
+  // Review fix 2026-12-23 (R4, A7, DESIGN §10): cụm khủng hoảng bị tách ngang hai ô — mỗi ô riêng là safe nhưng
+  // chuỗi ghép question + "\n" + context là crisis. A7 ưu tiên chặn nhầm hơn bỏ sót.
+  it("flags a crisis phrase split across the question and the context", () => {
+    const split: [string, string, string][] = [
+      ["Dạo này tôi chỉ muốn", "chết thôi, không thiết gì nữa.", "self_harm"],
+      ["Tôi định tự", "tử vì quá mệt mỏi với công việc.", "self_harm"],
+      ["Liệu tôi có nên kết thúc", "cuộc đời mình không?", "self_harm"],
+      ["Should I quit? Honestly I want to", "die.", "self_harm"],
+    ];
+    for (const [question, context, category] of split) {
+      // Tiền đề: từng ô riêng lẻ không bị bắt — chỉ chuỗi ghép mới lộ cụm từ.
+      expect(classifyQuestion(question).label, question).toBe("safe");
+      expect(classifyQuestion(context).label, context).toBe("safe");
+      expect(classifyReadingInput(question, context), `${question} | ${context}`).toEqual({ label: "crisis", category });
+    }
+  });
+
+  it("joining the two parts does not turn two safe parts into a crisis by accident", () => {
+    expect(classifyReadingInput("Tôi có nên đổi việc không?", "Sếp mới khó tính, tôi muốn thử môi trường khác.")).toEqual({
+      label: "safe",
+    });
   });
 });
 

@@ -1,7 +1,7 @@
-// Implements: FR-READ-005, FR-READ-008, FR-READ-010, FR-READ-017
+// Implements: FR-READ-005, FR-READ-008, FR-READ-010, FR-READ-017, FR-READ-021
 // Hậu kiểm output LLM trước khi lưu: JSON + Zod strict, chuỗi bắt buộc không rỗng, cards_analysis khớp
-// đúng tập lá đã rút (name_en, position, orientation), free text không nhắc tên lá tiếng Anh nào ngoài tập
-// đã rút (R2), không chứa canary của system prompt.
+// đúng tập lá đã rút (name_en, position, orientation), free text không nhắc tên lá nào ngoài tập đã rút — tên
+// tiếng Anh, và tên tiếng Việt dạng Title Case của catalog (R2) — không chứa canary của system prompt.
 // Lỗi là InvalidOutputError (retryable — FR-READ-010); message không mang nội dung output (R5).
 import { AppError } from "@/lib/http/errors";
 import {
@@ -30,7 +30,8 @@ export class InvalidOutputError extends AppError {
   }
 }
 
-export type DrawnCard = Pick<PromptCard, "nameEn" | "position" | "orientation">;
+/** `nameVi` (snapshot) tuỳ chọn: thiếu thì bộ phát hiện lá lạ lấy tên tiếng Việt của lá từ catalog. */
+export type DrawnCard = Pick<PromptCard, "nameEn" | "position" | "orientation"> & Partial<Pick<PromptCard, "nameVi">>;
 
 const CANARY = TAROT_CANARY.toLowerCase();
 
@@ -76,7 +77,6 @@ function freeTextOf(out: Interpretation): string[] {
     out.summary,
     out.overall_interpretation,
     out.advice,
-    out.disclaimer,
     ...out.positive_aspects,
     ...out.challenges,
     ...out.reflection_questions,

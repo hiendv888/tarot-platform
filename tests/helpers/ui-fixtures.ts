@@ -50,7 +50,6 @@ export function interpretationFixture(overrides: Record<string, unknown> = {}) {
     challenges: ["Thách thức một"],
     advice: "Lời khuyên cụ thể.",
     reflection_questions: ["Câu hỏi suy ngẫm một?", "Câu hỏi suy ngẫm hai?"],
-    disclaimer: "",
     ...overrides,
   };
 }
@@ -63,6 +62,8 @@ export function readingDto(overrides: Record<string, unknown> = {}) {
     topic: "career",
     spread_type: "three_cards",
     question: "Công việc tháng này của tôi sẽ ra sao?",
+    context: null,
+    feedback: null,
     is_daily: false,
     created_at: "2026-12-23T08:00:00.000Z",
     cards: [apiCard(0), apiCard(1), apiCard(2)],

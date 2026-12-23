@@ -1,7 +1,8 @@
-// Implements: FR-READ-005, FR-READ-006, FR-READ-007, FR-READ-009, FR-READ-014
+// Implements: FR-READ-005, FR-READ-006, FR-READ-007, FR-READ-009, FR-READ-014, FR-READ-020
 // Dựng context tất định cho provider: grounding chỉ bằng snapshot lá đã rút (R2), history ≤ 5 tin mới nhất
 // đã che tên lá của reading khác (FR-READ-005) rồi cắt 600 ký tự, ngân sách token ước tính ceil(chars/3)
-// trên instructions + input; vượt thì bỏ tin cũ nhất,
+// trên instructions + input (gồm cả câu hỏi và bối cảnh — hai phần này không bao giờ bị cắt, FR-READ-020);
+// vượt thì bỏ tin cũ nhất,
 // hết history mà vẫn vượt ⇒ TokenBudgetError. Thiếu ý nghĩa lá ⇒ DeckContentMissingError. Cả hai lỗi
 // xảy ra TRƯỚC lời gọi LLM (R7).
 import { AppError } from "@/lib/http/errors";
@@ -57,6 +58,8 @@ export type PromptContext = {
 
 export type InterpretationContextParams = {
   question: string;
+  /** Bối cảnh tuỳ chọn người dùng nhập (FR-READ-020); rỗng/null ⇒ không có khối <user_context>. */
+  context?: string | null;
   topic: ReadingTopic;
   spreadType: SpreadKind;
   cards: PromptCard[];
@@ -72,6 +75,8 @@ export type InterpretationContextParams = {
 
 export type FollowUpContextParams = {
   originalQuestion: string;
+  /** Bối cảnh của reading (FR-READ-020); rỗng/null ⇒ không có khối <original_context>. */
+  originalContext?: string | null;
   cards: FollowUpCard[];
   summary: string;
   overallInterpretation: string;
@@ -124,6 +129,7 @@ export function buildInterpretationContext(params: InterpretationContextParams):
   const fitted = fitBudget(instructions, selectHistory(params.history, redact), params.maxInputTokens, (history) =>
     buildInterpretationInput({
       question: params.question,
+      context: params.context ?? null,
       topic: params.topic,
       spreadType: params.spreadType,
       cards,
@@ -148,6 +154,7 @@ export function buildFollowUpContext(params: FollowUpContextParams): PromptConte
   const fitted = fitBudget(instructions, selectHistory(params.readingHistory), params.maxInputTokens, (history) =>
     buildFollowUpInput({
       originalQuestion: params.originalQuestion,
+      originalContext: params.originalContext ?? null,
       cards,
       summary: params.summary,
       overallInterpretation: params.overallInterpretation,

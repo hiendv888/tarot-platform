@@ -1,8 +1,8 @@
 {
   "status": "FAILED",
   "error_code": "INVALID_OUTPUT",
-  "provider_calls": 3,
-  "max_output_tokens": 1200,
+  "provider_calls": 2,
+  "max_output_tokens": 2500,
   "card_blocks": 1,
   "no_foreign_card_names": true
 }

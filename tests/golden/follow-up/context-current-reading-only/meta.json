@@ -1,5 +1,5 @@
 {
-  "prompt_version": "follow-up-v1",
+  "prompt_version": "follow-up-v2",
   "model": "fake-tarot-model",
   "fr": ["FR-READ-013", "FR-READ-014", "FR-READ-007", "FR-READ-009"],
   "description": "Context follow-up chỉ gồm câu hỏi gốc, lá (tên/vị trí/chiều, không ý nghĩa), summary + overall_interpretation, 5 message mới nhất THUỘC reading hiện tại và câu hỏi mới; message của reading khác (kể cả mới hơn) và message không gắn reading bị loại."

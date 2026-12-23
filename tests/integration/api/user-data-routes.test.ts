@@ -1,4 +1,4 @@
-// Implements: FR-USER-007, FR-SEC-005, FR-USER-002
+// Implements: FR-USER-007, FR-SEC-005, FR-USER-002, FR-READ-020, FR-ANA-003
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("next/headers", async () => (await import("@/tests/helpers/cookies")).nextHeadersMock);
@@ -29,10 +29,19 @@ const patch = (sid: string | undefined, body: unknown) =>
   callRoute(patchPreferences, { method: "PATCH", path: "/api/v1/users/me/preferences", sid, body });
 const deleteMyData = (sid?: string, body?: unknown) => callRoute(deleteMe, { method: "DELETE", path: "/api/v1/users/me", sid, body });
 
-/** Reading đầy đủ: 1 lá, 2 message, 1 ai_request — đủ để kiểm cascade và SET NULL. */
+/** Reading đầy đủ: bối cảnh, 1 lá, 2 message, 1 ai_request, 1 đánh giá — đủ để kiểm cascade và SET NULL. */
 async function seedReading(userId: string, cardId: string) {
   const reading = await db.reading.create({
-    data: { userId, question: "Câu hỏi riêng tư?", topic: "love", spreadType: "one_card", spreadVersion: 1, contentVersion: "test", status: "COMPLETED" },
+    data: {
+      userId,
+      question: "Câu hỏi riêng tư?",
+      context: "Bối cảnh riêng tư của tôi.",
+      topic: "love",
+      spreadType: "one_card",
+      spreadVersion: 1,
+      contentVersion: "test",
+      status: "COMPLETED",
+    },
   });
   await db.readingCard.create({
     data: { readingId: reading.id, cardId, position: "single", orientation: "upright", displayOrder: 0, snapshot: {} },
@@ -46,6 +55,7 @@ async function seedReading(userId: string, cardId: string) {
   await db.aiRequest.create({
     data: { readingId: reading.id, userId, requestType: "initial_interpretation", attempt: 1, promptVersion: "p1", model: "fake", latencyMs: 5, status: "SUCCEEDED" },
   });
+  await db.readingFeedback.create({ data: { readingId: reading.id, userId, rating: 1, promptVersion: "p1", model: "fake" } });
   return reading;
 }
 
@@ -198,6 +208,8 @@ describe("delete my data", () => {
     expect(await db.reading.count({ where: { userId: a.id } })).toBe(0);
     expect(await db.conversationMessage.count({ where: { userId: a.id } })).toBe(0);
     expect(await db.readingCard.count({ where: { readingId: { not: bReading.id } } })).toBe(0);
+    expect(await db.readingFeedback.count({ where: { userId: a.id } })).toBe(0);
+    expect(await db.readingFeedback.count({ where: { readingId: { not: bReading.id } } })).toBe(0);
 
     // ai_requests còn (số liệu chi phí) nhưng không còn trỏ về A hay reading của A.
     expect(await db.aiRequest.count()).toBe(aiBefore);
@@ -216,6 +228,7 @@ describe("delete my data", () => {
     expect(await db.reading.count({ where: { userId: b.id } })).toBe(1);
     expect(await db.conversationMessage.count({ where: { userId: b.id } })).toBe(2);
     expect(await db.aiRequest.count({ where: { userId: b.id, readingId: bReading.id } })).toBe(1);
+    expect(await db.readingFeedback.count({ where: { userId: b.id, readingId: bReading.id } })).toBe(1);
     expect((await me(b.sid)).user?.id).toBe(b.id);
 
     // Log sự kiện chỉ có số đếm, không có nội dung hay id (R5, R12).
@@ -224,6 +237,7 @@ describe("delete my data", () => {
     expect(entry.count).toBe(3);
     expect(entry.userId).toBeUndefined();
     expect(lines.join("\n")).not.toContain("Câu hỏi riêng tư");
+    expect(lines.join("\n")).not.toContain("Bối cảnh riêng tư");
   });
 
   it("ignores a user_id in the body: only the session owner's data is deleted", async () => {

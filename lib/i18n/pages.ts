@@ -1,4 +1,4 @@
-// Implements: FR-CONT-001, FR-CONT-002, FR-CONT-003, FR-CONT-004, FR-DECK-010, FR-DECK-011
+// Implements: FR-CONT-001, FR-CONT-002, FR-CONT-003, FR-CONT-004, FR-DECK-010, FR-DECK-011, FR-ANA-003, FR-READ-020
 // Chuỗi tiếng Việt của các trang public (trang chủ, giới thiệu, quyền riêng tư, thư viện lá).
 // Tách khỏi lib/i18n/vi.ts để không sửa chung file với lane khác. Không có domain logic ở đây.
 
@@ -134,8 +134,10 @@ export const privacyPage = {
       title: "Dữ liệu được lưu theo trình duyệt",
       items: [
         "Câu hỏi, chủ đề và kiểu trải bài bạn chọn.",
+        "Bối cảnh bạn kể thêm (nếu bạn nhập): được lưu và xử lý như câu hỏi, tức là gửi tới OpenAI để luận giải, chỉ trình duyệt của bạn xem được và bị xoá cùng lần trải bài.",
         "Các lá đã rút (tên, vị trí, chiều xuôi/ngược) và nội dung luận giải.",
         "Các câu hỏi tiếp nối và câu trả lời.",
+        "Đánh giá “hữu ích” hoặc “chưa hữu ích” bạn chọn cho một luận giải: hệ thống chỉ lưu lựa chọn kèm phiên bản luận giải, không lưu nội dung, và đánh giá được xoá cùng lần trải bài.",
         "Tuỳ chọn hiển thị, ví dụ giảm chuyển động.",
       ],
       note: "Dữ liệu này gắn với trình duyệt bạn đang dùng. Nếu đổi trình duyệt, dùng chế độ ẩn danh hoặc xoá cookie, lịch sử cũ sẽ không còn hiển thị.",
@@ -145,10 +147,10 @@ export const privacyPage = {
     openai: {
       title: "Gửi tới OpenAI để luận giải",
       body: [
-        "Để tạo luận giải, câu hỏi, chủ đề và các lá đã rút được máy chủ gửi tới OpenAI qua API. Câu hỏi tiếp nối cũng được gửi theo cách này.",
+        "Để tạo luận giải, câu hỏi, bối cảnh (nếu bạn nhập), chủ đề và các lá đã rút được máy chủ gửi tới OpenAI qua API. Câu hỏi tiếp nối cũng được gửi theo cách này.",
         "Để luận giải có ngữ cảnh, lần luận giải đầu của mỗi lần trải bài còn kèm tối đa 5 tin nhắn gần nhất từ các lần trải bài trước của bạn (câu hỏi và phần tóm tắt, lời khuyên). Câu hỏi tiếp nối chỉ kèm hội thoại của chính lần trải bài đó. Xoá một lần trải bài hoặc xoá toàn bộ dữ liệu thì các tin đó không còn được gửi nữa.",
         "Yêu cầu gửi đi không kèm cookie, địa chỉ IP hay thông tin định danh của bạn, và đặt tuỳ chọn không lưu phản hồi phía OpenAI (store: false). Việc OpenAI xử lý dữ liệu tuân theo chính sách dữ liệu API của OpenAI.",
-        "Vì vậy, đừng viết vào câu hỏi những thông tin nhận dạng như họ tên đầy đủ, số điện thoại hay địa chỉ.",
+        "Vì vậy, đừng viết vào câu hỏi hay bối cảnh những thông tin nhận dạng như họ tên đầy đủ, số điện thoại hay địa chỉ.",
       ],
     },
     notIdentify: {

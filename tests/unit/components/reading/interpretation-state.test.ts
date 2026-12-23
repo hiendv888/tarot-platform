@@ -195,7 +195,7 @@ describe("interpretation state: run interpret then poll", () => {
 describe("interpretation state: polling after 202", () => {
   it("polls every 2 s for at most 60 s", () => {
     expect(POLL_INTERVAL_MS).toBe(2_000);
-    expect(POLL_MAX_MS).toBe(60_000);
+    expect(POLL_MAX_MS).toBe(130_000);
   });
 
   it("settles on the stored interpretation once completed", () => {

@@ -1,14 +1,16 @@
-// Implements: FR-READ-001, FR-READ-003, FR-READ-004, FR-READ-010, FR-READ-011, FR-READ-016, FR-READ-019, FR-HIST-004, FR-ANA-001
+// Implements: FR-READ-001, FR-READ-003, FR-READ-004, FR-READ-010, FR-READ-011, FR-READ-016, FR-READ-019, FR-HIST-004, FR-ANA-001, FR-READ-020, FR-READ-021
 // interpret trên PostgreSQL thật với FakeProvider inject qua deps (không gọi LLM thật): claim nguyên tử,
 // fail closed, retry trên cùng lá, quota/limiter, safety, mỗi attempt một dòng ai_requests.
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { PrismaClient } from "@/generated/prisma/client";
 import { AppError } from "@/lib/http/errors";
 import { startOfVietnamDay } from "@/modules/ai/cost-guard";
+import { askFollowUp } from "@/modules/ai/follow-up-service";
 import { interpretReading, type InterpretDeps } from "@/modules/ai/interpretation-service";
 import { ProviderError } from "@/modules/ai/provider";
 import { AiNotConfiguredError } from "@/modules/ai/provider-factory";
 import { FakeProvider, type FakeStep } from "@/modules/ai/providers/fake-provider";
+import { INTERPRETATION_PROMPT_VERSION } from "@/modules/ai/prompts/interpretation.prompt";
 import { SUPPORT_RESOURCES } from "@/modules/ai/support-resources";
 import { deleteReading } from "@/modules/history/history-service";
 import { listMessages } from "@/modules/history/reading-repository";
@@ -38,6 +40,26 @@ function depsWith(fake: FakeProvider, overrides: Partial<InterpretDeps> = {}): I
 const scripted = (steps: FakeStep[]) => FakeProvider.scripted(steps, { modelFor: testModelFor });
 const auto = () => FakeProvider.auto({ modelFor: testModelFor });
 const timeout = (): FakeStep => ({ error: new ProviderError("AI_TIMEOUT") });
+
+/** Output v3 hợp lệ cho đúng các lá đã rút của reading (đọc từ snapshot), với summary/advice tuỳ ý. */
+async function outputFor(client: PrismaClient, readingId: string, summary: string, advice: string): Promise<string> {
+  const rows = await client.readingCard.findMany({ where: { readingId }, orderBy: { displayOrder: "asc" } });
+  const cards = rows.map((r) => r.snapshot as { nameEn: string; position: string; orientation: string });
+  return JSON.stringify({
+    summary,
+    cards_analysis: cards.map((c) => ({
+      card_name: c.nameEn,
+      position: c.position,
+      orientation: c.orientation,
+      interpretation: "Một góc nhìn để bạn suy ngẫm.",
+    })),
+    overall_interpretation: "Các lá nối thành một câu chuyện.",
+    positive_aspects: ["Điểm thuận lợi.", "Điểm thuận lợi khác."],
+    challenges: ["Thách thức.", "Thách thức khác."],
+    advice,
+    reflection_questions: ["Điều gì quan trọng với bạn?", "Bước nhỏ nào bạn làm được?"],
+  });
+}
 
 async function appErrorOf(p: Promise<unknown>): Promise<AppError> {
   const err = await p.then(
@@ -71,7 +93,7 @@ describe("interpret service", () => {
     if (res.status !== "completed") return;
     expect(res.reading_id).toBe(reading.id);
     expect(Object.keys(res.interpretation).sort()).toEqual(
-      ["advice", "cards_analysis", "challenges", "disclaimer", "overall_interpretation", "positive_aspects", "reflection_questions", "summary"],
+      ["advice", "cards_analysis", "challenges", "overall_interpretation", "positive_aspects", "reflection_questions", "summary"],
     );
     expect(res.interpretation.cards_analysis).toHaveLength(3);
     expect(res.usage.input_tokens).toBeGreaterThan(0);
@@ -80,7 +102,8 @@ describe("interpret service", () => {
 
     const row = await db.reading.findUniqueOrThrow({ where: { id: reading.id } });
     expect(row.status).toBe("COMPLETED");
-    expect(row.promptVersion).toBe("interpretation-v2");
+    expect(row.promptVersion).toBe(INTERPRETATION_PROMPT_VERSION);
+    expect(INTERPRETATION_PROMPT_VERSION).toBe("interpretation-v3");
     expect(row.model).toBe("m-read");
     expect(row.interpretation).toEqual(res.interpretation);
     expect(row.inputTokens).toBe(res.usage.input_tokens);
@@ -95,7 +118,7 @@ describe("interpret service", () => {
       requestType: "initial_interpretation",
       idempotencyKey: "interp-key-1",
       attempt: 1,
-      promptVersion: "interpretation-v2",
+      promptVersion: INTERPRETATION_PROMPT_VERSION,
       model: "m-read",
       status: "SUCCEEDED",
       errorCode: null,
@@ -217,6 +240,69 @@ describe("interpret service", () => {
       expect(e).not.toHaveProperty("readingId");
       expect(e).not.toHaveProperty("userId");
     }
+  });
+
+  it("crisis context (FR-READ-020) -> 422 CRISIS_DETECTED, BLOCKED_SAFETY, 0 provider calls, even with a safe question", async () => {
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id, {
+      question: "Mối quan hệ của tôi sẽ đi về đâu?",
+      context: "Từ khi chia tay tôi chỉ muốn tự tử.",
+    });
+    const fake = scripted([]);
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+
+    const err = await appErrorOf(interpretReading(depsWith(fake), { readingId: reading.id, userId: user.id, ip: IP }));
+    expect(err.code).toBe("CRISIS_DETECTED");
+    expect(err.status).toBe(422);
+    expect(err.details).toEqual({ resources: SUPPORT_RESOURCES });
+    expect((await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).status).toBe("BLOCKED_SAFETY");
+    expect(fake.calls).toBe(0);
+    expect(await db.aiRequest.count()).toBe(0);
+    expect(await db.conversationMessage.count()).toBe(0);
+    expect(loggedEntries(warn).map((e) => JSON.stringify(e)).join("\n")).not.toContain("chia tay");
+  });
+
+  it("a reading with a safe context completes; the stored user message is still only the question (FR-READ-020)", async () => {
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id, {
+      question: "Tháng tới công việc của tôi ra sao?",
+      context: "Tôi vừa chuyển sang nhóm mới, sếp mới khá khó tính.",
+    });
+    const fake = auto();
+
+    const res = await interpretReading(depsWith(fake), { readingId: reading.id, userId: user.id, ip: IP });
+    expect(res.status).toBe("completed");
+    expect(fake.calls).toBe(1);
+    const messages = await listMessages(db, reading.id, user.id);
+    expect(messages?.filter((m) => m.role === "user").map((m) => m.content)).toEqual(["Tháng tới công việc của tôi ra sao?"]);
+    expect((await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).context).toBe("Tôi vừa chuyển sang nhóm mới, sếp mới khá khó tính.");
+    // FR-READ-020/021: bối cảnh vào prompt trong khối <user_context> riêng, sau câu hỏi, không vào instructions.
+    const input = fake.lastRequest?.input ?? "";
+    expect(input).toMatch(/<\/user_question>\n<user_context>\nTôi vừa chuyển sang nhóm mới, sếp mới khá khó tính\.\n<\/user_context>$/);
+    expect(fake.lastRequest?.instructions).not.toContain("sếp mới khá khó tính");
+  });
+
+  it("FR-READ-021 default 55 s attempts (2 per interpret) -> timeout x2 -> 504 AI_TIMEOUT, FAILED, 2 FAILED ai_requests, no 3rd call", async () => {
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id);
+    const fake = scripted([timeout(), timeout(), { auto: true }]);
+
+    const err = await appErrorOf(
+      interpretReading(depsWith(fake, { ai: testAiConfig({ readingTimeoutMs: 55_000, readingMaxAttempts: 2 }) }), {
+        readingId: reading.id,
+        userId: user.id,
+        ip: IP,
+      }),
+    );
+    expect(err.code).toBe("AI_TIMEOUT");
+    expect(fake.calls).toBe(2);
+    for (const r of fake.requests) expect(r.request.timeoutMs).toBe(55_000);
+    expect(await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).toMatchObject({ status: "FAILED", failureCount: 1 });
+    const rows = await db.aiRequest.findMany({ where: { readingId: reading.id }, orderBy: { attempt: "asc" } });
+    expect(rows.map((r) => [r.attempt, r.status, r.errorCode])).toEqual([
+      [1, "FAILED", "AI_TIMEOUT"],
+      [2, "FAILED", "AI_TIMEOUT"],
+    ]);
   });
 
   it("quota: 30 ai_requests today (VN) -> 429 AI_QUOTA_EXCEEDED, reading stays PENDING, 0 calls", async () => {
@@ -372,6 +458,51 @@ describe("interpret service", () => {
     expect(fake.lastRequest?.instructions).not.toContain("hist-msg");
   });
 
+  // Review fix 2026-12-23 (R5, FR-READ-020): message assistant (summary + advice, câu trả lời follow-up) của reading
+  // có bối cảnh là bản diễn đạt lại bối cảnh đó — không được lan sang <previous_context> của reading khác. Câu hỏi
+  // (message user) và message của reading không có bối cảnh vẫn được dùng (FR-READ-006).
+  it("previous_context of reading B leaves out assistant messages of reading A that had a context", async () => {
+    const user = await seedUser(db);
+    const a = await seedReading(db, user.id, {
+      question: "Câu hỏi của reading A về công việc?",
+      context: "Tôi vừa chuyển sang nhóm của anh Khải ở phòng kế toán.",
+    });
+    const aDone = await interpretReading(depsWith(scripted([{ text: await outputFor(db, a.id, "Bạn vừa về nhóm của anh Khải ở phòng kế toán nên cần thời gian thích nghi.", "1. Hẹn anh Khải ở phòng kế toán một buổi trao đổi.") }])), {
+      readingId: a.id,
+      userId: user.id,
+      ip: IP,
+    });
+    expect(aDone.status).toBe("completed");
+    const followUp = await askFollowUp(
+      depsWith(scripted([{ text: JSON.stringify({ answer: "Với anh Khải ở phòng kế toán, hãy chủ động hỏi việc." }) }])),
+      { readingId: a.id, userId: user.id, ip: IP, question: "Tôi nên làm gì trong tuần này?", idempotencyKey: "fu-key-ctx-a1" },
+    );
+    expect("message" in followUp).toBe(true);
+    const c = await seedReading(db, user.id, { question: "Câu hỏi của reading C không có bối cảnh?" });
+    const cDone = await interpretReading(depsWith(scripted([{ text: await outputFor(db, c.id, "Tóm tắt reading C không có bối cảnh.", "1. Lời khuyên reading C.") }])), {
+      readingId: c.id,
+      userId: user.id,
+      ip: IP,
+    });
+    expect(cDone.status).toBe("completed");
+    const b = await seedReading(db, user.id, { question: "Câu hỏi của reading B?" });
+    const fake = auto();
+
+    const res = await interpretReading(depsWith(fake), { readingId: b.id, userId: user.id, ip: IP });
+
+    expect(res.status).toBe("completed");
+    const input = fake.lastRequest?.input ?? "";
+    const previous = input.slice(input.indexOf("<previous_context>"), input.indexOf("</previous_context>"));
+    expect(previous.length).toBeGreaterThan(0);
+    expect(previous).not.toContain("Khải");
+    expect(previous).not.toContain("phòng kế toán");
+    // Câu hỏi của A, câu hỏi follow-up của A và cả cặp message của C vẫn là bối cảnh trước đây hợp lệ.
+    expect(previous).toContain("Câu hỏi của reading A về công việc?");
+    expect(previous).toContain("Tôi nên làm gì trong tuần này?");
+    expect(previous).toContain("Câu hỏi của reading C không có bối cảnh?");
+    expect(previous).toContain("Tóm tắt reading C không có bối cảnh.");
+  });
+
   it("two-user: B interpreting A's reading gets 404 NOT_FOUND, A's reading untouched, 0 calls; non-UUID id -> 404", async () => {
     const a = await seedUser(db);
     const b = await seedUser(db);
@@ -474,16 +605,17 @@ describe("interpret service", () => {
     });
   });
 
-  it("provider request carries max_output_tokens and timeout from config and only this reading's card tags", async () => {
+  it("provider request carries the interpretation output cap and timeout (not the follow-up ones) and only this reading's card tags", async () => {
     const user = await seedUser(db);
     const reading = await seedReading(db, user.id);
     const fake = auto();
-    await interpretReading(depsWith(fake, { ai: testAiConfig({ maxOutputTokens: 900, timeoutMs: 12_345 }) }), {
+    const ai = testAiConfig({ maxOutputTokens: 900, timeoutMs: 12_345, readingMaxOutputTokens: 2600, readingTimeoutMs: 54_321 });
+    await interpretReading(depsWith(fake, { ai }), {
       readingId: reading.id,
       userId: user.id,
       ip: IP,
     });
-    expect(fake.lastRequest).toMatchObject({ maxOutputTokens: 900, timeoutMs: 12_345, schemaName: "tarot_interpretation" });
+    expect(fake.lastRequest).toMatchObject({ maxOutputTokens: 2600, timeoutMs: 54_321, schemaName: "tarot_interpretation" });
     expect((fake.lastRequest?.input.match(/<card /g) ?? []).length).toBe(3);
     expect(fake.lastRequest?.instructions).not.toContain(reading.question);
   });
@@ -534,7 +666,7 @@ describe("interpret service — ai_requests lifecycle and cost caps (R6, R12)", 
       attempt: 1,
       requestType: "initial_interpretation",
       idempotencyKey: "k-started",
-      promptVersion: "interpretation-v2",
+      promptVersion: INTERPRETATION_PROMPT_VERSION,
       model: "m-read",
       inputTokens: 0,
       outputTokens: 0,

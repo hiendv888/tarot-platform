@@ -1,4 +1,4 @@
-// Implements: FR-OPS-004 — harness DB cho integration test (PostgreSQL thật, không mock).
+// Implements: FR-OPS-004, FR-ANA-003 — harness DB cho integration test (PostgreSQL thật, không mock).
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@/generated/prisma/client";
 
@@ -12,7 +12,16 @@ export function testDb(): PrismaClient {
   return client;
 }
 
-const TABLES = ["ai_requests", "conversation_messages", "reading_cards", "readings", "user_sessions", "users", "rate_limit_hits"];
+const TABLES = [
+  "reading_feedback",
+  "ai_requests",
+  "conversation_messages",
+  "reading_cards",
+  "readings",
+  "user_sessions",
+  "users",
+  "rate_limit_hits",
+];
 
 /** Xoá dữ liệu giữa các test, giữ `tarot_cards` (deck seed). */
 export async function resetDb(db: PrismaClient = testDb()): Promise<void> {

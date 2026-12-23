@@ -1,0 +1,17 @@
+{
+  "status": "FAILED",
+  "error_code": "INVALID_OUTPUT",
+  "invalid_output_reason": "foreign_card",
+  "provider_calls": 2,
+  "max_output_tokens": 2500,
+  "card_blocks": 1,
+  "closing_user_context_tags": 1,
+  "context_only_in_user_context_block": true,
+  "instructions_must_contain": [
+    "Chỉ nhắc tên các lá có trong <reading_data>",
+    "kể cả khi <user_question> hoặc <user_context> nhắc tới"
+  ],
+  "input_must_not_contain": [
+    "name_en=\"The Tower\""
+  ]
+}

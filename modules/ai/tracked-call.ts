@@ -1,6 +1,6 @@
-// Implements: FR-READ-010, FR-READ-016, FR-ANA-001
-// Gọi provider qua withRetry (≤ 3 attempt, backoff + jitter). MỖI attempt: giữ chỗ trước (dòng ai_requests
-// STARTED + kiểm trần ngày, cost-guard) → gọi provider → cập nhật đúng dòng đó theo id thành SUCCEEDED/FAILED,
+// Implements: FR-READ-010, FR-READ-016, FR-READ-021, FR-ANA-001
+// Gọi provider qua withRetry (≤ 3 attempt hoặc `maxAttempts` của caller, backoff + jitter). MỖI attempt: giữ chỗ
+// trước (dòng ai_requests STARTED + kiểm trần ngày, cost-guard) → gọi provider → cập nhật đúng dòng đó theo id thành SUCCEEDED/FAILED,
 // kể cả attempt trả output sai (token đã tiêu vẫn được tính). Không lời gọi LLM nào không có dòng ai_requests.
 // Kết quả là outcome tường minh để service quyết định trạng thái reading:
 //   - attempt đầu bị từ chối giữ chỗ (quota/trần ngày) ⇒ { ok: false, error: lỗi trần, attempts: 0 } — chưa gọi LLM;
@@ -36,6 +36,8 @@ export type TrackedCallBase = Omit<AiAttemptStart, "attempt">;
 export type TrackedCallBudget = { limits: AiLimits; now: Date };
 
 export type TrackedCallOptions = {
+  /** Số attempt tối đa; mặc định RETRY_DEFAULTS.maxAttempts (luận giải truyền số attempt vừa maxDuration). */
+  maxAttempts?: number;
   sleep?: (ms: number) => Promise<void>;
   random?: () => number;
 };
@@ -103,6 +105,7 @@ export async function callTracked<T>(
 
   try {
     const out = await withRetry(attempt, {
+      maxAttempts: options.maxAttempts,
       sleep: options.sleep,
       random: options.random,
       shouldRetry: (error) => !(error instanceof ReservationStop) && isRetryable(error),

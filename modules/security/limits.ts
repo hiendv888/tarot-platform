@@ -1,9 +1,9 @@
-// Implements: FR-SEC-001, FR-DRAW-006
+// Implements: FR-SEC-001, FR-DRAW-006, FR-ANA-003
 // Bảng ngưỡng rate limit tập trung. Route chỉ chọn tên ngưỡng + subject (userId từ session hoặc IP),
 // không tự đặt con số.
 import { ipKey } from "@/lib/http/ip";
 
-type LimitDef = { scope: "session" | "reading" | "ai"; by: "user" | "ip"; limit: number; windowSec: number };
+type LimitDef = { scope: "session" | "reading" | "ai" | "feedback"; by: "user" | "ip"; limit: number; windowSec: number };
 
 const HOUR = 3600;
 const TEN_MINUTES = 600;
@@ -17,6 +17,8 @@ export const LIMITS = {
   /** Interpret + follow-up: 20/10 phút/user, 60/10 phút/IP (FR-SEC-001). */
   ai_user: { scope: "ai", by: "user", limit: 20, windowSec: TEN_MINUTES },
   ai_ip: { scope: "ai", by: "ip", limit: 60, windowSec: TEN_MINUTES },
+  /** Đánh giá luận giải 👍/👎: 30/giờ/user — đủ cho đổi ý nhiều lần, chặn spam ghi DB (FR-ANA-003, DESIGN §10). */
+  feedback_user: { scope: "feedback", by: "user", limit: 30, windowSec: HOUR },
 } as const satisfies Record<string, LimitDef>;
 
 export type LimitName = keyof typeof LIMITS;

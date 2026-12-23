@@ -1,10 +1,13 @@
-// Implements: FR-UI-007, FR-UI-008, FR-READ-012, FR-SEC-007 — khung trang kết quả, render được ở server (không hook,
-// không state). Thứ tự theo PLAN §10.5: câu hỏi → các lá → ý nghĩa từng lá → tổng quan → cơ hội → thách thức →
-// lời khuyên → câu hỏi suy ngẫm → (ô hỏi tiếp do caller truyền vào). Lá và ý nghĩa theo bộ bài (snapshot lúc rút)
-// hiện ngay; phần AI hiện skeleton khi đang luận giải. Mọi nội dung câu hỏi/AI là React text node (R11).
+// Implements: FR-UI-007, FR-UI-008, FR-READ-012, FR-READ-021, FR-UI-012, FR-SEC-007 — khung trang kết quả, render được ở
+// server (không hook, không state). Thứ tự theo PLAN §10.5: câu hỏi (+ bối cảnh nếu có) → các lá → ý nghĩa từng lá →
+// tổng quan (trả lời thẳng + câu chuyện của trải bài) → cơ hội → thách thức → lời khuyên → câu hỏi suy ngẫm → (ô hỏi
+// tiếp do caller truyền vào). Khối đánh giá 👍/👎 (FR-UI-013) hiện khi luận giải đã sẵn sàng. Lá và ý nghĩa theo bộ bài (snapshot lúc rút) hiện ngay; phần AI hiện skeleton khi đang
+// luận giải. Disclaimer chỉ là câu tham khảo cố định — không hiển thị disclaimer do AI viết, kể cả reading v2 đã lưu.
+// Mọi nội dung câu hỏi/bối cảnh/AI là React text node (R11).
 import type { ReactNode } from "react";
 import { formatReadingDateTime } from "@/components/history/history-format";
 import type { CardAnalysis, Interpretation, ReadingCard, ReadingDetail } from "@/components/reading/api-client";
+import { FeedbackPrompt } from "@/components/reading/feedback-prompt";
 import { orientationLabel, TarotCard } from "@/components/tarot/tarot-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { resultText as t } from "@/lib/i18n/result";
@@ -120,6 +123,12 @@ function QuestionSection({ reading }: { reading: ReadingDetail }) {
   return (
     <Section id="result-question" title={t.sections.question}>
       <p className="whitespace-pre-line text-lg text-text [overflow-wrap:anywhere]">{reading.question}</p>
+      {reading.context ? (
+        <div data-testid="reading-context" className="grid gap-1 rounded-xl border border-line/60 bg-surface/60 px-4 py-3">
+          <p className="text-sm font-medium text-text-muted">{t.contextLabel}</p>
+          <p className="whitespace-pre-line text-text [overflow-wrap:anywhere]">{reading.context}</p>
+        </div>
+      ) : null}
       <dl className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
         {date ? (
           <div className="flex items-center gap-2">
@@ -225,16 +234,10 @@ function CardMeaningsSection({ cards, analysis }: { cards: readonly ReadingCard[
   );
 }
 
-function Disclaimer({ analysis }: { analysis: AnalysisDisplay }) {
-  const ai = analysis.kind === "ready" ? analysis.interpretation.disclaimer.trim() : "";
+function Disclaimer() {
   return (
     <aside data-testid="result-disclaimer" className="rounded-xl border border-line bg-surface/60 p-4 text-sm text-text-muted">
       <p>{vi.disclaimer}</p>
-      {ai && ai !== vi.disclaimer ? (
-        <p className="mt-2 whitespace-pre-line [overflow-wrap:anywhere]">
-          <span className="font-medium">{t.aiDisclaimerLabel}</span> {ai}
-        </p>
-      ) : null}
     </aside>
   );
 }
@@ -255,6 +258,7 @@ export function ReadingView({ reading, analysis, status, followUp }: ReadingView
         render={(i) => (
           <div className="grid gap-3">
             <p className="whitespace-pre-line text-lg text-text [overflow-wrap:anywhere]">{i.summary}</p>
+            <h3 className="text-xl text-text">{t.story}</h3>
             <Paragraph>{i.overall_interpretation}</Paragraph>
           </div>
         )}
@@ -263,7 +267,8 @@ export function ReadingView({ reading, analysis, status, followUp }: ReadingView
       <AiSection id="result-challenges" title={s.challenges} analysis={analysis} render={(i) => <TextList items={i.challenges} />} />
       <AiSection id="result-advice" title={s.advice} analysis={analysis} render={(i) => <Paragraph>{i.advice}</Paragraph>} />
       <AiSection id="result-reflection" title={s.reflection} analysis={analysis} render={(i) => <TextList items={i.reflection_questions} />} />
-      <Disclaimer analysis={analysis} />
+      {analysis.kind === "ready" ? <FeedbackPrompt readingId={reading.id} initial={reading.feedback} /> : null}
+      <Disclaimer />
       {followUp}
     </article>
   );

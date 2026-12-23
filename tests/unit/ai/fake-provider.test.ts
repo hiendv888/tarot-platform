@@ -1,4 +1,4 @@
-// Implements: FR-READ-018
+// Implements: FR-READ-018, FR-READ-021
 import { describe, expect, it } from "vitest";
 import { ProviderError, type ProviderRequest } from "@/modules/ai/provider";
 import { FakeProvider } from "@/modules/ai/providers/fake-provider";
@@ -42,9 +42,17 @@ describe("fake provider", () => {
       "challenges",
       "advice",
       "reflection_questions",
-      "disclaimer",
     ]) {
       expect(parsed[key]).toBeDefined();
+    }
+    // Output v3 (FR-READ-021): không có disclaimer; thuận lợi/thách thức 2–3 ý, mỗi ý nêu tên tiếng Việt của một lá.
+    expect(parsed).not.toHaveProperty("disclaimer");
+    for (const key of ["positive_aspects", "challenges", "reflection_questions"]) {
+      expect(parsed[key].length, key).toBeGreaterThanOrEqual(2);
+      expect(parsed[key].length, key).toBeLessThanOrEqual(3);
+    }
+    for (const item of [...parsed.positive_aspects, ...parsed.challenges]) {
+      expect(/Ngôi Sao|Năm Cốc/.test(item), item).toBe(true);
     }
     expect(result.model).toBe("fake-tarot-model");
     expect(result.usage.input).toBeGreaterThan(0);

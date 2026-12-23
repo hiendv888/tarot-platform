@@ -102,6 +102,33 @@ Merge main, deploy luôn
 3. các text mô tả "AI chỉ giúp diễn giải" các nội dung tương tự này bỏ đi, "lá bài do hệ thống rút" cũng nên sửa thành việc lá bài ngẫu nhiên với năng lượng  (rà soát hết cả site, đây là các text fix cứng), nên tạo cảm giác huyền bí, có tính đúng đắn tham khảo cho người dùng
 4. trong thư viện lá bài vẫn còn để bản dịch nháp - đang chờ duyệt -> bỏ thông tin này, xác nhận duyệt
 
+> Phương án Claude (phiên b9) đề xuất cho mục 2 (góp ý "ngắn quá, chung chung"): (A) gợi ý đặt câu hỏi theo
+> chủ đề + ô "Bối cảnh" tuỳ chọn + nhắc khi câu hỏi quá ngắn hoặc dạng có/không, không bắt buộc; (B) prompt
+> interpretation-v3: mỗi lá đi từ ý nghĩa → áp vào tình huống → dấu hiệu nên để ý, thêm phần câu chuyện giữa
+> các lá, bỏ các phần trùng ý, bắt buộc nhắc chi tiết từ câu hỏi/bối cảnh, nâng trần output, disclaimer cố
+> định ở server; (C) bộ eval ~20 câu hỏi với lá cố định + LLM chấm theo rubric để chọn model/mức suy luận bằng
+> số liệu; (D) nút 👍/👎 dưới luận giải, chỉ lưu điểm + prompt version. Kèm: T-037 merge main.
+
+1. cho merge
+2. làm đủ A B C D
+
+> Câu hỏi của Claude (phiên b9) cho phương án C: cấp OPENAI_API_KEY cho lần chạy eval bằng cách nào (bạn tự
+> chạy / đặt vào .env.local / nhờ phiên infra pull) và ai chấm điểm output (Claude chấm / model OpenAI chấm).
+
+dùng key đã gửi trước đó
+
+Claude chấm (Recommended)
+
+> Sau eval (v2 3,97 → v3 4,94/5) và review, Claude (phiên b9) hỏi ba điểm: deploy epic T-038..T-042 lên
+> production; trần chi phí khi trần output tăng 1200 → 2500 (giữ 2000 lời gọi/ngày + theo dõi / hạ 1000 / thêm
+> trần USD/ngày); có thêm `context` vào hook guard-secrets-pii không.
+
+Deploy ngay (Recommended)
+
+Giữ 2000 + theo dõi (Recommended)
+
+Không thêm (Recommended)
+
 ## 2026-12-23 — thêm trải bài chuyên sâu, tham khảo keepember.com/vi/tarot
 
 tham khảo phần trả bài chuyên sâu (https://keepember.com/vi/tarot)

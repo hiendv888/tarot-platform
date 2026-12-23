@@ -231,9 +231,9 @@ flowchart LR
 | Safety pre-check | câu hỏi → `{label, category}` (`modules/ai/safety.ts`, tất định: chuẩn hoá NFC → bỏ dấu → lowercase → so pattern có ranh giới từ) | crisis → `BLOCKED_SAFETY`, 422 kèm kênh hỗ trợ |
 | Grounding | `reading_cards.snapshot` → khối lá: tên EN/VI, vị trí + nhãn VI, chiều, dòng "Hình ảnh" (`imagery`), keywords + nghĩa theo chiều (cặp core nếu snapshot có, không thì Waite), dòng "Ý nghĩa theo chủ đề" khi có `topicMeaning`. Hai lớp LLM soạn (`interpretations/core.json`, `topics.json`, FR-DECK-013) được catalog nạp; lớp sai/chưa duyệt/lệch phiên bản deck → bỏ cả lớp, deck vẫn complete. Follow-up không gửi `imagery` | snapshot thiếu meaning → `FAILED` `DECK_CONTENT_MISSING`, không gọi LLM; thiếu field core/topic → dùng Waite/nghĩa chung |
 | History | 5 message gần nhất của user ngoài reading hiện tại (lần đầu) / 5 message của reading (follow-up), mỗi tin ≤ 600 ký tự | — |
-| Prompt | `modules/ai/prompts/{system,interpretation,follow-up}.prompt.ts`, mỗi file export `*_PROMPT_VERSION`; system prompt tĩnh ở `instructions` (prefix giống nhau ⇒ prompt caching); dữ liệu ở `input` trong khối `<reading_data>`, `<previous_context>`, `<user_question>` | — |
+| Prompt | `modules/ai/prompts/{system,interpretation,follow-up}.prompt.ts`, mỗi file export `*_PROMPT_VERSION`; system prompt tĩnh ở `instructions` (prefix giống nhau ⇒ prompt caching); dữ liệu ở `input` trong khối `<reading_data>`, `<previous_context>`, `<user_question>`, `<user_context>` (follow-up: `<original_question>`, `<original_context>`) | — |
 | Ngân sách token | ước tính `ceil(chars / 3)`; vượt `AI_MAX_INPUT_TOKENS` ⇒ bỏ history cũ nhất; vẫn vượt ⇒ `FAILED` `TOKEN_BUDGET_EXCEEDED` | không gọi LLM |
-| LLM gateway | `AIProvider.interpret(input)`; OpenAI: `responses.create({ model, instructions, input, text.format json_schema strict, max_output_tokens, store: false }, { timeout, maxRetries: 0 })` | timeout/429/5xx/network/invalid output ⇒ retry tối đa 2 lần, backoff `500ms × 2^n` + jitter 0–250 ms; 400/401/403/refusal/incomplete ⇒ dừng |
+| LLM gateway | `AIProvider.interpret(input)`; OpenAI: `responses.create({ model, instructions, input, text.format json_schema strict, max_output_tokens, store: false }, { timeout, maxRetries: 0 })` | timeout/429/5xx/network/invalid output ⇒ retry (follow-up tối đa 3 attempt; luận giải số attempt theo §10), backoff `500ms × 2^n` + jitter 0–250 ms; 400/401/403/refusal/incomplete ⇒ dừng |
 | Post-check | Zod parse; `cards_analysis` khớp đúng tập (name_en, position, orientation); chuỗi non-empty; không chứa canary `TAROT_CANARY` của system prompt | `INVALID_OUTPUT` ⇒ retry như trên |
 | Persist | transaction: reading `COMPLETED` + interpretation + `prompt_version` + `model` + token; 2 conversation message | lỗi DB ⇒ `FAILED` `PERSIST_FAILED` |
 | Charge | không áp dụng; chi phí ghi `ai_requests` từng attempt | — |
@@ -249,11 +249,13 @@ flowchart LR
 - **Trần chi phí:** quota user/ngày (`AI_MAX_REQUESTS_PER_USER`, mặc định 30 attempt), trần toàn hệ thống/ngày (`AI_MAX_REQUESTS_PER_DAY`, mặc định 2000 → 503 `AI_DAILY_CAP_REACHED`); mỗi attempt ghi `ai_requests` `STARTED` trước khi gọi provider rồi mới đếm (giữ chỗ nguyên tử, bản ghi không mất khi reading/user bị xoá giữa chừng — FK SET NULL); rate limit
   20/10 phút/user + 60/10 phút/IP, ≤ 5 follow-up/reading, ≤ 3 interpret thất bại/reading, output ≤
   `OPENAI_MAX_OUTPUT_TOKENS`. Chạm trần ⇒ 429/409, reading giữ trạng thái để thử lại sau.
-- **Route handler** interpret/follow-up đặt `maxDuration = 120` (3 × 30 s + backoff).
+- **Route handler** interpret/follow-up đặt `maxDuration = 120`. Follow-up: 3 × 30 s + backoff. Luận giải: số attempt
+  suy ra từ `OPENAI_TIMEOUT_MS_READING` sao cho tổng ≤ 115 s (mặc định 2 × 55 s; xem §10).
 
 Schema output (PLAN §8.3):
 `{ summary, cards_analysis: [{ card_name, position, orientation, interpretation }], overall_interpretation,
-positive_aspects: string[], challenges: string[], advice, reflection_questions: string[], disclaimer }`.
+positive_aspects: string[], challenges: string[], advice, reflection_questions: string[] }` — v3; bản v2 đã lưu
+có thêm `disclaimer` và vẫn đọc được (§10).
 Follow-up: `{ answer }`.
 
 ### Ngân sách theo spread (FR-READ-022, làm trên interpretation-v3)
@@ -295,6 +297,7 @@ request. Repository reading/message (`modules/history/reading-repository.ts`) ch
 | POST | `/readings/{id}/interpret` | session | 404 | 20/10 phút/user, 60/10 phút/IP + quota | trạng thái reading; key ghi ai_requests | READ-001..011 |
 | GET | `/readings/{id}/messages` | session | 404 | — | — | HIST-005 |
 | POST | `/readings/{id}/follow-up` | session | 404 | như interpret + quota | `idempotency_key` (unique) | READ-013..016 |
+| POST | `/readings/{id}/feedback` | session | 404 | `feedback_user` 30/giờ/user; chưa COMPLETED → 409 | upsert theo `reading_id` | ANA-003 |
 | GET | `/admin/metrics?range=` | Basic | — | — | — | ADM-002 |
 | GET | `/api/health` | public | — | — | — | OPS-005 |
 
@@ -374,3 +377,53 @@ trên mobile; nút "Rút ngẫu nhiên tất cả" chọn các lá úp còn thi�
   đặt uptime check gọi `/api/health` (truy vấn DB) theo chu kỳ < 7 ngày.
 - **Nợ kỹ thuật đã biết:** không mã hoá cột nội dung reading; rate limit DB không chống DDoS phân tán;
   safety dựa trên từ khoá.
+
+## 10. Delta 2026-12-23 — chất lượng luận giải (T-038..T-042)
+
+Nguồn: INPUT 2026-12-23 (góp ý người dùng thử "ngắn quá, chung chung"; chủ dự án chọn làm đủ A, B, C, D).
+
+**Data model (một migration, T-038).**
+- `readings.context TEXT NULL` — bối cảnh người dùng nhập, cùng mức nhạy cảm với `question` (R5): không log,
+  chỉ owner xem, xoá theo cascade sẵn có.
+- `reading_feedback` — `id uuid pk`, `reading_id uuid UNIQUE → readings ON DELETE CASCADE`, `user_id uuid →
+  users ON DELETE CASCADE`, `rating smallint CHECK (rating IN (-1, 1))`, `prompt_version text`, `model text`,
+  `created_at`, `updated_at`. Bật RLS, không policy, revoke anon/authenticated như migration lock-down.
+  Thêm vào danh sách bảng của test helper (`tests/helpers/db.ts`, `tests/e2e/db.ts`).
+
+**Safety.** `classifyQuestion` chạy riêng trên `question` và `context` (nếu có) ở ba chỗ: tạo reading, trước
+khi gọi LLM luận giải, và trước mỗi follow-up (câu hỏi mới + câu hỏi gốc + context gốc — R4 "trước follow-up";
+bắt cả trường hợp bộ từ khoá đổi sau khi reading đã COMPLETED). Ngoài phân loại riêng từng phần, phân loại
+thêm chuỗi ghép question + context để bắt cụm từ bị tách ngang hai ô (A7 ưu tiên chặn nhầm hơn bỏ sót).
+
+**Prompt.** `interpretation-v3` và follow-up bump một version (system prompt thêm thẻ dữ liệu
+`<user_context>` / `<original_context>`, nên theo quy ước phải bump cả hai). Thứ tự input luận giải:
+`<reading_data>` → `<previous_context>` → `<user_question>` → `<user_context>` (khi có). Message `user` lưu
+cho history vẫn chỉ là `question` (A9 giữ nguyên) — bối cảnh không lan sang reading khác.
+
+**Output schema v3.** Giữ `summary`, `cards_analysis`, `overall_interpretation`, `positive_aspects`,
+`challenges`, `advice`, `reflection_questions` (follow-up đọc `summary` + `overall_interpretation`); bỏ
+`disclaimer`. Client và validator đọc được cả v2 (có `disclaimer`, bị bỏ qua) lẫn v3. UI chỉ hiển thị
+`vi.disclaimer`.
+
+**Ngân sách và thời gian.** Input: trần `AI_MAX_INPUT_TOKENS` giữ 4500; context-builder cắt history trước,
+worst case (câu hỏi 500 + bối cảnh 500 + 3 lá đủ imagery + topic, không history) phải vừa trần. Output:
+`OPENAI_MAX_OUTPUT_TOKENS_READING` (mặc định 2500) cho luận giải; `OPENAI_MAX_OUTPUT_TOKENS` (1200) cho
+follow-up. Thời gian: timeout mỗi attempt luận giải `OPENAI_TIMEOUT_MS_READING` (mặc định 55000) và số
+attempt sao cho tổng ≤ `maxDuration` 120 s của route; client chờ lâu hơn tổng đó.
+
+**API.** `POST /api/v1/readings` nhận thêm `context?`. `GET /api/v1/readings/{id}` trả thêm `context` và
+`feedback: "up" | "down" | null`. Mới: `POST /api/v1/readings/{id}/feedback` `{ rating: "up" | "down" }` →
+200 `{ rating }`; theo mẫu owner-404 của follow-up; 409 `READING_NOT_COMPLETED`; rate limit `feedback_user`.
+
+**Frontend.** `/reading/new`: câu hỏi mẫu theo chủ đề, ô bối cảnh, gợi ý câu hỏi mở (heuristic thuần,
+không gọi AI); `draft.ts` lưu thêm `context`. Trang kết quả: hiển thị bối cảnh, bố cục v3, khối đánh giá
+👍/👎. Phần nghĩa thu gọn chuyển sang lớp display sau khi T-036 có loader (`displayFor`).
+
+**Admin.** Thêm khối "Đánh giá luận giải": 👍, 👎, tỉ lệ hữu ích theo `prompt_version` + `model`.
+
+**Eval (T-042).** `evals/interpretation/` (case, rubric có version) + `scripts/eval-interpretation.ts` chạy
+bằng `tsx`, ngoài vitest, không import module `server-only`; dùng `buildInterpretationContext`,
+`validateInterpretation`, grounding thật và `OpenAIProvider` với model/biến thể truyền vào; người chấm nằm
+ngoài script (Claude, theo quyết định INPUT 2026-12-23): script ghi `judge-input.jsonl` ẩn danh (blind id,
+không có tên model) + `blind-map.json`, người chấm đọc `rubric.v1.md` và ghi `scores.json`, lệnh `report`
+gộp điểm thành `report.md`; kết quả ghi `evals/out/` (gitignore). Key đọc từ `.env.eval.local` (gitignore).

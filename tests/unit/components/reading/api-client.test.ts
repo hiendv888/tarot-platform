@@ -1,4 +1,5 @@
-// Implements: FR-UI-005, FR-UI-011 — client gọi POST /api/v1/readings: chỉ gửi {question, topic, spread_type} (R1),
+// Implements: FR-UI-005, FR-UI-011, FR-UI-012, FR-READ-020 — client gọi POST /api/v1/readings: chỉ gửi
+// {question, topic, spread_type} và `context` khi người dùng có nhập bối cảnh (R1),
 // parse 201, ánh xạ lỗi 400/422/429/503/mạng/timeout thành union có kiểu. Không gọi mạng thật: fetch giả.
 import { describe, expect, it } from "vitest";
 import {
@@ -79,6 +80,43 @@ describe("createReading request", () => {
     expect(new Headers(init.headers).get("content-type")).toBe("application/json");
     expect(JSON.parse(String(init.body))).toEqual(body);
     expect(init.signal).toBeInstanceOf(AbortSignal);
+  });
+});
+
+describe("createReading request — bối cảnh (FR-UI-012, FR-READ-020)", () => {
+  function sentBody(fetch: { calls: Call[] }): Record<string, unknown> {
+    return JSON.parse(String(fetch.calls[0].init.body)) as Record<string, unknown>;
+  }
+
+  it("sends the context the user typed, trimmed, next to the three fields", async () => {
+    const fetch = fakeFetch(201, created());
+    await createReading({ ...body, context: "  Mình vừa đổi nhóm.\n" }, { fetch });
+    expect(sentBody(fetch)).toEqual({ ...body, context: "Mình vừa đổi nhóm." });
+  });
+
+  it.each([
+    ["empty", ""],
+    ["whitespace only", "  \n "],
+    ["null", null],
+    ["absent", undefined],
+  ])("omits context when it is %s", async (_label, context) => {
+    const fetch = fakeFetch(201, created());
+    await createReading({ ...body, context }, { fetch });
+    expect(sentBody(fetch)).toEqual(body);
+  });
+
+  it("still drops card fields when a context is present (R1)", async () => {
+    const fetch = fakeFetch(201, created());
+    const sneaky = { ...body, context: "Bối cảnh", cards: ["major_00"], card_ids: ["x"] } as unknown as typeof body;
+    await createReading(sneaky, { fetch });
+    expect(Object.keys(sentBody(fetch)).sort()).toEqual(["context", "question", "spread_type", "topic"]);
+  });
+
+  it("does not send a non-string context", async () => {
+    const fetch = fakeFetch(201, created());
+    const odd = { ...body, context: { text: "x" } } as unknown as typeof body;
+    await createReading(odd, { fetch });
+    expect(sentBody(fetch)).toEqual(body);
   });
 });
 

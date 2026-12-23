@@ -38,7 +38,7 @@ trừ. Bất kỳ hit nào = FAIL. Pattern theo stack Next.js + Prisma + TypeScr
 | R1 | `body\.(cards\|card_ids\|cardIds\|orientation)` | `app/api modules` | — | Lá bài không đến từ client |
 | R1 | `readingCard\.(update\|updateMany\|upsert)\(` | `modules lib app` | — | reading_cards immutable |
 | R2/R8 | `from ['"]openai['"]` | `app components lib modules` | `modules/ai/providers/openai-provider.ts` | Chỉ một adapter gọi OpenAI |
-| R5 | `(console\|logger\|log)\.(log\|info\|warn\|error\|debug)\([^)]*\b(question\|content\|token\|cookie\|password\|apiKey\|interpretation)\b` | `app modules lib components` | — | Không log nội dung reading/secret |
+| R5 | `(console\|logger\|log)\.(log\|info\|warn\|error\|debug)\([^)]*\b(question\|context\|content\|token\|cookie\|password\|apiKey\|interpretation)\b` | `app modules lib components` | — | Không log nội dung reading/secret |
 | R5 | `searchParams[^\n]*question` | `app components` | — | Câu hỏi không đi qua URL |
 | R7 | `catch\s*(\([^)]*\))?\s*\{\s*\}` | `app modules lib components` | — | Không nuốt lỗi |
 | R8 | `(instructions\|systemPrompt)\s*[:=]\s*[`'"]` | `modules/ai/*.ts lib app` | `modules/ai/prompts/` | Prompt chỉ nằm trong file prompt có version |

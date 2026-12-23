@@ -27,6 +27,7 @@
     "db:seed": "tsx prisma/seed.ts",
     "vercel-build": "bash scripts/vercel-build.sh",
     "smoke": "tsx scripts/smoke.ts",
+    "eval:interpretation": "tsx scripts/eval-interpretation.ts",
     "db:backup": "bash scripts/db-backup.sh"
   },
   "dependencies": {

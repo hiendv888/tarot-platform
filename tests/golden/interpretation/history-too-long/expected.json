@@ -2,13 +2,13 @@
   "status": "COMPLETED",
   "error_code": null,
   "provider_calls": 1,
-  "max_output_tokens": 1200,
+  "max_output_tokens": 2500,
   "card_blocks": 1,
   "history_used_range": [
     1,
     4
   ],
-  "max_estimated_tokens": 1715,
+  "max_estimated_tokens": 2580,
   "input_must_contain": [
     "[h5]"
   ],

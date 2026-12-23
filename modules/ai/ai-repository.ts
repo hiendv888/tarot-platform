@@ -1,4 +1,4 @@
-// Implements: FR-READ-001, FR-READ-006, FR-READ-014, FR-READ-015, FR-READ-016, FR-READ-019, FR-HIST-002
+// Implements: FR-READ-001, FR-READ-006, FR-READ-014, FR-READ-015, FR-READ-016, FR-READ-019, FR-READ-020, FR-HIST-002
 // Truy vấn reading/message cho luồng AI. Mọi hàm BẮT BUỘC `userId` lấy từ session và lọc theo nó ngay trong
 // câu truy vấn (R9): reading của người khác và id không tồn tại cho cùng kết quả null ⇒ 404 đồng nhất.
 // Cần thêm cột trạng thái claim (`interpret_started_at`, token) mà repository lịch sử không trả.
@@ -36,7 +36,12 @@ function chronological(rows: MessageRow[]): PromptMessage[] {
   return rows.reverse().map((m) => ({ role: m.role === "assistant" ? "assistant" : "user", content: m.content, createdAt: m.createdAt }));
 }
 
-/** ≤ 5 message mới nhất của user ở MỌI reading khác reading hiện tại (FR-READ-006), xếp cũ → mới. */
+/**
+ * ≤ 5 message mới nhất của user ở MỌI reading khác reading hiện tại (FR-READ-006), xếp cũ → mới.
+ * Bỏ message `assistant` của reading có `context` (summary + advice, câu trả lời follow-up): đó là bản diễn đạt lại
+ * bối cảnh, không được lan sang `<previous_context>` của reading khác (FR-READ-020, R5). Message `user` chỉ là câu
+ * hỏi (A9) nên vẫn dùng được.
+ */
 export async function recentUserHistory(
   db: PrismaClient,
   userId: string,
@@ -45,7 +50,11 @@ export async function recentUserHistory(
 ): Promise<PromptMessage[]> {
   requireUserId(userId);
   const rows = await db.conversationMessage.findMany({
-    where: { userId, OR: [{ readingId: null }, { readingId: { not: excludeReadingId } }] },
+    where: {
+      userId,
+      OR: [{ readingId: null }, { readingId: { not: excludeReadingId } }],
+      NOT: { role: "assistant", reading: { is: { context: { not: null } } } },
+    },
     orderBy: [...NEWEST_FIRST],
     take: limit,
     select: { role: true, content: true, createdAt: true },

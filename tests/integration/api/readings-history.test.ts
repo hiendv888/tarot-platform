@@ -1,4 +1,4 @@
-// Implements: FR-HIST-001, FR-HIST-002, FR-HIST-003, FR-HIST-005, FR-HIST-006
+// Implements: FR-HIST-001, FR-HIST-002, FR-HIST-003, FR-HIST-005, FR-HIST-006, FR-READ-020, FR-ANA-003
 // History API trên PostgreSQL thật, test hai-user (R9): reading của người khác và id không tồn tại cho
 // 404 giống hệt nhau; xoá là xoá cứng (R5); xem chi tiết không gọi AI (R6).
 import { randomUUID } from "node:crypto";
@@ -34,7 +34,9 @@ type ListBody = {
   readings: { id: string; topic: string; question: string; created_at: string; cards: Record<string, unknown>[] }[];
   next_cursor: string | null;
 };
-type DetailBody = { reading: { id: string; question: string; status: string; interpretation: unknown; cards: { card_id: string; meaning: string }[] } };
+type DetailBody = {
+  reading: { id: string; question: string; context: string | null; status: string; interpretation: unknown; cards: { card_id: string; meaning: string }[] };
+};
 type MessagesBody = { messages: { id: string; role: string; content: string; created_at: string }[] };
 
 async function newSession(ip: string) {
@@ -53,7 +55,7 @@ let seq = 0;
 /** Reading đúng shape service tạo (snapshot thật từ catalog), với created_at chủ động để test thứ tự. */
 async function seedReading(
   userId: string,
-  opts: { topic?: string; createdAt?: Date; question?: string; spread?: SpreadType; status?: "PENDING" | "COMPLETED" } = {},
+  opts: { topic?: string; createdAt?: Date; question?: string; context?: string; spread?: SpreadType; status?: "PENDING" | "COMPLETED" } = {},
 ) {
   const spread = opts.spread ?? "one_card";
   const catalog = getCatalog();
@@ -67,6 +69,7 @@ async function seedReading(
     data: {
       userId,
       question: opts.question ?? `Câu hỏi riêng tư số ${seq}?`,
+      context: opts.context ?? null,
       topic: opts.topic ?? "general",
       spreadType: spread,
       spreadVersion: 1,
@@ -320,6 +323,58 @@ describe("history api", () => {
     expect(await db.readingCard.count({ where: { readingId: other.id } })).toBe(3);
     expect((await detail(r.id, a.sid)).status).toBe(404);
     expect((await remove(r.id, a.sid)).status).toBe(404);
+  });
+
+  it("returns the context in the detail to the owner only and never in the history list (FR-READ-020)", async () => {
+    const CONTEXT = "Chúng tôi quen nhau ba năm, gần đây hay cãi nhau vì chuyện tiền bạc.";
+    const created = await callRoute(createRoute, {
+      method: "POST",
+      path: "/api/v1/readings",
+      ip: "198.51.100.80",
+      body: { question: "Tình cảm của chúng tôi sẽ ra sao?", topic: "love", spread_type: "three_cards", context: CONTEXT },
+    });
+    expect(created.status).toBe(201);
+    const sid = created.sessionCookie!.value;
+    const { reading } = ({ reading: await created.json() }) as DetailBody;
+    const plain = await seedReading((await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).userId);
+
+    const mine = ({ reading: await (await detail(reading.id, sid)).json() }) as DetailBody;
+    expect(mine.reading.context).toBe(CONTEXT);
+    expect(mine.reading.question).toBe("Tình cảm của chúng tôi sẽ ra sao?");
+    expect((({ reading: await (await detail(plain.id, sid)).json() }) as DetailBody).reading.context).toBeNull();
+
+    // User B: 404 giống hệt id không tồn tại, không lộ bối cảnh (R9).
+    const b = await newSession("198.51.100.81");
+    const theirs = await detail(reading.id, b.sid);
+    const ghost = await detail(randomUUID(), b.sid);
+    expect(theirs.status).toBe(404);
+    expect(theirs.text).toBe(ghost.text);
+    expect(theirs.text).not.toContain("tiền bạc");
+
+    // Danh sách lịch sử là phần tử nhẹ: không có context (R5).
+    const res = await list("", sid);
+    const body = (await res.json()) as ListBody;
+    expect(body.readings.map((r) => r.id).sort()).toEqual([reading.id, plain.id].sort());
+    for (const item of body.readings) expect(item).not.toHaveProperty("context");
+    expect(JSON.stringify(body)).not.toContain("tiền bạc");
+    expect(ai.getProvider).not.toHaveBeenCalled();
+  });
+
+  it("hard-deletes the reading's feedback together with the reading, leaving other feedback (FR-ANA-003)", async () => {
+    const a = await newSession("198.51.100.82");
+    const r = await seedReading(a.id, { status: "COMPLETED", context: "Bối cảnh riêng tư." });
+    const other = await seedReading(a.id, { status: "COMPLETED" });
+    await db.readingFeedback.createMany({
+      data: [
+        { readingId: r.id, userId: a.id, rating: 1, promptVersion: "interpretation-v2", model: "fake" },
+        { readingId: other.id, userId: a.id, rating: -1, promptVersion: "interpretation-v2", model: "fake" },
+      ],
+    });
+
+    expect((await remove(r.id, a.sid)).status).toBe(204);
+    expect(await db.reading.count({ where: { id: r.id } })).toBe(0);
+    expect(await db.readingFeedback.count({ where: { readingId: r.id } })).toBe(0);
+    expect(await db.readingFeedback.count({ where: { readingId: other.id } })).toBe(1);
   });
 
   // Review m5 (R5): idempotency_key mang id reading (và có thể là chuỗi client tự đặt) — không được sống sót sau xoá.

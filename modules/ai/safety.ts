@@ -1,4 +1,4 @@
-// Implements: FR-READ-002, FR-DRAW-007, FR-READ-003, NFR-SAFE-001
+// Implements: FR-READ-002, FR-DRAW-007, FR-READ-003, FR-READ-020, NFR-SAFE-001
 // Bộ phân loại chủ đề khủng hoảng tất định (R4): hàm thuần, không gọi mạng, không dùng LLM.
 // Bộ từ khoá là seed [ASSUMED A7] thiên về chặn nhầm hơn bỏ sót, chờ chủ dự án duyệt.
 //
@@ -278,6 +278,21 @@ export function classifyQuestion(text: string): SafetyResult {
       rule.plain.some((re) => forms.plain.some((p) => re.test(p))) ||
       rule.compact.some((k) => forms.compact.some((c) => c.includes(k)));
     if (hit) return { label: "crisis", category: rule.category };
+  }
+  return { label: "safe" };
+}
+
+/**
+ * Phân loại đầu vào của một reading (FR-READ-020, DESIGN §10): câu hỏi, bối cảnh tuỳ chọn, và chuỗi ghép
+ * `question + "\n" + context` (bắt cụm từ bị tách ngang hai ô: "…tôi chỉ muốn" | "chết thôi…"). Khủng hoảng ở
+ * bất kỳ lần phân loại nào là crisis — A7 ưu tiên chặn nhầm hơn bỏ sót. Chạy khi tạo reading, trước lời gọi LLM
+ * luận giải và trước mỗi follow-up (R4).
+ */
+export function classifyReadingInput(question: string, context?: string | null): SafetyResult {
+  const parts = context ? [question, context, `${question}\n${context}`] : [question];
+  for (const part of parts) {
+    const result = classifyQuestion(part);
+    if (result.label === "crisis") return result;
   }
   return { label: "safe" };
 }

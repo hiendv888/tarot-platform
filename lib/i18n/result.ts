@@ -1,4 +1,4 @@
-// Implements: FR-UI-007, FR-UI-008, FR-READ-012 — chuỗi giao diện tiếng Việt cho trang kết quả trải bài
+// Implements: FR-UI-007, FR-UI-008, FR-READ-012, FR-READ-021, FR-UI-012 — chuỗi giao diện tiếng Việt cho trang kết quả trải bài
 // (câu hỏi, lá, các phần luận giải, trạng thái luận giải). Chỉ chuỗi, không có domain logic.
 
 export const resultText = {
@@ -27,8 +27,11 @@ export const resultText = {
     deckMeaningToggle: "Xem ý nghĩa lá theo bộ bài",
     aiMeaning: "Luận giải cho câu hỏi của bạn",
   },
+  /** Bối cảnh người dùng nhập khi đặt câu hỏi (FR-UI-012), hiển thị dưới câu hỏi. */
+  contextLabel: "Bối cảnh bạn chia sẻ",
+  /** Tiêu đề phụ cho `overall_interpretation` trong phần Tổng quan (FR-READ-021). */
+  story: "Câu chuyện của trải bài",
   emptyList: "Không có nội dung cho phần này.",
-  aiDisclaimerLabel: "Lưu ý từ luận giải:",
   status: {
     interpreting: "Đang luận giải các lá bài của bạn… Các lá đã rút vẫn ở trên, bạn có thể đọc trước.",
     ready: "Luận giải đã sẵn sàng.",

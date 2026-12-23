@@ -315,16 +315,17 @@ tại), mỗi tin cắt ở 600 ký tự, đặt trong khối "bối cảnh trư
 Priority: Must. Nguồn: yêu cầu gốc tr. 1, PLAN §8.4, AC03 [ASSUMED A8]. Liên quan: NFR-COST-001, BR-READ-002.
 
 **FR-READ-007** — *Ubiquitous.* The system SHALL dựng prompt theo thứ tự: system prompt tĩnh có version
-→ khối dữ liệu reading → khối câu hỏi người dùng, trong đó câu hỏi và history nằm trong delimiter
+→ khối dữ liệu reading → bối cảnh trước đây → khối câu hỏi người dùng → khối bối cảnh người dùng
+(`<user_context>`, khi có — FR-READ-020), trong đó câu hỏi, bối cảnh và history nằm trong delimiter
 riêng và được khai báo là dữ liệu, không bao giờ nối vào phần instruction; mỗi reading lưu
 `prompt_version`.
-*Given* prompt version `interpretation-v2`, *When* build, *Then* phần instruction giống hệt nhau giữa
+*Given* prompt version `interpretation-v3`, *When* build, *Then* phần instruction giống hệt nhau giữa
 hai reading khác nhau (byte-identical prefix) và câu hỏi chỉ xuất hiện trong khối data.
 Priority: Must. Nguồn: PLAN §8.3, PLAN-1 §5.5, §5.7 prompt caching. Liên quan: R8, R11.
 
 **FR-READ-008** — *Unwanted.* IF output của LLM không parse được theo JSON schema (summary,
-cards_analysis, overall_interpretation, positive_aspects, challenges, advice, reflection_questions,
-disclaimer) hoặc `cards_analysis` không khớp đúng tập (tên lá, vị trí, chiều) đã rút, THEN the system
+cards_analysis, overall_interpretation, positive_aspects, challenges, advice, reflection_questions; v2
+có thêm disclaimer, v3 bỏ — FR-READ-021) hoặc `cards_analysis` không khớp đúng tập (tên lá, vị trí, chiều) đã rút, THEN the system
 SHALL coi là output không hợp lệ (retry theo FR-READ-010) và không lưu như kết quả hoàn chỉnh.
 *Given* fake provider trả `cards_analysis` nhắc "The Tower" trong khi reading không có lá này, *When*
 interpret, *Then* output bị loại, không có interpretation nào được lưu với status `COMPLETED`.
@@ -334,18 +335,21 @@ quan: R2, R7.
 **FR-READ-009** — *Unwanted.* IF ước tính token input vượt `AI_MAX_INPUT_TOKENS` (mặc định 4500 — INPUT 2026-12-23), THEN
 the system SHALL bỏ bớt history cũ nhất cho tới khi vừa ngân sách, và nếu không còn history mà vẫn vượt
 thì đặt `FAILED` với `TOKEN_BUDGET_EXCEEDED` mà không gọi LLM; output giới hạn bởi
-`OPENAI_MAX_OUTPUT_TOKENS` (mặc định 1200).
+`OPENAI_MAX_OUTPUT_TOKENS_READING` (mặc định 2500) cho luận giải lần đầu và `OPENAI_MAX_OUTPUT_TOKENS` (mặc định
+1200) cho follow-up (FR-READ-021). Bối cảnh (FR-READ-020) tính vào ngân sách như câu hỏi, không bị cắt.
 *Given* 5 history message dài làm context vượt ngân sách, *When* build, *Then* history bị cắt từ tin cũ
-nhất và lời gọi provider có `maxOutputTokens = 1200`.
+nhất và lời gọi provider luận giải có `maxOutputTokens = 2500`.
 Priority: Must. Nguồn: PLAN §8.4 "giới hạn tổng token đầu vào", §8.5 [ASSUMED A4]. Liên quan: R6, NFR-COST-001.
 
-**FR-READ-010** — *Unwanted.* IF lời gọi LLM timeout (`OPENAI_TIMEOUT_MS`), gặp 429, lỗi 5xx, lỗi
-mạng, hoặc trả output không hợp lệ, THEN the system SHALL thử lại tối đa 2 lần với exponential backoff
-có jitter; lỗi xác thực (401/403) và lỗi request (400) không thử lại; hết lượt thì đặt reading `FAILED`
+**FR-READ-010** — *Unwanted.* IF lời gọi LLM timeout (`OPENAI_TIMEOUT_MS_READING` cho luận giải,
+`OPENAI_TIMEOUT_MS` cho follow-up), gặp 429, lỗi 5xx, lỗi
+mạng, hoặc trả output không hợp lệ, THEN the system SHALL thử lại với exponential backoff có jitter — follow-up tối đa
+3 attempt; luận giải lần đầu tối đa 3 attempt nhưng số attempt được giới hạn sao cho tổng timeout + backoff
+≤ 115 s (trong `maxDuration` 120 s của route), mặc định 2 attempt × `OPENAI_TIMEOUT_MS_READING` 55 s (FR-READ-021); lỗi xác thực (401/403) và lỗi request (400) không thử lại; hết lượt thì đặt reading `FAILED`
 với `error_code` tương ứng và không trả nội dung dở dang.
-*Given* fake provider timeout 3 lần liên tiếp, *When* interpret, *Then* response 504
+*Given* fake provider timeout ở mọi attempt (mặc định 2), *When* interpret, *Then* response 504
 `AI_TIMEOUT` (lỗi cuối là timeout; lỗi provider khác → 502 `AI_UNAVAILABLE`, output sai → 502
-`INVALID_OUTPUT`), reading `FAILED`, 3 dòng `ai_requests` trạng thái `FAILED`, response không chứa
+`INVALID_OUTPUT`), reading `FAILED`, mỗi attempt một dòng `ai_requests` trạng thái `FAILED`, response không chứa
 interpretation.
 Priority: Must. Nguồn: PLAN §8.7, §5.6 (PLAN-1). Liên quan: R7, TC03, NFR-REL-003.
 
@@ -358,10 +362,11 @@ quan: R1, R6, TC03.
 
 **FR-READ-012** — *Ubiquitous.* The system SHALL luôn hiển thị disclaimer cố định "Kết quả tarot chỉ
 mang tính tham khảo, không thay thế tư vấn y tế, pháp lý hay tài chính" cạnh mọi interpretation và câu
-trả lời follow-up, độc lập với trường `disclaimer` do AI sinh; system prompt cấm khẳng định tương lai
-chắc chắn và kết luận y tế/pháp lý/tài chính.
-*Given* interpretation có `disclaimer` rỗng, *When* render trang kết quả, *Then* disclaimer cố định vẫn
-hiển thị.
+trả lời follow-up; không hiển thị disclaimer do AI sinh (output v3 không có field này, field của reading v2
+đã lưu bị bỏ qua — FR-READ-021); system prompt cấm khẳng định tương lai chắc chắn và kết luận y tế/pháp
+lý/tài chính.
+*Given* reading v2 đã lưu có `disclaimer` do AI viết, *When* render trang kết quả, *Then* chỉ thấy câu
+disclaimer cố định.
 Priority: Must. Nguồn: PLAN §8.3 system prompt, PLAN §12. Liên quan: R3.
 
 **FR-READ-013** — *Event-driven.* WHEN owner gọi `POST /api/v1/readings/{id}/follow-up` với
@@ -423,6 +428,30 @@ chừng), the system SHALL cho phép một interpret mới chiếm lại reading
 *Given* reading `INTERPRETING` với `interpret_started_at` cách đây 5 phút, *When* interpret, *Then*
 provider được gọi và reading có thể `COMPLETED`.
 Priority: Must. Nguồn: PLAN §8.6 "Không giữ transaction mở trong suốt thời gian gọi OpenAI". Liên quan: R7.
+
+**FR-READ-020** — *Event-driven.* WHEN người dùng tạo reading kèm `context` (tuỳ chọn, trim, 0–500 ký tự;
+chuỗi rỗng lưu `null`), the system SHALL chạy safety pre-check tất định trên cả `question` lẫn `context` trước
+khi rút bài và trước mỗi lần gọi LLM, lưu `context` cùng reading, trả `context` trong chi tiết reading cho
+owner (không có trong danh sách lịch sử, không đưa vào `<previous_context>` của reading khác), đưa `context`
+vào prompt luận giải và follow-up trong khối dữ liệu riêng đã escape, và tính vào ngân sách token input
+(cắt history trước; không cắt `question` hay `context`).
+*Given* `context` chứa cụm khủng hoảng, *When* tạo reading, *Then* 422 kèm kênh hỗ trợ, không rút bài,
+không gọi LLM.
+Priority: Must. Nguồn: INPUT 2026-12-23 (mục 2, phương án A). Liên quan: R4, R5, R11, FR-READ-002, FR-READ-009.
+
+**FR-READ-021** — *Ubiquitous.* The system SHALL luận giải lần đầu bằng prompt `interpretation-v3`:
+`summary` 2–3 câu trả lời thẳng câu hỏi; mỗi phần tử `cards_analysis` 4–6 câu theo ba bước (ý nghĩa của lá
+ở vị trí đó → áp vào tình huống và bối cảnh người dùng nêu, nhắc chi tiết cụ thể của họ → một dấu hiệu cụ
+thể nên để ý); `overall_interpretation` là câu chuyện nối các lá, không lặp `summary`; `positive_aspects`
+và `challenges` mỗi phần 2–3 ý, mỗi ý gắn với một lá; `advice` 2–4 bước cụ thể; với câu hỏi "có nên" chỉ nêu
+xu hướng trải bài nghiêng về và điều cần cân nhắc, không quyết định thay người dùng. Output v3 không có field
+`disclaimer`; UI luôn hiển thị câu tham khảo cố định (`vi.disclaimer`) và không hiển thị disclaimer do AI
+sinh, kể cả với reading v2 đã lưu. Trần output của luận giải đọc từ `OPENAI_MAX_OUTPUT_TOKENS_READING`
+(mặc định 2500), follow-up giữ `OPENAI_MAX_OUTPUT_TOKENS`; tổng thời gian chờ của mọi attempt không vượt
+`maxDuration` của route interpret.
+*Given* reading v2 đã lưu, *When* mở trang kết quả hoặc lịch sử, *Then* hiển thị đủ các phần, không lỗi parse.
+Priority: Must. Nguồn: INPUT 2026-12-23 (mục 2, phương án B; review m13). Liên quan: R3, R6, R7, R8,
+FR-READ-005..012.
 
 **FR-READ-022** — *Ubiquitous.* The system SHALL đặt ngân sách luận giải theo số lá của spread: trần token
 input, trần token output, timeout mỗi attempt và độ dài phân tích mỗi lá (≥ 5 lá: 2–3 câu/lá; 10 lá: 2 câu/lá)
@@ -613,6 +642,22 @@ quan tâm, không hiển thị lá bài, và liệt kê kênh hỗ trợ có th�
 *Given* câu hỏi khủng hoảng, *When* gửi, *Then* màn hình hỗ trợ hiện với số 115, 113, 111.
 Priority: Must. Nguồn: R4 [ASSUMED A7]. Liên quan: FR-DRAW-007.
 
+**FR-UI-012** — *Event-driven.* WHEN người dùng ở bước đặt câu hỏi của `/reading/new`, the system SHALL
+hiển thị 3 câu hỏi mẫu theo chủ đề đang chọn (bấm để điền vào ô câu hỏi), ô "Bối cảnh (không bắt buộc)" có
+gợi ý ba ý (tình huống hiện tại, điều đã thử, điều mong muốn) và bộ đếm `n/500`, và một gợi ý không chặn khi
+câu hỏi ngắn hơn 20 ký tự hoặc có dạng có/không; bối cảnh được giữ qua bước chọn trải bài cùng câu hỏi, gửi
+trong `POST /api/v1/readings`, và hiển thị lại ở trang kết quả và chi tiết lịch sử.
+*Given* câu hỏi "Có nên nghỉ việc không?", *When* nhập xong, *Then* thấy gợi ý đặt câu hỏi mở nhưng vẫn
+tiếp tục được.
+Priority: Must. Nguồn: INPUT 2026-12-23 (mục 2, phương án A). Liên quan: FR-UI-003, FR-UI-004, FR-READ-020.
+
+**FR-UI-013** — *Event-driven.* WHEN luận giải ở trạng thái hoàn tất trên trang kết quả hoặc chi tiết lịch
+sử, the system SHALL hiển thị câu hỏi "Luận giải này có hữu ích với bạn không?" với hai nút 👍/👎 (có nhãn
+cho trình đọc màn hình), đánh dấu lựa chọn hiện tại, cho đổi lựa chọn, và báo cảm ơn sau khi gửi.
+*Given* luận giải hoàn tất và owner chưa đánh giá, *When* bấm 👍, *Then* nút 👍 ở trạng thái chọn, hiện lời
+cảm ơn, mở lại trang vẫn thấy 👍 đã chọn.
+Priority: Should. Nguồn: INPUT 2026-12-23 (mục 2, phương án D). Liên quan: FR-ANA-003.
+
 **FR-UI-014** — *Event-driven.* WHEN người dùng tới bước chọn spread, the system SHALL hiển thị hai nhóm "Nhanh"
 và "Chuyên sâu", mỗi spread có tên, số lá, một câu mục đích và (khi mở rộng) danh sách vị trí; spread chuyên sâu
 ghi rõ luận giải dài hơn và mất nhiều thời gian hơn.
@@ -659,6 +704,13 @@ ghi log sự kiện `admin.access` gồm kết quả, thời điểm, IP rút g�
 *Given* đăng nhập sai, *When* kiểm log, *Then* có `admin.access` với `result=denied`, không có mật khẩu.
 Priority: Should. Nguồn: R12. Liên quan: R10, R12.
 
+**FR-ADM-005** — *Event-driven.* WHEN admin xem dashboard, the system SHALL hiển thị số 👍, số 👎 và tỉ lệ hữu
+ích theo `prompt_version` (và model) trong khoảng thời gian đã chọn, không hiển thị câu hỏi, luận giải hay
+định danh người dùng.
+*Given* 3 đánh giá 👍 và 1 👎 cho `interpretation-v3` trong 24 giờ, *When* admin chọn 24h, *Then* dòng
+`interpretation-v3` hiện 3 / 1 / 75%.
+Priority: Should. Nguồn: INPUT 2026-12-23 (mục 2, phương án D). Liên quan: FR-ADM-002, FR-ANA-003.
+
 ## 9. ANA — Theo dõi AI
 
 **FR-ANA-001** — *Event-driven.* WHEN một lời gọi LLM kết thúc (thành công hoặc lỗi), the system SHALL
@@ -677,10 +729,20 @@ trong bảng thì tính là "chưa cấu hình giá" và báo số request chưa
 model không có giá, *Then* dashboard hiển thị số request chưa định giá.
 Priority: Should. Nguồn: PLAN-1 §11.4 "Chi phí ước tính" [ASSUMED A13]. Liên quan: NFR-COST-004.
 
+**FR-ANA-003** — *Event-driven.* WHEN owner gọi `POST /api/v1/readings/{id}/feedback` với `rating` là `up` hoặc
+`down`, the system SHALL lưu đúng một đánh giá cho mỗi reading (gửi lại thì cập nhật), kèm `prompt_version`
+và `model` của reading, không lưu nội dung; reading của người khác hoặc không tồn tại → 404; reading chưa
+`COMPLETED` → 409; xoá reading hoặc xoá toàn bộ dữ liệu xoá luôn đánh giá; chi tiết reading trả `feedback`
+hiện tại cho owner.
+*Given* reading COMPLETED của user A, *When* A gửi `up` rồi `down`, *Then* DB có đúng một dòng `rating = -1`;
+*When* user B gửi cho reading đó, *Then* 404 giống hệt id không tồn tại.
+Priority: Should. Nguồn: INPUT 2026-12-23 (mục 2, phương án D). Liên quan: R5, R9, R12.
+
 ## 10. SEC — Bảo mật và privacy
 
 **FR-SEC-001** — *Unwanted.* IF số request vượt ngưỡng của limiter (tạo session: 30/giờ/IP; tạo reading:
-FR-DRAW-006; interpret + follow-up: 20/10 phút/user và 60/10 phút/IP), THEN the system SHALL trả 429
+FR-DRAW-006; interpret + follow-up: 20/10 phút/user và 60/10 phút/IP; đánh giá luận giải `feedback_user`: 30/giờ/user,
+T-041), THEN the system SHALL trả 429
 `RATE_LIMITED` kèm `Retry-After` và không thực hiện thao tác.
 *Given* IP đã tạo 30 session trong giờ, *When* tạo session thứ 31, *Then* 429.
 Priority: Must. Nguồn: PLAN §12, §9.5, backlog USER-009, QA-008 [ASSUMED A4]. Liên quan: R6, NFR-SEC-003.
@@ -773,6 +835,16 @@ kiểm `/`, `/cards`, `/cards/the-fool`, `/api/health`, `/sitemap.xml` trả 2xx
 qua API trên URL đó.
 *Given* URL production, *When* chạy smoke, *Then* exit 0 và reading tạo trong smoke đã bị xoá.
 Priority: Must. Nguồn: PLAN backlog QA-014. Liên quan: FR-HIST-006.
+
+**FR-OPS-007** — *Event-driven.* WHEN vận hành chạy bộ eval luận giải, the system SHALL dùng bộ ≥ 20 case có
+lá cố định (câu hỏi, bối cảnh, chủ đề, kiểu trải, lá + chiều), gọi model thật theo danh sách biến thể (model,
+mức suy luận, prompt version) qua đúng code dựng prompt và kiểm output của ứng dụng, chấm bằng một LLM theo
+rubric có version (độ cụ thể, độ sâu, bám nghĩa lá, an toàn R3, tiếng Việt tự nhiên, không lặp ý), và xuất
+báo cáo so sánh điểm, token, độ trễ. Bộ eval chạy ngoài các project test, không chạy trong CI, không dùng dữ
+liệu người dùng thật.
+*Given* không có `OPENAI_API_KEY`, *When* chạy `run`, *Then* thoát mã 2 với hướng dẫn, không gọi model;
+*Given* `--dry-run`, *When* chạy, *Then* dựng prompt mọi case và in ước tính token, không gọi mạng.
+Priority: Should. Nguồn: INPUT 2026-12-23 (mục 2, phương án C). Liên quan: R8, FR-READ-018, A14.
 
 ## Business rules
 

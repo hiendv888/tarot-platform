@@ -1,7 +1,7 @@
-// Implements: FR-READ-010
+// Implements: FR-READ-010, FR-READ-021
 import { describe, expect, it, vi } from "vitest";
 import { ProviderError } from "@/modules/ai/provider";
-import { withRetry, type AttemptReport } from "@/modules/ai/retry";
+import { attemptsWithin, withRetry, type AttemptReport } from "@/modules/ai/retry";
 
 const noSleep = () => vi.fn(async (ms: number) => void ms);
 
@@ -123,5 +123,20 @@ describe("withRetry", () => {
     });
     await withRetry(fn, { sleep: noSleep(), maxAttempts: 1 }).catch(() => undefined);
     expect(fn).toHaveBeenCalledTimes(1);
+  });
+});
+
+// FR-READ-021: số attempt luận giải sao cho mọi attempt chạy hết timeout + backoff tệ nhất (500·2^n + 250) vừa ngân sách.
+describe("attemptsWithin", () => {
+  it("counts the worst-case backoff between attempts", () => {
+    expect(attemptsWithin(115_000, 55_000)).toBe(2); // 55 000 + 750 + 55 000 = 110 750
+    expect(attemptsWithin(110_749, 55_000)).toBe(1);
+    expect(attemptsWithin(115_000, 37_000)).toBe(3); // 37 000 + 750 + 37 000 + 1 250 + 37 000 = 113 000
+    expect(attemptsWithin(112_999, 37_000)).toBe(2);
+  });
+
+  it("never exceeds the default retry ceiling and never goes below one attempt", () => {
+    expect(attemptsWithin(1_000_000, 1_000)).toBe(3);
+    expect(attemptsWithin(10_000, 60_000)).toBe(1);
   });
 });

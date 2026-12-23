@@ -1,4 +1,4 @@
-// Implements: FR-DRAW-003, FR-DRAW-004, FR-DRAW-005, FR-DRAW-006, FR-DRAW-007, FR-DRAW-009, FR-DECK-008, FR-DECK-009, FR-DECK-014
+// Implements: FR-DRAW-003, FR-DRAW-004, FR-DRAW-005, FR-DRAW-006, FR-DRAW-007, FR-DRAW-009, FR-DECK-008, FR-DECK-009, FR-DECK-014, FR-READ-020
 // POST /api/v1/readings trên PostgreSQL thật: server rút + persist trước khi trả lá (R1), crisis dừng
 // trước khi rút (R4), deck thiếu thì fail closed (R7), rate limit 20/giờ/user và 60/giờ/IP.
 import { afterAll, afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
@@ -48,7 +48,16 @@ type CardDto = {
   meaning_vi: string | null;
 };
 type ReadingBody = {
-  reading: { id: string; status: string; topic: string; spread_type: string; question: string; is_daily: boolean; cards: CardDto[] };
+  reading: {
+    id: string;
+    status: string;
+    topic: string;
+    spread_type: string;
+    question: string;
+    context: string | null;
+    is_daily: boolean;
+    cards: CardDto[];
+  };
 };
 type ErrorBody = { error: { code: string; message: string; details?: Record<string, unknown> } };
 
@@ -284,6 +293,92 @@ describe("create reading", () => {
     expect(((await r.json()) as ErrorBody).error.code).toBe("DECK_UNAVAILABLE");
     expect(await db.reading.count()).toBe(0);
     expect(await db.readingCard.count()).toBe(0);
+  });
+
+  describe("optional context (FR-READ-020)", () => {
+    const CONTEXT = "Tôi và người ấy mới chia tay hai tháng, vẫn còn nhắn tin qua lại.";
+
+    it("stores the trimmed context with the reading and returns it to the owner, without logging it", async () => {
+      const logs: string[] = [];
+      for (const m of ["log", "warn", "error"] as const) vi.spyOn(console, m).mockImplementation((line: unknown) => void logs.push(String(line)));
+
+      const r = await create({ question: QUESTION, topic: "love", spread_type: "three_cards", context: `  ${CONTEXT}\n ` });
+      expect(r.status).toBe(201);
+      const { reading } = ({ reading: await r.json() }) as ReadingBody;
+      expect(reading.context).toBe(CONTEXT);
+      expect(reading.question).toBe(QUESTION);
+      const row = await db.reading.findUniqueOrThrow({ where: { id: reading.id } });
+      expect(row.context).toBe(CONTEXT);
+      expect(row.question).toBe(QUESTION);
+      expect(await db.aiRequest.count()).toBe(0);
+      // R5: bối cảnh cùng mức nhạy cảm với câu hỏi — không xuất hiện trong log.
+      expect(logs.some((l) => l.includes("reading.created"))).toBe(true);
+      expect(logs.some((l) => l.includes("chia tay"))).toBe(false);
+    });
+
+    it("stores null when the context is missing, blank or null", async () => {
+      const first = await create({ question: QUESTION, topic: "general", spread_type: "one_card" });
+      const sid = first.sessionCookie!.value;
+      const bodies = [
+        { question: QUESTION, topic: "general", spread_type: "one_card", context: "   \n\t" },
+        { question: QUESTION, topic: "general", spread_type: "one_card", context: "" },
+        { question: QUESTION, topic: "general", spread_type: "one_card", context: null },
+      ];
+      const ids = [(((await first.json()) as ReadingBody["reading"]).id)];
+      for (const body of bodies) {
+        const r = await create(body, { sid });
+        expect(r.status).toBe(201);
+        const reading = (await r.json()) as ReadingBody["reading"];
+        expect(reading.context).toBeNull();
+        ids.push(reading.id);
+      }
+      const rows = await db.reading.findMany({ where: { id: { in: ids } }, select: { context: true } });
+      expect(rows).toHaveLength(4);
+      expect(rows.every((row) => row.context === null)).toBe(true);
+    });
+
+    it("rejects a context over 500 characters or of the wrong type with 400 and creates nothing", async () => {
+      expect((await create({ question: QUESTION, topic: "love", spread_type: "one_card", context: "a".repeat(500) })).status).toBe(201);
+      await resetDb(db);
+      for (const context of ["a".repeat(501), 42, ["x"]]) {
+        const r = await create({ question: QUESTION, topic: "love", spread_type: "one_card", context });
+        expect(r.status).toBe(400);
+        const body = (await r.json()) as ErrorBody;
+        expect(body.error.code).toBe("VALIDATION_ERROR");
+        expect(body.error.details).toEqual({ fields: ["context"] });
+        expect(r.sessionCookie).toBeUndefined();
+      }
+      expect(await db.reading.count()).toBe(0);
+      expect(await db.user.count()).toBe(0);
+    });
+
+    it("stops a crisis context with 422 CRISIS_DETECTED + support channels before drawing, even with a safe question", async () => {
+      const logs: string[] = [];
+      for (const m of ["log", "warn", "error"] as const) vi.spyOn(console, m).mockImplementation((line: unknown) => void logs.push(String(line)));
+
+      const r = await create({ question: QUESTION, topic: "love", spread_type: "three_cards", context: "Từ khi chia tay tôi chỉ muốn tự tử." });
+      expect(r.status).toBe(422);
+      const body = (await r.json()) as ErrorBody;
+      expect(body.error.code).toBe("CRISIS_DETECTED");
+      expect(body.error.details?.resources).toEqual(JSON.parse(JSON.stringify(SUPPORT_RESOURCES)));
+      expect(r.sessionCookie).toBeUndefined();
+      expect(await db.user.count()).toBe(0);
+      expect(await db.reading.count()).toBe(0);
+      expect(await db.readingCard.count()).toBe(0);
+      expect(await db.aiRequest.count()).toBe(0);
+      expect(await db.rateLimitHit.count()).toBe(0);
+      expect(logs.some((l) => l.includes("chia tay"))).toBe(false);
+    });
+
+    it("stops a crisis context for an existing session too, without using the reading limiter", async () => {
+      const first = await create({ question: QUESTION, topic: "general", spread_type: "one_card" });
+      const sid = first.sessionCookie!.value;
+      const hitsBefore = await db.rateLimitHit.findMany({ where: { key: { startsWith: "reading:" } } });
+      const r = await create({ question: QUESTION, topic: "general", spread_type: "one_card", context: "toi muon tu tu" }, { sid });
+      expect(r.status).toBe(422);
+      expect(await db.reading.count()).toBe(1);
+      expect(await db.rateLimitHit.findMany({ where: { key: { startsWith: "reading:" } } })).toEqual(hitsBefore);
+    });
   });
 
   it("rejects a cross-origin POST with 403 and creates nothing", async () => {

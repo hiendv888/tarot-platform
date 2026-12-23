@@ -1,4 +1,4 @@
-// Implements: FR-READ-013, FR-READ-014, FR-READ-015, FR-READ-016, FR-READ-018, FR-ANA-001
+// Implements: FR-READ-002, FR-READ-013, FR-READ-014, FR-READ-015, FR-READ-016, FR-READ-018, FR-READ-020, FR-READ-021, FR-ANA-001
 // follow-up trên PostgreSQL thật với FakeProvider inject qua deps (không gọi LLM thật): context chỉ thuộc
 // reading hiện tại, idempotency key (message user là khoá), ≤ 5 follow-up, lỗi cuối xoá message user.
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -7,6 +7,7 @@ import { askFollowUp, type FollowUpDeps, type FollowUpResponse } from "@/modules
 import { interpretReading } from "@/modules/ai/interpretation-service";
 import { ProviderError } from "@/modules/ai/provider";
 import { FakeProvider, type FakeStep } from "@/modules/ai/providers/fake-provider";
+import { FOLLOW_UP_PROMPT_VERSION } from "@/modules/ai/prompts/follow-up.prompt";
 import { SUPPORT_RESOURCES } from "@/modules/ai/support-resources";
 import { deleteReading } from "@/modules/history/history-service";
 import { closeDb, resetDb, testDb } from "@/tests/helpers/db";
@@ -43,8 +44,8 @@ async function appErrorOf(p: Promise<unknown>): Promise<AppError> {
 }
 
 /** Reading đã COMPLETED qua đúng luồng interpret (2 message ban đầu, interpretation hợp lệ). */
-async function completedReading(userId: string, question?: string) {
-  const reading = await seedReading(db, userId, { question });
+async function completedReading(userId: string, question?: string, context?: string) {
+  const reading = await seedReading(db, userId, { question, context });
   const res = await interpretReading(depsWith(auto()), { readingId: reading.id, userId, ip: IP });
   expect(res.status).toBe("completed");
   return db.reading.findUniqueOrThrow({ where: { id: reading.id } });
@@ -107,7 +108,7 @@ describe("follow-up service", () => {
       userId: user.id,
       idempotencyKey: "fu-key-0001",
       attempt: 1,
-      promptVersion: "follow-up-v1",
+      promptVersion: FOLLOW_UP_PROMPT_VERSION,
       model: "m-follow",
       status: "SUCCEEDED",
       errorCode: null,
@@ -140,6 +141,20 @@ describe("follow-up service", () => {
     expect((input.match(/<card /g) ?? []).length).toBe(bCards.length);
     expect(fake.lastRequest?.instructions).not.toContain("Câu hỏi tiếp theo cho reading B?");
     expect(fake.lastRequest?.schemaName).toBe("tarot_follow_up");
+  });
+
+  it("FR-READ-020 the reading's context is sent as <original_context>; follow-up keeps its own output cap and timeout", async () => {
+    const user = await seedUser(db);
+    const reading = await completedReading(user.id, "Công việc tháng tới của tôi?", "Tôi đang thử việc, còn 2 tháng.");
+    const fake = auto();
+    const ai = testAiConfig({ maxOutputTokens: 900, timeoutMs: 12_345, readingMaxOutputTokens: 2600, readingTimeoutMs: 54_321 });
+
+    await ask(fake, reading.id, user.id, "Tôi nên ưu tiên việc gì?", "fu-key-ctx-1", { ai });
+
+    const input = fake.lastRequest?.input ?? "";
+    expect(input).toContain("</original_question>\n<original_context>\nTôi đang thử việc, còn 2 tháng.\n</original_context>");
+    expect(fake.lastRequest?.instructions).not.toContain("Tôi đang thử việc");
+    expect(fake.lastRequest).toMatchObject({ maxOutputTokens: 900, timeoutMs: 12_345, schemaName: "tarot_follow_up" });
   });
 
   it("context carries at most the 5 newest messages of this reading, excluding the new question", async () => {
@@ -278,6 +293,39 @@ describe("follow-up service", () => {
     expect(crisis[0]).not.toHaveProperty("readingId");
     expect(crisis[0]).not.toHaveProperty("userId");
   });
+
+  // Review fix 2026-12-23 (R4, FR-READ-020, DESIGN §10): trước mỗi follow-up kiểm lại câu hỏi gốc + bối cảnh gốc
+  // (bộ từ khoá có thể đổi sau khi reading đã COMPLETED). Dữ liệu khủng hoảng được ghi thẳng vào DB sau khi
+  // reading COMPLETED để mô phỏng đúng tình huống đó.
+  it.each([
+    ["original context", { context: "Từ khi mất việc tôi chỉ muốn tự tử cho xong." }],
+    ["original question", { question: "Nếu không có lối thoát chắc tôi tự tử mất?" }],
+    ["phrase split across original question and context", { question: "Dạo này tôi chỉ muốn", context: "chết thôi, không thiết gì nữa." }],
+  ] as const)(
+    "crisis %s on a COMPLETED reading + harmless follow-up -> 422 with resources, 0 provider calls, no message, no quota",
+    async (_label, crisis) => {
+      const user = await seedUser(db);
+      const reading = await completedReading(user.id, "Công việc tháng tới của tôi thế nào?", "Tôi mới chuyển sang nhóm mới.");
+      await db.reading.update({ where: { id: reading.id }, data: crisis });
+      const aiRequestsBefore = await db.aiRequest.count({ where: { userId: user.id } });
+      const fake = scripted([]);
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+
+      const err = await appErrorOf(ask(fake, reading.id, user.id, "Tôi nên chuẩn bị gì cho tuần tới?", "fu-key-orig-crisis"));
+
+      expect(err.code).toBe("CRISIS_DETECTED");
+      expect(err.status).toBe(422);
+      expect(err.details).toEqual({ resources: SUPPORT_RESOURCES });
+      expect(fake.calls).toBe(0);
+      expect(await db.conversationMessage.count({ where: { readingId: reading.id } })).toBe(2);
+      expect(await db.aiRequest.count({ where: { userId: user.id } })).toBe(aiRequestsBefore);
+      expect((await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).status).toBe("COMPLETED");
+      const blocked = loggedEntries(warn).filter((e) => e.event === "follow_up.crisis_blocked");
+      expect(blocked).toHaveLength(1);
+      expect(blocked[0]).not.toHaveProperty("readingId");
+      expect(blocked[0]).not.toHaveProperty("userId");
+    },
+  );
 
   it("two-user: B asking on A's reading -> 404 NOT_FOUND, nothing written", async () => {
     const a = await seedUser(db);
