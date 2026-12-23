@@ -1,4 +1,4 @@
-// Implements: FR-DRAW-003, FR-DRAW-004, FR-DRAW-005, FR-HIST-003, FR-DECK-009, FR-DECK-014
+// Implements: FR-DRAW-003, FR-DRAW-004, FR-DRAW-005, FR-HIST-003, FR-DECK-009, FR-DECK-014, FR-READ-020
 // Phần thuần của "create reading": schema request, snapshot lá đã rút, DTO trả ra API.
 import { describe, expect, it } from "vitest";
 import { toReadingDto, type ReadingRecord } from "@/modules/reading/dto";
@@ -19,6 +19,7 @@ describe("create reading schema", () => {
       question: "Hôm nay thế nào?",
       topic: "love",
       spread_type: "three_cards",
+      context: null,
     });
   });
 
@@ -32,7 +33,23 @@ describe("create reading schema", () => {
       userId: "x",
       seed: 42,
     });
-    expect(Object.keys(parsed).sort()).toEqual(["question", "spread_type", "topic"]);
+    expect(Object.keys(parsed).sort()).toEqual(["context", "question", "spread_type", "topic"]);
+    expect(parsed.context).toBeNull();
+  });
+
+  it("accepts an optional context: trimmed, at most 500 characters, blank or missing stored as null (FR-READ-020)", () => {
+    const ctx = (context: unknown) => createReadingSchema.safeParse({ ...valid, context });
+    expect(ctx("  Tôi và người ấy mới chia tay hai tháng.  ").data?.context).toBe("Tôi và người ấy mới chia tay hai tháng.");
+    expect(ctx("a".repeat(500)).data?.context).toBe("a".repeat(500));
+    expect(ctx(`  ${"a".repeat(500)}  `).data?.context).toBe("a".repeat(500));
+    for (const blank of ["", "   ", "\n\t ", null, undefined]) {
+      const r = ctx(blank);
+      expect(r.success).toBe(true);
+      expect(r.data?.context).toBeNull();
+    }
+    expect(ctx("a".repeat(501)).success).toBe(false);
+    expect(ctx("a".repeat(501)).error?.issues.map((i) => i.path.join("."))).toEqual(["context"]);
+    for (const bad of [123, true, ["x"], { text: "x" }]) expect(ctx(bad).success).toBe(false);
   });
 
   it("bounds the trimmed question to 3..500 characters (FR-DRAW-005)", () => {
@@ -164,6 +181,7 @@ describe("create reading dto", () => {
     createdAt: new Date("2026-12-23T03:04:05.678Z"),
     interpretation: null,
     failureCount: 0,
+    context: null,
     cards: [
       { cardId: "cups_02", position: "present", orientation: "reversed", displayOrder: 1, snapshot: snapshot("cups_02", "present", "reversed") },
       { cardId: "major_00", position: "past", orientation: "upright", displayOrder: 0, snapshot: snapshot("major_00", "past", "upright") },
@@ -182,6 +200,7 @@ describe("create reading dto", () => {
       created_at: "2026-12-23T03:04:05.678Z",
       interpretation: null,
       failure_count: 0,
+      context: null,
     });
     expect(dto.cards.map((c) => c.display_order)).toEqual([0, 1]);
     expect(dto.cards[0]).toEqual({
@@ -223,6 +242,11 @@ describe("create reading dto", () => {
     expect(toReadingDto({ ...record, status: "COMPLETED", interpretation }).interpretation).toEqual(interpretation);
   });
 
+  it("returns the stored context to the owner as-is (FR-READ-020)", () => {
+    const context = "Tôi và người ấy mới chia tay hai tháng.";
+    expect(toReadingDto({ ...record, context }).context).toBe(context);
+  });
+
   it("refuses to render a card whose snapshot is missing instead of inventing content", () => {
     expect(() => toReadingDto({ ...record, cards: [{ ...record.cards[0], snapshot: {} }] })).toThrow();
   });
@@ -242,6 +266,7 @@ describe("reading dto with the core layer (FR-DECK-014)", () => {
       createdAt: new Date("2026-12-23T03:04:05.678Z"),
       interpretation: null,
       failureCount: 0,
+      context: null,
       cards: [{ ...drawn, snapshot: buildSnapshot(withCore.byId.get("major_17")!, drawn, "one_card", "general") }],
     });
     expect(dto.cards[0].meaning_vi).toBe("The Star nghĩa hiện đại xuôi.");

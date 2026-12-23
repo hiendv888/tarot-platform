@@ -1,4 +1,4 @@
-// Implements: FR-OPS-001, FR-HIST-002 — truy cập DB e2e (`tarot_e2e`) từ test runner: dọn dữ liệu người dùng giữa
+// Implements: FR-OPS-001, FR-HIST-002, FR-ANA-003 — truy cập DB e2e (`tarot_e2e`) từ test runner: dọn dữ liệu người dùng giữa
 // các lần chạy và kiểm hậu điều kiện (vd. reading bị xoá thật, không tạo reading khi chặn khủng hoảng).
 // Chỉ chạm DB e2e riêng; giữ nguyên `tarot_cards` (deck seed).
 import { Client } from "pg";
@@ -6,7 +6,16 @@ import { Client } from "pg";
 export const E2E_DATABASE_URL = process.env.E2E_DATABASE_URL ?? "postgresql://tarot:tarot@localhost:54329/tarot_e2e";
 
 /** Thứ tự xoá theo khoá ngoại (bảng con trước). DELETE thay cho TRUNCATE: bảng nhỏ, không phải tạo lại file dữ liệu. */
-const USER_TABLES = ["ai_requests", "conversation_messages", "reading_cards", "readings", "user_sessions", "users", "rate_limit_hits"];
+const USER_TABLES = [
+  "reading_feedback",
+  "ai_requests",
+  "conversation_messages",
+  "reading_cards",
+  "readings",
+  "user_sessions",
+  "users",
+  "rate_limit_hits",
+];
 
 async function withDb<T>(fn: (db: Client) => Promise<T>): Promise<T> {
   const db = new Client({ connectionString: E2E_DATABASE_URL, connectionTimeoutMillis: 5_000, query_timeout: 30_000 });

@@ -33,7 +33,8 @@ export type DeletedUserData = { deleted: boolean; readings: number; messages: nu
 
 /**
  * Xoá cứng user và mọi dữ liệu của user (R5, FR-SEC-005). Trong một transaction: xoá `users` →
- * CASCADE `user_sessions`, `readings` (→ `reading_cards`, `conversation_messages`), `conversation_messages`;
+ * CASCADE `user_sessions`, `readings` (→ `reading_cards`, `conversation_messages`, `reading_feedback`),
+ * `conversation_messages`, `reading_feedback`;
  * `ai_requests` của user (theo `user_id` hoặc reading của user) được gỡ `user_id`/`reading_id` và xoá
  * `idempotency_key` (key mang id reading hoặc chuỗi client đặt — R5) trước khi xoá user; FK ON DELETE SET NULL
  * là lưới an toàn. Số liệu chi phí (token, latency, status) giữ lại. Gọi lại khi user đã bị xoá là no-op.

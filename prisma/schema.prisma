@@ -1,4 +1,4 @@
-// Implements: FR-OPS-004, FR-DRAW-009, FR-HIST-006 — schema theo specs/DESIGN.md §2.
+// Implements: FR-OPS-004, FR-DRAW-009, FR-HIST-006, FR-READ-020, FR-ANA-003 — schema theo specs/DESIGN.md §2, §10.
 // CHECK constraint và Row Level Security nằm trong SQL migration (Prisma không biểu diễn được).
 
 generator client {
@@ -31,16 +31,17 @@ enum AiRequestStatus {
 }
 
 model User {
-  id           String    @id @default(uuid()) @db.Uuid
-  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
-  lastActiveAt DateTime  @default(now()) @map("last_active_at") @db.Timestamptz(3)
-  preferences  Json      @default("{}")
-  userSummary  String?   @map("user_summary")
+  id           String   @id @default(uuid()) @db.Uuid
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  lastActiveAt DateTime @default(now()) @map("last_active_at") @db.Timestamptz(3)
+  preferences  Json     @default("{}")
+  userSummary  String?  @map("user_summary")
 
   sessions   UserSession[]
   readings   Reading[]
   messages   ConversationMessage[]
   aiRequests AiRequest[]
+  feedback   ReadingFeedback[]
 
   @@map("users")
 }
@@ -85,6 +86,8 @@ model Reading {
   id                 String        @id @default(uuid()) @db.Uuid
   userId             String        @map("user_id") @db.Uuid
   question           String
+  /// Bối cảnh tuỳ chọn người dùng nhập (FR-READ-020): cùng mức nhạy cảm với `question` — không log, chỉ owner xem.
+  context            String?
   topic              String
   spreadType         String        @map("spread_type")
   spreadVersion      Int           @map("spread_version")
@@ -109,6 +112,7 @@ model Reading {
   cards      ReadingCard[]
   messages   ConversationMessage[]
   aiRequests AiRequest[]
+  feedback   ReadingFeedback?
 
   @@unique([userId, dailyDate])
   @@index([userId, createdAt(sort: Desc)])
@@ -176,6 +180,25 @@ model AiRequest {
   @@index([createdAt])
   @@index([readingId])
   @@map("ai_requests")
+}
+
+/// Đánh giá 👍/👎 của owner cho một reading (FR-ANA-003): một dòng mỗi reading, gửi lại thì cập nhật.
+/// `rating` ∈ {-1, 1} (CHECK trong migration). Không lưu nội dung; xoá theo reading/user (CASCADE).
+model ReadingFeedback {
+  id            String   @id @default(uuid()) @db.Uuid
+  readingId     String   @unique @map("reading_id") @db.Uuid
+  userId        String   @map("user_id") @db.Uuid
+  rating        Int      @db.SmallInt
+  promptVersion String   @map("prompt_version")
+  model         String
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  reading Reading @relation(fields: [readingId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("reading_feedback")
 }
 
 model RateLimitHit {

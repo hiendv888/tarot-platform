@@ -100,8 +100,8 @@ export async function findOwnedDailyReading(db: PrismaClient, userId: string, da
 
 /**
  * Xoá cứng reading của user (FR-HIST-006): trong một transaction gỡ liên kết `ai_requests`
- * (giữ số liệu chi phí, không chứa nội dung) rồi xoá reading — cascade xoá reading_cards và
- * conversation_messages. Trả false nếu không phải của user.
+ * (giữ số liệu chi phí, không chứa nội dung) rồi xoá reading (kể cả `context`) — cascade xoá reading_cards,
+ * conversation_messages và reading_feedback. Trả false nếu không phải của user.
  */
 export async function deleteOwnedReading(db: PrismaClient, id: string, userId: string): Promise<boolean> {
   requireUserId(userId);

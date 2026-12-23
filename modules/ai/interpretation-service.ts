@@ -1,7 +1,7 @@
-// Implements: FR-READ-001, FR-READ-003, FR-READ-004, FR-READ-005, FR-READ-009, FR-READ-010, FR-READ-011, FR-READ-016, FR-READ-018, FR-READ-019, FR-HIST-004, FR-ANA-001
+// Implements: FR-READ-001, FR-READ-003, FR-READ-004, FR-READ-005, FR-READ-009, FR-READ-010, FR-READ-011, FR-READ-016, FR-READ-018, FR-READ-019, FR-READ-020, FR-HIST-004, FR-ANA-001
 // Luận giải một reading ĐÚNG MỘT LẦN, fail closed (DESIGN §3a, §5):
 //   owner load → trạng thái (COMPLETED → kết quả đã lưu; BLOCKED_SAFETY → 422; INTERPRETING mới → 202;
-//   failure_count ≥ 3 → 409) → safety (crisis → BLOCKED_SAFETY, 422) → AI đã cấu hình? (503) → quota user /
+//   failure_count ≥ 3 → 409) → safety trên câu hỏi + bối cảnh (crisis → BLOCKED_SAFETY, 422) → AI đã cấu hình? (503) → quota user /
 //   trần ngày toàn hệ thống (429/503, chỉ đọc) + limiter (429) → claim nguyên tử → grounding snapshot + history
 //   → context (ngân sách token) → withRetry(giữ chỗ ai_requests STARTED + provider.interpret + validate), mỗi
 //   attempt một dòng cập nhật theo id → MỘT transaction lưu COMPLETED + interpretation + prompt_version + model
@@ -23,7 +23,7 @@ import { isProviderError, type AIProvider } from "./provider";
 import { AiNotConfiguredError } from "./provider-factory";
 import { INTERPRETATION_PROMPT_VERSION } from "./prompts/interpretation.prompt";
 import type { Interpretation } from "./prompts/output.schema";
-import { classifyQuestion } from "./safety";
+import { classifyReadingInput } from "./safety";
 import { SUPPORT_RESOURCES } from "./support-resources";
 import { callTracked, PersistFailedError, toClientError } from "./tracked-call";
 import type { ReadingTopic, SpreadKind } from "./types";
@@ -163,8 +163,9 @@ export async function interpretReading(deps: InterpretDeps, args: InterpretArgs)
   const early = settledOutcome(reading, now);
   if (early) return early;
 
-  // R4: bộ phân loại tất định chạy trước mọi lời gọi LLM, kể cả khi bộ từ khoá đổi sau lúc rút bài.
-  if (classifyQuestion(reading.question).label === "crisis") {
+  // R4: bộ phân loại tất định chạy trước mọi lời gọi LLM, kể cả khi bộ từ khoá đổi sau lúc rút bài; câu hỏi và
+  // bối cảnh (FR-READ-020) được kiểm riêng từng phần.
+  if (classifyReadingInput(reading.question, reading.context).label === "crisis") {
     await db.reading.updateMany({
       where: { id: reading.id, userId, status: { in: ["PENDING", "FAILED", "INTERPRETING"] } },
       data: { status: "BLOCKED_SAFETY" },

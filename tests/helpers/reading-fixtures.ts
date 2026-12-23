@@ -34,6 +34,8 @@ export async function seedUser(db: PrismaClient): Promise<{ id: string }> {
 
 export type SeedReadingOptions = {
   question?: string;
+  /** Bối cảnh tuỳ chọn của reading (FR-READ-020); mặc định null. */
+  context?: string | null;
   topic?: string;
   spread?: SpreadType;
   status?: ReadingStatus;
@@ -67,6 +69,7 @@ export async function seedReading(db: PrismaClient, userId: string, opts: SeedRe
     data: {
       userId,
       question: opts.question ?? `Công việc sắp tới của tôi sẽ thế nào? (${seq})`,
+      context: opts.context ?? null,
       topic: opts.topic ?? "career",
       spreadType: spread,
       spreadVersion: 1,

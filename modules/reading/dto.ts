@@ -1,4 +1,4 @@
-// Implements: FR-DRAW-004, FR-HIST-001, FR-HIST-003, FR-HIST-005, FR-DECK-014
+// Implements: FR-DRAW-004, FR-HIST-001, FR-HIST-003, FR-HIST-005, FR-DECK-014, FR-READ-020
 // Hình dạng reading trả ra API (snake_case), dùng chung cho POST /readings, /readings/daily,
 // GET /readings/{id} và trang kết quả. Vị trí/chiều/thứ tự lấy từ cột `reading_cards` (nguồn sự thật);
 // tên, ảnh, ý nghĩa lấy từ snapshot lúc rút — không tra lại dataset hiện tại.
@@ -10,7 +10,7 @@ export type ReadingStatusDto = "pending" | "interpreting" | "completed" | "faile
 export type ReadingCardRecord = Pick<ReadingCard, "cardId" | "position" | "orientation" | "displayOrder" | "snapshot">;
 export type ReadingRecord = Pick<
   Reading,
-  "id" | "status" | "topic" | "spreadType" | "question" | "isDaily" | "createdAt" | "interpretation" | "failureCount"
+  "id" | "status" | "topic" | "spreadType" | "question" | "context" | "isDaily" | "createdAt" | "interpretation" | "failureCount"
 > & { cards: ReadingCardRecord[] };
 
 export type ReadingCardDto = {
@@ -36,6 +36,8 @@ export type ReadingDto = {
   topic: string;
   spread_type: string;
   question: string;
+  /** Bối cảnh tuỳ chọn (FR-READ-020) — chỉ ở chi tiết cho owner, không có trong danh sách lịch sử. */
+  context: string | null;
   is_daily: boolean;
   created_at: string;
   cards: ReadingCardDto[];
@@ -87,6 +89,7 @@ export function toReadingDto(reading: ReadingRecord): ReadingDto {
     topic: reading.topic,
     spread_type: reading.spreadType,
     question: reading.question,
+    context: reading.context ?? null,
     is_daily: reading.isDaily,
     created_at: reading.createdAt.toISOString(),
     cards: byDisplayOrder(reading.cards).map(toCardDto),
@@ -95,18 +98,20 @@ export function toReadingDto(reading: ReadingRecord): ReadingDto {
   };
 }
 
-// --- Danh sách lịch sử (FR-HIST-001): phần tử nhẹ, không ý nghĩa lá, không interpretation. ---
+// --- Danh sách lịch sử (FR-HIST-001): phần tử nhẹ, không ý nghĩa lá, không interpretation, không bối cảnh. ---
 
 export const LIST_QUESTION_MAX = 120;
 
-export type ReadingListRecord = Omit<ReadingRecord, "interpretation" | "failureCount">;
+export type ReadingListRecord = Omit<ReadingRecord, "interpretation" | "failureCount" | "context">;
 
 export type ReadingListCardDto = Pick<
   ReadingCardDto,
   "card_id" | "slug" | "name_en" | "name_vi" | "position" | "position_label" | "orientation" | "thumb" | "display_order"
 >;
 
-export type ReadingListItemDto = Omit<ReadingDto, "cards" | "interpretation" | "failure_count"> & { cards: ReadingListCardDto[] };
+export type ReadingListItemDto = Omit<ReadingDto, "cards" | "interpretation" | "failure_count" | "context"> & {
+  cards: ReadingListCardDto[];
+};
 
 /** Trích đoạn tối đa `max` ký tự (đếm theo code point, kể cả dấu "…" khi bị cắt). */
 export function excerpt(text: string, max: number = LIST_QUESTION_MAX): string {

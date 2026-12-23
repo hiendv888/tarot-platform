@@ -1,4 +1,4 @@
-// Implements: FR-READ-001, FR-READ-003, FR-READ-004, FR-READ-010, FR-READ-011, FR-READ-016, FR-READ-019, FR-HIST-004, FR-ANA-001
+// Implements: FR-READ-001, FR-READ-003, FR-READ-004, FR-READ-010, FR-READ-011, FR-READ-016, FR-READ-019, FR-HIST-004, FR-ANA-001, FR-READ-020
 // interpret trên PostgreSQL thật với FakeProvider inject qua deps (không gọi LLM thật): claim nguyên tử,
 // fail closed, retry trên cùng lá, quota/limiter, safety, mỗi attempt một dòng ai_requests.
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -217,6 +217,42 @@ describe("interpret service", () => {
       expect(e).not.toHaveProperty("readingId");
       expect(e).not.toHaveProperty("userId");
     }
+  });
+
+  it("crisis context (FR-READ-020) -> 422 CRISIS_DETECTED, BLOCKED_SAFETY, 0 provider calls, even with a safe question", async () => {
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id, {
+      question: "Mối quan hệ của tôi sẽ đi về đâu?",
+      context: "Từ khi chia tay tôi chỉ muốn tự tử.",
+    });
+    const fake = scripted([]);
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+
+    const err = await appErrorOf(interpretReading(depsWith(fake), { readingId: reading.id, userId: user.id, ip: IP }));
+    expect(err.code).toBe("CRISIS_DETECTED");
+    expect(err.status).toBe(422);
+    expect(err.details).toEqual({ resources: SUPPORT_RESOURCES });
+    expect((await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).status).toBe("BLOCKED_SAFETY");
+    expect(fake.calls).toBe(0);
+    expect(await db.aiRequest.count()).toBe(0);
+    expect(await db.conversationMessage.count()).toBe(0);
+    expect(loggedEntries(warn).map((e) => JSON.stringify(e)).join("\n")).not.toContain("chia tay");
+  });
+
+  it("a reading with a safe context completes; the stored user message is still only the question (FR-READ-020)", async () => {
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id, {
+      question: "Tháng tới công việc của tôi ra sao?",
+      context: "Tôi vừa chuyển sang nhóm mới, sếp mới khá khó tính.",
+    });
+    const fake = auto();
+
+    const res = await interpretReading(depsWith(fake), { readingId: reading.id, userId: user.id, ip: IP });
+    expect(res.status).toBe("completed");
+    expect(fake.calls).toBe(1);
+    const messages = await listMessages(db, reading.id, user.id);
+    expect(messages?.filter((m) => m.role === "user").map((m) => m.content)).toEqual(["Tháng tới công việc của tôi ra sao?"]);
+    expect((await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).context).toBe("Tôi vừa chuyển sang nhóm mới, sếp mới khá khó tính.");
   });
 
   it("quota: 30 ai_requests today (VN) -> 429 AI_QUOTA_EXCEEDED, reading stays PENDING, 0 calls", async () => {
