@@ -280,8 +280,9 @@ Priority: Must. Nguồn: PLAN §8.4 "giới hạn tổng token đầu vào", §8
 mạng, hoặc trả output không hợp lệ, THEN the system SHALL thử lại tối đa 2 lần với exponential backoff
 có jitter; lỗi xác thực (401/403) và lỗi request (400) không thử lại; hết lượt thì đặt reading `FAILED`
 với `error_code` tương ứng và không trả nội dung dở dang.
-*Given* fake provider timeout 3 lần liên tiếp, *When* interpret, *Then* response 502
-`AI_UNAVAILABLE`, reading `FAILED`, 3 dòng `ai_requests` trạng thái `FAILED`, response không chứa
+*Given* fake provider timeout 3 lần liên tiếp, *When* interpret, *Then* response 504
+`AI_TIMEOUT` (lỗi cuối là timeout; lỗi provider khác → 502 `AI_UNAVAILABLE`, output sai → 502
+`INVALID_OUTPUT`), reading `FAILED`, 3 dòng `ai_requests` trạng thái `FAILED`, response không chứa
 interpretation.
 Priority: Must. Nguồn: PLAN §8.7, §5.6 (PLAN-1). Liên quan: R7, TC03, NFR-REL-003.
 
