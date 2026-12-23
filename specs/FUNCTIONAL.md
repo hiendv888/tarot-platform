@@ -327,7 +327,10 @@ Priority: Must. Nguồn: PLAN §8.6, backlog CHAT-009/010. Liên quan: R6, TC02.
 `FOLLOW_UP_LIMIT_REACHED`; IF user đã dùng `AI_MAX_REQUESTS_PER_USER` (mặc định 30) lời gọi AI trong
 ngày theo giờ Việt Nam THEN interpret và follow-up SHALL trả 429 `AI_QUOTA_EXCEEDED` mà không gọi LLM.
 *Given* user đã có 30 `ai_requests` hôm nay, *When* interpret reading mới, *Then* 429 và reading vẫn
-`PENDING` (có thể luận giải ngày mai).
+`PENDING` (có thể luận giải ngày mai). IF tổng `ai_requests` toàn hệ thống trong ngày đạt
+`AI_MAX_REQUESTS_PER_DAY` (mặc định 2000) THEN interpret và follow-up SHALL trả 503 `AI_DAILY_CAP_REACHED`
+mà không gọi LLM. Mỗi lời gọi được ghi `ai_requests` trạng thái `STARTED` trước khi gọi provider (giữ chỗ
+quota nguyên tử, không mất bản ghi khi reading/user bị xoá giữa chừng).
 Priority: Must. Nguồn: tr. 32 "AI follow-up có giới hạn", PLAN §11.4 env `AI_MAX_REQUESTS_PER_USER`,
 §12 "Chi phí tăng đột biến" [ASSUMED A4]. Liên quan: R6, NFR-COST-003.
 

@@ -146,6 +146,7 @@ export const privacyPage = {
       title: "Gửi tới OpenAI để luận giải",
       body: [
         "Để tạo luận giải, câu hỏi, chủ đề và các lá đã rút được máy chủ gửi tới OpenAI qua API. Câu hỏi tiếp nối cũng được gửi theo cách này.",
+        "Để luận giải có ngữ cảnh, lần luận giải đầu của mỗi lần trải bài còn kèm tối đa 5 tin nhắn gần nhất từ các lần trải bài trước của bạn (câu hỏi và phần tóm tắt, lời khuyên). Câu hỏi tiếp nối chỉ kèm hội thoại của chính lần trải bài đó. Xoá một lần trải bài hoặc xoá toàn bộ dữ liệu thì các tin đó không còn được gửi nữa.",
         "Yêu cầu gửi đi không kèm cookie, địa chỉ IP hay thông tin định danh của bạn, và đặt tuỳ chọn không lưu phản hồi phía OpenAI (store: false). Việc OpenAI xử lý dữ liệu tuân theo chính sách dữ liệu API của OpenAI.",
         "Vì vậy, đừng viết vào câu hỏi những thông tin nhận dạng như họ tên đầy đủ, số điện thoại hay địa chỉ.",
       ],

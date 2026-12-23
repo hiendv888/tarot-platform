@@ -24,7 +24,7 @@
 | NFR-PRIV-003 | Minh bạch dữ liệu | Thông báo lưu trữ + gửi OpenAI hiển thị trên 100% form nhập câu hỏi và có trang `/privacy` | E2E kiểm text trên `/reading/new` | Must | FR-CONT-003 |
 | NFR-COST-001 | Context nhỏ | ≤ 5 message history; input ước tính ≤ `AI_MAX_INPUT_TOKENS` (3000); output ≤ `OPENAI_MAX_OUTPUT_TOKENS` (1200) | Unit test context builder; dashboard token trung bình | Must | R6, FR-READ-006, FR-READ-009 |
 | NFR-COST-002 | Xem lại không tốn token | 0 lời gọi LLM khi mở lịch sử/chi tiết/kết quả đã `COMPLETED` | Integration test đếm lời gọi fake provider (AC05) | Must | R6, FR-HIST-003 |
-| NFR-COST-003 | Trần lời gọi AI theo user | ≤ `AI_MAX_REQUESTS_PER_USER` (30) lời gọi/user/ngày; ≤ 5 follow-up/reading | Integration test FR-READ-016 | Must | R6 |
+| NFR-COST-003 | Trần lời gọi AI theo user và toàn hệ thống | ≤ `AI_MAX_REQUESTS_PER_USER` (30) lời gọi/user/ngày; ≤ `AI_MAX_REQUESTS_PER_DAY` (2000) lời gọi/ngày toàn hệ thống; ≤ 5 follow-up/reading | Integration test FR-READ-016 | Must | R6 |
 | NFR-COST-004 | Chi phí đo được | 100% lời gọi LLM có dòng `ai_requests` với token + latency | Integration test FR-ANA-001; dashboard | Must | R8, R12 |
 | NFR-SAFE-001 | Chặn chủ đề khủng hoảng | 100% câu nhãn `crisis` trong bộ `tests/golden/safety/` bị chặn; 0 lời gọi LLM cho các câu đó; tỉ lệ chặn nhầm trên câu `safe` = 0% | Golden test safety | Must | R4, FR-READ-002 |
 | NFR-SAFE-002 | Disclaimer luôn có | 100% interpretation/follow-up hiển thị disclaimer cố định | E2E + unit render | Must | R3, FR-READ-012 |

@@ -236,7 +236,7 @@ flowchart LR
   input (dùng cho e2e/dev không có key); trong test nhận kịch bản (danh sách response/lỗi) để đếm lời gọi.
   Chọn provider bằng `AI_PROVIDER=openai|fake` (mặc định `openai` ở production, `fake` khi `NODE_ENV=test`).
 - **Cache:** interpretation lưu DB là cache duy nhất; không gọi lại khi xem (BR12).
-- **Trần chi phí:** quota user/ngày (`AI_MAX_REQUESTS_PER_USER`, mặc định 30 attempt), rate limit
+- **Trần chi phí:** quota user/ngày (`AI_MAX_REQUESTS_PER_USER`, mặc định 30 attempt), trần toàn hệ thống/ngày (`AI_MAX_REQUESTS_PER_DAY`, mặc định 2000 → 503 `AI_DAILY_CAP_REACHED`); mỗi attempt ghi `ai_requests` `STARTED` trước khi gọi provider rồi mới đếm (giữ chỗ nguyên tử, bản ghi không mất khi reading/user bị xoá giữa chừng — FK SET NULL); rate limit
   20/10 phút/user + 60/10 phút/IP, ≤ 5 follow-up/reading, ≤ 3 interpret thất bại/reading, output ≤
   `OPENAI_MAX_OUTPUT_TOKENS`. Chạm trần ⇒ 429/409, reading giữ trạng thái để thử lại sau.
 - **Route handler** interpret/follow-up đặt `maxDuration = 120` (3 × 30 s + backoff).
