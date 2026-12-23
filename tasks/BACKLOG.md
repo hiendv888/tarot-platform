@@ -87,7 +87,7 @@ Thứ tự build theo topological của cột `Depends` (task), không theo số
 | T-034 | DONE | E2 | P1 | Nghĩa chung hiện đại + imagery (core) và ý nghĩa theo chủ đề cho 78 lá (LLM soạn + LLM duyệt), grounding v2, trang kết quả gọn | T-008, T-018 | FR-DECK-009, FR-DECK-013, FR-DECK-014 |
 | T-035 | DONE | E8 | P1 | Uptime check hằng ngày: Vercel Cron gọi /api/health (chống Supabase Free tự pause) | T-031, T-033 | FR-OPS-005 |
 | T-043 | DONE | E9 | P1 | Spread config v2 (8 spread, nhóm nhanh/chuyên sâu, mô tả vị trí) + migration CHECK spread_type + schema/preferences/type | T-012, T-014 | FR-DRAW-010, FR-DRAW-011 |
-| T-044 | PENDING | E9 | P1 | UI component trải bài chuyên sâu: spread picker 2 nhóm, deck ≤ 10 lá + "Rút ngẫu nhiên tất cả", spread layout (Celtic Cross/grid) | T-043 | FR-UI-014, FR-UI-015 |
+| T-044 | DONE | E9 | P1 | UI component trải bài chuyên sâu: spread picker 2 nhóm, deck ≤ 10 lá + "Rút ngẫu nhiên tất cả", spread layout (Celtic Cross/grid) | T-043 | FR-UI-014, FR-UI-015 |
 | T-045 | DONE | E9 | P2 | Nghe luận giải bằng Web Speech API (read-aloud) | — | FR-UI-016 |
 | T-046 | PENDING | E9 | P1 | Ngân sách luận giải theo số lá + mô tả vị trí trong prompt (trên interpretation-v3) + golden 5/10 lá | T-043, T-039 | FR-READ-022, FR-READ-023 |
 | T-047 | PENDING | E9 | P1 | Nối UI chuyên sâu vào spread-flow/kết quả + e2e spread 10 lá | T-044, T-045, T-046, T-040 | FR-UI-014, FR-UI-015, FR-UI-016 |
