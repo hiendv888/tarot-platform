@@ -62,7 +62,8 @@ trên Vercel).
 - Smoke sau deploy: `npm run smoke -- https://<domain>` (trang public, health, tạo/xem/xoá reading; không gọi AI).
   Preview có deployment protection: dùng `vercel curl <path> --deployment <url>`.
 - Health: `GET /api/health` → `{status, db, deck, ai}`. Supabase Free tự pause sau ~7 ngày không truy cập —
-  đặt uptime check gọi `/api/health` mỗi ngày.
+  Vercel Cron (`vercel.json` `crons`) gọi `/api/health` lúc 01:00 UTC (08:00 giờ VN) mỗi ngày; kiểm bằng
+  `vercel crons list`, chạy thử bằng `vercel crons run /api/health`.
 - Chi phí AI: `/admin` (Basic auth) — token, latency p95, tỉ lệ lỗi, chi phí ước tính theo `AI_PRICING_JSON`.
 - Backup: `DIRECT_URL=... npm run db:backup` (pg_dump custom format vào `backups/`, đã gitignore); khôi phục thử
   bằng `pg_restore` vào DB Docker local.

@@ -25,3 +25,7 @@ bỏ đoạn này "Câu hỏi và kết quả được lưu trên máy chủ, g�
 ## 2026-12-23 — màn chuẩn bị năng lượng luôn chuyển động, thêm hiệu ứng thạch anh, bỏ công tắc giảm chuyển động
 
 màn chuẩn bị năng lượng, luôn để chuyển động và thêm hiệu ứng cho đá thạch anh, "bỏ dòng giảm chuyển động: tắt"
+
+## 2026-12-23 — đồng ý uptime check /api/health hằng ngày (chống Supabase Free tự pause)
+
+Supabase gói Free tự tạm dừng sau khoảng 7 ngày không có truy cập, nên cần một uptime check gọi /api/health mỗi ngày -> đồng ý
