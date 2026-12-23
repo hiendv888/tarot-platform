@@ -34,7 +34,7 @@ export const readingSpreadText = {
   reveal: {
     title: "Lá bài của bạn",
     flipping: "Đang lật bài…",
-    done: "Các lá đã được lật. Bạn có thể xem luận giải.",
+    done: "Các lá đã được lật. Đang chuyển tới phần luận giải…",
     faceDown: (position: string) => `Lá úp, vị trí ${position}`,
     position: "vị trí",
     cta: "Xem luận giải",
