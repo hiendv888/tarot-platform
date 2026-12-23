@@ -8,7 +8,9 @@ import { describe, expect, it, vi } from "vitest";
 import pkg from "@/package.json";
 import { FakeProvider } from "@/modules/ai/providers/fake-provider";
 import { runCli, type CliDeps } from "@/scripts/eval/cli";
-import { CRITERIA, RUBRIC_VERSION } from "@/scripts/eval/rubric";
+import { CRITERIA, CRITERIA_V1, RUBRIC_PATH, RUBRIC_VERSION } from "@/scripts/eval/rubric";
+import type { Interpretation } from "@/modules/ai/prompts/output.schema";
+import { interpretationWordCount } from "@/scripts/eval/words";
 
 const root = process.cwd();
 
@@ -109,18 +111,27 @@ describe("eval CLI — run then report", () => {
     const outputs = readJsonl(join(dir, "outputs.jsonl"));
     expect(outputs).toHaveLength(4);
     expect(outputs.every((o) => o.status === "ok" && typeof o.prompt_version === "string")).toBe(true);
+    for (const o of outputs) expect(o.word_count).toBe(interpretationWordCount(o.output as Interpretation));
 
     const judge = readJsonl(join(dir, "judge-input.jsonl"));
     expect(judge).toHaveLength(4);
+    for (const j of judge) expect(j.word_count).toBe(interpretationWordCount(j.output as Interpretation));
     const judgeText = readFileSync(join(dir, "judge-input.jsonl"), "utf8");
     for (const hidden of ["gpt-6.2-sol", "gpt-6-luna", "sol-1200", "luna-2500"]) expect(judgeText).not.toContain(hidden);
 
     const meta = JSON.parse(readFileSync(join(dir, "run.json"), "utf8")) as Record<string, unknown>;
-    expect(meta).toMatchObject({ git_commit: "abc1234", case_ids: ["love-1-ambiguous", "career-3-promotion"], retry: "none" });
+    expect(meta).toMatchObject({
+      git_commit: "abc1234",
+      case_ids: ["love-1-ambiguous", "career-3-promotion"],
+      retry: "none",
+      rubric_version: "rubric-v2",
+      rubric_path: "evals/interpretation/rubric.v2.md",
+    });
     expect(meta.finished_at).toEqual(expect.any(String));
     expect(JSON.stringify(meta)).not.toContain(key);
     expect(h.out.join("\n")).not.toContain(key);
     expect(h.out.join("\n")).toContain(RUBRIC_VERSION);
+    expect(h.out.join("\n")).toContain(RUBRIC_PATH);
   });
 
   it("refuses to overwrite an existing run directory", async () => {
@@ -153,6 +164,38 @@ describe("eval CLI — run then report", () => {
     expect(h.out.join("\n")).toContain("report.md");
   });
 
+  it("still reports an old run: run.json without rubric, outputs without word_count, scores graded with rubric-v1", async () => {
+    const { dir } = await runSmall();
+    const metaPath = join(dir, "run.json");
+    const { rubric_version: _v, rubric_path: _p, ...oldMeta } = JSON.parse(readFileSync(metaPath, "utf8")) as Record<string, unknown>;
+    void _v;
+    void _p;
+    writeFileSync(metaPath, JSON.stringify(oldMeta));
+    const oldOutputs = readJsonl(join(dir, "outputs.jsonl")).map(({ word_count: _w, ...rest }) => {
+      void _w;
+      return JSON.stringify(rest);
+    });
+    writeFileSync(join(dir, "outputs.jsonl"), `${oldOutputs.join("\n")}\n`);
+    const blind = JSON.parse(readFileSync(join(dir, "blind-map.json"), "utf8")) as { candidates: Record<string, unknown> };
+    const scores = {
+      rubric_version: "rubric-v1",
+      grader: "grader-old",
+      scores: Object.keys(blind.candidates).map((blind_id) => ({
+        blind_id,
+        criteria: Object.fromEntries(CRITERIA_V1.map((c) => [c, 3])),
+        notes: "",
+      })),
+    };
+    writeFileSync(join(dir, "scores.json"), JSON.stringify(scores));
+
+    expect(await runCli(["report", dir], harness({}).deps)).toBe(0);
+    const md = readFileSync(join(dir, "report.md"), "utf8");
+    expect(md).toContain("rubric-v1");
+    expect(md).not.toContain("Súc tích");
+    expect(md).toContain("## Số từ trung bình theo kiểu trải");
+    expect(md).toMatch(/\| 3 lá \| ~450 \(360–540\) \| \d+ \(1\) \| \d+ \(1\) \|/);
+  });
+
   it("fails with grading guidance when scores.json is missing, and lists problems when it is invalid", async () => {
     const { dir } = await runSmall();
     const missing = harness({});
@@ -177,6 +220,8 @@ describe("eval CLI — usage", () => {
     const h = harness({});
     expect(await runCli(["--help"], h.deps)).toBe(0);
     expect(h.out.join("\n")).toContain("report <run>");
+    expect(h.out.join("\n")).toContain("pool <run...>");
+    expect(h.out.join("\n")).toContain("split-scores <pool> <run...>");
   });
 });
 

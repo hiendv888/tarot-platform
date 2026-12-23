@@ -1,13 +1,17 @@
-// Implements: FR-OPS-007
+// Implements: FR-OPS-007, FR-READ-024
 // CLI eval luận giải (chạy bằng tsx, ngoài vitest/Next, không chạy trong CI):
 //   run [--dry-run] [--cases a,b] [--variants x,y] [--cases-file p] [--variants-file p] [--out dir] [--concurrency n]
 //       gọi model ứng viên → outputs.jsonl, judge-input.jsonl (mù), blind-map.json, run.json trong evals/out/<run>/.
 //   report <run>
 //       ghép scores.json (người chấm ghi theo rubric) với blind-map + outputs → report.md.
+//   pool <run...> [--out dir] [--shards n]
+//       gộp judge-input nhiều run (mã ẩn mới, xáo trong từng case) → judge-input-<k>.jsonl + pool-map.json.
+//   split-scores <pool> <run...> [--force]
+//       tách scores-<k>.json của pool về scores.json của từng run theo pool-map.json.
 // Key chỉ đọc từ env OPENAI_API_KEY, không bao giờ in hay ghi ra file (R10). Thiếu key → thoát, không gọi gì.
 import { execFileSync } from "node:child_process";
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, isAbsolute, join, resolve } from "node:path";
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import type { AIProvider } from "@/modules/ai/provider";
 import {
@@ -19,8 +23,17 @@ import {
   selectByIds,
   shortHash,
 } from "./cases";
+import {
+  buildPool,
+  parsePoolMap,
+  POOL_MAP_FILE,
+  SHARD_SCORES_PATTERN,
+  splitPoolScores,
+  type JudgeInputLine,
+  type PoolRun,
+} from "./pool";
 import { joinScores, renderDryRun, renderReport, renderRunSummary, summarize } from "./report";
-import { parseScores, RUBRIC_PATH, RUBRIC_VERSION } from "./rubric";
+import { parseScores, RUBRIC_PATH, RUBRIC_VERSION, RUBRICS } from "./rubric";
 import { buildBlindSet, runAll, type BlindMap, type OutputRecord, type RunMeta } from "./runner";
 
 export type CliIo = { out: (line: string) => void; err: (line: string) => void };
@@ -59,12 +72,18 @@ const HELP = [
   "  npm run eval:interpretation -- run [--dry-run] [--cases a,b] [--variants x,y] [--out dir] [--concurrency n]",
   "                                     [--cases-file path] [--variants-file path]",
   "  npm run eval:interpretation -- report <run>",
+  "  npm run eval:interpretation -- pool <run...> [--out dir] [--shards n]",
+  "  npm run eval:interpretation -- split-scores <pool> <run...> [--force]",
   "",
   "run     Gọi model ứng viên cho mọi biến thể × case, kiểm output bằng validator của app, ghi",
   "        evals/out/<run>/{run.json, outputs.jsonl, judge-input.jsonl, blind-map.json}. Không có subcommand = run.",
   "        --dry-run: dựng prompt cho mọi case và in ước tính token; không cần key, không gọi mạng, không ghi file.",
-  `report <run>  Đọc scores.json (chấm theo ${RUBRIC_PATH}) và ghi report.md. <run> là tên thư mục trong`,
-  "        evals/out hoặc đường dẫn thư mục.",
+  `report <run>  Đọc scores.json (chấm theo ${RUBRIC_PATH}; điểm rubric-v1 cũ vẫn đọc được) và ghi report.md.`,
+  "        <run> là tên thư mục trong evals/out hoặc đường dẫn thư mục.",
+  "pool <run...>  Chấm blind gộp nhiều run: gộp judge-input dưới mã ẩn mới, xáo trong từng case, chia n shard theo case",
+  "        (mặc định 1) → <out>/judge-input-<k>.jsonl + pool-map.json. Người chấm k ghi <out>/scores-<k>.json.",
+  "split-scores <pool> <run...>  Tách scores-*.json của pool về scores.json của từng run (phải truyền đủ các run đã",
+  "        gộp); không ghi đè scores.json đã có trừ khi --force. Sau đó chạy report cho từng run.",
   "",
   "Key: OPENAI_API_KEY từ env, ví dụ node --env-file=.env.eval.local --import tsx scripts/eval-interpretation.ts run",
 ];
@@ -187,6 +206,8 @@ async function commandRun(argv: string[], deps: CliDeps): Promise<number> {
     context_cases: prompts.filter((p) => p.contextInPrompt !== null).length,
     context_in_prompt: prompts.filter((p) => p.contextInPrompt === true).length,
     retry: "none",
+    rubric_version: RUBRIC_VERSION,
+    rubric_path: RUBRIC_PATH,
   };
   const writeMeta = () => writeFileSync(join(dir, FILES.meta), `${JSON.stringify(meta, null, 2)}\n`);
   writeMeta();
@@ -253,12 +274,135 @@ async function commandReport(argv: string[], deps: CliDeps): Promise<number> {
   const blindMap = readJson(join(dir, FILES.blindMap)) as BlindMap;
   const scores = parseScores(readJson(scoresPath), new Set(Object.keys(blindMap.candidates)));
   const scored = joinScores(blindMap, scores);
-  const rubricHash = shortHash(readFileSync(resolve(root, RUBRIC_PATH), "utf8"));
+  const rubricHash = shortHash(readFileSync(resolve(root, RUBRICS[scores.rubric_version].path), "utf8"));
   const summaries = summarize(meta.variants, records, scored);
 
   const reportPath = join(dir, FILES.report);
   writeFileSync(reportPath, renderReport({ meta, summaries, records, scores, scored, rubricHash }));
   io.out(`eval: đã ghi ${reportPath}`);
+  return 0;
+}
+
+/** Đường dẫn ghi vào pool-map.json: tương đối từ repo root khi nằm trong repo. */
+function displayPath(root: string, dir: string): string {
+  const rel = relative(root, dir);
+  return rel === "" || rel.startsWith("..") || isAbsolute(rel) ? dir : rel;
+}
+
+async function commandPool(argv: string[], deps: CliDeps): Promise<number> {
+  const { values, positionals } = parseArgs({
+    args: argv,
+    allowPositionals: true,
+    options: { out: { type: "string" }, shards: { type: "string" } },
+  });
+  if (positionals.length === 0) throw new UsageError("pool cần ít nhất một <run>");
+  const shards = positiveInt(values.shards, "--shards", 1);
+  const { root, io } = deps;
+
+  const runs: PoolRun[] = [];
+  for (const run of positionals) {
+    const dir = resolveRunDir(root, run);
+    for (const f of [FILES.judgeInput, FILES.blindMap]) {
+      if (!existsSync(join(dir, f))) {
+        io.err(`eval: thiếu ${join(dir, f)} — <run> phải là thư mục do lệnh run tạo.`);
+        return 1;
+      }
+    }
+    const blindMap = readJson(join(dir, FILES.blindMap)) as BlindMap;
+    runs.push({ runId: blindMap.run_id, dir: displayPath(root, dir), judgeInput: readJsonl<JudgeInputLine>(join(dir, FILES.judgeInput)), blindMap });
+  }
+
+  const now = deps.now ?? (() => new Date());
+  const outDir = values.out ? resolve(root, values.out) : join(root, OUT_ROOT, `pool-${runIdFrom(now())}`);
+  if (existsSync(outDir)) {
+    io.err(`eval: ${outDir} đã tồn tại — không ghi đè pool cũ.`);
+    return 1;
+  }
+  const pool = buildPool({ runs, shards, randomId: deps.randomId, randomInt: deps.randomInt });
+  mkdirSync(dirname(outDir), { recursive: true });
+  mkdirSync(outDir);
+  pool.poolMap.shards.forEach((shard, index) => writeFileSync(join(outDir, shard.judge_input), jsonl(pool.shards[index])));
+  writeFileSync(join(outDir, POOL_MAP_FILE), `${JSON.stringify(pool.poolMap, null, 2)}\n`);
+
+  const total = Object.keys(pool.poolMap.candidates).length;
+  const caseCount = pool.poolMap.shards.reduce((n, s) => n + s.case_ids.length, 0);
+  io.out(`eval pool: ${runs.length} run · ${total} ứng viên · ${caseCount} case → ${shards} shard trong ${outDir}`);
+  for (const r of pool.poolMap.runs) io.out(`  run ${r.run_id}: ${r.candidates} ứng viên (${r.dir})`);
+  for (const s of pool.poolMap.shards) {
+    io.out(`  ${s.judge_input}: ${s.case_ids.length} case, ${s.candidates} ứng viên → người chấm ghi ${s.scores}`);
+  }
+  io.out(`Bước tiếp: mỗi người chấm đọc ${RUBRIC_PATH} (${RUBRIC_VERSION}) và một file judge-input-<k>.jsonl, ghi scores-<k>.json`);
+  io.out(`  vào ${outDir} (không mở ${POOL_MAP_FILE}), rồi chạy:`);
+  io.out(`  npm run eval:interpretation -- split-scores ${values.out ? outDir : relative(join(root, OUT_ROOT), outDir)} ${positionals.join(" ")}`);
+  return 0;
+}
+
+async function commandSplitScores(argv: string[], deps: CliDeps): Promise<number> {
+  const { values, positionals } = parseArgs({
+    args: argv,
+    allowPositionals: true,
+    options: { force: { type: "boolean", default: false } },
+  });
+  if (positionals.length < 2) throw new UsageError("split-scores cần <pool> và ít nhất một <run>");
+  const { root, io } = deps;
+  const [poolArg, ...runArgs] = positionals;
+  const poolDir = resolveRunDir(root, poolArg);
+  const mapPath = join(poolDir, POOL_MAP_FILE);
+  if (!existsSync(mapPath)) {
+    io.err(`eval: thiếu ${mapPath} — <pool> phải là thư mục do lệnh pool tạo.`);
+    return 1;
+  }
+  const poolMap = parsePoolMap(readJson(mapPath));
+  const scoreFiles = readdirSync(poolDir)
+    .filter((f) => SHARD_SCORES_PATTERN.test(f))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  if (scoreFiles.length === 0) {
+    io.err(`eval: chưa có file điểm trong ${poolDir}.`);
+    io.err(`  Người chấm ghi ${poolMap.shards.map((s) => s.scores).join(", ")} theo ${RUBRICS[poolMap.rubric_version].path}.`);
+    return 1;
+  }
+
+  const targets = new Map<string, { dir: string; blindMap: BlindMap }>();
+  const problems: string[] = [];
+  for (const run of runArgs) {
+    const dir = resolveRunDir(root, run);
+    if (!existsSync(join(dir, FILES.blindMap))) {
+      io.err(`eval: thiếu ${join(dir, FILES.blindMap)} — <run> phải là thư mục do lệnh run tạo.`);
+      return 1;
+    }
+    const blindMap = readJson(join(dir, FILES.blindMap)) as BlindMap;
+    if (targets.has(blindMap.run_id)) problems.push(`run ${blindMap.run_id}: truyền hai lần (${dir})`);
+    targets.set(blindMap.run_id, { dir, blindMap });
+  }
+  const pooled = new Set(poolMap.runs.map((r) => r.run_id));
+  for (const r of poolMap.runs) {
+    if (!targets.has(r.run_id)) problems.push(`run ${r.run_id} (${r.dir}) có trong pool nhưng không được truyền`);
+  }
+  for (const [runId, t] of targets) {
+    if (!pooled.has(runId)) problems.push(`run ${runId} (${t.dir}) không có trong pool`);
+  }
+  if (problems.length > 0) throw new EvalConfigError(problems);
+
+  const results = splitPoolScores(
+    poolMap,
+    scoreFiles.map((name) => ({ name, raw: readJson(join(poolDir, name)) })),
+  );
+  // Kiểm lại từng scores.json với blind-map của run như lệnh report sẽ làm, trước khi ghi bất kỳ file nào.
+  for (const r of results) {
+    const target = targets.get(r.run_id) as { dir: string; blindMap: BlindMap };
+    parseScores(r.scores, new Set(Object.keys(target.blindMap.candidates)));
+    const scoresPath = join(target.dir, FILES.scores);
+    if (existsSync(scoresPath) && !values.force) {
+      io.err(`eval: ${scoresPath} đã tồn tại — không ghi đè điểm đã có (thêm --force nếu muốn thay).`);
+      return 1;
+    }
+  }
+  for (const r of results) {
+    const dir = (targets.get(r.run_id) as { dir: string }).dir;
+    writeFileSync(join(dir, FILES.scores), `${JSON.stringify(r.scores, null, 2)}\n`);
+    io.out(`eval: run ${r.run_id}: ${r.scored}/${r.total} ứng viên đã chấm → ${join(dir, FILES.scores)}`);
+  }
+  io.out(`Bước tiếp: npm run eval:interpretation -- report <run> cho từng run (${runArgs.join(", ")}).`);
   return 0;
 }
 
@@ -273,6 +417,8 @@ export async function runCli(argv: string[], deps: CliDeps): Promise<number> {
     if (first === undefined || first.startsWith("-")) return await commandRun(argv, deps);
     if (first === "run") return await commandRun(rest, deps);
     if (first === "report") return await commandReport(rest, deps);
+    if (first === "pool") return await commandPool(rest, deps);
+    if (first === "split-scores") return await commandSplitScores(rest, deps);
     throw new UsageError(`không có lệnh "${first}"`);
   } catch (error) {
     if (error instanceof EvalConfigError) {

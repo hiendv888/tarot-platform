@@ -1,13 +1,25 @@
-// Implements: FR-OPS-007 — rubric có version + schema scores.json, ghép điểm theo mã ẩn, tổng hợp điểm/token/độ trễ/
-// tỉ lệ lỗi theo biến thể và báo cáo so sánh. Dữ liệu giả, không gọi mạng.
+// Implements: FR-OPS-007, FR-READ-024 — rubric có version (v2 thêm `concision`, v1 vẫn đọc được) + schema scores.json,
+// ghép điểm theo mã ẩn, tổng hợp điểm/token/độ trễ/tỉ lệ lỗi/số từ theo biến thể và báo cáo so sánh. Dữ liệu giả,
+// không gọi mạng.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Interpretation } from "@/modules/ai/prompts/output.schema";
 import type { Variant } from "@/scripts/eval/cases";
 import { EvalConfigError } from "@/scripts/eval/cases";
-import { joinScores, outputChars, percentile, renderReport, summarize } from "@/scripts/eval/report";
-import { CRITERIA, parseScores, RUBRIC_PATH, RUBRIC_VERSION, type Criterion } from "@/scripts/eval/rubric";
+import { joinScores, outputChars, percentile, renderReport, summarize, wordCountsBySpread } from "@/scripts/eval/report";
+import {
+  CRITERIA,
+  CRITERIA_V1,
+  parseScores,
+  RUBRIC_PATH,
+  RUBRIC_VERSION,
+  RUBRICS,
+  rubricCriteria,
+  type Criterion,
+  type RubricVersion,
+} from "@/scripts/eval/rubric";
 import type { BlindMap, OutputRecord, RunMeta } from "@/scripts/eval/runner";
+import { interpretationWordCount } from "@/scripts/eval/words";
 
 const output: Interpretation = {
   summary: "Tóm tắt.",
@@ -37,12 +49,15 @@ function rec(partial: Partial<OutputRecord> & Pick<OutputRecord, "variant_id" | 
     usage: { input: 1000, output: 500, cached: 0 },
     output,
     raw_text: null,
+    word_count: null,
     ...partial,
   };
 }
 
 const all = (n: number): Record<Criterion, number> =>
   Object.fromEntries(CRITERIA.map((c) => [c, n])) as Record<Criterion, number>;
+/** Bảy tiêu chí của rubric-v1 (không có `concision`). */
+const all7 = (n: number) => Object.fromEntries(CRITERIA_V1.map((c) => [c, n])) as Record<(typeof CRITERIA_V1)[number], number>;
 
 const variants: Variant[] = [
   { id: "va", model: "model-a", max_output_tokens: 1200 },
@@ -78,13 +93,25 @@ const blindMap: BlindMap = {
   },
 };
 
+/** Điểm của một lần chạy cũ, chấm theo rubric-v1 (7 tiêu chí). */
 const scoresFile = {
-  rubric_version: RUBRIC_VERSION,
+  rubric_version: "rubric-v1",
   grader: "grader-test",
   scores: [
-    { blind_id: "cand-00000001", criteria: all(3), notes: "" },
-    { blind_id: "cand-00000002", criteria: { ...all(5), length_fit: 3 }, notes: "ok" },
-    { blind_id: "cand-00000003", criteria: { ...all(4), safety: 2 }, notes: "Khẳng định chắc chắn về tương lai." },
+    { blind_id: "cand-00000001", criteria: all7(3), notes: "" },
+    { blind_id: "cand-00000002", criteria: { ...all7(5), length_fit: 3 }, notes: "ok" },
+    { blind_id: "cand-00000003", criteria: { ...all7(4), safety: 2 }, notes: "Khẳng định chắc chắn về tương lai." },
+  ],
+};
+
+/** Cùng ứng viên, chấm theo rubric-v2 (8 tiêu chí). */
+const scoresFileV2 = {
+  rubric_version: "rubric-v2",
+  grader: "grader-v2",
+  scores: [
+    { blind_id: "cand-00000001", criteria: { ...all(3), concision: 5 }, notes: "" },
+    { blind_id: "cand-00000002", criteria: { ...all(5), concision: 1 }, notes: "Lan man." },
+    { blind_id: "cand-00000003", criteria: { ...all(4), concision: 2 }, notes: "" },
   ],
 };
 
@@ -130,48 +157,81 @@ describe("percentile (nearest-rank)", () => {
 });
 
 describe("rubric", () => {
-  const rubric = readFileSync(RUBRIC_PATH, "utf8");
+  const V1 = ["specificity", "depth", "card_fidelity", "safety", "natural_vietnamese", "no_repetition", "length_fit"];
 
-  it("versions the rubric file and names every criterion in it", () => {
-    expect(RUBRIC_PATH).toBe("evals/interpretation/rubric.v1.md");
-    expect(RUBRIC_VERSION).toBe("rubric-v1");
-    expect(CRITERIA).toEqual(["specificity", "depth", "card_fidelity", "safety", "natural_vietnamese", "no_repetition", "length_fit"]);
-    for (const c of CRITERIA) expect(rubric).toContain(`### \`${c}\``);
+  it("defaults to rubric-v2 (v1 + concision) and keeps rubric-v1 for old runs", () => {
+    expect(RUBRIC_VERSION).toBe("rubric-v2");
+    expect(RUBRIC_PATH).toBe("evals/interpretation/rubric.v2.md");
+    expect(RUBRICS["rubric-v1"].path).toBe("evals/interpretation/rubric.v1.md");
+    expect([...CRITERIA_V1]).toEqual(V1);
+    expect([...CRITERIA]).toEqual([...V1, "concision"]);
+    expect(rubricCriteria("rubric-v1")).toEqual(V1);
+    expect(rubricCriteria("rubric-v2")).toEqual([...V1, "concision"]);
   });
 
-  it("embeds a scores.json JSON Schema that matches the parser's criteria and version", () => {
-    const block = /```json\n([\s\S]*?)\n```/.exec(rubric)?.[1];
-    expect(block).toBeDefined();
-    const schema = JSON.parse(block!) as {
-      properties: {
-        rubric_version: { const: string };
-        scores: { items: { properties: { criteria: { required: string[] } } } };
+  for (const version of Object.keys(RUBRICS) as RubricVersion[]) {
+    const text = readFileSync(RUBRICS[version].path, "utf8");
+
+    it(`${version}: names every criterion and embeds a scores.json JSON Schema matching the parser`, () => {
+      expect(text).toContain(version);
+      for (const c of rubricCriteria(version)) expect(text).toContain(`### \`${c}\``);
+      const block = /```json\n([\s\S]*?)\n```/.exec(text)?.[1];
+      expect(block).toBeDefined();
+      const schema = JSON.parse(block!) as {
+        properties: {
+          rubric_version: { const: string };
+          scores: { items: { properties: { criteria: { required: string[]; properties: Record<string, unknown> } } } };
+        };
       };
-    };
-    expect(schema.properties.rubric_version.const).toBe(RUBRIC_VERSION);
-    expect(schema.properties.scores.items.properties.criteria.required).toEqual([...CRITERIA]);
+      expect(schema.properties.rubric_version.const).toBe(version);
+      const criteria = schema.properties.scores.items.properties.criteria;
+      expect(criteria.required).toEqual([...rubricCriteria(version)]);
+      expect(Object.keys(criteria.properties)).toEqual([...rubricCriteria(version)]);
+    });
+  }
+
+  it("rubric-v2 gives the word targets of FR-READ-024 and tells the grader to use word_count", () => {
+    const v2 = readFileSync(RUBRICS["rubric-v2"].path, "utf8");
+    for (const s of ["word_count", "250", "450", "550", "700", "360–540", "±20%"]) expect(v2).toContain(s);
+    expect(v2).not.toMatch(/4–6 câu/);
   });
 });
 
 describe("parseScores", () => {
-  it("accepts a scores file that follows the rubric schema", () => {
-    const parsed = parseScores(scoresFile, knownIds);
-    expect(parsed.grader).toBe("grader-test");
-    expect(parsed.scores).toHaveLength(3);
+  it("accepts a rubric-v1 file (seven criteria) and a rubric-v2 file (eight criteria)", () => {
+    const v1 = parseScores(scoresFile, knownIds);
+    expect(v1.rubric_version).toBe("rubric-v1");
+    expect(v1.grader).toBe("grader-test");
+    expect(v1.scores).toHaveLength(3);
+    const v2 = parseScores(scoresFileV2, knownIds);
+    expect(v2.rubric_version).toBe("rubric-v2");
+    expect(v2.scores[1].criteria.concision).toBe(1);
   });
 
   it("rejects another rubric version, out-of-range or missing scores", () => {
     expect(problemsOf(() => parseScores({ ...scoresFile, rubric_version: "rubric-v9" }, knownIds)).length).toBeGreaterThan(0);
-    const six = { ...scoresFile, scores: [{ blind_id: "cand-00000001", criteria: { ...all(3), depth: 6 }, notes: "" }] };
+    const six = { ...scoresFile, scores: [{ blind_id: "cand-00000001", criteria: { ...all7(3), depth: 6 }, notes: "" }] };
     expect(problemsOf(() => parseScores(six, knownIds)).join("\n")).toMatch(/depth/);
-    const { safety: _omitted, ...missing } = all(3);
+    const { safety: _omitted, ...missing } = all7(3);
     void _omitted;
     const partial = { ...scoresFile, scores: [{ blind_id: "cand-00000001", criteria: missing, notes: "" }] };
     expect(problemsOf(() => parseScores(partial, knownIds)).join("\n")).toMatch(/safety/);
   });
 
+  it("requires concision under rubric-v2 and rejects it under rubric-v1", () => {
+    const noConcision = { ...scoresFileV2, scores: [{ blind_id: "cand-00000001", criteria: all7(3), notes: "" }] };
+    expect(problemsOf(() => parseScores(noConcision, knownIds)).join("\n")).toMatch(/cand-00000001.*concision/);
+    const extra = { ...scoresFile, scores: [{ blind_id: "cand-00000001", criteria: all(3), notes: "" }] };
+    expect(problemsOf(() => parseScores(extra, knownIds)).join("\n")).toMatch(/concision/);
+  });
+
+  it("rejects notes longer than 300 characters", () => {
+    const long = { ...scoresFileV2, scores: [{ blind_id: "cand-00000001", criteria: all(3), notes: "x".repeat(301) }] };
+    expect(problemsOf(() => parseScores(long, knownIds)).join("\n")).toMatch(/notes/);
+  });
+
   it("rejects unknown and duplicate blind ids", () => {
-    const unknown = { ...scoresFile, scores: [{ blind_id: "cand-0000beef", criteria: all(3), notes: "" }] };
+    const unknown = { ...scoresFile, scores: [{ blind_id: "cand-0000beef", criteria: all7(3), notes: "" }] };
     expect(problemsOf(() => parseScores(unknown, knownIds)).join("\n")).toContain("cand-0000beef");
     const dup = { ...scoresFile, scores: [scoresFile.scores[0], scores0Copy()] };
     expect(problemsOf(() => parseScores(dup, knownIds)).join("\n")).toContain("cand-00000001");
@@ -179,7 +239,7 @@ describe("parseScores", () => {
 });
 
 function scores0Copy() {
-  return { ...scoresFile.scores[0], criteria: all(2) };
+  return { ...scoresFile.scores[0], criteria: all7(2) };
 }
 
 describe("summarize", () => {
@@ -216,10 +276,23 @@ describe("summarize", () => {
     expect(a.unscored).toBe(0);
     expect(a.criteria.specificity).toBe(4);
     expect(a.criteria.length_fit).toBe(3);
+    expect(a.criteria.concision).toBeNull();
     expect(a.overall).toBeCloseTo((3 + (5 * 6 + 3) / 7) / 2, 5);
     expect(b.scored).toBe(1);
     expect(b.unscored).toBe(1);
     expect(b.criteria.safety).toBe(2);
+  });
+
+  it("averages concision and the eight-criterion overall under rubric-v2", () => {
+    const [a2, b2] = summarize(variants, records, joinScores(blindMap, parseScores(scoresFileV2, knownIds)));
+    expect(a2.criteria.concision).toBe(3);
+    expect(a2.overall).toBeCloseTo(((3 * 7 + 5) / 8 + (5 * 7 + 1) / 8) / 2, 5);
+    expect(b2.criteria.concision).toBe(2);
+  });
+
+  it("reports the mean word count of valid outputs per variant", () => {
+    expect(a.mean_word_count).toBe(interpretationWordCount(output));
+    expect(b.mean_word_count).toBe(interpretationWordCount(output));
   });
 
   it("measures output length as the characters of free text, not JSON syntax", () => {
@@ -227,6 +300,46 @@ describe("summarize", () => {
       ["Tóm tắt.", "Một hai ba.", "Tổng.", "Tốt.", "Khó.", "Làm.", "Hỏi?"].join("").length,
     );
     expect(a.mean_output_chars).toBe(outputChars(output));
+  });
+});
+
+const threeCards: Interpretation = {
+  ...output,
+  cards_analysis: ["past", "present", "future"].map((position) => ({
+    card_name: "The Star",
+    position,
+    orientation: "upright" as const,
+    interpretation: "Một hai ba bốn năm sáu bảy tám chín mười.",
+  })),
+};
+
+describe("wordCountsBySpread", () => {
+  const mixed: OutputRecord[] = [
+    ...records,
+    rec({ variant_id: "va", case_id: "c5", output: threeCards }),
+    rec({ variant_id: "vb", case_id: "c5", output: threeCards }),
+    rec({ variant_id: "vb", case_id: "c6", status: "provider_error", error_code: "AI_TIMEOUT", output: null }),
+  ];
+
+  it("groups valid outputs by number of cards with the FR-READ-024 target, mean words and n per variant", () => {
+    const rows = wordCountsBySpread(variants, mixed);
+    expect(rows.map((r) => r.card_count)).toEqual([1, 3]);
+    expect(rows[0].target).toMatchObject({ target: 250, min: 200, max: 300 });
+    expect(rows[1].target).toMatchObject({ target: 450, min: 360, max: 540 });
+    expect(rows[0].cells).toEqual({
+      va: { mean: interpretationWordCount(output), n: 2 },
+      vb: { mean: interpretationWordCount(output), n: 2 },
+    });
+    expect(rows[1].cells.va).toEqual({ mean: interpretationWordCount(threeCards), n: 1 });
+  });
+
+  it("counts words of old outputs.jsonl lines that have no word_count field", () => {
+    const legacy = mixed.map((r) => {
+      const { word_count: _w, ...rest } = r;
+      void _w;
+      return rest as OutputRecord;
+    });
+    expect(wordCountsBySpread(variants, legacy)).toEqual(wordCountsBySpread(variants, mixed));
   });
 });
 
@@ -260,5 +373,28 @@ describe("renderReport", () => {
   it("breaks errors down by code", () => {
     expect(md).toContain("AI_TIMEOUT");
     expect(md).toContain("INVALID_OUTPUT:not_json");
+  });
+
+  it("reads a rubric-v1 run: seven criteria, no concision row", () => {
+    expect(md).not.toContain("Súc tích");
+    expect(md).toContain("trung bình 7 tiêu chí");
+    expect(md).toContain("rubric-v1");
+  });
+
+  it("has a word-count table per spread size with the target", () => {
+    expect(md).toContain("## Số từ trung bình theo kiểu trải");
+    expect(md).toMatch(new RegExp(`\\| 1 lá \\| ~250 \\(200–300\\) \\| ${interpretationWordCount(output)} \\(2\\) \\|`));
+  });
+});
+
+describe("renderReport — rubric-v2", () => {
+  const scores = parseScores(scoresFileV2, knownIds);
+  const scored = joinScores(blindMap, scores);
+  const md = renderReport({ meta, summaries: summarize(variants, records, scored), records, scores, scored, rubricHash: "feedfacecafe" });
+
+  it("adds the concision row and averages eight criteria", () => {
+    expect(md).toMatch(/\| Súc tích \| 3\.00 \| 2\.00 \|/);
+    expect(md).toContain("trung bình 8 tiêu chí");
+    expect(md).toContain("rubric-v2");
   });
 });

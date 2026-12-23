@@ -1,10 +1,11 @@
-// Implements: FR-OPS-007 — chạy model ứng viên qua đúng code kiểm output của app (FakeProvider, không gọi mạng — R8)
+// Implements: FR-OPS-007, FR-READ-024 — chạy model ứng viên qua đúng code kiểm output của app (FakeProvider, không gọi mạng — R8)
 // và dựng judge-input mù: chấm theo mã ẩn, không lộ biến thể/model.
 import { describe, expect, it, vi } from "vitest";
 import { ProviderError } from "@/modules/ai/provider";
 import { FakeProvider } from "@/modules/ai/providers/fake-provider";
 import { buildCasePrompt, DEFAULT_MAX_INPUT_TOKENS, DEFAULT_TIMEOUT_MS, parseCases, type Variant } from "@/scripts/eval/cases";
 import { buildBlindSet, runAll, runCandidate, type OutputRecord } from "@/scripts/eval/runner";
+import { interpretationWordCount } from "@/scripts/eval/words";
 
 const cases = parseCases({
   version: 1,
@@ -101,6 +102,22 @@ describe("runCandidate", () => {
     });
   });
 
+  it("records the word count of a validated output, and null when there is no output", async () => {
+    const ok = await runCandidate({ runId: "r1", variant: alpha, prompt: prompts[1], provider: FakeProvider.auto() });
+    expect(ok.word_count).toBe(interpretationWordCount(ok.output!));
+    expect(ok.word_count).toBeGreaterThan(0);
+    const failed = await runCandidate({
+      runId: "r1",
+      variant: alpha,
+      prompt: prompts[0],
+      provider: FakeProvider.scripted([{ error: new ProviderError("AI_TIMEOUT") }]),
+    });
+    expect(failed.word_count).toBeNull();
+    const invalid = await runCandidate({ runId: "r1", variant: alpha, prompt: prompts[0], provider: FakeProvider.scripted([{ text: "{}" }]) });
+    expect(invalid.status).toBe("invalid_output");
+    expect(invalid.word_count).toBeNull();
+  });
+
   it("records an unexpected (non-provider) error as UNEXPECTED instead of crashing the run", async () => {
     const provider = FakeProvider.scripted([{ error: new Error("boom") }]);
     const record = await runCandidate({ runId: "r1", variant: alpha, prompt: prompts[0], provider });
@@ -171,6 +188,14 @@ describe("buildBlindSet", () => {
       expect(target.case_id).toBe(j.case.id);
       const source = all.find((r) => r.variant_id === target.variant_id && r.case_id === target.case_id)!;
       expect(j.output).toEqual(source.output);
+    }
+  });
+
+  it("puts the word count next to the output so the grader does not count by hand", async () => {
+    const { judgeInput } = buildBlindSet({ runId: "r3", cases, prompts, records: await records(), randomId, randomInt: () => 0 });
+    for (const j of judgeInput) {
+      expect(j.word_count).toBe(interpretationWordCount(j.output));
+      expect(j.output).not.toHaveProperty("word_count");
     }
   });
 

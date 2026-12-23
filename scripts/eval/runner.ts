@@ -1,8 +1,9 @@
-// Implements: FR-OPS-007
+// Implements: FR-OPS-007, FR-READ-024
 // Gọi model ứng viên cho từng (biến thể × case) qua AIProvider và kiểm output bằng đúng validator của app
 // (validateInterpretation — output không qua được thì app cũng không lưu, R7). Mỗi case một attempt, không retry:
 // tỉ lệ lỗi là tỉ lệ theo attempt. Sau đó dựng judge-input mù: chỉ output hợp lệ, gắn mã ẩn `cand-xxxxxxxx`,
-// không mang tên biến thể/model; bản đồ mã ẩn ghi riêng vào blind-map.json.
+// không mang tên biến thể/model; bản đồ mã ẩn ghi riêng vào blind-map.json. Mỗi output hợp lệ mang `word_count`
+// (tổng số từ AI viết, FR-READ-024) ở cả outputs.jsonl và judge-input.jsonl, nằm ngoài `output`.
 import { randomBytes, randomInt as cryptoRandomInt } from "node:crypto";
 import { InvalidOutputError, validateInterpretation } from "@/modules/ai/output-validator";
 import { isProviderError, type AIProvider, type ProviderResult } from "@/modules/ai/provider";
@@ -10,6 +11,7 @@ import { TOPIC_LABELS } from "@/modules/ai/prompts/interpretation.prompt";
 import type { Interpretation } from "@/modules/ai/prompts/output.schema";
 import type { PromptCard } from "@/modules/ai/types";
 import { DEFAULT_TIMEOUT_MS, type CasePrompt, type EvalCase, type Variant } from "./cases";
+import { interpretationWordCount } from "./words";
 
 export type Usage = { input: number; output: number; cached: number };
 export type OutputStatus = "ok" | "invalid_output" | "provider_error" | "error";
@@ -37,6 +39,8 @@ export type OutputRecord = {
   output: Interpretation | null;
   /** Text model trả về khi validator từ chối, để soi nguyên nhân. */
   raw_text: string | null;
+  /** Tổng số từ AI viết của output hợp lệ (words.ts); null khi không có output. Run trước rubric-v2 không có field này. */
+  word_count: number | null;
 };
 
 /** `run.json`: cấu hình đã chạy, đủ để so sánh hai lần chạy khác commit/prompt. */
@@ -57,6 +61,9 @@ export type RunMeta = {
   context_cases: number;
   context_in_prompt: number;
   retry: "none";
+  /** Rubric người chấm dùng cho lần chạy này; run trước rubric-v2 không ghi (chấm theo rubric-v1). */
+  rubric_version?: string;
+  rubric_path?: string;
 };
 
 export type JudgeCard = {
@@ -82,7 +89,7 @@ export type JudgeCase = {
 };
 
 /** Một dòng `judge-input.jsonl` — không có biến thể, model, run id hay token (chấm mù). */
-export type JudgeInputRecord = { blind_id: string; case: JudgeCase; output: Interpretation };
+export type JudgeInputRecord = { blind_id: string; case: JudgeCase; word_count: number; output: Interpretation };
 
 export type BlindMap = { run_id: string; candidates: Record<string, { variant_id: string; case_id: string }> };
 
@@ -109,6 +116,7 @@ export async function runCandidate({ runId, variant, prompt, provider }: RunCand
     usage: null,
     output: null,
     raw_text: null,
+    word_count: null,
   };
 
   let result: ProviderResult;
@@ -123,12 +131,14 @@ export async function runCandidate({ runId, variant, prompt, provider }: RunCand
   }
 
   const answered = { ...base, model: result.model, latency_ms: result.latencyMs, usage: result.usage };
+  let output: Interpretation;
   try {
-    return { ...answered, output: validateInterpretation(result.text, prompt.cards) };
+    output = validateInterpretation(result.text, prompt.cards);
   } catch (error) {
     if (!(error instanceof InvalidOutputError)) throw error;
     return { ...answered, status: "invalid_output", error_code: "INVALID_OUTPUT", invalid_reason: error.reason, raw_text: result.text };
   }
+  return { ...answered, output, word_count: interpretationWordCount(output) };
 }
 
 export type RunAllArgs = {
@@ -163,7 +173,8 @@ export async function runAll({ runId, variants, prompts, providerFor, concurrenc
   return results;
 }
 
-const defaultRandomId = () => `cand-${randomBytes(4).toString("hex")}`;
+/** Mã ẩn `cand-xxxxxxxx` từ CSPRNG (cũng dùng cho `pool`). */
+export const defaultRandomId = () => `cand-${randomBytes(4).toString("hex")}`;
 
 function judgeCard(card: PromptCard): JudgeCard {
   return {
@@ -231,7 +242,8 @@ export function buildBlindSet({
     for (const record of ok) {
       const blindId = freshId();
       candidates[blindId] = { variant_id: record.variant_id, case_id: record.case_id };
-      judgeInput.push({ blind_id: blindId, case: judgeCase, output: record.output as Interpretation });
+      const output = record.output as Interpretation;
+      judgeInput.push({ blind_id: blindId, case: judgeCase, word_count: interpretationWordCount(output), output });
     }
   }
   return { judgeInput, blindMap: { run_id: runId, candidates } };

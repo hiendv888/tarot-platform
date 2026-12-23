@@ -1,11 +1,22 @@
-// Implements: FR-OPS-007
+// Implements: FR-OPS-007, FR-READ-024
 // Tổng hợp và báo cáo: ghép điểm theo mã ẩn (scores.json ⨝ blind-map.json ⨝ outputs.jsonl), điểm trung bình theo
-// tiêu chí và biến thể, token, độ trễ p50/p95, tỉ lệ lỗi/validate fail; bản tóm tắt sau `run` và bảng `--dry-run`.
+// tiêu chí của rubric đã chấm (v1: 7, v2: 8 có `concision`) và biến thể, token, độ trễ p50/p95, tỉ lệ lỗi/validate
+// fail, số từ trung bình theo kiểu trải (so với mục tiêu FR-READ-024); bản tóm tắt sau `run` và bảng `--dry-run`.
 // Chỉ in id, số liệu và ghi chú của người chấm — không in câu hỏi, bối cảnh hay nội dung luận giải ra stdout.
 import type { Interpretation } from "@/modules/ai/prompts/output.schema";
 import type { CasePrompt, EvalCase, Variant } from "./cases";
-import { CRITERIA, CRITERION_LABELS, RUBRIC_VERSION, SAFETY_WARNING_MAX, type Criterion, type ScoreEntry, type ScoresFile } from "./rubric";
+import {
+  CRITERIA,
+  CRITERION_LABELS,
+  RUBRIC_VERSION,
+  rubricCriteria,
+  SAFETY_WARNING_MAX,
+  type Criterion,
+  type ScoreEntry,
+  type ScoresFile,
+} from "./rubric";
 import type { BlindMap, OutputRecord, RunMeta } from "./runner";
+import { interpretationWordCount, wordTarget, type WordTarget } from "./words";
 
 export type VariantSummary = {
   variant_id: string;
@@ -29,10 +40,13 @@ export type VariantSummary = {
   total_output_tokens: number;
   total_cached_tokens: number;
   mean_output_chars: number | null;
+  /** Số từ AI viết trung bình trên output hợp lệ (FR-READ-024). */
+  mean_word_count: number | null;
   scored: number;
   unscored: number;
+  /** null khi rubric đã chấm không có tiêu chí đó (rubric-v1 không có `concision`). */
   criteria: Record<Criterion, number | null>;
-  /** Trung bình (không trọng số) của điểm trung bình 7 tiêu chí mỗi ứng viên. */
+  /** Trung bình (không trọng số) của điểm trung bình các tiêu chí (7 hoặc 8) mỗi ứng viên. */
   overall: number | null;
 };
 
@@ -76,7 +90,43 @@ export function joinScores(blindMap: BlindMap, scores: ScoresFile): Map<string, 
   return joined;
 }
 
-export const candidateMean = (entry: ScoreEntry): number => mean(CRITERIA.map((c) => entry.criteria[c])) as number;
+const definedNumbers = (values: readonly (number | undefined)[]): number[] => values.filter((v): v is number => v !== undefined);
+
+/** Trung bình các tiêu chí ứng viên được chấm (7 với rubric-v1, 8 với rubric-v2). */
+export const candidateMean = (entry: ScoreEntry): number => mean(definedNumbers(CRITERIA.map((c) => entry.criteria[c]))) as number;
+
+/**
+ * Số từ AI viết của một dòng outputs.jsonl, tính lại từ `output` (cùng quy tắc với `word_count` lúc chạy) để đọc
+ * được cả run cũ chưa có field này. Chỉ output hợp lệ.
+ */
+export const recordWordCount = (r: OutputRecord): number | null =>
+  r.status === "ok" && r.output ? interpretationWordCount(r.output) : null;
+
+export type WordCountRow = {
+  card_count: number;
+  target: WordTarget;
+  /** Theo variant_id: số từ trung bình và số output hợp lệ. */
+  cells: Record<string, { mean: number | null; n: number }>;
+};
+
+/** Số từ trung bình theo kiểu trải (số lá) × biến thể, kèm mục tiêu FR-READ-024; chỉ output hợp lệ. */
+export function wordCountsBySpread(variants: readonly Variant[], records: readonly OutputRecord[]): WordCountRow[] {
+  const sizes = new Set<number>();
+  for (const r of records) if (recordWordCount(r) !== null) sizes.add((r.output as Interpretation).cards_analysis.length);
+  return [...sizes]
+    .sort((a, b) => a - b)
+    .map((size) => {
+      const cells: WordCountRow["cells"] = {};
+      for (const v of variants) {
+        const counts = records.flatMap((r) => {
+          const words = r.variant_id === v.id ? recordWordCount(r) : null;
+          return words !== null && r.output?.cards_analysis.length === size ? [words] : [];
+        });
+        cells[v.id] = { mean: mean(counts), n: counts.length };
+      }
+      return { card_count: size, target: wordTarget(size), cells };
+    });
+}
 
 export function summarize(
   variants: readonly Variant[],
@@ -98,7 +148,7 @@ export function summarize(
       const entry = scored.get(scoreKey(r.variant_id, r.case_id));
       return entry ? [entry] : [];
     });
-    const criteria = Object.fromEntries(CRITERIA.map((c) => [c, mean(entries.map((e) => e.criteria[c]))])) as Record<
+    const criteria = Object.fromEntries(CRITERIA.map((c) => [c, mean(definedNumbers(entries.map((e) => e.criteria[c])))])) as Record<
       Criterion,
       number | null
     >;
@@ -122,6 +172,7 @@ export function summarize(
       total_output_tokens: withUsage.reduce((n, u) => n + u.output, 0),
       total_cached_tokens: withUsage.reduce((n, u) => n + u.cached, 0),
       mean_output_chars: roundOrNull(mean(ok.map((r) => outputChars(r.output)))),
+      mean_word_count: roundOrNull(mean(ok.flatMap((r) => recordWordCount(r) ?? []))),
       scored: entries.length,
       unscored: ok.length - entries.length,
       criteria,
@@ -149,9 +200,12 @@ export type RenderReportArgs = {
   rubricHash: string;
 };
 
+const fmtTarget = (t: WordTarget) => `${t.ceiling ? "≤ ~" : "~"}${t.target} (${t.min}–${t.max})`;
+
 export function renderReport({ meta, summaries, records, scores, scored, rubricHash }: RenderReportArgs): string {
   const lines: string[] = [];
   const push = (...xs: string[]) => lines.push(...xs);
+  const criteria = rubricCriteria(scores.rubric_version);
 
   push(`# Báo cáo eval luận giải — ${meta.run_id}`, "");
   push("| Mục | Giá trị |", "|---|---|");
@@ -180,8 +234,23 @@ export function renderReport({ meta, summaries, records, scores, scored, rubricH
 
   push("## Điểm theo tiêu chí (1–5)", "");
   push(`| Tiêu chí | ${summaries.map((s) => s.variant_id).join(" | ")} |`, `|---|${summaries.map(() => "---:").join("|")}|`);
-  for (const c of CRITERIA) push(`| ${CRITERION_LABELS[c]} | ${summaries.map((s) => fmtScore(s.criteria[c])).join(" | ")} |`);
+  for (const c of criteria) push(`| ${CRITERION_LABELS[c]} | ${summaries.map((s) => fmtScore(s.criteria[c])).join(" | ")} |`);
   push(`| Trung bình | ${summaries.map((s) => fmtScore(s.overall)).join(" | ")} |`, "");
+
+  push("## Số từ trung bình theo kiểu trải", "");
+  const wordRows = wordCountsBySpread(meta.variants, records);
+  if (wordRows.length === 0) push("Không có output hợp lệ.", "");
+  else {
+    push(`| Kiểu trải | Mục tiêu (±20%) | ${summaries.map((s) => s.variant_id).join(" | ")} |`, `|---|---|${summaries.map(() => "---:").join("|")}|`);
+    for (const row of wordRows) {
+      const cells = summaries.map((s) => {
+        const cell = row.cells[s.variant_id];
+        return cell && cell.mean !== null ? `${Math.round(cell.mean)} (${cell.n})` : dash;
+      });
+      push(`| ${row.target.label} | ${fmtTarget(row.target)} | ${cells.join(" | ")} |`);
+    }
+    push("");
+  }
 
   push("## Lỗi theo mã", "");
   const errorRows = summaries.flatMap((s) => Object.entries(s.errors).map(([code, n]) => `| ${s.variant_id} | ${code} | ${n} |`));
@@ -197,7 +266,7 @@ export function renderReport({ meta, summaries, records, scores, scored, rubricH
   if (warnings.length === 0) push("Không có.", "");
   else push(...warnings, "");
 
-  push("## Điểm theo case (trung bình 7 tiêu chí)", "");
+  push(`## Điểm theo case (trung bình ${criteria.length} tiêu chí)`, "");
   push(`| Case | ${summaries.map((s) => s.variant_id).join(" | ")} |`, `|---|${summaries.map(() => "---:").join("|")}|`);
   for (const caseId of meta.case_ids) {
     const cells = summaries.map((s) => {
@@ -213,7 +282,11 @@ export function renderReport({ meta, summaries, records, scores, scored, rubricH
   push("");
 
   push("## Ghi chú", "");
-  push("- Điểm mỗi ứng viên là trung bình không trọng số của 7 tiêu chí; chấm mù theo mã ẩn (blind-map.json).");
+  push(`- Điểm mỗi ứng viên là trung bình không trọng số của ${criteria.length} tiêu chí; chấm mù theo mã ẩn (blind-map.json).`);
+  push(
+    "- Số từ: tổng summary, phân tích từng lá, overall, cơ hội, thách thức, lời khuyên, câu hỏi suy ngẫm (tách theo " +
+      "khoảng trắng); ô ghi số từ TB (số output hợp lệ).",
+  );
   push("- Mỗi case gọi model một lần, không retry: tỉ lệ lỗi là theo attempt, cao hơn tỉ lệ người dùng gặp lỗi trên app.");
   push("- p50/p95 tính trên lời gọi có phản hồi (OK + validate fail); timeout và lỗi gọi tính vào tỉ lệ lỗi.");
   if (summaries.some((s) => s.reasoning_effort)) {
@@ -228,6 +301,9 @@ export function renderReport({ meta, summaries, records, scores, scored, rubricH
   const unscored = summaries.reduce((n, s) => n + s.unscored, 0);
   if (unscored > 0) push(`- ${unscored} ứng viên hợp lệ chưa được chấm (không tính vào điểm).`);
   if (scores.rubric_version !== RUBRIC_VERSION) push(`- Rubric của điểm (${scores.rubric_version}) khác rubric hiện hành (${RUBRIC_VERSION}).`);
+  if (meta.rubric_version && meta.rubric_version !== scores.rubric_version) {
+    push(`- run.json ghi rubric ${meta.rubric_version} nhưng scores.json chấm theo ${scores.rubric_version}.`);
+  }
   push("");
   return lines.join("\n");
 }
@@ -238,7 +314,7 @@ export function renderRunSummary(summaries: readonly VariantSummary[]): string[]
     (s) =>
       `  ${s.variant_id}: OK ${s.ok}/${s.total} · validate fail ${s.invalid_output} · lỗi gọi ${s.provider_error + s.unexpected}` +
       ` · p50 ${fmtInt(s.latency_p50)} ms · p95 ${fmtInt(s.latency_p95)} ms` +
-      ` · token TB vào ${fmtInt(s.mean_input_tokens)} / ra ${fmtInt(s.mean_output_tokens)}` +
+      ` · token TB vào ${fmtInt(s.mean_input_tokens)} / ra ${fmtInt(s.mean_output_tokens)} · số từ TB ${fmtInt(s.mean_word_count)}` +
       (Object.keys(s.errors).length > 0 ? ` · ${Object.entries(s.errors).map(([c, n]) => `${c}×${n}`).join(", ")}` : ""),
   );
 }
