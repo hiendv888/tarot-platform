@@ -2,12 +2,18 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import AboutPage, * as aboutModule from "@/app/about/page";
 import Home, * as homeModule from "@/app/page";
 import PrivacyPage, * as privacyModule from "@/app/privacy/page";
 import { DailyCardSection } from "@/components/home/daily-card-section";
 import { vi as t } from "@/lib/i18n/vi";
+
+// Nút "Rút lá bài hôm nay" (T-029) là client component dùng useRouter; ngoài Next không có app router.
+vi.mock("next/navigation", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/navigation")>()),
+  useRouter: () => ({ push: () => undefined }),
+}));
 
 const root = fileURLToPath(new URL("../../../", import.meta.url));
 const source = (path: string) => readFileSync(`${root}${path}`, "utf8");
@@ -72,10 +78,10 @@ describe("home page (FR-CONT-001)", () => {
 });
 
 describe("daily card section", () => {
-  it("renders the 'Lá bài hôm nay' heading and, by default, a link to /reading/new", () => {
+  it("renders the 'Lá bài hôm nay' heading and, by default, the daily button (T-029, FR-DRAW-008)", () => {
     const html = renderToStaticMarkup(<DailyCardSection />);
     expect(html).toMatch(/<h2[^>]*>Lá bài hôm nay<\/h2>/);
-    expect(html).toMatch(/<a[^>]*href="\/reading\/new"[^>]*>Rút lá bài hôm nay<\/a>/);
+    expect(html).toMatch(/<button[^>]*>Rút lá bài hôm nay<\/button>/);
   });
 
   it("lets the caller swap the CTA (T-029 plugs in the daily API button)", () => {

@@ -1,13 +1,12 @@
 // Implements: FR-CONT-001 — khối "Lá bài hôm nay" trên trang chủ (tĩnh, không gọi API khi render).
-// Contract: `cta` thay nút mặc định (DailyCardCta). T-029 nối daily API bằng cách sửa DailyCardCta
-// hoặc truyền `cta` từ app/page.tsx.
+// Contract: `cta` thay nút mặc định (DailyCardCta — client component gọi daily API khi bấm, T-029).
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { DailyCardCta } from "@/components/home/daily-card-cta";
 import { homePage } from "@/lib/i18n/pages";
 
 export type DailyCardSectionProps = {
-  /** Nút hành động của khối; mặc định là link tới /reading/new. */
+  /** Nút hành động của khối; mặc định là nút gọi daily API (DailyCardCta, T-029). */
   cta?: ReactNode;
 };
 

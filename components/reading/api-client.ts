@@ -1,5 +1,5 @@
-// Implements: FR-UI-005, FR-UI-011, FR-DRAW-003, FR-DRAW-004, FR-UI-007, FR-UI-008, FR-UI-010, FR-HIST-007,
-// FR-HIST-008, FR-HIST-009, FR-SEC-005 — client gọi API reading từ trình duyệt.
+// Implements: FR-UI-005, FR-UI-011, FR-DRAW-003, FR-DRAW-004, FR-DRAW-008, FR-UI-007, FR-UI-008, FR-UI-010,
+// FR-HIST-007, FR-HIST-008, FR-HIST-009, FR-SEC-005 — client gọi API reading từ trình duyệt.
 // R1: chỉ gửi {question, topic, spread_type}; lá bài luôn lấy từ response của server. Mọi response được parse
 // có kiểu; 201 sai hình dạng ⇒ INVALID_RESPONSE (fail closed, không hiển thị lá đoán mò — R7).
 // Lỗi được trả thành union có kiểu, hàm không bao giờ ném. Không log nội dung câu hỏi/kết quả (R5).
@@ -474,6 +474,26 @@ function parseReadingListCard(raw: unknown): ReadingListCard | null {
     thumb,
     display_order,
   };
+}
+
+// --- Lá bài hôm nay (FR-DRAW-008). ---
+
+export const DAILY_ENDPOINT = `${READINGS_ENDPOINT}/daily`;
+
+/**
+ * Rút (hoặc lấy lại) lá bài hôm nay. Không gửi tham số nào: câu hỏi, chủ đề, spread và ngày (giờ VN) do server cố
+ * định (R1). 201 = vừa rút, 200 = reading đã có trong ngày — cùng hình dạng ReadingDto phẳng.
+ */
+export async function createDailyReading(options: ApiClientOptions = {}): Promise<ApiResult<ReadingDetail>> {
+  return apiRequest(
+    DAILY_ENDPOINT,
+    { method: "POST", body: {} },
+    (json) => {
+      const reading = parseReadingDetail(json);
+      return reading && reading.is_daily ? reading : null;
+    },
+    options,
+  );
 }
 
 // --- Hỏi tiếp (FR-UI-010, FR-HIST-008). ---

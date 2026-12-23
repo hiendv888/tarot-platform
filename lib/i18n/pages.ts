@@ -39,6 +39,8 @@ export const homePage = {
     title: "Lá bài hôm nay",
     body: "Bắt đầu ngày mới bằng một lá bài: một thông điệp ngắn để bạn mang theo và suy ngẫm trong ngày.",
     cta: "Rút lá bài hôm nay",
+    /** T-029: nhãn khi đang gọi POST /api/v1/readings/daily. */
+    loading: "Đang rút lá bài hôm nay…",
   },
   howItWorks: {
     title: "Cách thức hoạt động",
