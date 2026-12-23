@@ -1,4 +1,4 @@
-// Implements: FR-OPS-002, FR-READ-018, FR-SEC-008, FR-ANA-002
+// Implements: FR-OPS-002, FR-READ-016, FR-READ-018, FR-SEC-008, FR-ANA-002
 // Cấu hình server-only, validate bằng Zod. Không bao giờ đưa giá trị env vào message lỗi (R10).
 import "server-only";
 import { z } from "zod";
@@ -75,6 +75,7 @@ const envSchema = z.object({
   OPENAI_TIMEOUT_MS: intWithDefault(30000),
   AI_MAX_INPUT_TOKENS: intWithDefault(3000),
   AI_MAX_REQUESTS_PER_USER: intWithDefault(30),
+  AI_MAX_REQUESTS_PER_DAY: intWithDefault(2000),
   AI_PRICING_JSON: pricingJson,
   ADMIN_USERNAME: optionalString,
   ADMIN_PASSWORD: optionalString,
@@ -98,6 +99,8 @@ export type AppConfig = {
   openaiTimeoutMs: number;
   aiMaxInputTokens: number;
   aiMaxRequestsPerUser: number;
+  /** Trần lời gọi AI toàn hệ thống mỗi ngày (giờ VN), mọi user cộng lại. */
+  aiMaxRequestsPerDay: number;
   /** Bảng giá theo model (khoá = `ai_requests.model`), USD / 1M token. */
   aiPricing: Record<string, AiModelPrice>;
   adminUsername: string | undefined;
@@ -134,6 +137,7 @@ export function loadConfig(env: Env = process.env): AppConfig {
     openaiTimeoutMs: e.OPENAI_TIMEOUT_MS,
     aiMaxInputTokens: e.AI_MAX_INPUT_TOKENS,
     aiMaxRequestsPerUser: e.AI_MAX_REQUESTS_PER_USER,
+    aiMaxRequestsPerDay: e.AI_MAX_REQUESTS_PER_DAY,
     aiPricing: e.AI_PRICING_JSON,
     adminUsername: e.ADMIN_USERNAME,
     adminPassword: e.ADMIN_PASSWORD,
@@ -165,6 +169,7 @@ export type AiConfig =
       maxOutputTokens: number;
       maxInputTokens: number;
       maxRequestsPerUser: number;
+      maxRequestsPerDay: number;
     }
   | { enabled: false; reason: "missing_api_key" | "missing_model" | "fake_in_production" };
 
@@ -174,6 +179,7 @@ export function aiConfig(cfg: AppConfig): AiConfig {
     maxOutputTokens: cfg.openaiMaxOutputTokens,
     maxInputTokens: cfg.aiMaxInputTokens,
     maxRequestsPerUser: cfg.aiMaxRequestsPerUser,
+    maxRequestsPerDay: cfg.aiMaxRequestsPerDay,
   };
   if (cfg.aiProvider === "fake") {
     // Fake provider không bao giờ phục vụ người dùng thật trên Production.

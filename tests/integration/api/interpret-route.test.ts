@@ -21,7 +21,7 @@ import { interpretBodySchema } from "@/modules/ai/schemas";
 import { FakeProvider } from "@/modules/ai/providers/fake-provider";
 import { closeDb, resetDb, testDb, TEST_DATABASE_URL } from "@/tests/helpers/db";
 import { callRoute } from "@/tests/helpers/route";
-import { seedReading } from "@/tests/helpers/reading-fixtures";
+import { seedAiRequests, seedReading } from "@/tests/helpers/reading-fixtures";
 
 const db = testDb();
 const SECRET = "lane-h-interpret-route-secret-0123456789abcdef";
@@ -33,6 +33,7 @@ const ENV_KEYS = [
   "OPENAI_MODEL",
   "OPENAI_MODEL_READING",
   "OPENAI_MODEL_FOLLOWUP",
+  "AI_MAX_REQUESTS_PER_DAY",
 ] as const;
 const savedEnv: Record<string, string | undefined> = {};
 
@@ -63,7 +64,9 @@ beforeEach(async () => {
   process.env.ANONYMOUS_SESSION_SECRET = SECRET;
   process.env.DATABASE_URL = TEST_DATABASE_URL;
   process.env.AI_PROVIDER = "fake";
-  for (const k of ["OPENAI_API_KEY", "OPENAI_MODEL", "OPENAI_MODEL_READING", "OPENAI_MODEL_FOLLOWUP"] as const) delete process.env[k];
+  for (const k of ["OPENAI_API_KEY", "OPENAI_MODEL", "OPENAI_MODEL_READING", "OPENAI_MODEL_FOLLOWUP", "AI_MAX_REQUESTS_PER_DAY"] as const) {
+    delete process.env[k];
+  }
   resetConfigCache();
   ai.getProvider.mockReset();
   await resetDb(db);
@@ -157,6 +160,24 @@ describe("POST /api/v1/readings/{id}/interpret", () => {
     expect(((await r.json()) as { error: { code: string } }).error.code).toBe("AI_NOT_CONFIGURED");
     expect(ai.getProvider).not.toHaveBeenCalled();
     expect((await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).status).toBe("PENDING");
+  });
+
+  it("503 AI_DAILY_CAP_REACHED with Retry-After when AI_MAX_REQUESTS_PER_DAY rows exist today; 0 calls, reading stays PENDING", async () => {
+    process.env.AI_MAX_REQUESTS_PER_DAY = "1";
+    resetConfigCache();
+    const fakes = useFake((modelFor) => FakeProvider.scripted([], { modelFor }));
+    const s = await newSession("198.51.100.89");
+    const reading = await seedReading(db, s.id);
+    await seedAiRequests(db, null, 1);
+    const r = await interpret(reading.id, s.sid);
+    expect(r.status).toBe(503);
+    expect(await r.json()).toEqual({
+      error: { code: "AI_DAILY_CAP_REACHED", message: "Hệ thống đã đạt giới hạn luận giải hôm nay. Vui lòng quay lại vào ngày mai." },
+    });
+    expect(Number(r.res.headers.get("retry-after"))).toBeGreaterThan(0);
+    expect(fakes.reduce((n, f) => n + f.calls, 0)).toBe(0);
+    expect((await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).status).toBe("PENDING");
+    expect(await db.aiRequest.count()).toBe(1);
   });
 
   it("504 AI_TIMEOUT envelope without any interpretation content after 3 timeouts", async () => {

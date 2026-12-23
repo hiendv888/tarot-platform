@@ -1,15 +1,26 @@
 // Implements: FR-READ-013, FR-READ-014, FR-READ-015, FR-READ-016, FR-READ-018, FR-ANA-001
 // follow-up trên PostgreSQL thật với FakeProvider inject qua deps (không gọi LLM thật): context chỉ thuộc
 // reading hiện tại, idempotency key (message user là khoá), ≤ 5 follow-up, lỗi cuối xoá message user.
-import { afterAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppError } from "@/lib/http/errors";
 import { askFollowUp, type FollowUpDeps, type FollowUpResponse } from "@/modules/ai/follow-up-service";
 import { interpretReading } from "@/modules/ai/interpretation-service";
 import { ProviderError } from "@/modules/ai/provider";
 import { FakeProvider, type FakeStep } from "@/modules/ai/providers/fake-provider";
 import { SUPPORT_RESOURCES } from "@/modules/ai/support-resources";
+import { deleteReading } from "@/modules/history/history-service";
 import { closeDb, resetDb, testDb } from "@/tests/helpers/db";
-import { cardRows, noSleep, seedReading, seedUser, testAiConfig, testModelFor } from "@/tests/helpers/reading-fixtures";
+import {
+  cardRows,
+  loggedEntries,
+  noSleep,
+  seedAiRequests,
+  seedReading,
+  seedUser,
+  testAiConfig,
+  testModelFor,
+  waitFor,
+} from "@/tests/helpers/reading-fixtures";
 
 const db = testDb();
 const IP = "198.51.100.91";
@@ -49,6 +60,9 @@ const ask = (fake: FakeProvider, readingId: string, userId: string, question: st
 
 beforeEach(async () => {
   await resetDb(db);
+});
+afterEach(() => {
+  vi.restoreAllMocks();
 });
 afterAll(async () => {
   await resetDb(db);
@@ -248,6 +262,7 @@ describe("follow-up service", () => {
     const user = await seedUser(db);
     const reading = await completedReading(user.id);
     const fake = scripted([]);
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     const err = await appErrorOf(ask(fake, reading.id, user.id, "Nếu kết quả xấu chắc tôi tự tử mất", "fu-key-cris"));
     expect(err.code).toBe("CRISIS_DETECTED");
     expect(err.status).toBe(422);
@@ -255,6 +270,13 @@ describe("follow-up service", () => {
     expect(fake.calls).toBe(0);
     expect(await db.conversationMessage.count({ where: { readingId: reading.id } })).toBe(2);
     expect((await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).status).toBe("COMPLETED");
+
+    // MINOR-5: sự kiện crisis không mang id nào nối được về reading/user (R5).
+    const crisis = loggedEntries(warn).filter((e) => e.event === "follow_up.crisis_blocked");
+    expect(crisis).toHaveLength(1);
+    expect(crisis[0]).toMatchObject({ route: "readings.follow_up" });
+    expect(crisis[0]).not.toHaveProperty("readingId");
+    expect(crisis[0]).not.toHaveProperty("userId");
   });
 
   it("two-user: B asking on A's reading -> 404 NOT_FOUND, nothing written", async () => {
@@ -319,5 +341,47 @@ describe("follow-up service", () => {
     expect(fake.calls).toBe(0);
     expect(await db.conversationMessage.count({ where: { readingId: reading.id } })).toBe(2);
     expect((await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).status).toBe("COMPLETED");
+  });
+});
+
+describe("follow-up service — ai_requests lifecycle and cost caps (R6, R12)", () => {
+  it("MAJOR-1 global cap reached -> 503 AI_DAILY_CAP_REACHED, 0 calls, no message written, reading stays COMPLETED", async () => {
+    const user = await seedUser(db);
+    const reading = await completedReading(user.id); // 1 dòng ai_requests hôm nay
+    await seedAiRequests(db, null, 1);
+    const fake = scripted([]);
+
+    const err = await appErrorOf(ask(fake, reading.id, user.id, "Hỏi tiếp?", "fu-key-cap", { ai: testAiConfig({ maxRequestsPerDay: 2 }) }));
+
+    expect(err.code).toBe("AI_DAILY_CAP_REACHED");
+    expect(err.status).toBe(503);
+    expect(fake.calls).toBe(0);
+    expect(await db.conversationMessage.count({ where: { readingId: reading.id } })).toBe(2);
+    expect(await db.aiRequest.count()).toBe(2);
+    expect((await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).status).toBe("COMPLETED");
+  });
+
+  it("MAJOR-3 reading deleted while the follow-up call is in flight -> exactly one follow_up row, STARTED during the call, then SUCCEEDED with reading_id NULL", async () => {
+    const user = await seedUser(db);
+    const reading = await completedReading(user.id);
+    const fake = scripted([{ auto: true, delayMs: 300 }]);
+
+    const pending = ask(fake, reading.id, user.id, "Tuần sau thì sao?", "fu-key-del").then(
+      () => null,
+      (error: unknown) => error,
+    );
+    await waitFor(() => fake.calls === 1);
+    const during = await db.aiRequest.findMany({ where: { requestType: "follow_up" } });
+    expect(during.map((r) => [r.status, r.readingId, r.userId])).toEqual([["STARTED", reading.id, user.id]]);
+    await deleteReading(db, reading.id, user.id);
+    const error = await pending;
+
+    expect(error).not.toBeNull();
+    const rows = await db.aiRequest.findMany({ where: { requestType: "follow_up" } });
+    expect(rows).toHaveLength(1);
+    expect(rows[0].id).toBe(during[0].id);
+    expect(rows[0]).toMatchObject({ readingId: null, userId: user.id, status: "SUCCEEDED", idempotencyKey: "fu-key-del" });
+    expect(rows[0].inputTokens).toBeGreaterThan(0);
+    expect(await db.conversationMessage.count({ where: { userId: user.id } })).toBe(0);
   });
 });

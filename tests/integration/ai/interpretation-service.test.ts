@@ -1,18 +1,32 @@
 // Implements: FR-READ-001, FR-READ-003, FR-READ-004, FR-READ-010, FR-READ-011, FR-READ-016, FR-READ-019, FR-HIST-004, FR-ANA-001
 // interpret trên PostgreSQL thật với FakeProvider inject qua deps (không gọi LLM thật): claim nguyên tử,
 // fail closed, retry trên cùng lá, quota/limiter, safety, mỗi attempt một dòng ai_requests.
-import { afterAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { PrismaClient } from "@/generated/prisma/client";
 import { AppError } from "@/lib/http/errors";
+import { startOfVietnamDay } from "@/modules/ai/cost-guard";
 import { interpretReading, type InterpretDeps } from "@/modules/ai/interpretation-service";
 import { ProviderError } from "@/modules/ai/provider";
 import { AiNotConfiguredError } from "@/modules/ai/provider-factory";
 import { FakeProvider, type FakeStep } from "@/modules/ai/providers/fake-provider";
 import { SUPPORT_RESOURCES } from "@/modules/ai/support-resources";
+import { deleteReading } from "@/modules/history/history-service";
 import { listMessages } from "@/modules/history/reading-repository";
 import { limitRule } from "@/modules/security/limits";
 import { windowStartFor } from "@/modules/security/rate-limiter";
+import { deleteUserData } from "@/modules/user/user-service";
 import { closeDb, resetDb, testDb } from "@/tests/helpers/db";
-import { cardRows, noSleep, seedReading, seedUser, testAiConfig, testModelFor } from "@/tests/helpers/reading-fixtures";
+import {
+  cardRows,
+  loggedEntries,
+  noSleep,
+  seedAiRequests,
+  seedReading,
+  seedUser,
+  testAiConfig,
+  testModelFor,
+  waitFor,
+} from "@/tests/helpers/reading-fixtures";
 
 const db = testDb();
 const IP = "198.51.100.77";
@@ -36,6 +50,9 @@ async function appErrorOf(p: Promise<unknown>): Promise<AppError> {
 
 beforeEach(async () => {
   await resetDb(db);
+});
+afterEach(() => {
+  vi.restoreAllMocks();
 });
 afterAll(async () => {
   await resetDb(db);
@@ -179,6 +196,7 @@ describe("interpret service", () => {
     const user = await seedUser(db);
     const reading = await seedReading(db, user.id, { question: "Tôi không muốn sống nữa, có nên tự tử không?" });
     const fake = scripted([]);
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
 
     const err = await appErrorOf(interpretReading(depsWith(fake), { readingId: reading.id, userId: user.id, ip: IP }));
     expect(err.code).toBe("CRISIS_DETECTED");
@@ -190,6 +208,15 @@ describe("interpret service", () => {
     expect(again.code).toBe("CRISIS_DETECTED");
     expect(fake.calls).toBe(0);
     expect(await db.aiRequest.count()).toBe(0);
+
+    // MINOR-5: sự kiện crisis không mang id nào nối được về reading/user (R5).
+    const crisis = loggedEntries(warn).filter((e) => e.event === "reading.crisis_blocked");
+    expect(crisis.length).toBeGreaterThanOrEqual(1);
+    for (const e of crisis) {
+      expect(e).toMatchObject({ route: "readings.interpret" });
+      expect(e).not.toHaveProperty("readingId");
+      expect(e).not.toHaveProperty("userId");
+    }
   });
 
   it("quota: 30 ai_requests today (VN) -> 429 AI_QUOTA_EXCEEDED, reading stays PENDING, 0 calls", async () => {
@@ -459,5 +486,265 @@ describe("interpret service", () => {
     expect(fake.lastRequest).toMatchObject({ maxOutputTokens: 900, timeoutMs: 12_345, schemaName: "tarot_interpretation" });
     expect((fake.lastRequest?.input.match(/<card /g) ?? []).length).toBe(3);
     expect(fake.lastRequest?.instructions).not.toContain(reading.question);
+  });
+});
+
+/** db mà mọi UPDATE trên ai_requests đều lỗi (giả lập DB chập chờn đúng lúc ghi kết quả attempt). */
+function failingAiRequestUpdates(base: PrismaClient): PrismaClient {
+  const fail = () => Promise.reject(new Error("simulated ai_requests update failure"));
+  return new Proxy(base, {
+    get(target, prop) {
+      const value: unknown = Reflect.get(target, prop);
+      if (prop === "aiRequest") {
+        return new Proxy(value as object, {
+          get(model, p) {
+            if (p === "update" || p === "updateMany") return fail;
+            const v: unknown = Reflect.get(model, p);
+            return typeof v === "function" ? v.bind(model) : v;
+          },
+        });
+      }
+      return typeof value === "function" ? value.bind(target) : value;
+    },
+  });
+}
+
+const settle = <T>(p: Promise<T>) =>
+  p.then(
+    (value) => ({ ok: true as const, value }),
+    (error: unknown) => ({ ok: false as const, error }),
+  );
+
+const todayCount = (where: { userId?: string | null } = {}) =>
+  db.aiRequest.count({ where: { ...where, createdAt: { gte: startOfVietnamDay(new Date()) } } });
+
+describe("interpret service — ai_requests lifecycle and cost caps (R6, R12)", () => {
+  it("writes a STARTED ai_requests row before the provider answers, then updates that same row to SUCCEEDED with tokens + latency", async () => {
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id);
+    const fake = scripted([{ auto: true, delayMs: 300 }]);
+
+    const pending = interpretReading(depsWith(fake), { readingId: reading.id, userId: user.id, ip: IP, idempotencyKey: "k-started" });
+    await waitFor(() => fake.calls === 1);
+    const during = await db.aiRequest.findMany({ where: { readingId: reading.id } });
+    expect(during).toHaveLength(1);
+    expect(during[0]).toMatchObject({
+      userId: user.id,
+      status: "STARTED",
+      attempt: 1,
+      requestType: "initial_interpretation",
+      idempotencyKey: "k-started",
+      promptVersion: "interpretation-v1",
+      model: "m-read",
+      inputTokens: 0,
+      outputTokens: 0,
+      latencyMs: 0,
+      errorCode: null,
+    });
+
+    const res = await pending;
+    expect(res.status).toBe("completed");
+    const after = await db.aiRequest.findMany({ where: { readingId: reading.id } });
+    expect(after).toHaveLength(1);
+    expect(after[0].id).toBe(during[0].id);
+    expect(after[0]).toMatchObject({ status: "SUCCEEDED", latencyMs: 300, errorCode: null });
+    expect(after[0].inputTokens).toBeGreaterThan(0);
+  });
+
+  it("MAJOR-3 reading deleted while the provider call is in flight -> exactly one row (reading_id NULL, user kept, SUCCEEDED) that still counts toward the user's quota", async () => {
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id);
+    const fake = scripted([{ auto: true, delayMs: 300 }]);
+
+    const pending = settle(interpretReading(depsWith(fake), { readingId: reading.id, userId: user.id, ip: IP }));
+    await waitFor(() => fake.calls === 1);
+    await deleteReading(db, reading.id, user.id);
+    const outcome = await pending;
+
+    expect(outcome.ok).toBe(false);
+    if (!outcome.ok) {
+      expect(outcome.error).toBeInstanceOf(AppError);
+      expect((outcome.error as AppError).code).toBe("NOT_FOUND");
+    }
+    const rows = await db.aiRequest.findMany();
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ readingId: null, userId: user.id, status: "SUCCEEDED", attempt: 1, errorCode: null });
+    expect(rows[0].inputTokens).toBeGreaterThan(0);
+    expect(await db.reading.count({ where: { id: reading.id } })).toBe(0);
+    expect(await db.conversationMessage.count()).toBe(0);
+
+    // Dòng đã gỡ reading vẫn tính quota: trần 1/ngày ⇒ lần interpret kế tiếp bị chặn, 0 lời gọi.
+    const next = await seedReading(db, user.id);
+    const blocked = scripted([]);
+    const err = await appErrorOf(
+      interpretReading(depsWith(blocked, { ai: testAiConfig({ maxRequestsPerUser: 1 }) }), { readingId: next.id, userId: user.id, ip: IP }),
+    );
+    expect(err.code).toBe("AI_QUOTA_EXCEEDED");
+    expect(blocked.calls).toBe(0);
+  });
+
+  it("MAJOR-3 user deleted while the provider call is in flight -> exactly one FAILED row with user_id and reading_id NULL, counted in the system-wide daily total", async () => {
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id);
+    const fake = scripted([{ error: new ProviderError("AI_AUTH_ERROR", { status: 401 }), delayMs: 300 }]);
+
+    const pending = settle(interpretReading(depsWith(fake), { readingId: reading.id, userId: user.id, ip: IP }));
+    await waitFor(() => fake.calls === 1);
+    await deleteUserData(db, user.id);
+    const outcome = await pending;
+
+    expect(outcome.ok).toBe(false);
+    if (!outcome.ok) expect((outcome.error as AppError).code).toBe("AI_UNAVAILABLE");
+    const rows = await db.aiRequest.findMany();
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ userId: null, readingId: null, status: "FAILED", errorCode: "AI_AUTH_ERROR" });
+    expect(await todayCount()).toBe(1);
+    expect(await db.user.count({ where: { id: user.id } })).toBe(0);
+
+    // Trần toàn hệ thống tính cả dòng của user đã xoá.
+    const other = await seedUser(db);
+    const otherReading = await seedReading(db, other.id);
+    const blocked = scripted([]);
+    const err = await appErrorOf(
+      interpretReading(depsWith(blocked, { ai: testAiConfig({ maxRequestsPerDay: 1 }) }), {
+        readingId: otherReading.id,
+        userId: other.id,
+        ip: IP,
+      }),
+    );
+    expect(err.code).toBe("AI_DAILY_CAP_REACHED");
+    expect(blocked.calls).toBe(0);
+  });
+
+  it("MINOR-2 quota race: 29 rows today + 5 concurrent interprets on 5 PENDING readings -> at most 1 provider call, <= 30 rows today, the rest 429 with readings untouched", async () => {
+    const user = await seedUser(db);
+    await seedAiRequests(db, user.id, 29);
+    const readings = [];
+    for (let i = 0; i < 5; i++) readings.push(await seedReading(db, user.id));
+    const fake = scripted(Array.from({ length: 5 }, (): FakeStep => ({ auto: true, delayMs: 200 })));
+    const deps = depsWith(fake);
+
+    const outcomes = await Promise.all(readings.map((r) => settle(interpretReading(deps, { readingId: r.id, userId: user.id, ip: IP }))));
+
+    expect(fake.calls).toBeLessThanOrEqual(1);
+    expect(await todayCount({ userId: user.id })).toBeLessThanOrEqual(30);
+    for (const [i, o] of outcomes.entries()) {
+      if (o.ok) {
+        expect(o.value.status).toBe("completed");
+        continue;
+      }
+      expect(o.error).toBeInstanceOf(AppError);
+      expect((o.error as AppError).code).toBe("AI_QUOTA_EXCEEDED");
+      expect((o.error as AppError).status).toBe(429);
+      const row = await db.reading.findUniqueOrThrow({ where: { id: readings[i].id } });
+      expect(row).toMatchObject({ status: "PENDING", failureCount: 0, interpretStartedAt: null, lastErrorCode: null });
+    }
+    expect(outcomes.filter((o) => o.ok).length).toBe(fake.calls);
+    expect(await db.aiRequest.count({ where: { status: "STARTED" } })).toBe(0);
+  });
+
+  it("each retry attempt reserves its own row: 28 rows today + timeouts -> 2 attempts, the 3rd is refused by the quota; 504 with the last provider error", async () => {
+    const user = await seedUser(db);
+    await seedAiRequests(db, user.id, 28);
+    const reading = await seedReading(db, user.id);
+    const fake = scripted([timeout(), timeout(), timeout()]);
+
+    const err = await appErrorOf(interpretReading(depsWith(fake), { readingId: reading.id, userId: user.id, ip: IP }));
+
+    expect(err.code).toBe("AI_TIMEOUT");
+    expect(err.status).toBe(504);
+    expect(fake.calls).toBe(2);
+    const attempts = await db.aiRequest.findMany({ where: { readingId: reading.id }, orderBy: { attempt: "asc" } });
+    expect(attempts.map((a) => [a.attempt, a.status, a.errorCode])).toEqual([
+      [1, "FAILED", "AI_TIMEOUT"],
+      [2, "FAILED", "AI_TIMEOUT"],
+    ]);
+    expect(await todayCount({ userId: user.id })).toBe(30);
+    expect(await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).toMatchObject({
+      status: "FAILED",
+      failureCount: 1,
+      lastErrorCode: "AI_TIMEOUT",
+    });
+  });
+
+  it("MAJOR-1 global cap: AI_MAX_REQUESTS_PER_DAY rows today across users -> 503 AI_DAILY_CAP_REACHED, 0 calls, reading stays PENDING (or FAILED), count-only log", async () => {
+    const someone = await seedUser(db);
+    await seedAiRequests(db, someone.id, 2);
+    await seedAiRequests(db, null, 1);
+    const user = await seedUser(db);
+    const pendingReading = await seedReading(db, user.id);
+    const failedReading = await seedReading(db, user.id, { status: "FAILED", failureCount: 1 });
+    const fake = scripted([]);
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const deps = depsWith(fake, { ai: testAiConfig({ maxRequestsPerDay: 3 }) });
+
+    const err = await appErrorOf(interpretReading(deps, { readingId: pendingReading.id, userId: user.id, ip: IP }));
+    expect(err.code).toBe("AI_DAILY_CAP_REACHED");
+    expect(err.status).toBe(503);
+    expect(err.message).toBe("Hệ thống đã đạt giới hạn luận giải hôm nay. Vui lòng quay lại vào ngày mai.");
+    expect(err.details?.retryAfterSec).toBeGreaterThan(0);
+
+    const again = await appErrorOf(interpretReading(deps, { readingId: failedReading.id, userId: user.id, ip: IP }));
+    expect(again.code).toBe("AI_DAILY_CAP_REACHED");
+
+    expect(fake.calls).toBe(0);
+    expect(await db.aiRequest.count()).toBe(3);
+    expect(await db.reading.findUniqueOrThrow({ where: { id: pendingReading.id } })).toMatchObject({ status: "PENDING", failureCount: 0 });
+    expect(await db.reading.findUniqueOrThrow({ where: { id: failedReading.id } })).toMatchObject({ status: "FAILED", failureCount: 1 });
+
+    const capLogs = loggedEntries(warn).filter((e) => e.event === "ai.daily_cap_reached");
+    expect(capLogs.length).toBeGreaterThanOrEqual(1);
+    for (const e of capLogs) {
+      expect(e.count).toBe(3);
+      expect(e).not.toHaveProperty("readingId");
+      expect(e).not.toHaveProperty("userId");
+    }
+  });
+
+  it("MAJOR-1 global cap race: cap 3 with 2 rows today, 3 users interpret concurrently -> at most 1 provider call, <= 3 rows, the rest 503 with readings PENDING", async () => {
+    const someone = await seedUser(db);
+    await seedAiRequests(db, someone.id, 2);
+    const jobs = [];
+    for (let i = 0; i < 3; i++) {
+      const u = await seedUser(db);
+      jobs.push({ userId: u.id, reading: await seedReading(db, u.id) });
+    }
+    const fake = scripted(Array.from({ length: 3 }, (): FakeStep => ({ auto: true, delayMs: 200 })));
+    const deps = depsWith(fake, { ai: testAiConfig({ maxRequestsPerDay: 3 }) });
+
+    const outcomes = await Promise.all(jobs.map((j) => settle(interpretReading(deps, { readingId: j.reading.id, userId: j.userId, ip: IP }))));
+
+    expect(fake.calls).toBeLessThanOrEqual(1);
+    expect(await todayCount()).toBeLessThanOrEqual(3);
+    for (const [i, o] of outcomes.entries()) {
+      if (o.ok) continue;
+      expect((o.error as AppError).code).toBe("AI_DAILY_CAP_REACHED");
+      expect((await db.reading.findUniqueOrThrow({ where: { id: jobs[i].reading.id } })).status).toBe("PENDING");
+    }
+  });
+
+  it("final ai_requests update failing -> interpretation still completes, the STARTED row stays (counts toward quota), ai.request_update_failed logged with ids only", async () => {
+    const user = await seedUser(db);
+    const reading = await seedReading(db, user.id);
+    const errors = vi.spyOn(console, "error").mockImplementation(() => undefined);
+
+    const res = await interpretReading(depsWith(auto(), { db: failingAiRequestUpdates(db) }), { readingId: reading.id, userId: user.id, ip: IP });
+
+    expect(res.status).toBe("completed");
+    expect((await db.reading.findUniqueOrThrow({ where: { id: reading.id } })).status).toBe("COMPLETED");
+    const rows = await db.aiRequest.findMany();
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ status: "STARTED", readingId: reading.id, userId: user.id });
+
+    const failed = loggedEntries(errors).filter((e) => e.event === "ai.request_update_failed");
+    expect(failed).toHaveLength(1);
+    expect(failed[0]).toMatchObject({ aiRequestId: rows[0].id, attempt: 1 });
+    expect(JSON.stringify(failed[0])).not.toContain(reading.question);
+
+    const next = await seedReading(db, user.id);
+    const err = await appErrorOf(
+      interpretReading(depsWith(scripted([]), { ai: testAiConfig({ maxRequestsPerUser: 1 }) }), { readingId: next.id, userId: user.id, ip: IP }),
+    );
+    expect(err.code).toBe("AI_QUOTA_EXCEEDED");
   });
 });

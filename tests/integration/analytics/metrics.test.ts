@@ -20,7 +20,7 @@ type AiRow = {
   outputTokens?: number;
   cachedTokens?: number;
   latencyMs: number;
-  status?: "SUCCEEDED" | "FAILED";
+  status?: "STARTED" | "SUCCEEDED" | "FAILED";
   createdAt: Date;
 };
 
@@ -103,9 +103,32 @@ describe("metrics (FR-ADM-002)", () => {
       total: 4,
       succeeded: 3,
       failed: 1,
+      inFlight: 0,
       errorRate: 0.25,
       byType: { initial_interpretation: 3, follow_up: 1 },
     });
+  });
+
+  it("STARTED rows (in flight or orphaned by a crash) count as inFlight only: not succeeded/failed, not in latency or error rate", async () => {
+    const userId = await seedScenario();
+    await seedAi(userId, [
+      { status: "STARTED", latencyMs: 0, createdAt: ago(30 * 60_000) },
+      { status: "STARTED", requestType: "follow_up", latencyMs: 0, createdAt: ago(10 * 60_000) },
+    ]);
+    const m = await getMetrics(db, "24h", PRICING, NOW);
+    expect(m.aiRequests).toEqual({
+      total: 6,
+      succeeded: 3,
+      failed: 1,
+      inFlight: 2,
+      errorRate: 0.25,
+      byType: { initial_interpretation: 4, follow_up: 2 },
+    });
+    // latency của 4 request đã kết thúc (100/200/300/400) — hai dòng STARTED latency 0 không kéo trung bình xuống
+    expect(m.latencyMs.avg).toBeCloseTo(250, 6);
+    expect(m.latencyMs.p95).toBeCloseTo(385, 6);
+    // token 0 của dòng STARTED không đổi tổng
+    expect(m.tokens).toEqual({ input: 4400, output: 1300, cached: 200, avgPerCompletedReading: 2600 });
   });
 
   it("computes latency avg and p95 with percentile_cont on known latencies", async () => {
@@ -154,7 +177,7 @@ describe("metrics (FR-ADM-002)", () => {
   it("returns empty-but-valid metrics when there is no data", async () => {
     const m = await getMetrics(db, "7d", PRICING, NOW);
     expect(m.readings).toEqual({ total: 0, completed: 0, failed: 0, blocked: 0 });
-    expect(m.aiRequests).toMatchObject({ total: 0, errorRate: null });
+    expect(m.aiRequests).toMatchObject({ total: 0, inFlight: 0, errorRate: null });
     expect(m.tokens).toEqual({ input: 0, output: 0, cached: 0, avgPerCompletedReading: null });
     expect(m.latencyMs).toEqual({ avg: null, p95: null });
     expect(m.cost).toEqual({ estimatedUsd: 0, unpricedRequests: 0, byModel: [] });

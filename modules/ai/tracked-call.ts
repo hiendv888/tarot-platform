@@ -1,12 +1,17 @@
-// Implements: FR-READ-010, FR-ANA-001
-// Gọi provider qua withRetry (≤ 3 attempt, backoff + jitter) và ghi một dòng ai_requests sau MỖI attempt,
-// kể cả attempt trả output sai (token đã tiêu vẫn được tính). Kết quả là outcome tường minh để service
-// quyết định trạng thái reading; chỉ lỗi ghi DB (hạ tầng) mới được ném ra dưới dạng PersistFailedError.
+// Implements: FR-READ-010, FR-READ-016, FR-ANA-001
+// Gọi provider qua withRetry (≤ 3 attempt, backoff + jitter). MỖI attempt: giữ chỗ trước (dòng ai_requests
+// STARTED + kiểm trần ngày, cost-guard) → gọi provider → cập nhật đúng dòng đó theo id thành SUCCEEDED/FAILED,
+// kể cả attempt trả output sai (token đã tiêu vẫn được tính). Không lời gọi LLM nào không có dòng ai_requests.
+// Kết quả là outcome tường minh để service quyết định trạng thái reading:
+//   - attempt đầu bị từ chối giữ chỗ (quota/trần ngày) ⇒ { ok: false, error: lỗi trần, attempts: 0 } — chưa gọi LLM;
+//   - attempt sau bị từ chối ⇒ dừng thử lại, lỗi cuối là lỗi provider của attempt trước;
+//   - lỗi DB khi giữ chỗ attempt đầu ⇒ ném PersistFailedError (không gọi LLM khi không ghi được dòng).
 import type { PrismaClient } from "@/generated/prisma/client";
 import { AppError } from "@/lib/http/errors";
-import { attemptErrorCode, recordAiAttempt, type AiAttemptRecord } from "@/modules/analytics/ai-request-tracker";
+import { attemptErrorCode, finishAiAttempt, type AiAttemptStart } from "@/modules/analytics/ai-request-tracker";
+import { isAiBudgetError, reserveAiAttempt, type AiLimits } from "./cost-guard";
 import { isProviderError, ProviderError, type ProviderResult, type ProviderUsage } from "./provider";
-import { withRetry } from "./retry";
+import { isRetryable, withRetry } from "./retry";
 
 /** Lỗi ghi DB trong luồng AI (ai_requests, persist kết quả). Không mang message gốc (có thể chứa dữ liệu, R5). */
 export class PersistFailedError extends Error {
@@ -18,14 +23,17 @@ export class PersistFailedError extends Error {
 
 /**
  * Lỗi cuối của lời gọi AI → lỗi trả client (FR-READ-010): timeout → 504 AI_TIMEOUT; lỗi provider khác →
- * 502 AI_UNAVAILABLE; AppError (INVALID_OUTPUT, DECK_CONTENT_MISSING, TOKEN_BUDGET_EXCEEDED…) giữ nguyên.
+ * 502 AI_UNAVAILABLE; AppError (INVALID_OUTPUT, DECK_CONTENT_MISSING, TOKEN_BUDGET_EXCEEDED, trần ngày…) giữ nguyên.
  */
 export function toClientError(error: unknown): unknown {
   if (isProviderError(error)) return new AppError(error.code === "AI_TIMEOUT" ? "AI_TIMEOUT" : "AI_UNAVAILABLE");
   return error;
 }
 
-export type TrackedCallBase =Omit<AiAttemptRecord, "attempt" | "usage" | "latencyMs" | "status" | "errorCode">;
+export type TrackedCallBase = Omit<AiAttemptStart, "attempt">;
+
+/** Trần áp cho từng attempt; `now` xác định ngày (giờ VN) dùng để đếm. */
+export type TrackedCallBudget = { limits: AiLimits; now: Date };
 
 export type TrackedCallOptions = {
   sleep?: (ms: number) => Promise<void>;
@@ -36,55 +44,75 @@ export type TrackedOutcome<T> =
   | { ok: true; value: T; usage: ProviderUsage; latencyMs: number; attempts: number }
   | { ok: false; error: unknown; attempts: number };
 
+/** Giữ chỗ cho attempt bị từ chối hoặc lỗi — dừng vòng thử lại, không phải lỗi của provider. */
+class ReservationStop extends Error {
+  constructor(readonly reason: unknown) {
+    super("ai attempt reservation stopped");
+    this.name = "ReservationStop";
+  }
+}
+
 export async function callTracked<T>(
   db: PrismaClient,
   base: TrackedCallBase,
+  budget: TrackedCallBudget,
   call: () => Promise<ProviderResult>,
   validate: (text: string) => T,
   options: TrackedCallOptions = {},
 ): Promise<TrackedOutcome<T>> {
-  // withRetry gọi onAttempt ngay sau attempt tương ứng, tuần tự — một biến trạng thái là đủ.
-  let current: { usage: ProviderUsage | null; latencyMs: number } = { usage: null, latencyMs: 0 };
+  // withRetry gọi các attempt tuần tự — biến trạng thái dùng chung là đủ.
   let attempts = 0;
+  let lastFailure: unknown;
 
-  const attempt = async () => {
+  const attempt = async (n: number) => {
+    let rowId: string;
+    try {
+      rowId = await reserveAiAttempt(db, { ...base, attempt: n }, budget.limits, budget.now);
+    } catch (error) {
+      throw new ReservationStop(error);
+    }
+    attempts = n;
     const startedAt = Date.now();
-    current = { usage: null, latencyMs: 0 };
     let result: ProviderResult;
     try {
       result = await call();
     } catch (error) {
-      current.latencyMs = isProviderError(error) && error.latencyMs !== undefined ? error.latencyMs : Date.now() - startedAt;
       // Lỗi lạ từ adapter được chuẩn hoá thành AI_UNAVAILABLE không thử lại — không mang message gốc ra ngoài.
-      throw isProviderError(error) ? error : new ProviderError("AI_UNAVAILABLE", { retryable: false });
+      const failure = isProviderError(error) ? error : new ProviderError("AI_UNAVAILABLE", { retryable: false });
+      const latencyMs = isProviderError(error) && error.latencyMs !== undefined ? error.latencyMs : Date.now() - startedAt;
+      await finishAiAttempt(db, rowId, n, { usage: null, latencyMs, status: "FAILED", errorCode: attemptErrorCode(failure) });
+      lastFailure = failure;
+      throw failure;
     }
-    current = { usage: result.usage, latencyMs: result.latencyMs };
-    return { value: validate(result.text), usage: result.usage, latencyMs: result.latencyMs };
+    let value: T;
+    try {
+      value = validate(result.text);
+    } catch (error) {
+      await finishAiAttempt(db, rowId, n, {
+        usage: result.usage,
+        latencyMs: result.latencyMs,
+        status: "FAILED",
+        errorCode: attemptErrorCode(error),
+      });
+      lastFailure = error;
+      throw error;
+    }
+    await finishAiAttempt(db, rowId, n, { usage: result.usage, latencyMs: result.latencyMs, status: "SUCCEEDED" });
+    return { value, usage: result.usage, latencyMs: result.latencyMs };
   };
 
   try {
     const out = await withRetry(attempt, {
       sleep: options.sleep,
       random: options.random,
-      onAttempt: async (report) => {
-        attempts = report.attempt;
-        try {
-          await recordAiAttempt(db, {
-            ...base,
-            attempt: report.attempt,
-            usage: current.usage,
-            latencyMs: current.latencyMs,
-            status: report.ok ? "SUCCEEDED" : "FAILED",
-            errorCode: report.ok ? null : attemptErrorCode(report.error),
-          });
-        } catch (error) {
-          throw new PersistFailedError(error);
-        }
-      },
+      shouldRetry: (error) => !(error instanceof ReservationStop) && isRetryable(error),
     });
     return { ok: true, ...out, attempts };
   } catch (error) {
-    if (error instanceof PersistFailedError) throw error;
-    return { ok: false, error, attempts };
+    if (!(error instanceof ReservationStop)) return { ok: false, error, attempts };
+    // Đã có attempt gọi provider: dừng thử lại, trả lỗi provider cuối cùng như khi hết lượt thử.
+    if (attempts > 0) return { ok: false, error: lastFailure, attempts };
+    if (isAiBudgetError(error.reason)) return { ok: false, error: error.reason, attempts: 0 };
+    throw new PersistFailedError(error.reason);
   }
 }

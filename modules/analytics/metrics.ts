@@ -1,7 +1,9 @@
-// Implements: FR-ADM-002, FR-ADM-003, FR-ANA-002
+// Implements: FR-ADM-002, FR-ADM-003, FR-ANA-001, FR-ANA-002
 // Metric tổng hợp cho /admin từ `readings` + `ai_requests` bằng aggregate SQL. Chỉ đọc cột số liệu
 // (status, request_type, model, token, latency, created_at) — không bao giờ chọn question,
 // interpretation, conversation_messages hay user_id (R5). Không import next/*.
+// Dòng STARTED (lời gọi đang chạy, hoặc mồ côi do process chết giữa chừng) đếm riêng là `inFlight`: vẫn nằm
+// trong tổng request/byType/chi phí (token 0) nhưng không tính là thành công/lỗi, không vào latency/tỉ lệ lỗi.
 import type { PrismaClient } from "@/generated/prisma/client";
 
 export const METRICS_RANGES = ["24h", "7d", "30d"] as const;
@@ -29,10 +31,13 @@ export type AdminMetrics = {
   range: MetricsRange;
   readings: { total: number; completed: number; failed: number; blocked: number };
   aiRequests: {
+    /** Mọi dòng trong cửa sổ, kể cả `inFlight`. */
     total: number;
     succeeded: number;
     failed: number;
-    /** failed / total; `null` khi không có request. */
+    /** Dòng STARTED: đang gọi LLM hoặc mồ côi (process chết trước khi ghi kết quả). */
+    inFlight: number;
+    /** failed / (succeeded + failed); `null` khi chưa có request nào kết thúc. */
     errorRate: number | null;
     byType: { initial_interpretation: number; follow_up: number };
   };
@@ -74,6 +79,7 @@ type AiAggregateRow = {
   total: number;
   succeeded: number;
   failed: number;
+  in_flight: number;
   initial: number;
   follow_up: number;
   input_tokens: number;
@@ -118,6 +124,7 @@ export async function getMetrics(
         COUNT(*)::int AS total,
         COUNT(*) FILTER (WHERE status = 'SUCCEEDED')::int AS succeeded,
         COUNT(*) FILTER (WHERE status = 'FAILED')::int AS failed,
+        COUNT(*) FILTER (WHERE status = 'STARTED')::int AS in_flight,
         COUNT(*) FILTER (WHERE request_type = 'initial_interpretation')::int AS initial,
         COUNT(*) FILTER (WHERE request_type = 'follow_up')::int AS follow_up,
         COALESCE(SUM(input_tokens), 0)::float8 AS input_tokens,
@@ -125,8 +132,8 @@ export async function getMetrics(
         COALESCE(SUM(cached_tokens), 0)::float8 AS cached_tokens,
         (AVG(input_tokens + output_tokens)
           FILTER (WHERE status = 'SUCCEEDED' AND request_type = 'initial_interpretation'))::float8 AS avg_tokens_interpretation,
-        AVG(latency_ms)::float8 AS latency_avg,
-        (percentile_cont(0.95) WITHIN GROUP (ORDER BY latency_ms))::float8 AS latency_p95
+        (AVG(latency_ms) FILTER (WHERE status <> 'STARTED'))::float8 AS latency_avg,
+        (percentile_cont(0.95) WITHIN GROUP (ORDER BY latency_ms) FILTER (WHERE status <> 'STARTED'))::float8 AS latency_p95
       FROM ai_requests
       WHERE created_at >= ${since} AND created_at <= ${now}`,
     db.$queryRaw<ModelAggregateRow[]>`
@@ -145,7 +152,9 @@ export async function getMetrics(
   const readingCount = (status: string) => readingGroups.find((g) => g.status === status)?._count._all ?? 0;
   const ai = aiRows[0];
   const total = num(ai?.total);
+  const succeeded = num(ai?.succeeded);
   const failed = num(ai?.failed);
+  const finished = succeeded + failed;
 
   return {
     range,
@@ -157,9 +166,10 @@ export async function getMetrics(
     },
     aiRequests: {
       total,
-      succeeded: num(ai?.succeeded),
+      succeeded,
       failed,
-      errorRate: total > 0 ? failed / total : null,
+      inFlight: num(ai?.in_flight),
+      errorRate: finished > 0 ? failed / finished : null,
       byType: { initial_interpretation: num(ai?.initial), follow_up: num(ai?.follow_up) },
     },
     tokens: {
