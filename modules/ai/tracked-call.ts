@@ -3,6 +3,7 @@
 // kể cả attempt trả output sai (token đã tiêu vẫn được tính). Kết quả là outcome tường minh để service
 // quyết định trạng thái reading; chỉ lỗi ghi DB (hạ tầng) mới được ném ra dưới dạng PersistFailedError.
 import type { PrismaClient } from "@/generated/prisma/client";
+import { AppError } from "@/lib/http/errors";
 import { attemptErrorCode, recordAiAttempt, type AiAttemptRecord } from "@/modules/analytics/ai-request-tracker";
 import { isProviderError, ProviderError, type ProviderResult, type ProviderUsage } from "./provider";
 import { withRetry } from "./retry";
@@ -15,7 +16,16 @@ export class PersistFailedError extends Error {
   }
 }
 
-export type TrackedCallBase = Omit<AiAttemptRecord, "attempt" | "usage" | "latencyMs" | "status" | "errorCode">;
+/**
+ * Lỗi cuối của lời gọi AI → lỗi trả client (FR-READ-010): timeout → 504 AI_TIMEOUT; lỗi provider khác →
+ * 502 AI_UNAVAILABLE; AppError (INVALID_OUTPUT, DECK_CONTENT_MISSING, TOKEN_BUDGET_EXCEEDED…) giữ nguyên.
+ */
+export function toClientError(error: unknown): unknown {
+  if (isProviderError(error)) return new AppError(error.code === "AI_TIMEOUT" ? "AI_TIMEOUT" : "AI_UNAVAILABLE");
+  return error;
+}
+
+export type TrackedCallBase =Omit<AiAttemptRecord, "attempt" | "usage" | "latencyMs" | "status" | "errorCode">;
 
 export type TrackedCallOptions = {
   sleep?: (ms: number) => Promise<void>;

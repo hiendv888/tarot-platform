@@ -23,7 +23,7 @@ import { INTERPRETATION_PROMPT_VERSION } from "./prompts/interpretation.prompt";
 import type { Interpretation } from "./prompts/output.schema";
 import { classifyQuestion } from "./safety";
 import { SUPPORT_RESOURCES } from "./support-resources";
-import { callTracked, PersistFailedError } from "./tracked-call";
+import { callTracked, PersistFailedError, toClientError } from "./tracked-call";
 import type { ReadingTopic, SpreadKind } from "./types";
 
 /** Claim INTERPRETING quá hạn này được coi như FAILED và chiếm lại được (FR-READ-019). */
@@ -125,12 +125,6 @@ function failureCode(error: unknown): string {
   return error instanceof PersistFailedError ? "PERSIST_FAILED" : "INTERNAL_ERROR";
 }
 
-/** Lỗi trả client: lỗi cuối là timeout → 504 AI_TIMEOUT; lỗi provider khác → 502 AI_UNAVAILABLE. */
-function clientError(error: unknown): unknown {
-  if (isProviderError(error)) return new AppError(error.code === "AI_TIMEOUT" ? "AI_TIMEOUT" : "AI_UNAVAILABLE");
-  return error;
-}
-
 class ClaimLostError extends Error {
   constructor() {
     super("interpret claim lost");
@@ -193,7 +187,7 @@ export async function interpretReading(deps: InterpretDeps, args: InterpretArgs)
       model,
       promptVersion: INTERPRETATION_PROMPT_VERSION,
     });
-    throw clientError(error);
+    throw toClientError(error);
   }
 }
 

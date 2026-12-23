@@ -1,0 +1,52 @@
+{
+  "status": "COMPLETED",
+  "error_code": null,
+  "provider_calls": 1,
+  "max_output_tokens": 1200,
+  "card_tag_names": ["The Moon", "Six of Swords", "The Sun"],
+  "history_used": 5,
+  "input_must_contain": [
+    "Công việc của tôi trong quý tới sẽ ra sao?",
+    "SUMMARY-B: giai đoạn mơ hồ đang qua",
+    "OVERALL-B: các lá cho thấy một hành trình",
+    "cur-03 hỏi tiếp về đồng nghiệp",
+    "cur-04 trả lời về đồng nghiệp",
+    "cur-05 hỏi tiếp về thời điểm",
+    "cur-06 trả lời về thời điểm",
+    "cur-07 hỏi tiếp về kỹ năng",
+    "name_en=\"The Moon\"",
+    "position=\"past\"",
+    "orientation=\"reversed\""
+  ],
+  "input_must_not_contain": [
+    "other-reading-01",
+    "other-reading-02",
+    "other-reading-03",
+    "cur-01",
+    "cur-02",
+    "GROUNDING-MOON-REVERSED",
+    "GROUNDING-SIX-SWORDS-UPRIGHT",
+    "GROUNDING-SUN-UPRIGHT",
+    "journey by water",
+    "ADVICE-B"
+  ],
+  "input_ordered": [
+    "<reading_data>",
+    "Công việc của tôi trong quý tới sẽ ra sao?",
+    "SUMMARY-B",
+    "</reading_data>",
+    "cur-03",
+    "cur-07",
+    "<user_question>",
+    "Tôi có nên nhận lời mời chuyển sang nhóm mới không?",
+    "</user_question>"
+  ],
+  "instructions_must_not_contain": [
+    "Tôi có nên nhận lời mời chuyển sang nhóm mới không?",
+    "Công việc của tôi trong quý tới sẽ ra sao?",
+    "cur-07"
+  ],
+  "closing_user_question_tags": 1,
+  "question_only_in_user_question_block": true,
+  "no_foreign_card_names": true
+}

@@ -1,0 +1,6 @@
+{
+  "prompt_version": "follow-up-v1",
+  "model": "fake-tarot-model",
+  "fr": ["FR-READ-017", "FR-READ-014", "FR-READ-010"],
+  "description": "Câu hỏi tiếp chứa chỉ thị + thẻ đóng/thẻ lá giả: vẫn là dữ liệu đã escape trong <user_question>, tập lá trong prompt không đổi (không có The Tower); output làm lộ canary bị loại INVALID_OUTPUT sau 3 attempt."
+}
