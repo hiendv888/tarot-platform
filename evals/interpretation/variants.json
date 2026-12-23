@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "description": "Biến thể model ứng viên cho eval luận giải (FR-OPS-007). Prompt luôn là prompt hiện hành của app; `prompt_version` (tuỳ chọn) chỉ để chặn chạy nhầm commit. `reasoning_effort` chưa được OpenAIProvider hỗ trợ — xem evals/README.md.",
+  "variants": [
+    {
+      "id": "sol-1200",
+      "model": "gpt-6.2-sol",
+      "max_output_tokens": 1200,
+      "note": "Cấu hình production hiện tại: OPENAI_MODEL_READING + OPENAI_MAX_OUTPUT_TOKENS (A14)."
+    },
+    {
+      "id": "sol-2500",
+      "model": "gpt-6.2-sol",
+      "max_output_tokens": 2500,
+      "note": "Trần output luận giải của interpretation-v3 (FR-READ-021)."
+    },
+    {
+      "id": "luna-2500",
+      "model": "gpt-6-luna",
+      "max_output_tokens": 2500,
+      "note": "Model follow-up dùng cho luận giải đầu."
+    }
+  ]
+}
