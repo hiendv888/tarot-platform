@@ -44,7 +44,7 @@ describe("create reading schema", () => {
     expect(createReadingSchema.safeParse({ topic: "love", spread_type: "one_card" }).success).toBe(false);
   });
 
-  it("only allows the five topics and the two spreads", () => {
+  it("only allows the five topics and the configured spreads (INPUT 2026-12-23: thêm trải bài chuyên sâu)", () => {
     for (const topic of ["love", "career", "finance", "family", "general"]) {
       expect(createReadingSchema.safeParse({ ...valid, topic }).success).toBe(true);
     }
@@ -52,7 +52,8 @@ describe("create reading schema", () => {
       expect(createReadingSchema.safeParse({ ...valid, topic }).success).toBe(false);
     }
     expect(createReadingSchema.safeParse({ ...valid, spread_type: "one_card" }).success).toBe(true);
-    expect(createReadingSchema.safeParse({ ...valid, spread_type: "five_cards" }).success).toBe(false);
+    expect(createReadingSchema.safeParse({ ...valid, spread_type: "celtic_cross" }).success).toBe(true);
+    expect(createReadingSchema.safeParse({ ...valid, spread_type: "custom" }).success).toBe(false);
   });
 });
 

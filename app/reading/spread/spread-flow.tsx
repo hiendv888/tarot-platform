@@ -298,7 +298,7 @@ function ChooseStep({
                 <span className="flex flex-wrap gap-2">
                   {config.positions.map((position) => (
                     <span key={position.key} className="rounded-full border border-line-strong px-3 py-0.5 text-xs text-text">
-                      {vi.positions[position.key]}
+                      {position.label}
                     </span>
                   ))}
                 </span>
@@ -359,7 +359,7 @@ function PickStep({
           const deckIndex = selection.picks[k];
           return (
             <li key={position.key} className="grid justify-items-center gap-1 text-center">
-              <span className="text-xs text-text-muted sm:text-sm">{vi.positions[position.key]}</span>
+              <span className="text-xs text-text-muted sm:text-sm">{position.label}</span>
               {deckIndex === undefined ? (
                 <span aria-hidden="true" className="block aspect-[7/12] w-full rounded-lg border border-dashed border-line-strong" />
               ) : (

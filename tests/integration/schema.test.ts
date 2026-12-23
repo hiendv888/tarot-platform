@@ -53,7 +53,7 @@ describe("schema constraints", () => {
   it("rejects an unknown spread type and message role", async () => {
     const user = await db.user.create({ data: {} });
     await expect(
-      db.reading.create({ data: { userId: user.id, question: "q", topic: "general", spreadType: "five_cards", spreadVersion: 1, contentVersion: "t" } }),
+      db.reading.create({ data: { userId: user.id, question: "q", topic: "general", spreadType: "custom", spreadVersion: 1, contentVersion: "t" } }),
     ).rejects.toThrow();
     await expect(db.conversationMessage.create({ data: { userId: user.id, role: "system", content: "x" } })).rejects.toThrow();
   });

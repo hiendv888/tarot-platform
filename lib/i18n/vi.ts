@@ -64,6 +64,12 @@ export const vi = {
   spreads: {
     one_card: { name: "Một lá", description: "Một thông điệp ngắn, tập trung cho câu hỏi của bạn." },
     three_cards: { name: "Ba lá", description: "Quá khứ, hiện tại và tương lai của vấn đề." },
+    week_ahead: { name: "Nhịp tuần", description: "Chủ đề và trọng tâm cho tuần sắp tới." },
+    five_cards: { name: "Năm lá", description: "Tình hình, trở ngại, tác động bên ngoài, lời khuyên và kết quả tiềm năng." },
+    crossroads: { name: "Ngã rẽ", description: "Hai hướng lựa chọn và cái giá của mỗi bên." },
+    untangle: { name: "Gỡ rối", description: "Biểu hiện, gốc rễ, điều đang níu giữ và cách thử gỡ." },
+    relationship: { name: "Hai người", description: "Hai phía và điều ở giữa trong một mối quan hệ." },
+    celtic_cross: { name: "Thập tự Celtic", description: "Toàn cảnh một vấn đề lớn qua mười góc nhìn." },
   },
   positions: {
     message: "Thông điệp",

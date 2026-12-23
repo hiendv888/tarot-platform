@@ -28,9 +28,9 @@ describe("spread config", () => {
   });
 
   it("has a version and a type guard", () => {
-    expect(SPREAD_CONFIG_VERSION).toBe(1);
+    expect(SPREAD_CONFIG_VERSION).toBe(2);
     expect(isSpreadType("three_cards")).toBe(true);
-    expect(isSpreadType("five_cards")).toBe(false);
+    expect(isSpreadType("custom")).toBe(false);
   });
 });
 

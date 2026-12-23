@@ -3,10 +3,10 @@ import { describe, expect, it } from "vitest";
 import { preferencesPatchSchema, readPreferences } from "@/modules/user/preferences";
 
 describe("preferences schema", () => {
-  it("accepts only reduceMotion:boolean and defaultSpread:one_card|three_cards", () => {
+  it("accepts only reduceMotion:boolean and defaultSpread among the configured spreads", () => {
     expect(preferencesPatchSchema.parse({})).toEqual({});
     expect(preferencesPatchSchema.parse({ reduceMotion: true, defaultSpread: "one_card" })).toEqual({ reduceMotion: true, defaultSpread: "one_card" });
-    for (const bad of [{ isAdmin: true }, { user_id: "x" }, { reduceMotion: 1 }, { defaultSpread: "five_cards" }, null, []]) {
+    for (const bad of [{ isAdmin: true }, { user_id: "x" }, { reduceMotion: 1 }, { defaultSpread: "custom" }, null, []]) {
       expect(preferencesPatchSchema.safeParse(bad).success).toBe(false);
     }
   });

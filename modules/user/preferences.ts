@@ -2,7 +2,9 @@
 // Cài đặt người dùng lưu trong `users.preferences` (JSONB). Chỉ hai key được phép.
 import { z } from "zod";
 
-const SPREAD_TYPES = ["one_card", "three_cards"] as const;
+import { SPREAD_TYPES as ALL_SPREADS, type SpreadType } from "@/modules/reading/spread-config";
+
+const SPREAD_TYPES = ALL_SPREADS as [SpreadType, ...SpreadType[]];
 
 /** Body của PATCH /users/me/preferences: strict — key lạ (kể cả `user_id`) → 400 VALIDATION_ERROR. */
 export const preferencesPatchSchema = z.strictObject({

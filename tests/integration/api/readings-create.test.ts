@@ -108,7 +108,7 @@ describe("create reading", () => {
       question: QUESTION,
       topic: "love",
       spreadType: "three_cards",
-      spreadVersion: 1,
+      spreadVersion: 2, // SPREAD_CONFIG_VERSION v2 (INPUT 2026-12-23 trải bài chuyên sâu)
       contentVersion: getCatalog().contentVersion,
       isDaily: false,
       dailyDate: null,
@@ -189,7 +189,7 @@ describe("create reading", () => {
       { question: "a".repeat(501), topic: "love", spread_type: "one_card" },
       { question: "  ab ", topic: "love", spread_type: "one_card" },
       { question: QUESTION, topic: "health", spread_type: "one_card" },
-      { question: QUESTION, topic: "love", spread_type: "five_cards" },
+      { question: QUESTION, topic: "love", spread_type: "custom" },
       { topic: "love", spread_type: "one_card" },
       "{not json",
     ];

@@ -42,7 +42,7 @@ describe("preferences api client", () => {
   it.each([
     ["no preferences object", {}],
     ["a non-boolean reduceMotion", { preferences: { reduceMotion: "yes" } }],
-    ["an unknown spread", { preferences: { defaultSpread: "celtic_cross" } }],
+    ["an unknown spread", { preferences: { defaultSpread: "custom" } }],
     ["a non-object body", "ok"],
   ])("fails closed on %s", (_label, body) => {
     expect(parsePreferences(body)).toBeNull();

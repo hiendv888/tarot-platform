@@ -104,7 +104,7 @@ describe("preferences", () => {
   it("rejects unknown keys and wrong types with 400 VALIDATION_ERROR and changes nothing", async () => {
     const a = await newSession();
     await patch(a.sid, { reduceMotion: true });
-    for (const body of [{ isAdmin: true }, { reduceMotion: true, isAdmin: true }, { reduceMotion: "yes" }, { defaultSpread: "five_cards" }, [1], "x"]) {
+    for (const body of [{ isAdmin: true }, { reduceMotion: true, isAdmin: true }, { reduceMotion: "yes" }, { defaultSpread: "custom" }, [1], "x"]) {
       const r = await patch(a.sid, body);
       expect(r.status).toBe(400);
       expect(((await r.json()) as { error: { code: string } }).error.code).toBe("VALIDATION_ERROR");
