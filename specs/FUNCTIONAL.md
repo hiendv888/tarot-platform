@@ -64,7 +64,7 @@ Priority: Could. Nguồn: PLAN §4.2 `last_active_at`. Liên quan: NFR-PERF-004.
 ## 2. DECK — Dataset 78 lá, crawler, thư viện lá
 
 **FR-DECK-001** — *Event-driven.* WHEN chạy `python crawler/main.py --mode fetch`, the system SHALL
-tải các nguồn trong source registry (văn bản *The Pictorial Key to the Tarot* từ Project Gutenberg,
+tải các nguồn trong source registry (văn bản Waite qua *The Illustrated Key to the Tarot* — Project Gutenberg #43548,
 ảnh RWS từ Wikimedia Commons) về `crawler/.cache/raw/`, lưu kèm source URL, license, thời điểm tải và
 checksum, và SHALL bỏ qua nguồn có checksum/ETag không đổi.
 *Given* cache đã có bản tải trước với cùng checksum, *When* chạy lại `--mode fetch`, *Then* không file

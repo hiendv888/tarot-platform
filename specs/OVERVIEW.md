@@ -51,7 +51,7 @@ theo trình duyệt**. Kèm tra cứu 78 lá và dashboard chi phí AI tối gi�
 | Khách chưa có session | Trình duyệt chưa có cookie hoặc cookie hết hạn/bị thu hồi | Xem trang public, tra cứu lá bài |
 | Admin | Người vận hành, xác thực bằng credential cấu hình qua env (A5) | Xem dashboard số liệu tổng hợp; không xem nội dung câu hỏi |
 | Hệ thống bên ngoài | OpenAI API (luận giải), Supabase PostgreSQL (dữ liệu), Vercel (hosting), GitHub (CI) | — |
-| Nguồn dữ liệu tarot | Project Gutenberg (văn bản Waite 1911), Wikimedia Commons (ảnh Rider–Waite–Smith 1909) | Chỉ được crawler đọc, ngoài request của người dùng |
+| Nguồn dữ liệu tarot | Project Gutenberg #43548 (văn bản Waite, bản in lại 1918), Wikimedia Commons (ảnh Rider–Waite–Smith 1909) | Chỉ được crawler đọc, ngoài request của người dùng |
 
 ## 5. Module
 
@@ -114,8 +114,9 @@ flowchart LR
 - Pháp lý: Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân — câu hỏi tarot có thể chứa thông tin
   nhạy cảm (tình cảm, sức khoẻ, gia đình). Cần thông báo rõ dữ liệu được lưu và gửi tới OpenAI, và
   chức năng xoá (PLAN §12).
-- Bản quyền: chỉ dùng nội dung có nguồn và license rõ (PLAN §4.3). Văn bản Waite *The Pictorial Key
-  to the Tarot* (1911) và tranh Pamela Colman Smith (1909) là public domain tại Việt Nam và Hoa Kỳ
+- Bản quyền: chỉ dùng nội dung có nguồn và license rõ (PLAN §4.3). Văn bản Waite (bản 1910/1911, dùng
+  qua bản in lại *The Illustrated Key to the Tarot*, de Laurence 1918 — Gutenberg #43548, phần
+  Divinatory Meanings trùng nguyên văn) và tranh Pamela Colman Smith (1909) là public domain tại Việt Nam và Hoa Kỳ
   (tác giả mất 1942 và 1951, quá 50 năm theo Luật SHTT VN Điều 27; xuất bản trước 1930 theo luật Mỹ).
 - Chi phí: Vercel, Supabase free tier ở giai đoạn đầu; OpenAI pay-as-you-go (PLAN §13). Model đọc từ
   `OPENAI_MODEL`, không hardcode.
