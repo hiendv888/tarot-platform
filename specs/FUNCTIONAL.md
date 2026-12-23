@@ -671,7 +671,8 @@ Priority: Should. Nguồn: INPUT 2026-12-23 (mục 2, phương án D). Liên qua
 ## 10. SEC — Bảo mật và privacy
 
 **FR-SEC-001** — *Unwanted.* IF số request vượt ngưỡng của limiter (tạo session: 30/giờ/IP; tạo reading:
-FR-DRAW-006; interpret + follow-up: 20/10 phút/user và 60/10 phút/IP), THEN the system SHALL trả 429
+FR-DRAW-006; interpret + follow-up: 20/10 phút/user và 60/10 phút/IP; đánh giá luận giải `feedback_user`: 30/giờ/user,
+T-041), THEN the system SHALL trả 429
 `RATE_LIMITED` kèm `Retry-After` và không thực hiện thao tác.
 *Given* IP đã tạo 30 session trong giờ, *When* tạo session thứ 31, *Then* 429.
 Priority: Must. Nguồn: PLAN §12, §9.5, backlog USER-009, QA-008 [ASSUMED A4]. Liên quan: R6, NFR-SEC-003.

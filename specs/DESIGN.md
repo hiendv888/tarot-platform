@@ -280,6 +280,7 @@ request. Repository reading/message (`modules/history/reading-repository.ts`) ch
 | POST | `/readings/{id}/interpret` | session | 404 | 20/10 phút/user, 60/10 phút/IP + quota | trạng thái reading; key ghi ai_requests | READ-001..011 |
 | GET | `/readings/{id}/messages` | session | 404 | — | — | HIST-005 |
 | POST | `/readings/{id}/follow-up` | session | 404 | như interpret + quota | `idempotency_key` (unique) | READ-013..016 |
+| POST | `/readings/{id}/feedback` | session | 404 | `feedback_user` 30/giờ/user; chưa COMPLETED → 409 | upsert theo `reading_id` | ANA-003 |
 | GET | `/admin/metrics?range=` | Basic | — | — | — | ADM-002 |
 | GET | `/api/health` | public | — | — | — | OPS-005 |
 
