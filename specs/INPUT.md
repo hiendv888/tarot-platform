@@ -146,3 +146,8 @@ tham khảo phần trả bài chuyên sâu (https://keepember.com/vi/tarot)
 Gọn prompt + thu gọn UI (Recommended)
 
 ~450 từ, đọc ~2 phút (Recommended)
+
+> Sau eval lần 2 (v5 gọn 4,88/5 so với v3 4,04; súc tích 2,73 → 4,86; 3 lá 807 → 506 từ; đánh đổi độ sâu
+> 5,00 → 4,59), Claude (phiên b9) hỏi có deploy prompt v5 + trang kết quả thu gọn không.
+
+Deploy ngay (Recommended)
